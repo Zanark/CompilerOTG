@@ -1,0 +1,32 @@
+Verified GitHub Pages delivery
+Workstream-ID: cotg-06
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/5
+Status: IN_PROGRESS
+Milestone: Public working static IDE
+Dependencies: cotg-04, cotg-05
+Purpose: Publish the verified build and confirm the actual live application.
+
+Tasks:
+  [x] Run focused unit, browser, foundation and production-build checks.
+  [ ] Commit coherent milestones with verified owner identity and trailers.
+  [ ] Add minimal-permission trusted Pages workflow and configure hosting.
+  [ ] Push, verify exact deployment revision and exercise the live IDE.
+  [ ] Reconcile workstreams, issues, Project status and persistent evidence.
+
+Acceptance criteria:
+  Private context, credentials, developer receipts and test state are excluded.
+  Hosted workflow uses pinned actions, no PAT, and deployment-only permissions.
+  Exact deployed source revision and live browser execution are verified.
+  Public documentation distinguishes tested capability, limitations and future
+  block-based editing. No claim of human acceptance from automated checks.
+
+Completion evidence:
+  Owner explicitly authorized commit, push, Pages configuration and live checks.
+  Local build, 357-asset integrity check, three unit cases, 24 foundation/
+  tracking cases and all 16 real-browser cases pass. Screenshots reviewed.
+  Lockfile tarball URLs normalized to the public npm registry; versions and
+  integrity retained so hosted CI does not require the developer's package feed.
+  Deployment and independent live readback remain pending.
+
+Completion log:
+  2026-11-28 - Publication authorized for the requested working IDE.

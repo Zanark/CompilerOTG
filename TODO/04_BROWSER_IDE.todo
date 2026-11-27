@@ -1,0 +1,34 @@
+Browser IDE workspace foundation
+Workstream-ID: cotg-04
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/3
+Status: DONE
+Milestone: Usable static IDE shell
+Dependencies: cotg-01
+Purpose: Build a responsive browser IDE with real editing and locally saved work.
+
+Tasks:
+  [x] Adopt Vite, TypeScript and Monaco with pinned dependencies.
+  [x] Add language workspaces, completion, diagnostics, input and output panes.
+  [x] Add local autosave, validated project import/export and theme controls.
+  [x] Document completion differences and deferred block programming.
+
+Acceptance criteria:
+  Editor supports seven requested languages without equating highlighting with
+  semantic completion. JS/TS have Monaco language intelligence; other languages
+  initially have keyword/snippet and document-word suggestions, explicitly labelled.
+  Switching languages and reload preserve edits and input. Storage failures
+  are visible. Imports validate before replacing work; exports are portable.
+  Keyboard and narrow-screen operation remain usable.
+
+Completion evidence:
+  Strict production build, three workspace cases and 16 browser cases passed.
+  Browser checks cover semantic suggestions, persistence, portable round-trip,
+  invalid import preservation, blocked storage and editor keyboard shortcuts.
+  Actual desktop dark/light and mobile screenshots reviewed: readable controls,
+  distinct themes, stacked mobile panes and no viewport overflow.
+  Java editing/export remains available; execution is explicitly disabled.
+  These are technical/visual checks, not owner aesthetic acceptance.
+
+Completion log:
+  2026-11-28 - Owner requested a GitHub Pages IDE with real browser execution.
+  2026-11-28 - IDE implemented and locally qualified in disposable Edge contexts.

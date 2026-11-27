@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "repository_id": "R_kgDOV-dgaA",
+  "project_id": "PVT_kwHOAe2wCs4BtgsG",
+  "workstreams": {
+    "cotg-01": {
+      "baseline": {
+        "title": "[cotg-01] Development and documentation foundation",
+        "managed": "2c84611a15f8870b4cc1a9920effafc016e9e4f807dd014c1c4795d630c0c79e",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjIaN9Q",
+      "number": 1,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/1",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMeRWo"
+    },
+    "cotg-02": {
+      "baseline": {
+        "title": "[cotg-02] Explicit GitHub workstream tracking adoption",
+        "managed": "d4ae0b4405ab2743a3808b282f2a78afb08be65dbac9c78f323b7b8a2a7142a8",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjIbc1Q",
+      "number": 2,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/2",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMeSqc"
+    },
+    "cotg-04": {
+      "baseline": {
+        "title": "[cotg-04] Browser IDE workspace foundation",
+        "managed": "a35e6945fdfd53896aa0053eb7ba1f8318c1cceb2d93d4212f7d1e53f7ef5495",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjJHlzw",
+      "number": 3,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/3",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_q8"
+    },
+    "cotg-05": {
+      "baseline": {
+        "title": "[cotg-05] Real browser compilation and execution",
+        "managed": "ae0ee548cd291855e21c6e63e8d122e77c9c05b84d8955ad34e55bfa2586539b",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjJHrlQ",
+      "number": 4,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/4",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_zI"
+    },
+    "cotg-06": {
+      "baseline": {
+        "title": "[cotg-06] Verified GitHub Pages delivery",
+        "managed": "9fccaef599bf5199502066c4117088618325a82a2fd8fb4daa29560c8a11ad63",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjJHwNQ",
+      "number": 5,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/5",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_3g"
+    },
+    "cotg-07": {
+      "baseline": {
+        "title": "[cotg-07] Isolated browser Java runtime",
+        "managed": "7b082477c6f2ed2ee2ceece786cbcd9667c67bb2fd652a59d2cec208c28f9c70",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjKQYrQ",
+      "number": 6,
+      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/6",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMgEjE"
+    }
+  }
+}

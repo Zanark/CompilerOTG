@@ -1,0 +1,24 @@
+{
+  "name": "compiler-on-the-go",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/check-runtime-assets.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@obsidize/tar-browserify": "3.0.0",
+    "@runno/wasi": "0.10.3",
+    "monaco-editor": "0.55.1",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "vite": "7.3.1"
+  }
+}

@@ -1,0 +1,47 @@
+Explicit GitHub workstream tracking adoption
+Workstream-ID: cotg-02
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/2
+Status: DONE
+Milestone: Verified TODO to issue to private Project mapping
+Dependencies: cotg-01
+Purpose: Mirror the two authorized public-safe setup workstreams with stable
+  identities, issue backlinks and issue/Project completion state.
+
+Tasks:
+  [x] Verify Zanark identity, repository visibility and existing tracking.
+  [x] Create or reuse a dedicated private Project and discover actual status IDs.
+  [x] Adopt a reviewed preview-first tracking runtime and focused tests.
+  [x] Pilot one workstream, verify readback and repeat without duplicates.
+  [x] Mirror both workstreams; verify body, issue state, Project and backlinks.
+  [x] Record recovery rules, exact outcomes and remaining limits.
+
+Acceptance criteria:
+  Exactly one issue and issue-backed Project item per adopted workstream.
+  Preview does not mutate remote state; explicit apply verifies actual readback.
+  Conflicts and partial/uncertain operations are visible and recoverable.
+  Index/ledger/private context are excluded; no secrets or local private paths
+  are mirrored. No background automation, hosted secrets, commit or push.
+
+Completion evidence:
+  Zanark/ADMIN verified on public Zanark/CompilerOnTheGo; initial issues empty.
+  Private Project 16 created and linked only to this repository; five actual
+  Status options discovered. Config contains no credentials.
+  Full preview: two workstreams, zero blockers, no remote mutations.
+  Pilot cotg-01 created issue 1 and one item; fresh readback/backlink verified.
+  Explicit pilot rerun reused both identities with one no-op and zero creates.
+  All 24 offline fixture/navigation/contract tests pass.
+  Full adoption independently matched both managed bodies, issue/item IDs,
+  lifecycle, Status, stable backlinks and verified baselines; no pending intent.
+  Full rerun: two reused, two no-ops, zero creates/blockers; independent before/
+  after comparison preserves remote issue timestamps and local bytes/mtimes.
+  At that checkpoint cotg-01 was closed/Done; this adoption issue was active.
+  This completed contract now requests the same issue's final Done transition.
+  Final post-closure receipts belong in the excluded index/ledger and tracking
+  guide, avoiding a self-referential managed-evidence synchronization loop.
+  Commits/source publication: Not authorized. No runtime or browser review.
+  Technical verification, user acceptance and source publication stay separate.
+
+Completion log:
+  2026-11-28 - Owner approved dedicated private Project and public-safe issues.
+  2026-11-28 - Created Project 16, verified pilot and explicit no-op rerun.
+  2026-11-28 - Full adoption and independent no-change comparison succeeded.

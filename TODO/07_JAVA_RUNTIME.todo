@@ -1,0 +1,27 @@
+Isolated browser Java runtime
+Workstream-ID: cotg-07
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/6
+Status: DEFERRED
+Milestone: Java compilation and execution without weakening workspace isolation
+Dependencies: cotg-05
+Purpose: Retain the requested Java capability without advertising a failed provider.
+
+Tasks:
+  [ ] Select a browser Java compiler/runtime compatible with isolated execution.
+  [ ] Preserve editor storage isolation, runtime notices and licensing.
+  [ ] Verify compilation, input, output, errors, Stop, limits and recovery.
+  [ ] Enable Run only after local and published-runtime qualification.
+
+Acceptance criteria:
+  Actual Java source compiles and executes entirely in the visitor's browser.
+  No same-origin access to the persisted IDE workspace or source-upload service.
+  Licensing, download behavior and tested language limitations are explicit.
+
+Completion evidence:
+  CheerpJ 5/JDK 17 attempted; CDN transport stalled in the opaque-origin runner.
+  The owner explicitly approved publishing six working languages while keeping
+  Java unavailable until this isolation issue is solved. No active Java provider,
+  third-party CDN requests or same-origin relaxation is shipped.
+
+Completion log:
+  2026-11-28 - Deferred by owner choice; Java documents remain editable/exportable.

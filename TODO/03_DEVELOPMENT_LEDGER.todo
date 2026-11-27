@@ -1,0 +1,66 @@
+CompilerOnTheGo development ledger
+
+Status: IN_PROGRESS
+Milestone: Ongoing causal development history
+Dependencies: None
+Purpose: Record actions, reasons, observed effects and evidence across workstreams.
+
+Tasks:
+  Append significant actual milestones; preserve failed attempts and supersession.
+  This perpetual history is excluded from delivery issue creation.
+
+Acceptance criteria:
+  Entries distinguish authored, checked, human accepted and published states.
+  No credentials, private context or invented implementation history.
+
+Completion evidence:
+  This is an ongoing ledger, not a finite completed feature.
+
+Completion log:
+  2026-11-28 - Six-language release qualified; Java explicitly deferred.
+    Corrected archive transport and tar API; actual Python/C/C++ now pass.
+    .NET loader mistook the message-handling worker for a pthread: explicit
+    dotnetSidecar initialization resolved its core-resource startup gate.
+    CheerpJ initialized but stalled in its inherited opaque-origin CDN transport.
+    Owner approved publishing six working languages with Java clearly unavailable.
+    Removed the failed provider, storage shim and CDN permissions; kept Java
+    documents/editing/export and a deferred follow-up. No isolation weakening.
+    Fixed Monaco's intercepted Ctrl+Enter with an editor command registration.
+    All 16 browser cases, three unit cases, 24 foundation checks and build pass;
+    reviewed actual desktop dark/light and mobile screenshots. Output/time/Stop,
+    Unicode input, async .NET, import errors and storage failures are exercised.
+    Public registry access failed locally; normalized exact lockfile tarball
+    URLs without changing dependency versions/integrity for portable hosted CI.
+    No publication outcome is inferred from this local gate.
+  2026-11-28 - Product implementation authorized and begun.
+    Owner selected a GitHub Pages IDE with browser-local JS/TS/Python/C/C++/
+    C#/Java execution, real editor suggestions and future block composition.
+    Explicitly authorized verified commits, push, hosting and live checks;
+    approved CheerpJ Community with attribution for personal/educational use.
+    Adopted three real product workstreams with verified issue/Project links.
+    Vite/TypeScript/Monaco shell and isolated provider adapters authored.
+    Vendored exact runtime assets and upstream notices with hash manifest;
+    no mock compilers, upstream host execution or source-upload service.
+    JS/TS execution and editor persistence/completion checks passed.
+    Initial archive-provider and C# startup failures remain qualification work,
+    not completed language support. Corrected worker startup queuing, editor
+    test targeting and old test-runner compatibility; retained actual failures.
+  2026-11-28 - Foundation and tracking completed locally.
+    Added navigable contributor/product/development/decision/tracking guides
+    and repository hygiene, without application scaffolding. Adapted reviewed
+    SpriteCanvas tracking code/fixtures into a self-contained cotg-NN runtime.
+    The 24 standard-library cases pass; no application checks are implied.
+    Authenticated Zanark/ADMIN, discovered zero issues, created dedicated private
+    Project 16 and verified only this repository linked. Preview preceded one
+    real pilot and its no-op, then the second workstream and final closure.
+    Independent final readback matches both issues/items, managed descriptions,
+    closed/COMPLETED/Done states, backlinks/baselines and zero pending intent.
+    The final complete rerun has two no-ops, unchanged remote issue timestamps
+    and unchanged local workstream/mapping bytes/mtimes.
+    No credentials were viewed/copied; no dependencies, runtime, hosted secrets,
+    commits, pushes, workflow activation or deployment were performed.
+  2026-11-28 - Foundation setup began from clean initial commit 44290a4.
+    The only tracked file was README.md describing a static-site compiler.
+    The owner selected foundation-only setup, separate owned continuity and
+    issue/private-Project tracking. Consequently no stack, runtime, hosting,
+    license or speculative feature roadmap was chosen.

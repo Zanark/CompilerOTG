@@ -1,0 +1,37 @@
+Real browser compilation and execution
+Workstream-ID: cotg-05
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/4
+Status: DONE
+Milestone: Six verified executable languages without an execution server
+Dependencies: cotg-04
+Purpose: Compile and run programs on the visitor's device, not on GitHub servers.
+
+Tasks:
+  [x] Integrate JavaScript, TypeScript, Python, C, C++ and C# providers.
+  [x] Qualify input, output, errors, cancellation and repeated execution.
+  [x] Bound wall time and output; document browser memory limits honestly.
+  [x] Verify runtime assets, isolation, attribution and failure handling.
+  [x] Disable Java execution explicitly under owner-approved release scope.
+
+Acceptance criteria:
+  Each advertised language actually compiles/interprets and runs in a browser.
+  Stop leaves the IDE responsive, including nonterminating programs.
+  Errors do not become success; runtime download failures are visible/retryable.
+  No submitted program runs on a development or hosted execution server.
+  Code cannot read the IDE's persisted workspace through its execution context.
+  Runtime/CDN requests and licensing/compatibility limits are documented.
+
+Completion evidence:
+  All six advertised runtimes execute actual input programs in browser tests.
+  16 browser cases pass, including JS/.NET Stop and recovery, async C# entry,
+  UTF-8 crossing input read boundaries, 15-second automatic timeout, output cap,
+  compile errors, missing assets and Java-disabled/no-CDN behavior.
+  Manifest verifies 357 exact runtime dependencies; upstream notices retained.
+  No execution server, SharedArrayBuffer or same-origin sandbox permission.
+  Java's CheerpJ transport stalled under opaque-origin isolation. Owner chose:
+  "Publish the verified six-language IDE; keep Java clearly unavailable until
+  its isolation issue is solved." Deferred follow-up: cotg-07.
+
+Completion log:
+  2026-11-28 - Seven languages selected; browser-local execution required.
+  2026-11-28 - Six providers qualified; owner approved explicit Java deferral.

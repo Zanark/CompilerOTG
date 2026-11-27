@@ -1,0 +1,37 @@
+CompilerOnTheGo workstream index
+
+Status: IN_PROGRESS
+Milestone: Browser-local multi-language IDE on GitHub Pages
+Dependencies: None
+Purpose: Navigate bounded workstreams without duplicating their task details.
+
+Tasks:
+  cotg-01 | DONE | 01_DEVELOPMENT_FOUNDATION.todo | No dependencies
+  cotg-02 | DONE | 02_GITHUB_TRACKING.todo | Depends on cotg-01
+  History | Ongoing | 03_DEVELOPMENT_LEDGER.todo | Not a delivery issue
+  cotg-04 | DONE | 04_BROWSER_IDE.todo | Depends on cotg-01
+  cotg-05 | DONE | 05_BROWSER_RUNTIMES.todo | Depends on cotg-04
+  cotg-06 | IN_PROGRESS | 06_PAGES_DELIVERY.todo | Depends on cotg-04, cotg-05
+  cotg-07 | DEFERRED | 07_JAVA_RUNTIME.todo | Depends on cotg-05
+
+Acceptance criteria:
+  Every delivery workstream has a stable ID and all eight required fields.
+  Index and ledger are navigation/history, excluded from GitHub issue creation.
+
+Completion evidence:
+  Foundation checks: 24 unittest cases passed.
+  cotg-01 issue: https://github.com/Zanark/CompilerOnTheGo/issues/1
+  cotg-02 issue: https://github.com/Zanark/CompilerOnTheGo/issues/2
+  Private Project: https://github.com/users/Zanark/projects/16
+  Final independent readback: two closed/COMPLETED issues, two Done items,
+  exact managed content/backlinks/baselines and zero pending operations.
+  Final no-op: two reused, zero creates/blockers; remote timestamps and local
+  workstream/mapping bytes and modification times remained unchanged.
+  Six executable languages locally qualified in 16 browser cases; three unit
+  cases, 24 foundation cases and production build pass. Java is editor-only
+  under approved scope. Deployment remains separate and pending.
+
+Completion log:
+  2026-11-28 - Created for the owner's foundation-only setup request.
+  2026-11-28 - Foundation/tracking complete, including final closure/readback.
+  2026-11-28 - Owner authorized the browser IDE and verified Pages publication.

@@ -1,0 +1,13 @@
+.agent-context/
+.local/
+.todo-sync/
+.todo-sync.lock
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.local/
+node_modules/
+/dist/
+playwright-report/
+test-results/

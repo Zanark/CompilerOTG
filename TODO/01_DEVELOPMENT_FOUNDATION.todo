@@ -1,0 +1,36 @@
+Development and documentation foundation
+Workstream-ID: cotg-01
+GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/1
+Status: DONE
+Milestone: Evidence-grounded contributor and documentation system
+Dependencies: None
+Purpose: Make the README-only project maintainable without choosing its product
+  scope or application stack. Excludes compiler/website implementation.
+
+Tasks:
+  [x] Inspect original source and record observed versus intended behavior.
+  [x] Add contributor rules, development guide and documentation navigation.
+  [x] Add stable numbered workstreams, index and causal development ledger.
+  [x] Record undecided product boundaries and decision-record procedure.
+  [x] Check the actual foundation and record results.
+
+Acceptance criteria:
+  Entry points resolve to authored sources; required workstream fields exist.
+  No invented runtime, stack, compiler capability or deployment claim.
+  Private context and local environment files are excluded from Git.
+  Product implementation and remote delivery remain separately authorized.
+
+Completion evidence:
+  Source: README.md, AGENTS.md, docs, TODO and repository hygiene files.
+  Checks: 24 unittest cases passed on 2026-11-28, covering navigation,
+    workstream contracts and the explicit tracking runtime's fixture behavior.
+    Git check-ignore confirms private context, local receipts and environment
+    files are excluded. There is no application build or runtime to qualify.
+  Human acceptance: Not requested as a completion gate.
+  Publication: Application/source publication not requested.
+  Commits: Not authorized.
+
+Completion log:
+  2026-11-28 - Original repository contained only its two-line README.
+  2026-11-28 - Owner explicitly selected foundation only; no stack scaffolding.
+  2026-11-28 - All 24 foundation/tracking checks passed; local foundation complete.

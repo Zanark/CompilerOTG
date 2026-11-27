@@ -1,0 +1,122 @@
+import { WASI, type WASIFS } from '@runno/wasi';
+import { Tarball } from '@obsidize/tar-browserify';
+import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
+
+const send = (event: RunEvent) => postMessage(event);
+let outputSize = 0;
+const output = (stream: 'stdout' | 'stderr', text: string) => {
+  const remaining = OUTPUT_LIMIT - outputSize;
+  if (remaining > 0) send({ type: 'output', stream, text: text.slice(0, remaining) });
+  outputSize += text.length;
+  if (outputSize > OUTPUT_LIMIT) throw new Error('Output limit reached (64,000 characters).');
+};
+
+async function fetchChecked(url: string) {
+  const response = await fetch(url, { credentials: 'omit' });
+  if (!response.ok) throw new Error(`Runtime download failed: HTTP ${response.status}.`);
+  return response;
+}
+async function filesystem(url: string): Promise<WASIFS> {
+  const response = await fetchChecked(url);
+  const unpacked = await new Response(response.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const fs: WASIFS = {};
+  for (const entry of Tarball.extract(new Uint8Array(unpacked))) {
+    if (!entry.isFile()) continue;
+    const path = '/' + entry.fileName.replace(/^\.?\//, '');
+    fs[path] = {
+      path, mode: 'binary', content: entry.content!,
+      timestamps: { access: new Date(), change: new Date(), modification: new Date() },
+    };
+  }
+  return fs;
+}
+async function execute(request: RunRequest) {
+  const root = new URL('runtimes/wasi/', request.base).href;
+  let source = request.source;
+  if (request.language === 'typescript') {
+    send({ type: 'status', text: 'Transpiling TypeScript…' });
+    const ts = await import('typescript');
+    const result = ts.transpileModule(source, {
+      compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+      reportDiagnostics: true,
+    });
+    const errors = result.diagnostics?.filter(item => item.category === ts.DiagnosticCategory.Error) ?? [];
+    if (errors.length) throw new Error(errors.map(item => ts.flattenDiagnosticMessageText(item.messageText, '\n')).join('\n'));
+    source = result.outputText;
+  }
+  const js = request.language === 'javascript' || request.language === 'typescript';
+  if (js) {
+    source = `globalThis.prompt = globalThis.readLine = (() => {
+      const lines = ${JSON.stringify(request.stdin ? request.stdin.replace(/\n$/, '').split('\n') : [])};
+      let index = 0; return () => index < lines.length ? lines[index++] : null;
+    })();\n${source}`;
+  }
+  const path = js ? '/main.js' : request.language === 'python' ? '/main.py' : request.language === 'cpp' ? '/main.cpp' : '/main.c';
+  let fs: WASIFS = {};
+  let stdinOffset = 0;
+  const stdinBytes = new TextEncoder().encode(request.stdin);
+  async function command(binary: string | Uint8Array, args: string[], running = false) {
+    const response = typeof binary === 'string'
+      ? await fetchChecked(root + binary)
+      : new Response(new Uint8Array(binary), { headers: { 'Content-Type': 'application/wasm' } });
+    // Instantiate before starting the execution timer: compilation/download is not user runtime.
+    const wasi = new WASI({
+      args, fs, env: {},
+      stdout: text => output('stdout', text),
+      stderr: text => output('stderr', text),
+    });
+    const imports = wasi.getImportObject();
+    const read = (fd: number, vectors: number, count: number, result: number) => {
+      if (fd !== 0) return wasi.fd_read(fd, vectors, count, result);
+      const view = new DataView(wasi.memory.buffer);
+      let written = 0;
+      for (let index = 0; index < count; index++) {
+        const pointer = view.getUint32(vectors + index * 8, true);
+        const length = view.getUint32(vectors + index * 8 + 4, true);
+        const bytes = stdinBytes.subarray(stdinOffset, stdinOffset + length);
+        new Uint8Array(wasi.memory.buffer, pointer, bytes.length).set(bytes);
+        stdinOffset += bytes.length;
+        written += bytes.length;
+      }
+      view.setUint32(result, written, true);
+      return 0;
+    };
+    // Keep stdin byte-oriented: decoding/re-encoding each read corrupts split UTF-8.
+    imports.wasi_snapshot_preview1.fd_read = read;
+    imports.wasi_unstable.fd_read = read;
+    const module = await WebAssembly.instantiateStreaming(response, imports);
+    if (running) send({ type: 'running' });
+    const result = wasi.start(module);
+    fs = result.fs;
+    return result.exitCode;
+  }
+  send({ type: 'status', text: 'Loading browser compiler… First use downloads runtime assets.' });
+  if (request.language === 'python') fs = await filesystem(root + 'python-3.11.3.tar.bin');
+  if (request.language === 'c' || request.language === 'cpp') fs = await filesystem(root + 'clang-fs.tar.bin');
+  fs[path] = { path, content: source, mode: 'string', timestamps: { access: new Date(), change: new Date(), modification: new Date() } };
+  if (js || request.language === 'python') {
+    return command(js ? 'wasmedge_quickjs.wasm' : 'python-3.11.3.wasm', [js ? 'quickjs' : 'python', path], true);
+  }
+  send({ type: 'status', text: 'Compiling with Clang in WebAssembly…' });
+  const cpp = request.language === 'cpp';
+  const compile = await command('clang.wasm', [
+    'clang', '-cc1', '-triple', 'wasm32-unknown-wasi', '-emit-obj', '-isysroot', '/sys',
+    ...(cpp ? ['-internal-isystem', '/sys/include/c++/v1', '-std=c++17', '-x', 'c++'] : ['-std=c17']),
+    '-internal-isystem', '/sys/include', '-internal-isystem', '/sys/lib/clang/8.0.1/include',
+    '-ferror-limit', '5', '-O0', '-o', '/main.o', path,
+  ]);
+  if (compile !== 0) return compile;
+  const link = await command('wasm-ld.wasm', [
+    'wasm-ld', '--no-threads', '-z', 'stack-size=1048576', '-L/sys/lib/wasm32-wasi',
+    '/sys/lib/wasm32-wasi/crt1.o', '/main.o', '-lc', ...(cpp ? ['-lc++', '-lc++abi'] : []),
+    '-o', '/main.wasm',
+  ]);
+  if (link !== 0) return link;
+  const binary = fs['/main.wasm'];
+  if (!binary || binary.mode !== 'binary') throw new Error('Linker produced no executable.');
+  return command(binary.content, ['program'], true);
+}
+onmessage = async ({ data }: MessageEvent<RunRequest>) => {
+  try { send({ type: 'done', exitCode: await execute(data) }); }
+  catch (error) { send({ type: 'error', text: errorText(error) }); }
+};

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "repository": "Zanark/CompilerOnTheGo",
+  "repository_id": "R_kgDOV-dgaA",
+  "account": "Zanark",
+  "project": {
+    "id": "PVT_kwHOAe2wCs4BtgsG",
+    "number": 16,
+    "url": "https://github.com/users/Zanark/projects/16",
+    "public": false,
+    "status_field_id": "PVTSSF_lAHOAe2wCs4BtgsGzhrp10E",
+    "options": {
+      "Backlog": "3d11dc3e",
+      "Ready": "50e00ca7",
+      "In progress": "07e35a7d",
+      "In review": "059f7e51",
+      "Done": "a208305b"
+    },
+    "option_names": {
+      "Backlog": "Backlog",
+      "Ready": "Ready",
+      "In progress": "In progress",
+      "In review": "In review",
+      "Done": "Done"
+    }
+  },
+  "exclude": {
+    "00_INDEX.todo": "Navigation, not a delivery workstream",
+    "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
+  },
+  "workstreams": {
+    "cotg-01": {
+      "file": "01_DEVELOPMENT_FOUNDATION.todo",
+      "public_safe": true
+    },
+    "cotg-02": {
+      "file": "02_GITHUB_TRACKING.todo",
+      "public_safe": true
+    },
+    "cotg-04": {
+      "file": "04_BROWSER_IDE.todo",
+      "public_safe": true
+    },
+    "cotg-05": {
+      "file": "05_BROWSER_RUNTIMES.todo",
+      "public_safe": true
+    },
+    "cotg-06": {
+      "file": "06_PAGES_DELIVERY.todo",
+      "public_safe": true
+    },
+    "cotg-07": {
+      "file": "07_JAVA_RUNTIME.todo",
+      "public_safe": true
+    }
+  },
+  "reviewed_statuses": {},
+  "status_map": {
+    "NOT_STARTED": [
+      "OPEN",
+      null,
+      "Backlog"
+    ],
+    "DEFERRED": [
+      "OPEN",
+      null,
+      "Backlog"
+    ],
+    "READY": [
+      "OPEN",
+      null,
+      "Ready"
+    ],
+    "IN_PROGRESS": [
+      "OPEN",
+      null,
+      "In progress"
+    ],
+    "IN_REVIEW": [
+      "OPEN",
+      null,
+      "In review"
+    ],
+    "DONE": [
+      "CLOSED",
+      "COMPLETED",
+      "Done"
+    ],
+    "CANCELLED": [
+      "CLOSED",
+      "NOT_PLANNED",
+      "Backlog"
+    ],
+    "SUPERSEDED": [
+      "CLOSED",
+      "NOT_PLANNED",
+      "Backlog"
+    ]
+  }
+}
