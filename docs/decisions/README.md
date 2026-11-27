@@ -6,8 +6,7 @@ consequences and revisit conditions. Supersede by a new record; preserve history
 
 ## Current decisions
 
-The owner selected a development/documentation-only foundation and left product
-and stack undecided. See [product boundaries](../product.md).
+- [01: Browser-local execution and explicit Java deferral](01_BROWSER_EXECUTION.md)
 
-No application architecture decision has been made. There is deliberately no
-invented stack decision or empty architecture catalogue.
+The initial foundation-only scope was superseded by the owner's actual IDE
+request. See [product boundaries](../product.md) for the current contract.

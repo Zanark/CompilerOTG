@@ -17,6 +17,17 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Verified release published to actual GitHub Pages.
+    Committed c6b6887 with verified owner identities and trailers, then pushed.
+    Configured workflow hosting and read back HTTPS URL. Exact run46068767504
+    passed clean Linux dependency restore, unit/foundation/build/Chromium gates,
+    then deployed artifact8119447805 at the matching source SHA.
+    All16browser cases passed on https://zanark.github.io/CompilerOnTheGo/
+    in a disposable Edge profile, including all six executable languages.
+    Before commit, caught broad dist ignore excluding Roslyn's nested assets
+    and byte-normalization risk; root-anchored output ignore and vendor byte
+    attributes corrected these. All357staged dependency blobs match manifest.
+    Documentation/tracking closure does not alter application behavior.
   2026-11-28 - Six-language release qualified; Java explicitly deferred.
     Corrected archive transport and tar API; actual Python/C/C++ now pass.
     .NET loader mistook the message-handling worker for a pthread: explicit

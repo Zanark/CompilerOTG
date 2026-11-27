@@ -66,12 +66,12 @@
     "cotg-06": {
       "baseline": {
         "title": "[cotg-06] Verified GitHub Pages delivery",
-        "managed": "9fccaef599bf5199502066c4117088618325a82a2fd8fb4daa29560c8a11ad63",
+        "managed": "2646076b0bff0e10707263c79c0d3b624f1e76441c54d1de5168fc886b80802b",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjJHwNQ",
       "number": 5,

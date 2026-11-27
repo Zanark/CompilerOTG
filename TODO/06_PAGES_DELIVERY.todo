@@ -1,17 +1,17 @@
 Verified GitHub Pages delivery
 Workstream-ID: cotg-06
 GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/5
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Public working static IDE
 Dependencies: cotg-04, cotg-05
 Purpose: Publish the verified build and confirm the actual live application.
 
 Tasks:
   [x] Run focused unit, browser, foundation and production-build checks.
-  [ ] Commit coherent milestones with verified owner identity and trailers.
-  [ ] Add minimal-permission trusted Pages workflow and configure hosting.
-  [ ] Push, verify exact deployment revision and exercise the live IDE.
-  [ ] Reconcile workstreams, issues, Project status and persistent evidence.
+  [x] Commit coherent milestones with verified owner identity and trailers.
+  [x] Add minimal-permission trusted Pages workflow and configure hosting.
+  [x] Push, verify exact deployment revision and exercise the live IDE.
+  [x] Reconcile workstreams, issues, Project status and persistent evidence.
 
 Acceptance criteria:
   Private context, credentials, developer receipts and test state are excluded.
@@ -26,7 +26,15 @@ Completion evidence:
   tracking cases and all 16 real-browser cases pass. Screenshots reviewed.
   Lockfile tarball URLs normalized to the public npm registry; versions and
   integrity retained so hosted CI does not require the developer's package feed.
-  Deployment and independent live readback remain pending.
+  Published application source c6b688718f0763cf88c6e6ac1b8ea991ff2cfb14.
+  Exact workflow 46068767504 passed build/Chromium verification and deployed;
+  Pages deployment 8119447805 read back at that same SHA.
+  HTTPS live URL: https://zanark.github.io/CompilerOnTheGo/
+  All 16 browser cases also passed against that public URL in disposable Edge.
+  All 357 dependency blobs were verified against manifest before commit.
+  No private context, credentials or test artifacts entered the public inventory.
+  Documentation/tracking closure follows without application source changes.
 
 Completion log:
   2026-11-28 - Publication authorized for the requested working IDE.
+  2026-11-28 - Published verified six-language IDE; exact live checks passed.

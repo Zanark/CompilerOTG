@@ -11,7 +11,7 @@ make its repository issues private.
 - Canonical descriptions and completion: reviewed local numbered workstreams.
 - Stable identity: repository node ID plus `cotg-NN`, never title or issue number.
 - Included: `cotg-01` foundation, `cotg-02` tracking adoption, `cotg-04` IDE,
-  `cotg-05` runtimes and `cotg-06` delivery.
+  `cotg-05` runtimes, `cotg-06` delivery and deferred `cotg-07` Java.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
@@ -139,4 +139,6 @@ Final receipts are retained locally under ignored `.todo-sync`, including
 
 All 24 standard-library checks passed during adoption. These are foundation/
 tracking checks, not compiler, website, browser, deployment or human acceptance.
-The source remains local and uncommitted; no hosted automation was enabled.
+That adoption gate predates application publication. Current hosting evidence
+is in [deployment and verification](deployment.md); tracking itself remains
+manually invoked, not scheduled.

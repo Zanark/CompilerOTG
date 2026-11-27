@@ -6,6 +6,12 @@ artifacts or a mutable remote compiler deployment. Cold downloads are large;
 providers load only the selected language. Browser HTTP caching can reduce
 later downloads; offline availability is not guaranteed.
 
+Git preserves the runtime tree as exact bytes through `.gitattributes`; do not
+normalize vendor line endings or trim upstream notices. The build-output ignore
+is root-anchored so the dependency's nested `roslyn/dist` remains versioned.
+Initial release review compared all 357 manifest entries with staged Git blobs,
+not only working-tree files.
+
 ## Runno WASI family
 
 `public/runtimes/wasi/PROVENANCE.json` records exact fetched URLs, sizes and

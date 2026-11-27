@@ -6,6 +6,7 @@
 | What is intended and undecided? | [Product boundaries](product.md) |
 | How do I work here? | [Development workflow](development.md) |
 | Which compilers are actually used? | [Runtime assets and licenses](runtime-assets.md) |
+| What was published and checked? | [Deployment and verification](deployment.md) |
 | How do workstreams reach GitHub? | [Tracking adoption](github-tracking.md) |
 | What decisions have actually been made? | [Decision register](decisions/README.md) |
 | What is active and what happened? | [TODO index](../TODO/00_INDEX.todo), [ledger](../TODO/03_DEVELOPMENT_LEDGER.todo) |

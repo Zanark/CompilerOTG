@@ -1,6 +1,6 @@
 CompilerOnTheGo workstream index
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -11,7 +11,7 @@ Tasks:
   History | Ongoing | 03_DEVELOPMENT_LEDGER.todo | Not a delivery issue
   cotg-04 | DONE | 04_BROWSER_IDE.todo | Depends on cotg-01
   cotg-05 | DONE | 05_BROWSER_RUNTIMES.todo | Depends on cotg-04
-  cotg-06 | IN_PROGRESS | 06_PAGES_DELIVERY.todo | Depends on cotg-04, cotg-05
+  cotg-06 | DONE | 06_PAGES_DELIVERY.todo | Depends on cotg-04, cotg-05
   cotg-07 | DEFERRED | 07_JAVA_RUNTIME.todo | Depends on cotg-05
 
 Acceptance criteria:
@@ -29,7 +29,9 @@ Completion evidence:
   workstream/mapping bytes and modification times remained unchanged.
   Six executable languages locally qualified in 16 browser cases; three unit
   cases, 24 foundation cases and production build pass. Java is editor-only
-  under approved scope. Deployment remains separate and pending.
+  under approved scope. Published application c6b6887, exact workflow
+  46068767504, deployment 8119447805; all 16 live browser cases passed.
+  Current release is complete; deferred Java is a separate open workstream.
 
 Completion log:
   2026-11-28 - Created for the owner's foundation-only setup request.

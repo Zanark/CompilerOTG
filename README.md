@@ -2,6 +2,8 @@
 
 A browser-local coding workspace, built for static GitHub Pages hosting.
 
+**Live IDE:** https://zanark.github.io/CompilerOnTheGo/
+
 **Run JavaScript, TypeScript, Python, C, C++ and C# on your device.**
 Monaco provides syntax highlighting, JS/TS semantic IntelliSense and labelled
 snippet/word suggestions for the other languages. Includes supplied stdin,
@@ -61,3 +63,4 @@ Browser tests own a disposable production preview on port 4173. See the
 [development guide](docs/development.md) for ownership and live verification.
 Publication evidence is recorded separately from local checks in the
 [delivery workstream](TODO/06_PAGES_DELIVERY.todo).
+See [deployment and verification](docs/deployment.md) for the published revision.
