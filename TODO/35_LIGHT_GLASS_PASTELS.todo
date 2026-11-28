@@ -33,6 +33,10 @@ Acceptance criteria:
   Reduced transparency still restores opaque reading surfaces.
 
 Completion evidence:
+  Latest source 6cc860f passes exact 115-case workflow 46192976554 and successful
+  matching Pages 8136158475. All 44 targeted actual HTTPS cases pass, including
+  default Sakura's real-photo reading/tint checks; exact live JS/CSS and eight
+  public assets match the reviewed final 67567416 build.
   Sky-blue Sakura correction qualified on immutable 324902d4: actual neutral-
   backdrop blue tint and per-token/line-number/UI contrast on the default
   photograph pass. Earlier candidates exposed 4.088/4.449 ratios and a dark

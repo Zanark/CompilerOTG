@@ -21,6 +21,10 @@ Acceptance criteria:
   Reduced transparency and fullscreen retain their existing opaque fallbacks.
 
 Completion evidence:
+  Latest source 6cc860f passes exact 115-case workflow 46192976554 and successful
+  matching Pages 8136158475. All 44 targeted actual HTTPS cases pass, including
+  glass endpoints, dialog surfaces, persistence/reset and pending-image ownership;
+  exact live JS/CSS and eight public assets match the reviewed 67567416 build.
   Global 0-100% control is directly below brightness; surface tint changes without
   fading text or altering the image brightness. Default theme values remain
   until customized. Optional validated metadata persists through reload/theme

@@ -62,6 +62,12 @@ make its repository issues private.
   Open/Backlog; immediate repeat verifies 41 no-ops, no creation or blockers,
   with persistent backlinks. Receipts:
   `.todo-sync/text-brightness-complete-{preview,apply,noop}.json`.
+  Published source `6cc860f` passes exact 115-case workflow `46192976554`,
+  matching Pages `8136158475`, 44 targeted actual HTTPS cases and eight public
+  asset/live-entry checks. Actual-delivery descriptions are mirrored back to
+  originals 35/41/42 with unchanged Closed/Done state and backlinks; immediate
+  repeat verifies three no-ops, no creation or blockers. Receipts:
+  `.todo-sync/text-brightness-delivery-{preview,apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

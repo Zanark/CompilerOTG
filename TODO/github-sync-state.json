@@ -501,7 +501,7 @@
     "cotg-35": {
       "baseline": {
         "title": "[cotg-35] Lighter transparent glass and pastel light-theme accents",
-        "managed": "eb3ad8c86e81d7989a3c48860a5763e0fb1bab79f40f1bf5e2dbbace950814f3",
+        "managed": "c0f9b8612129e3b92e5ea02e63521f1b82b9c917fdcb4c888dc34d9ba8a04dbb",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -591,7 +591,7 @@
     "cotg-41": {
       "baseline": {
         "title": "[cotg-41] Global frosted-glass transparency control",
-        "managed": "502aeb510c75ba932837db7193f1ea494572457c80e79b8864651a4a5a8780d4",
+        "managed": "13f5bc815069721c40243fa53d6205d71df1a949b449282cc6e4fb8578592de6",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -606,7 +606,7 @@
     "cotg-42": {
       "baseline": {
         "title": "[cotg-42] Text-only brightness control",
-        "managed": "ba2c02f9cb00b69f6bc196eec3a0e5ec649e6f6d4e12c92c85dd46a46a78a7c2",
+        "managed": "93887018044b91ac68952c2265cc88f7d375b0f0fe463e0e34737f05863911df",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"

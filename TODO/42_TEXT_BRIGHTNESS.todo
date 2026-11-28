@@ -30,9 +30,17 @@ Completion evidence:
   Size the scrolling menu from its actual anchored top; all 24 final wallpaper/
   glass/reading cases now pass, including the original failing mobile case.
   Actual default/+100% control renders and new encoded README frames reviewed;
-  appearance GIF 13 frames/18.2s, execution 7/11.2s. Final hosted/public pending.
+  appearance GIF 13 frames/18.2s, execution 7/11.2s.
+  Source 6cc860f44446e981685879495044e123298e92e7 passes exact workflow
+  46192976554: 115 hosted cases/35 unit/24 foundation/370 hashes/strict build.
+  Matching Pages 8136158475 succeeds. All 44 targeted actual HTTPS cases pass,
+  including both sliders, mobile and Sakura reading. Eight public assets and
+  exact live JS/CSS match the qualified build. Not a full 115-case actual-live
+  run or owner aesthetic acceptance.
 
 Completion log:
+  2026-11-29 - Published source 6cc860f; exact hosted/Pages, actual HTTPS and
+    README/media/live-entry bytes independently verified.
   2026-11-29 - Completed independent text-only gain and fixed coupled mobile
     popup sizing without weakening the viewport regression.
   2026-11-29 - Owner requests an independent text exposure/brightness slider,

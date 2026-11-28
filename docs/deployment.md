@@ -6,6 +6,15 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
 ## Independent text brightness
 
+Source **`6cc860f44446e981685879495044e123298e92e7`** passes exact workflow
+**46192976554**: all 115 hosted browser cases, 35 unit/24 foundation checks,
+370 exact runtime hashes and strict build. Matching Pages **8136158475**
+succeeds. All **44 targeted actual HTTPS cases** pass, including text-only
+gain, both sliders' persistence/races/reset, mobile bounds and actual Sakura
+reading. Eight README/media/live-entry assets are verified; exact live JS/CSS
+match qualified `67567416`, with module `app-D4snoTDv.js`. This is not a full
+115-case actual-live run or owner visual acceptance.
+
 The subsequent owner-requested **Text brightness** control defaults to +0%
 and reaches +100% (2x RGB gain, clipped at white). It changes glyph fills,
 not backgrounds or parent filters, while retaining each element's color role.
@@ -14,8 +23,8 @@ build/370 runtime hashes and all 24 final wallpaper/glass/reading browser cases.
 The broad 62-case gate exposed mobile popup overflow; dynamic anchored maximum
 height corrects it, retaining the original viewport regression. Actual default/
 +100% renders and fresh encoded README media are reviewed (appearance
-13 frames/18.2s, execution 7/11.2s). Exact final 115-case hosted/public
-qualification remains pending.
+13 frames/18.2s, execution 7/11.2s). These local results precede the separately
+verified exact hosted/public qualification above.
 
 ## Sky-blue Sakura and global glass transparency
 
