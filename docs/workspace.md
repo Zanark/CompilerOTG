@@ -1,15 +1,34 @@
 # Workspace appearance and debugging
 
+The language selector displays a large self-hosted Devicon logo before the name;
+the native keyboard-accessible selector and Java's editor-only status remain.
+Pinned SVG sources/hashes and the retained MIT notice are in
+[language-logo provenance](../public/languages/sources.json) and
+[license](../public/languages/LICENSE). These are language identities, not
+endorsements or a grant of trademark rights.
+
+The editor and output windows now blur independently, with 60% editor tint and
+approximately 50% coastal chrome tint instead of near-opaque stacked surfaces.
+Wallpaper remains visibly transmitted through code, console and input; text and
+controls are not faded. Square edges remain. Reduced-transparency preferences
+restore opaque panes without blur; unsupported backdrop filtering also retains
+opaque fallbacks. Fullscreen keeps its opaque reading surface.
+
 ## Brand
 
 The owner renamed the product and GitHub repository **CompilerOTG**.
 The logo interprets their supplied USB OTG adapter as a compiler connector:
-gold housing, seafoam code brackets and a Run symbol. The README retains the
-original reference separately with a caption. Navbar/favicon share a proportionally
+gold housing, seafoam code brackets and a Run symbol. The original reference
+is preserved below. Navbar/favicon share a proportionally
 downsampled crop of the canonical textured device, embedded in a self-contained
 SVG; the larger lockup is not loaded into the editor toolbar.
 Neither reference imagery nor the rebrand adds marketing
 sections to the website.
+
+<img src="./assets/otg-usb-reference.png" width="300" alt="Owner-supplied gold USB OTG adapter reference" />
+
+*The unchanged owner-supplied OTG photograph inspired the original logo; it is
+not the generated logo artwork.*
 
 The checkout directory, `cotg.workspace.v1` storage key, v1 export schema,
 repository node ID and workstream identities are intentionally unchanged.

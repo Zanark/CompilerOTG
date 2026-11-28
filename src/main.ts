@@ -34,7 +34,7 @@ app.innerHTML = `
     <section class="workspace" aria-label="Coding workspace">
       <div id="editor-pane" class="editor-column">
         <div class="toolbar">
-          <label class="language-label">Language <select id="language" aria-label="Programming language">${languages.map(language => `<option value="${language.id}">${language.name}</option>`).join('')}</select></label>
+          <label class="language-label"><span class="sr-only">Language</span><img id="language-logo" src="./languages/javascript.svg" width="52" height="52" alt="" /><select id="language" aria-label="Programming language">${languages.map(language => `<option value="${language.id}">${language.name}</option>`).join('')}</select></label>
           <div class="run-actions">${action('stop', 'Stop', 'stop', 'stop-button', true)}${action('debug', 'Debug', 'debug', 'debug-button')}${action('run', 'Run code', 'play', 'run-button')}</div>
         </div>
         <div class="filebar"><span class="file-tab"><span id="file-icon">JS</span><span id="filename">main.js</span></span><div class="file-actions">
@@ -257,6 +257,7 @@ element('close-help').onclick = () => help.close();
 function selectLanguage() {
   selector.value = workspace.active;
   const language = languageFor(workspace.active);
+  element<HTMLImageElement>('language-logo').src = `./languages/${language.id}.svg`;
   editor.setModel(models.get(workspace.active)!);
   const errors = monaco.editor.getModelMarkers({ resource: models.get(workspace.active)!.uri, owner: 'execution' });
   element('code-status').textContent = errors.length ? `Error at line ${errors[errors.length - 1].startLineNumber}` : '';

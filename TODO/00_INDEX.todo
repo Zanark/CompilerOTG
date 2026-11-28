@@ -1,6 +1,6 @@
 CompilerOTG workstream index
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -24,6 +24,7 @@ Tasks:
   cotg-16 | DONE | 16_MORE_LANGUAGES.todo | Depends on cotg-05, cotg-12, cotg-13
   cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
   cotg-18 | DONE | 18_THEME_WALLPAPERS.todo | Depends on cotg-08, cotg-11
+  cotg-19 | IN_REVIEW | 19_GLASS_LANGUAGE_RELEASE.todo | Depends on cotg-17, cotg-18
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.

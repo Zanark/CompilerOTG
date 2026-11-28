@@ -5,3 +5,4 @@
 *.py text eol=lf
 public/runtimes/** -text -whitespace
 public/licenses/** -text -whitespace
+public/languages/** -text -whitespace

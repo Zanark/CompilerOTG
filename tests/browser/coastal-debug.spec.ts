@@ -29,7 +29,8 @@ test('minimal square glass workspace uses canonical palettes and accessible help
     })).toEqual([background, surface, ink]);
     expect(await page.locator('.workspace, .topbar, select, #run, #theme, .theme-scene, textarea').evaluateAll(elements =>
       elements.every(element => getComputedStyle(element).borderRadius === '0px'))).toBe(true);
-    await expect(page.locator('.workspace')).toHaveCSS('backdrop-filter', /blur/);
+    await expect(page.locator('.workspace')).toHaveCSS('backdrop-filter', 'none');
+    for (const pane of ['.editor-column', '.io-column']) await expect(page.locator(pane)).toHaveCSS('backdrop-filter', /blur/);
     await expect(page.locator('.monaco-editor')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).getPropertyValue('--code-background').trim()))
       .toBe(theme === 'dark' ? '#000f13' : '#fcfaf2');

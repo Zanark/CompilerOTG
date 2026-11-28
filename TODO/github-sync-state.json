@@ -257,6 +257,21 @@
       "number": 17,
       "url": "https://github.com/Zanark/CompilerOTG/issues/17",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMm38k"
+    },
+    "cotg-19": {
+      "baseline": {
+        "title": "[cotg-19] Glass language identities and visual release",
+        "managed": "b55f83e86d1423d48e874581664e9eb2dd553370c73836242b5db778eabcfe6e",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "059f7e51"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjTuQtw",
+      "number": 18,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/18",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMnLVY"
     }
   }
 }

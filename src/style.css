@@ -16,7 +16,7 @@
   --warning: #ebe565;
   --error: #e84a5f;
   --selection: #00a59126;
-  --glass: #001e26d9;
+  --glass: #001e2680;
   --hover: #586e7533;
   --shadow: #00000066;
   --sky: #000f13;
@@ -40,7 +40,7 @@
   --warning: #77600e;
   --error: #ad3e55;
   --selection: #006f631f;
-  --glass: #e3ece7d9;
+  --glass: #e3ece780;
   --hover: #6b857e1a;
   --shadow: #00000014;
   --sky: #d3e6e1;
@@ -144,10 +144,13 @@ main { max-width: 1920px; margin: auto; padding: 14px 28px 0; position: relative
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .topbar, dialog, .appearance-menu {
     background: var(--glass);
-    backdrop-filter: blur(20px) saturate(115%);
-    -webkit-backdrop-filter: blur(20px) saturate(115%);
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
   }
-  .workspace { backdrop-filter: blur(24px) saturate(115%); -webkit-backdrop-filter: blur(24px) saturate(115%); }
+  .editor-column, .io-column {
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+  }
 }
 .editor-column, .io-column {
   min-width: 0;
@@ -169,8 +172,9 @@ main { max-width: 1920px; margin: auto; padding: 14px 28px 0; position: relative
 .ui-icon { display: block; width: 18px; height: 18px; pointer-events: none; }
 .run-actions .run-button { background: var(--accent); color: var(--button-ink); padding: 10px; }
 .panel-actions { display: flex; gap: 2px; }
-.toolbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.toolbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 .language-label { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+#language-logo { display: block; width: 52px; height: 52px; padding: 5px; object-fit: contain; flex: none; background: #f3f2e9d9; border: 1px solid #ffffff66; }
 select { background: var(--input); color: var(--heading); border: 1px solid var(--line); min-width: 128px; padding: 10px 8px; font-size: 12px; }
 .run-actions { display: flex; align-items: center; gap: 8px; }
 .run-button, .debug-button { padding: 11px 12px; min-height: 40px; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -196,7 +200,7 @@ select { background: var(--input); color: var(--heading); border: 1px solid var(
   --code-string: var(--document);
   --code-number: var(--warning);
   --code-error: var(--error);
-  height: max(440px, calc(100dvh - 248px));
+  height: max(440px, calc(100dvh - 260px));
   background: var(--code-background);
 }
 #editor[data-code-theme="deepseafoam"] {
@@ -245,7 +249,9 @@ select { background: var(--input); color: var(--heading); border: 1px solid var(
 .io-column { min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .toolbar, .filebar, .editor-footer, .io-column { background: var(--glass); }
-  #editor { background: color-mix(in srgb, var(--code-background) 84%, transparent); }
+  #editor { background: color-mix(in srgb, var(--code-background) 60%, transparent); }
+  #editor .view-lines { text-shadow: 0 1px 2px var(--code-background); }
+  .input-panel textarea { background: transparent; }
 }
 .output-panel { flex: 1; display: flex; flex-direction: column; min-height: 260px; min-width: 0; }
 .panel-heading { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 16px; border-bottom: 1px solid var(--line); }
@@ -313,7 +319,6 @@ dialog a { color: var(--accent); text-underline-offset: 3px; }
   .workspace { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); }
   .toolbar { flex-wrap: wrap; }
   .run-button kbd { display: none; }
-  .language-label { font-size: 0; gap: 0; }
 }
 @media (max-width: 700px) {
   .topbar { padding: 0 8px; gap: 8px; }
@@ -347,8 +352,9 @@ dialog a { color: var(--accent); text-underline-offset: 3px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .topbar, .io-column, .toolbar, .filebar, .editor-footer, dialog, .appearance-menu { background: var(--surface); }
-  .topbar, .workspace, dialog, .appearance-menu { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topbar, .editor-column, .io-column, dialog, .appearance-menu { backdrop-filter: none; -webkit-backdrop-filter: none; }
   #editor { background: var(--code-background); }
+  #editor .view-lines { text-shadow: none; }
   body::before { display: none; }
 }
 @media (forced-colors: active) {

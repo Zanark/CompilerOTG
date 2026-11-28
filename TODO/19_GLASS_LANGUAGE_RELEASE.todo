@@ -1,0 +1,47 @@
+Glass language identities and visual release
+Workstream-ID: cotg-19
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/18
+
+Status: IN_REVIEW
+Milestone: Visibly translucent workspace, large language logos and visual-first README on Pages
+Dependencies: cotg-17, cotg-18
+Purpose: Address the owner's glass-opacity feedback and prominent language branding,
+  then publish an accurately illustrated, minimal-text introduction.
+
+Tasks:
+  Add large self-hosted, attributed language logos before the selected name.
+  Make wallpaper genuinely visible through editor, console and input windows.
+  Preserve square geometry, accessibility fallbacks and existing project behavior.
+  Capture actual current screenshots and GIFs for a minimal README.
+  Qualify, commit, push and monitor the exact Pages revision and live behavior.
+
+Acceptance criteria:
+  All ten language selections show the correct large logo, including after reload.
+  Real screenshot pixels demonstrate transmission through both window columns
+  and input in coastal dark/light modes; reduced transparency stays opaque.
+  Current desktop/mobile renders and actual GIF animation are inspected.
+  Existing nine executable languages/debugging/storage/appearance remain functional.
+  README uses concise captions, images/GIFs and links to detailed existing guides.
+  Exact authorized main commit passes hosted gates and Pages deployment;
+  public assets and live browser behavior are independently verified.
+
+Completion evidence:
+  Large52px Devicon logos for all10selections, pinned MIT sources/license/hashes.
+  Separate14px pane blur,60%editor tint and approximately50%coastal chrome;
+  actual screenshot pixels transmit both fixture colors through editor, console
+  and stdin in dark/light modes. Reduced transparency restores opaque panes.
+  Strict build/364runtime hashes,19unit and24foundation checks pass.
+  Initial full browser gate:71passed, one obsolete workspace-level blur assertion
+  failed. Updated that assertion to require independent pane blur and unfiltered
+  workspace; all4focused final checks pass. No timeout or isolation was weakened.
+  Six actual desktop/mobile layouts and representative encoded GIF frames
+  inspected. Both GIFs derive from actual browser frames (real JS/TS output);
+  every encoded frame decodes and total timing matches6.84s/9.51s.
+  AllREADME media/links exist; no source or personal data used in captures.
+  Publication and hosted/live verification still pending; no owner approval inferred.
+
+Completion log:
+  2026-11-28: Owner requested large language logos, genuinely see-through frosted
+  windows, minimal-text illustrated README, push/deploy and monitoring.
+  2026-11-28: Local visual/functional gates complete; qualified candidate awaits
+  authorized main push and exact workflow/Pages/live verification.

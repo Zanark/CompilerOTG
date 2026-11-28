@@ -17,6 +17,31 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Owner's major feedback: panels must actually transmit wallpaper,
+    not merely use a frosted label. Replaced near-opaque85%chrome/84%editor and
+    workspace-wide blur with separate14px window blur,50%chrome/60%editor tint
+    and transparent input. Text is not faded; reduced-transparency/unsupported
+    filter/fullscreen paths preserve opaque reading surfaces and square edges.
+    Added large52px self-hosted Devicon logos before every selected language,
+    preserving native keyboard selection and Java's unavailable Run state.
+    Pinned10SVGsources and hashes at32fe1d3b3f36ad11f90ab94f7db59738139c2bf6,
+    retained MIT notice and distinguished trademark identity from endorsement.
+  2026-11-28 - Strict build/364runtime hashes,19unit/24foundation pass.
+    Full browser gate71passed; one old assertion required blur on the workspace
+    rather than the intentionally relocated pane filters. Updated to require
+    an unfiltered workspace and both blurred panes; four focused final cases
+    pass, including actual screenshot-pixel transmission,10logos/reload/mobile
+    and reduced transparency. Existing runtime/debug/storage cases passed.
+    No hard-coded output, lowered execution budget or weakened isolation.
+  2026-11-28 - Replaced long README with concise captions/links, real screenshots
+    and two actual browser GIFs. Captured real JS/TS execution, coastal transition,
+    Academia palettes, brightness and No wallpaper in disposable Edge.
+    Inspected six desktop/mobile layouts and representative encoded frames;
+    every GIF frame decodes, total durations6.84s/9.51s preserved. Public-safe
+    sample programs only. Original reference photo retained in workspace guide.
+    AllREADME links/media and10logo hashes verified. Three protected previews
+    unchanged/responsive; candidate processes stopped. cotg19/issue18 original
+    Project16card tracks publication; hosted/live gates remain pending.
   2026-11-28 - Final appearance gate: strict build/364runtime hashes,19unit,
     24foundation and18focused Edge cases pass, including the eight new wallpaper/
     Academia cases plus existing branding, debugging, theme motion, editor and
