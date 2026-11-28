@@ -17,6 +17,15 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Corrected application35f0911passes exact hosted workflow
+    46169872288and matching Pages deployment8132997281. All105local/hosted/
+    live browser cases pass (live8.3min), with30unit/24foundation checks,
+    370runtime hashes and strict build.47published site/README/media files
+    match committed blobs. Actual failing-before/passing-after draft regression
+    remains; no retry or sleep concealed the real race. Release34complete again.
+    Final full37mapping repeat37no-ops,36Done and Java Open/Backlog; no creates/
+    blockers or replacement IDs. Receipts.wallpaper-final-delivery-{apply,noop}.json
+    in ignored.todo-sync; persistent original backlinks are committed.
   2026-11-28 - Draft-preservation correction passes all17affected wallpaper/
     glass cases, then full105local browser cases (6.7minutes). Strict build,
     370runtime hashes,30unit/24foundation pass. Promoted immutable694ae76f

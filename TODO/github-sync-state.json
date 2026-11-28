@@ -396,7 +396,7 @@
     "cotg-28": {
       "baseline": {
         "title": "[cotg-28] Reliable rapid theme and wallpaper switching",
-        "managed": "d104440c12720b6c78431fa39c866062a53fea41f072b48a34b96d4f120dfe1b",
+        "managed": "04147e07fb69787745d133b89a53f2d984578464e8724904e807cf6338583a60",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -486,12 +486,12 @@
     "cotg-34": {
       "baseline": {
         "title": "[cotg-34] Native debugging, appearance and resizable-workspace release",
-        "managed": "40ca7192ea537a4613e7e1ea100662e7af97bcaaa8e6041e10bcb930920c1af5",
+        "managed": "93eb430575efc07fcdb2b7e4eef1aa1c4da81ae1ba96a356cc38af533e6a2085",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjW2ZMg",
       "number": 33,

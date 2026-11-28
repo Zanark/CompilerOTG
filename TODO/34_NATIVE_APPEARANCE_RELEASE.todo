@@ -2,7 +2,7 @@ Native debugging, appearance and resizable-workspace release
 Workstream-ID: cotg-34
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/33
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Fresh README media and verified publication of the latest IDE
 Dependencies: cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
 Purpose: Fulfil the owner's explicit request to refresh the README and every
@@ -27,6 +27,15 @@ Acceptance criteria:
   No custom-watch capability, human acceptance or unobserved delivery is claimed.
 
 Completion evidence:
+  Follow-up complete: source35f09115778acd6130be4fff34a7cf7324420df3passes
+  exact workflow46169872288and successful matching Pages deployment8132997281.
+  30unit/24foundation checks,370runtime hashes, strict build and105local/
+  hosted/live browser cases pass. Actual HTTPS full run takes8.3minutes.
+  47public site/README/media blobs match exact committed bytes; both latest
+  GIFs were recaptured from corrected694ae76fand every frame decodes.
+  The formerly intermittent draft loss has a deterministic failing-before/
+  passing-after held-image regression. No sleep, weakened assertion or retry.
+  Earlier failed-gate and successful104-case checkpoints below are historical.
   Corrected694ae76fcandidate passes strict build/370runtime hashes,30unit/
   24foundation and all105local browser cases, including deterministic draft
   preservation/Apply/Reset. Promoted complete4177preview without reload/restart.
@@ -48,6 +57,8 @@ Completion evidence:
   No custom watches, unverified Java provider or human aesthetic acceptance claimed.
 
 Completion log:
+  2026-11-28 - Completed actual105hosted/live follow-up and47published-blob
+  comparisons after the deterministic correction; original release card retained.
   2026-11-28 - After all105local cases pass, promoted694ae76fand recaptured
   both README GIFs again from that exact build.11/7frames and15.4/11.2s
   retained; every frame decodes and fresh source/encoded contacts reviewed.

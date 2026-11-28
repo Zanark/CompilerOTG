@@ -21,20 +21,20 @@ frames / 11.2 seconds: real JS/TS output and C# paused locals changing from
 representative encoded frames were visually inspected. Custom watches and
 expression evaluation remain unsupported, as the README explicitly states.
 
-Application **`cf6f11990db4647d6d62a10570296b4be624aa55`** is published.
-[Exact workflow 46165747245](https://github.com/Zanark/CompilerOTG/actions/runs/46165747245)
+Application **`35f09115778acd6130be4fff34a7cf7324420df3`** is published.
+[Exact workflow 46169872288](https://github.com/Zanark/CompilerOTG/actions/runs/46169872288)
 passed clean restore, **30 unit tests, 24 foundation checks, 370 runtime hashes,
-strict build and all 104 browser cases**. Successful Pages deployment
-**8132422254** independently matches that SHA and the canonical HTTPS URL.
+strict build and all 105 browser cases**. Successful Pages deployment
+**8132997281** independently matches that SHA and the canonical HTTPS URL.
 
-All **104 cases also pass on the actual live HTTPS site** in disposable Edge
+All **105 cases also pass on the actual live HTTPS site** in disposable Edge
 contexts: nine executable languages, supported debuggers, tabs and persistence,
 same-language completion/diagnostic isolation, themes, wallpaper races, glass
 pixels, responsive geometry and editor controls. The owner's browser was not
 driven. Independently verified **47 published files** against exact Git blobs:
 42 changed site assets, README and all four README media files. Both embedded
 GIFs differ from the preceding published release. The live entry module is
-`app-D1pZliqH.js`.
+`app-mHBuLIOJ.js`.
 
 The initial local 104-case invocation passed 103; a one-line QuickJS exception
 provided no source coordinate. Reusing an existing two-line native fixture
@@ -45,15 +45,18 @@ owner aesthetic acceptance. [Release workstream](../TODO/34_NATIVE_APPEARANCE_RE
 Later documentation/tracking-only commits preserve this qualified application
 tree. Earlier releases below remain historical.
 
-The subsequent evidence-only workflow **46167753396** passed 103/104 and
+The earlier evidence-only workflow **46167753396** passed 103/104 and
 correctly skipped deployment. It exposed a real race: a pending theme image
 could finish between typing a custom URL and pressing Apply, replacing the
 unsubmitted draft with the previous saved URL. A held-image regression reproduces
 the loss deterministically; the follow-up preserves draft ownership rather than
-adding sleeps or retrying away the failure. Follow-up delivery remains in progress.
+adding sleeps or retrying away the failure. Follow-up delivery is now complete.
 The corrected immutable local build passes **30 unit tests, 24 foundation checks,
 370 runtime hashes, strict build and all 105 browser cases**, including the new
 held-image/draft/Apply/Reset regression. It is promoted to the refresh-only preview.
+The same 105-case suite passes hosted and live as recorded above. The previous
+`cf6f119` application had passed 104 hosted/live cases (workflow 46165747245,
+deployment 8132422254); the later observed race was investigated, not rerun away.
 
 ## Translucent glass, language identities and visual README
 

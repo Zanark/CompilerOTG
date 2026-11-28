@@ -39,7 +39,7 @@ Tasks:
   cotg-31 | DONE | 31_EQUAL_TOPBAR_PADDING.todo | Depends on cotg-22, cotg-25
   cotg-32 | DONE | 32_RESIZABLE_WORKSPACE.todo | Depends on cotg-09, cotg-31
   cotg-33 | DONE | 33_NAVBAR_THEME_CONTROLS.todo | Depends on cotg-24, cotg-31
-  cotg-34 | IN_PROGRESS | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
+  cotg-34 | DONE | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
   cotg-35 | DONE | 35_LIGHT_GLASS_PASTELS.todo | Depends on cotg-24, cotg-31
   cotg-36 | DONE | 36_MIDNIGHT_CAMPFIRE_PAIR.todo | Depends on cotg-21, cotg-26, cotg-27
   cotg-37 | DONE | 37_CRISP_LANGUAGE_TOOLBAR.todo | Depends on cotg-22, cotg-31
@@ -50,6 +50,13 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Final corrected application35f0911passes exact workflow46169872288and
+  matching deployment8132997281.30unit/24foundation/370hashes/strict build
+  and all105local/hosted/live browser cases pass;47public blobs match commit.
+  Follow-up28/34complete, Java remains deferred; preceding checkpoints historical.
+  Final full37mapping readback repeats37no-ops/zero creates or blockers:
+  36Closed/completed/Done, Java Open/Backlog, all persistent backlinks retained.
+  Receipts.todo-sync/wallpaper-final-delivery-{apply,noop}.json.
   Draft-loss correction locally complete: strict build/370runtime hashes,
   30unit/24foundation and105browser cases pass on694ae76f. Preview promoted;
   original28locally DONE again,34awaits actual105hosted/live follow-up.

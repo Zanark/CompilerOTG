@@ -25,6 +25,10 @@ Acceptance criteria:
   No remote photo host or execution-isolation relaxation is introduced.
 
 Completion evidence:
+  Latest correction is published from35f0911: exact workflow46169872288/
+  deployment8132997281, all105local/hosted/live cases and47published blobs
+  verified. The current immutable owner preview remains694ae76f. Earlier local
+  and reopening checkpoints below are historical, not remaining blockers.
   Follow-up correction passes strict build/370runtime hashes,30unit/24foundation
   and all105local browser cases on immutable694ae76f. Held-image regression
   fails on the previous released build, then passes draft preservation, actual

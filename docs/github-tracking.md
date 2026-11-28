@@ -21,13 +21,13 @@ make its repository issues private.
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
   The owner explicitly resumed publication through `cotg-34`. Native debugging,
-  appearance and independent tabs are now published from `cf6f119`, with all
-  104 hosted and live browser cases passing. All 37 original mappings have been
+  appearance and independent tabs are now published from corrected `35f0911`,
+  with all 105 local, hosted and live browser cases passing. All 37 original mappings have been
   read back: 36 Closed/completed/Done and Java Open/Backlog. Technical completion
   does not imply owner visual acceptance.
-  The subsequent draft-ownership correction reopened original `cotg-28` and
-  `cotg-34`, without replacement issues/cards. The fix is locally qualified;
-  release `cotg-34` remains In progress for follow-up hosted/live delivery.
+  The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
+  without replacement issues/cards; both are complete after actual follow-up
+  hosted/live delivery. Historical reopening evidence is retained.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
@@ -156,6 +156,12 @@ payload guards, pagination, timeout handling, redaction and writer exclusion.
 They do not establish that every simulated failure occurred live.
 
 ## Adoption evidence
+
+The corrected `35f0911` follow-up passes all 105 local/hosted/live cases.
+Final complete readback retains all 37 original mappings; an explicit repeat
+is 37 no-ops, zero creates/blockers, 36 Done and Java Open/Backlog.
+Receipts: `.todo-sync/wallpaper-final-delivery-apply.json` and
+`.todo-sync/wallpaper-final-delivery-noop.json`.
 
 ### Native debugging, tabs and appearance delivery
 
