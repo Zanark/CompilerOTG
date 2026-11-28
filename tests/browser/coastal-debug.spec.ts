@@ -33,11 +33,11 @@ test('minimal square glass workspace uses canonical palettes and accessible help
     await expect(page.locator('.monaco-editor')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).getPropertyValue('--code-background').trim()))
       .toBe(theme === 'dark' ? '#000f13' : '#fcfaf2');
-    const keyword = await page.locator('.view-line').first().locator('span').evaluateAll(elements => {
+    const keyword = () => page.locator('.view-line').first().locator('span').evaluateAll(elements => {
       const token = elements.find(element => !element.childElementCount && element.textContent === 'const');
       return token ? getComputedStyle(token).color : null;
     });
-    expect(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(0, 111, 99)');
+    await expect.poll(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(0, 111, 99)');
     await page.screenshot({ path: info.outputPath(`coastal-${theme}.png`), fullPage: true, animations: 'disabled' });
   }
   await page.getByRole('button', { name: 'Help', exact: true }).click();

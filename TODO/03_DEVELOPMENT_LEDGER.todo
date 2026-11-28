@@ -17,6 +17,22 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Owner authorized latest README, push and tested Pages release.
+    Updated README to current functionality and explicit test-gated publication.
+    Created only cotg15/issue14in the existing Project. Verified Zanark login and
+    both effective Git identities against the original attributed GitHub commit.
+    Staged71intended files, preserving every upstream notice/artwork byte and
+    excluding private context, credentials, snapshots and receipts. Added the
+    existing vendored-byte attributes to licenses rather than reformat upstream
+    notices to suppress their original whitespace. No workflow/runtime changes.
+    Committed6f77f5bwith required trailers; pushed and verified exact remote main.
+    Exact Actions run46085791640passed hosted clean restore/unit/foundation/build
+    and40browser cases, but failed a tokenization assertion race and cumulative
+    debug timeout case. Deployment was skipped. Continue's optimistic Running
+    state let a virtual clock advance before the actual worker acknowledgement;
+    Resume now remains transitional until the real running event. Palette checks
+    await rendered tokens; exact expected values and timeout budget are unchanged.
+    Replacement hosted/live qualification pending.
   2026-11-28 - CompilerOTG brand and identity-preserving repository rename.
     Owner supplied a gold USB OTG adapter reference and explicitly requested
     CompilerOTG, repository rename, README imagery and a distinctive new logo.

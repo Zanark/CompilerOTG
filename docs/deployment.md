@@ -9,8 +9,13 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 The owner authorized publishing the latest CompilerOTG branding, coastal UI,
 debugger and editor tools on November 28, 2026. Local qualification passes
 42 browser, 12 unit and 24 foundation cases plus the strict build and all
-357 runtime hashes. Exact hosted-run, source-SHA and live-site qualification
-are pending; see [the release workstream](../TODO/15_COMPILEROTG_RELEASE.todo).
+357 runtime hashes. Application source
+`6f77f5bc45dcddf7db6bd9e166aaa13f4c86fd50` is pushed; exact
+[workflow 46085791640](https://github.com/Zanark/CompilerOTG/actions/runs/46085791640)
+passed clean restore/unit/foundation/build but failed two browser cases, so
+deployment was skipped. Replacement hosted completion and live-site qualification
+are pending; see
+[the release workstream](../TODO/15_COMPILEROTG_RELEASE.todo).
 
 Before this release, an actual HTTP check returned 200 at the renamed address
 with the previous CompilerOnTheGo title, and 404 at `/CompilerOnTheGo/`.

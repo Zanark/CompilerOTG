@@ -419,7 +419,7 @@ for (const command of ['continue', 'step'] as const) {
     if (!debugging || !paused) return;
     paused = false;
     executionLine.clear();
-    element('run-state').textContent = 'Running on your device…';
+    element('run-state').textContent = 'Resuming debugger…';
     element('debug-location').textContent = 'Running…';
     element('variables').replaceChildren();
     debugControls();
