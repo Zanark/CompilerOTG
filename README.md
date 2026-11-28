@@ -32,7 +32,7 @@ Nine languages. Browser-local execution. No execution server.
 **Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).
 Paused locals/parameters are supported; custom watches and expression evaluation are not.
 
-Independent code tabs · Per-tab language selection · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Import/export · Custom wallpapers.
+Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
 
 ## Local
 

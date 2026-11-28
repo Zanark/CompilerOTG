@@ -2,7 +2,7 @@ import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import TypeScriptWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
 import { languages, languageFor, supportsDebug as languageSupportsDebug, debugDescription, cppDebugSample, type LanguageId } from './languages.ts';
-import { newWorkspace, parseWorkspace, serializeWorkspace, STORAGE_KEY, MAX_SOURCE, MAX_INPUT, MAX_IMPORT } from './workspace.ts';
+import { newWorkspace, parseWorkspace, serializeWorkspace, parseTabName, tabFilename, STORAGE_KEY, MAX_SOURCE, MAX_INPUT, MAX_IMPORT } from './workspace.ts';
 import { Execution } from './execution.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent } from './protocol.ts';
 import { applyEditorTheme, createAppearance, themeControlMarkup } from './appearance.ts';
@@ -40,6 +40,8 @@ app.innerHTML = `
           <div class="run-actions">${action('stop', 'Stop', 'stop', 'stop-button', true)}${action('debug', 'Debug', 'debug', 'debug-button')}${action('run', 'Run code', 'play', 'run-button')}</div>
         </div>
         <div class="filebar"><div class="tab-strip"><div id="code-tabs" role="tablist" aria-label="Code tabs"></div>${action('new-tab', 'New code tab', 'plus')}</div><div class="file-actions">
+          ${action('rename-tab', 'Rename current tab', 'rename')}
+          ${action('download-tab', 'Download current tab', 'download')}
           ${action('toggle-breakpoint', 'Toggle breakpoint at cursor', 'breakpoint')}
           ${action('format', 'Format code', 'format')}
           ${action('copy', 'Copy formatted code', 'copy')}
@@ -68,7 +70,7 @@ app.innerHTML = `
     <div class="workspace-meta"><span id="save-state" role="status">Saved on this device</span><span id="runtime"></span></div>
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
-    <p>Use + New code tab beside the file strip for an independent program. Each tab keeps its own language buffers, input and breakpoints; saves and exports include all tabs. Arrow keys, Home and End switch focused tabs. The console is shared: one program runs at a time, not a linked multi-file project. Debugging/formatting lock tab changes; closing an edited additional tab requires confirmation. Export important work; total project import/export size is 2 MB.</p>
+    <p>Use + New code tab beside the file strip for an independent program. Each tab keeps its own language buffers, input and breakpoints. Double-click a tab, press F2 on it or use Rename current tab to name it; the current language supplies its file extension. Download current tab saves exactly that source file. Export project separately backs up all tabs and names as JSON. Arrow keys, Home and End switch focused tabs. Every tab can close, including the original; edited tabs require confirmation and the last close leaves an empty workspace. The console is shared: one program runs at a time, not a linked multi-file project. Debugging/formatting lock tab changes. Export important work; total project import/export size is 2 MB.</p>
     <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into, continue and live variables. JS/TS uses a synchronous ES5 interpreter with source maps; async/await, modules and newer runtime APIs are unsupported. C# uses real .NET with source checkpoints for synchronous console programs; user async, delegates, custom constructors/accessors and virtual/interface methods are unsupported. C/C++ uses the JSCPP educational interpreter for functions, loops, arrays, pointers and basic stdio/iostream; it is not a Clang debugger and does not support STL containers, classes or full C17/C++17. Normal Run is unchanged. Other languages have no qualified debugger.</p>
     <p>JS/TS have semantic IntelliSense. Other languages have snippets and document-word completion. Java is editor-only.</p>
     <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Theme selection updates the editor, all windows and the matching wallpaper. Default (theme) uses DeepSeaFoam / Harbor Daylight. The sun/moon button switches the selected family's dark and light variants.</p>
@@ -95,6 +97,7 @@ try {
   warn(`Saved workspace could not be loaded: ${errorText(error)} Your existing saved data has not been overwritten. Export your work before leaving.`);
 }
 const tabId = () => workspace.activeTab ?? 'primary';
+const hasDocument = () => !workspace.primaryClosed || workspace.activeTab !== undefined;
 const tabState = (id: string) => id === 'primary' ? workspace : workspace.tabs!.find(tab => tab.id === id)!;
 let current = tabState(tabId());
 
@@ -108,6 +111,11 @@ const editor = monaco.editor.create(element('editor'), {
   wordBasedSuggestions: 'currentDocument', quickSuggestions: true,
   bracketPairColorization: { enabled: true },
 });
+const emptyEditor = document.createElement('div');
+emptyEditor.id = 'empty-editor';
+emptyEditor.hidden = true;
+emptyEditor.innerHTML = '<h2>No open tabs</h2><p>Open a new tab to start coding.</p><button id="empty-new-tab">New tab</button>';
+element('editor').append(emptyEditor);
 const models = new Map<string, monaco.editor.ITextModel>();
 const viewStates = new Map<string, monaco.editor.ICodeEditorViewState>();
 const breakpointDecorations = new Map<string, string[]>();
@@ -187,7 +195,9 @@ for (const language of languages) {
 }
 const selector = element<HTMLSelectElement>('language');
 const stdin = element<HTMLTextAreaElement>('stdin');
-const supportsDebug = () => languageSupportsDebug(current.active);
+const runButton = element<HTMLButtonElement>('run');
+const stopButton = element<HTMLButtonElement>('stop');
+const supportsDebug = () => hasDocument() && languageSupportsDebug(current.active);
 function decorateBreakpoints(language: LanguageId) {
   const model = modelFor(language);
   const key = model.uri.toString();
@@ -287,6 +297,22 @@ function selectLanguage() {
   const previous = editor.getModel();
   const view = editor.saveViewState();
   if (previous && view) viewStates.set(previous.uri.toString(), view);
+  const open = hasDocument();
+  emptyEditor.hidden = open;
+  element('editor').toggleAttribute('data-empty', !open);
+  if (!open) {
+    editor.setModel(null);
+    stdin.value = '';
+    for (const id of ['completion', 'code-status', 'cursor']) element(id).textContent = '';
+    element('runtime').textContent = 'Open a tab to start coding';
+    element('debugger-panel').hidden = true;
+    element('debug-example').hidden = true;
+    if (!running) element('run-state').textContent = 'No open tabs';
+    renderTabs();
+    debugControls();
+    paneLayout.refresh();
+    return;
+  }
   selector.value = current.active;
   const language = languageFor(current.active);
   element<HTMLImageElement>('language-logo').src = `./languages/${language.id}.svg`;
@@ -316,6 +342,7 @@ function selectLanguage() {
   if (element<HTMLButtonElement>('stop').disabled) {
     element('run-state').textContent = unavailable ? 'Java execution unavailable · editor only' : 'Ready';
   }
+  debugControls();
 }
 function selectTab(id: string) {
   if (debugging || formattingActive) return;
@@ -328,14 +355,34 @@ function selectTab(id: string) {
 function updateTabControls() {
   const locked = debugging || formattingActive;
   element<HTMLButtonElement>('new-tab').disabled = locked;
+  for (const id of ['rename-tab', 'download-tab']) element<HTMLButtonElement>(id).disabled = locked || !hasDocument();
   for (const button of element('code-tabs').querySelectorAll<HTMLButtonElement>('button')) {
     button.disabled = locked || (running && button.dataset.closeTab === runSource?.tab);
   }
 }
+function renameTab(id = tabId()) {
+  if (!hasDocument() || debugging || formattingActive) return;
+  const state = tabState(id);
+  const file = languageFor(state.active).file;
+  const extension = file.slice(file.lastIndexOf('.'));
+  const value = prompt('Tab name (the current language supplies the file extension):', state.name ?? file.slice(0, -extension.length));
+  if (value === null) return;
+  let name: string;
+  try {
+    const text = value.trim();
+    name = parseTabName(text.toLowerCase().endsWith(extension.toLowerCase()) ? text.slice(0, -extension.length) : text);
+    serializeWorkspace(id === 'primary' ? { ...workspace, name } : {
+      ...workspace, tabs: workspace.tabs!.map(tab => tab.id === id ? { ...tab, name } : tab),
+    });
+  } catch (error) { warn(`Tab not renamed: ${errorText(error)} Your existing name and code were preserved.`); return; }
+  state.name = name;
+  renderTabs();
+  save();
+}
 function renderTabs() {
   const tabs = element('code-tabs');
   tabs.replaceChildren();
-  const entries = [{ id: 'primary', state: workspace }, ...(workspace.tabs ?? []).map(tab => ({ id: tab.id, state: tab }))];
+  const entries = [...workspace.primaryClosed ? [] : [{ id: 'primary', state: workspace }], ...(workspace.tabs ?? []).map(tab => ({ id: tab.id, state: tab }))];
   for (const [index, { id, state }] of entries.entries()) {
     const language = languageFor(state.active);
     const selected = id === tabId();
@@ -347,17 +394,21 @@ function renderTabs() {
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-selected', String(selected));
     button.setAttribute('aria-controls', 'editor');
-    button.setAttribute('aria-label', `${language.file} (${language.name}), tab ${index + 1}`);
+    const filename = tabFilename(state);
+    button.setAttribute('aria-label', `${filename} (${language.name}), tab ${index + 1}`);
+    button.title = `${filename} - double-click or press F2 to rename`;
     button.tabIndex = selected ? 0 : -1;
     const mark = document.createElement('span');
     mark.className = 'file-icon';
     mark.textContent = language.short;
     const name = document.createElement('span');
-    name.textContent = index ? `${language.file} · ${index + 1}` : language.file;
+    name.textContent = index && !state.name ? `${filename} · ${index + 1}` : filename;
     if (selected) { mark.id = 'file-icon'; name.id = 'filename'; }
     button.append(mark, name);
     button.onclick = () => { selectTab(id); element(`code-tab-${id}`).focus(); };
+    button.ondblclick = () => renameTab(id);
     button.onkeydown = event => {
+      if (event.key === 'F2') { event.preventDefault(); renameTab(id); return; }
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? entries.length - 1
@@ -366,7 +417,7 @@ function renderTabs() {
       element(`code-tab-${entries[next].id}`).focus();
     };
     entry.append(button);
-    if (id !== 'primary') {
+    {
       const close = document.createElement('button');
       close.className = 'icon-button close-tab';
       close.innerHTML = icon('close');
@@ -375,13 +426,24 @@ function renderTabs() {
       close.title = `Close tab ${index + 1}`;
       close.tabIndex = selected ? 0 : -1;
       close.onclick = () => {
+        if (debugging || formattingActive || (running && id === runSource?.tab)) return;
         const edited = languages.some(language => {
           const document = state.documents[language.id];
           return document.source !== language.sample || document.stdin !== '' || !!document.breakpoints?.length;
         });
         if (edited && !confirm('Close this tab and remove all of its code, input and breakpoints? Export important work first.')) return;
-        if (id === tabId()) selectTab(entries[index - 1].id);
-        workspace.tabs = workspace.tabs!.filter(tab => tab.id !== id);
+        const next = entries[index - 1] ?? entries[index + 1];
+        if (id === tabId() && next) selectTab(next.id);
+        if (id === 'primary') {
+          workspace.primaryClosed = true;
+          workspace.documents = newWorkspace().documents;
+          delete workspace.name;
+        } else workspace.tabs = workspace.tabs!.filter(tab => tab.id !== id);
+        if (!next) {
+          delete workspace.activeTab;
+          current = workspace;
+          selectLanguage();
+        }
         for (const [key, model] of models) {
           if (!key.startsWith(`file:///tabs/${id}/`)) continue;
           model.dispose();
@@ -391,7 +453,7 @@ function renderTabs() {
           viewStates.delete(key);
         }
         renderTabs();
-        element(`code-tab-${tabId()}`).focus();
+        (hasDocument() ? element(`code-tab-${tabId()}`) : element('new-tab')).focus();
         save();
       };
       entry.append(close);
@@ -399,8 +461,9 @@ function renderTabs() {
     tabs.append(entry);
   }
   updateTabControls();
-  element(`code-tab-${tabId()}`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  document.getElementById(`code-tab-${tabId()}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
+element('rename-tab').onclick = () => renameTab();
 element('new-tab').onclick = () => {
   if (debugging || formattingActive) return;
   const id = crypto.randomUUID();
@@ -412,6 +475,7 @@ element('new-tab').onclick = () => {
   selectTab(id);
   editor.focus();
 };
+element('empty-new-tab').onclick = () => element('new-tab').click();
 selector.onchange = () => { current.active = selector.value as LanguageId; selectLanguage(); save(); };
 stdin.oninput = () => { current.documents[current.active].stdin = stdin.value; scheduleSave(); };
 element('theme').onclick = () => {
@@ -426,8 +490,6 @@ selectLanguage();
 if (!storageWritable) element('save-state').textContent = 'Not saved · export your project';
 
 const execution = new Execution();
-const runButton = element<HTMLButtonElement>('run');
-const stopButton = element<HTMLButtonElement>('stop');
 const consolePanel = element('console');
 let outputSize = 0;
 let started = 0;
@@ -436,15 +498,16 @@ function debugControls() {
   element<HTMLButtonElement>('step').disabled = !debugging || !paused;
   element<HTMLButtonElement>('pause').disabled = !debugging || paused;
   element<HTMLButtonElement>('debug').disabled = !supportsDebug() || running || formattingActive;
-  runButton.disabled = current.active === 'java' || running || formattingActive;
-  element<HTMLButtonElement>('format').disabled = debugging || formattingActive;
-  element<HTMLButtonElement>('copy').disabled = formattingActive;
+  runButton.disabled = !hasDocument() || current.active === 'java' || running || formattingActive;
+  element<HTMLButtonElement>('format').disabled = !hasDocument() || debugging || formattingActive;
+  element<HTMLButtonElement>('copy').disabled = !hasDocument() || formattingActive;
   element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
-  element<HTMLButtonElement>('reset').disabled = debugging;
+  element<HTMLButtonElement>('reset').disabled = !hasDocument() || debugging;
   element<HTMLButtonElement>('debug-example').disabled = running || formattingActive;
-  selector.disabled = debugging || formattingActive;
+  selector.disabled = !hasDocument() || debugging || formattingActive;
+  stdin.disabled = !hasDocument();
   stdin.readOnly = debugging;
-  editor.updateOptions({ readOnly: debugging });
+  editor.updateOptions({ readOnly: !hasDocument() || debugging, tabIndex: hasDocument() ? 0 : -1 });
   updateTabControls();
   renderBreakpoints();
 }
@@ -543,6 +606,7 @@ function receive(event: RunEvent) {
   }
 }
 function run(debug = false) {
+  if (!hasDocument()) { warn('Open a code tab before running a program.'); return; }
   if (running || formattingActive) return;
   if (debug && !supportsDebug()) { warn('No qualified debugger is available for this language.'); return; }
   if (current.active === 'java') { warn('Java execution is unavailable. You can edit and export Java documents.'); return; }
@@ -627,7 +691,7 @@ element('format').onclick = () => {
   void editor.getAction('editor.action.formatDocument')?.run().catch(error => warn(`Format failed: ${errorText(error)}`));
 };
 element('copy').onclick = async () => {
-  if (formattingActive) return;
+  if (!hasDocument() || formattingActive) return;
   const language = languageFor(current.active);
   try {
     if (!navigator.clipboard) throw new Error('Clipboard access is unavailable in this browser/context.');
@@ -690,16 +754,25 @@ element('debug-example').onclick = () => {
     modelFor('cpp').setValue(cppDebugSample);
   }
 };
+function downloadFile(filename: string, text: string, type: string) {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+  } catch (error) { warn(`Download failed: ${errorText(error)} Your tabs were not changed.`); }
+}
 element('export').onclick = () => {
   let project: string;
   try { project = serializeWorkspace(workspace); }
   catch (error) { warn(`Export failed: ${errorText(error)} Your tabs were not changed.`); return; }
-  const url = URL.createObjectURL(new Blob([project], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'compilerotg.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadFile('compilerotg.json', project, 'application/json');
+};
+element('download-tab').onclick = () => {
+  if (!hasDocument() || debugging || formattingActive) return;
+  downloadFile(tabFilename(current), current.documents[current.active].source, 'text/plain;charset=utf-8');
 };
 const fileInput = element<HTMLInputElement>('project-file');
 element('import').onclick = () => fileInput.click();

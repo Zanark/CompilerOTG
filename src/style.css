@@ -161,6 +161,11 @@ main { max-width: 1920px; margin: auto; padding: 14px 28px 0; position: relative
   border: 1px solid var(--line);
 }
 .topbar, .editor-column, .io-column { box-shadow: var(--window-shadow); }
+#editor { position: relative; }
+#editor[data-empty] > .monaco-editor { visibility: hidden; }
+#empty-editor { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--heading); background: var(--glass); padding: 24px; text-align: center; }
+#empty-editor h2, #empty-editor p { margin: 0; }
+#empty-editor button { padding: 10px 16px; }
 .toolbar, .filebar, .editor-footer { background: var(--surface); }
 .icon-button {
   background: transparent;

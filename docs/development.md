@@ -99,10 +99,16 @@ references to the primary documents. Monaco models are created lazily with
 unique tab/language URIs; decorations, diagnostics and session-only view states
 are keyed by those models. TypeScript's forced-module detection keeps standalone
 same-language programs out of each other's semantic global scope.
+Optional validated `name` fields are display/download stems, not model URIs;
+`tabFilename` supplies the active language extension. Renaming never recreates
+models. `primaryClosed` preserves v1 compatibility while removing the original
+tab from the visible list; closing it clears its old buffers and disposes only
+its models. An empty list selects no model and disables document actions without
+destroying theme, layout or project-backup controls.
 
 ```mermaid
 flowchart TD
-    A[Validated v1 workspace] --> B[Primary language buffers]
+    A[Validated v1 workspace] --> B[Original buffers when open]
     A --> C[Optional additional tab states]
     C --> D[Independent language buffers]
     B --> E[Selected tab and language]
@@ -119,6 +125,10 @@ only that tab's models and decorations. Model-bound runtime snapshots prevent
 late diagnostics leaking to another same-language tab. `tabs.spec.ts` covers
 real same/mixed-language execution, reload/import, formatting undo, debugger
 locks, late failures, independent completions and narrow keyboard navigation.
+It also verifies original/last-tab closure, persistent empty-state import,
+renaming without losing undo, exact UTF-8 source-download bytes and independent
+full-project backup. Filename and closed-state validation live in workspace
+unit tests; malformed imports reject before replacing live state.
 
 ```mermaid
 flowchart TD

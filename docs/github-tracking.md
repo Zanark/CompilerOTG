@@ -17,7 +17,7 @@ make its repository issues private.
   `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
   `cotg-15` publishes and qualifies the latest application after explicit
   owner authorization.
-  Current adoption also includes `cotg-16` through `cotg-39`: language expansion,
+  Current adoption also includes `cotg-16` through `cotg-40`: language expansion,
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
   The owner explicitly resumed publication through `cotg-34`. Native debugging,
@@ -33,6 +33,10 @@ make its repository issues private.
   Final complete apply verifies all38existing mappings without creation:
   37Closed/completed/Done and deferred Java Open/Backlog. Receipts:
   `.todo-sync/light-readability-complete-{preview,apply}.json`.
+  The subsequent named/closable-tab request adds only `cotg-40` / issue39.
+  Complete apply verifies39mappings,38Closed/completed/Done and Java
+  Open/Backlog, without replacing existing identities. Receipt:
+  `.todo-sync/tab-lifecycle-complete-apply.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

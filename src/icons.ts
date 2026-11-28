@@ -1,5 +1,7 @@
 const paths = {
   plus: '<path d="M12 4v16M4 12h16"/>',
+  rename: '<path d="m15 3 6 6-12 12H3v-6Zm-2 2 6 6"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>',
   menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
   link: '<path d="m10 14 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 8a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1"/>',
   import: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/>',

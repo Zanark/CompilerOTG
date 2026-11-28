@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newWorkspace, parseWorkspace, serializeWorkspace, MAX_SOURCE } from '../src/workspace.ts';
+import { newWorkspace, parseWorkspace, serializeWorkspace, tabFilename, MAX_SOURCE } from '../src/workspace.ts';
 
 test('portable project preserves independent source/input/theme and active language', () => {
   const project = newWorkspace();
@@ -119,4 +119,38 @@ test('malformed tabs and oversized multi-tab exports fail rather than losing exi
     return { id: `tab-${index}`, active: 'python', documents } as const;
   });
   assert.throws(() => serializeWorkspace(project), /2 MB/);
+});
+test('named tabs and closed original or empty workspaces round-trip without reviving closed programs', () => {
+  const project = newWorkspace();
+  project.name = 'first';
+  project.tabs = [{ id: 'second', name: 'solution', active: 'python', documents: newWorkspace().documents }];
+  project.activeTab = 'second';
+  assert.deepEqual(parseWorkspace(serializeWorkspace(project)), project);
+  project.primaryClosed = true;
+  delete project.name;
+  assert.deepEqual(parseWorkspace(serializeWorkspace(project)), project);
+  delete project.activeTab;
+  assert.throws(() => parseWorkspace(serializeWorkspace(project)), /Active code tab/);
+  project.tabs = [];
+  assert.deepEqual(parseWorkspace(serializeWorkspace(project)), project);
+  assert.throws(() => parseWorkspace(JSON.stringify({ ...project, primaryClosed: 'yes' })), /original tab/);
+});
+test('unsafe tab names reject whole imports instead of becoming download paths', () => {
+  const project = newWorkspace();
+  for (const name of ['', ' ', '.', '..', '../program', 'a\\b', 'CON', 'nul.txt', 'LPT1', 'a:', 'a?', 'a*', 'a\u0000b', 'x'.repeat(81), 12, null]) {
+    assert.throws(() => parseWorkspace(JSON.stringify({ ...project, name })), /name|filename/);
+    assert.throws(() => parseWorkspace(JSON.stringify({
+      ...project, tabs: [{ id: 'second', name, active: 'javascript', documents: project.documents }],
+    })), /name|filename/);
+  }
+});
+test('named source downloads follow language extensions without changing the saved tab identity', () => {
+  const project = newWorkspace();
+  assert.equal(tabFilename(project), 'main.js');
+  project.name = 'caf\u00e9 solution';
+  assert.equal(tabFilename(project), 'caf\u00e9 solution.js');
+  project.active = 'python';
+  assert.equal(tabFilename(project), 'caf\u00e9 solution.py');
+  project.active = 'csharp';
+  assert.equal(tabFilename(project), 'caf\u00e9 solution.cs');
 });

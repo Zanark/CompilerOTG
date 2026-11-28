@@ -47,7 +47,7 @@ not the generated logo artwork.*
 
 The checkout directory, `cotg.workspace.v1` storage key, v1 export schema,
 repository node ID and workstream identities are intentionally unchanged.
-Existing projects remain importable; new downloads are named `compilerotg.json`.
+Existing projects remain importable; full-project backups are named `compilerotg.json`.
 Old v1 saves/exports gain sample PHP/Lua/SQL documents only when those new
 documents are absent. Existing source, stdin, active language, breakpoints and
 editor palette are preserved. Explicitly malformed new documents still reject.
@@ -171,14 +171,28 @@ Run, Debug, Format, Copy and Reset act on the selected tab. There is still one
 shared console and one execution at a time; tabs are independent programs, not
 linked files, modules or a multi-file project. Normal Run may continue while
 another tab is viewed; its diagnostics remain attached to its original model.
-Debugging and formatting lock tab/language changes. Close removes an additional
-tab after confirmation if any of its buffers/input/breakpoints were changed.
-The original tab remains available; an actively running tab cannot be closed.
+Debugging and formatting lock tab/language changes. Every tab, including the
+original, has a close action. Changed source/input/breakpoints require consent;
+an actively running tab cannot close. Closing the last tab leaves an empty
+workspace with a New tab button, rather than silently reopening the original.
+
+Double-click a tab, press F2 on a focused tab or use **Rename current tab**.
+Names persist across reload and project import/export without changing editor
+identity or undo history. Use a filename stem; a matching extension can also be
+entered. The current language supplies the final extension, including after
+language switches. Names are limited to80characters; paths, control characters,
+trailing dots and reserved device names are rejected with a visible error.
+Duplicate display names are allowed; tab identity remains separate.
+**Download current tab** saves exactly its current source as, for example,
+`solution.py`. Navbar **Export project** remains the separate all-tab JSON
+backup, including names and the empty/closed-original state.
 
 Existing v1 projects need no new fields. New tabs use validated optional
-`tabs` / `activeTab` metadata in the same project and storage key. Total portable
+`tabs` / `activeTab`, optional `name` and `primaryClosed` metadata in the same
+project and storage key. Total portable
 project size remains 2 MB; oversized saves/exports and new-tab creation report
 an explicit error rather than writing an unimportable or truncated project.
+Renaming also checks this limit before replacing the current name.
 Export important work; browser-local storage is not a cloud backup.
 Older builds do not understand additional tabs and can overwrite their metadata
 on the same origin. Export before reverting, and avoid editing old and new builds

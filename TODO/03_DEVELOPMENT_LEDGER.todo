@@ -17,6 +17,14 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - cotg40implements owner-selected empty state after final close
+    and separate named source downloads, retaining all-tab JSON backups. Optional
+    names never replace stable model identity; primaryClosed avoids reviving the
+    original on reload/import. Browser7/7, unit33/33, foundation24/24and build
+    pass. Initial multiword typing probe assumed a single undo transaction;
+    replaced it with a real formatter transaction, not a weaker undo assertion.
+    Actual named/empty views and fresh media qualify immutable1f962ac7,
+    promoted with exact served-root receipt and without owner browser reload.
   2026-11-29 - Owner review reopened27/31/35/37and added39for real light-text
     readability, horizontal bar insets, language-name spacing, ember-red
     Campfire and floating frames. Before regressions expose4pxvs12pxselector

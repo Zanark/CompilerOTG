@@ -6,6 +6,14 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
 ## Native debugging, independent tabs and unified appearance
 
+The subsequent named-tab follow-up permits closing the original/final tab,
+persists an empty workspace, supports rename/F2/double-click and downloads
+exact source bytes under the selected name/current language extension.
+All7tab cases,33unit cases,24foundation checks and strict build pass.
+New named-tab/empty-state renders and both refreshed README GIFs were reviewed;
+immutable preview1f962ac7 is promoted with actual served-root verification.
+Full-project JSON backup remains separate. Public delivery is pending below.
+
 November29appearance follow-up: actual light-text contrast replaces the earlier
 transmission/button-only proxy, Campfire is ember-red, frames float, bars have
 12pxside insets and Midnight uses the latest supplied moon photograph.

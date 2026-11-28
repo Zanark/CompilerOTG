@@ -1,4 +1,4 @@
-import { isLanguage, languages, type LanguageId } from './languages.ts';
+import { isLanguage, languageFor, languages, type LanguageId } from './languages.ts';
 import { isEditorTheme, type EditorTheme } from './editor-themes.ts';
 
 export const STORAGE_KEY = 'cotg.workspace.v1';
@@ -8,17 +8,33 @@ export const MAX_IMPORT = 2_000_000;
 export interface Document { source: string; stdin: string; breakpoints?: number[] }
 export interface CodeTab {
   id: string;
+  name?: string;
   active: LanguageId;
   documents: Record<LanguageId, Document>;
 }
 export interface Workspace {
   version: 1;
+  name?: string;
+  primaryClosed?: boolean;
   active: LanguageId;
   theme: 'dark' | 'light';
   editorTheme?: EditorTheme;
   documents: Record<LanguageId, Document>;
   tabs?: CodeTab[];
   activeTab?: string;
+}
+export function parseTabName(value: unknown): string {
+  if (typeof value !== 'string') throw new Error('Tab name must be text.');
+  const name = value.trim();
+  if (!name || name.length > 80 || /[<>:"/\\|?*\x00-\x1f\x7f]/.test(name)
+    || name.endsWith('.') || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) {
+    throw new Error('Use 1-80 filename characters, without paths, trailing dots or reserved device names.');
+  }
+  return name;
+}
+export function tabFilename(tab: Pick<CodeTab, 'active' | 'name'>): string {
+  const file = languageFor(tab.active).file;
+  return tab.name ? `${tab.name}${file.slice(file.lastIndexOf('.'))}` : file;
 }
 export function newWorkspace(): Workspace {
   return {
@@ -74,6 +90,11 @@ export function parseWorkspace(text: string): Workspace {
     throw new Error('Invalid project format or unsupported version.');
   }
   const result = newWorkspace();
+  if (candidate.name !== undefined) result.name = parseTabName(candidate.name);
+  if (candidate.primaryClosed !== undefined) {
+    if (typeof candidate.primaryClosed !== 'boolean') throw new Error('Invalid original tab state.');
+    result.primaryClosed = candidate.primaryClosed;
+  }
   result.documents = parseDocuments(candidate.documents, candidate.active);
   if (candidate.tabs !== undefined) {
     if (!Array.isArray(candidate.tabs)) throw new Error('Invalid code tabs.');
@@ -85,13 +106,17 @@ export function parseWorkspace(text: string): Workspace {
         || entry.id === 'primary' || ids.has(entry.id) || !isLanguage(entry.active)
         || !entry.documents || typeof entry.documents !== 'object') throw new Error('Invalid or duplicate code tab.');
       ids.add(entry.id);
-      return { id: entry.id, active: entry.active, documents: parseDocuments(entry.documents, entry.active) };
+      return {
+        id: entry.id, active: entry.active, documents: parseDocuments(entry.documents, entry.active),
+        ...(entry.name !== undefined ? { name: parseTabName(entry.name) } : {}),
+      };
     });
     if (candidate.activeTab !== undefined) {
       if (typeof candidate.activeTab !== 'string' || !ids.has(candidate.activeTab)) throw new Error('Invalid active code tab.');
       result.activeTab = candidate.activeTab;
     }
   } else if (candidate.activeTab !== undefined) throw new Error('Active code tab is missing.');
+  if (result.primaryClosed && result.tabs?.length && !result.activeTab) throw new Error('Active code tab is missing.');
   result.active = candidate.active;
   result.theme = candidate.theme as Workspace['theme'];
   result.editorTheme = editorTheme ?? 'auto';

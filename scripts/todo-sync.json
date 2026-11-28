@@ -180,6 +180,10 @@
     "cotg-39": {
       "file": "39_FLOATING_GLASS_WINDOWS.todo",
       "public_safe": true
+    },
+    "cotg-40": {
+      "file": "40_TAB_NAMES_AND_DOWNLOADS.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

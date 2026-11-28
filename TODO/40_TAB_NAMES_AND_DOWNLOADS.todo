@@ -1,0 +1,43 @@
+Closable named tabs and source downloads
+Workstream-ID: cotg-40
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/39
+
+Status: DONE
+Milestone: Every tab closes and its chosen name follows its source download
+Dependencies: cotg-38
+Purpose: Remove the original-tab exception and support useful named source files.
+
+Tasks:
+  Close the original tab with the same edited-code consent as additional tabs.
+  Leave an empty workspace after the last close, as explicitly chosen by owner.
+  Rename tabs while keeping stable editor, undo, breakpoint and diagnostic identity.
+  Download the selected source using its tab name and current language extension.
+  Preserve full-project export separately, including names and closed/empty state.
+  Reject unsafe filenames/import metadata explicitly; retain legacy projects.
+  Verify real browser downloads, reload/import, empty controls and tab isolation.
+
+Acceptance criteria:
+  Every tab has a close action; edited programs are not silently discarded.
+  Last close shows an empty workspace and a working New tab action.
+  Names persist and language changes keep a correct source-file extension.
+  Source download contains exactly the selected tab's program, not project JSON.
+  Full-project backup and older projects still work without lost documents.
+  Running source and debug/format actions retain their ownership guards.
+
+Completion evidence:
+  Owner explicitly chose an empty workspace and separate per-tab source download,
+  retaining existing full-project JSON export.
+  All7tab browser cases pass, including actual Unicode source-download bytes,
+  filename/extension changes, rename undo/identity, default/last-tab close,
+  reload/import of closed/empty state, keyboard/mobile and existing execution.
+  All33unit/24foundation checks and strict build pass. Initial rename-undo
+  probe assumed a multiword keyboard insertion was one undo unit; replaced it
+  with an actual formatter transaction, preserving the intended undo assertion.
+  Actual named-tab and empty-workspace captures reviewed; every README GIF
+  refreshed again from final600-file immutable1f962ac7. Preview4177promoted
+  atomically and actual served-root hash verified; owner browser not reloaded.
+  Local technical/agent visual qualification, not owner aesthetic acceptance.
+
+Completion log:
+  2026-11-29 - Completed closable named tabs, exact source downloads and preview.
+  2026-11-29 - Recorded latest owner request and both explicit behavioral choices.

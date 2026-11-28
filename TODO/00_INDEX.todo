@@ -45,12 +45,17 @@ Tasks:
   cotg-37 | DONE | 37_CRISP_LANGUAGE_TOOLBAR.todo | Depends on cotg-22, cotg-31
   cotg-38 | DONE | 38_INDEPENDENT_CODE_TABS.todo | Depends on cotg-04, cotg-09, cotg-32, cotg-37
   cotg-39 | DONE | 39_FLOATING_GLASS_WINDOWS.todo | Depends on cotg-08, cotg-35
+  cotg-40 | DONE | 40_TAB_NAMES_AND_DOWNLOADS.todo | Depends on cotg-38
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  cotg40completed: original/last-tab closure, persistent empty workspace,
+  rename/F2/double-click, exact named source download and separate project JSON.
+  All7tab cases/33unit/24foundation pass; build and agent renders/media qualify
+  immutable1f962ac7, promoted to4177without owner reload. Public delivery pending.
   Owner follow-up27/31/35/37/39completed locally: actual light reading contrast,
   red Campfire, floating frames,12pxside/name insets and latest moon wallpaper.
   Fifty affected browser cases passed together; two stale palette expectations
