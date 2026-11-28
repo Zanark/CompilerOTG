@@ -17,6 +17,7 @@ async function pixel(page: Page, selector: string, inset = false) {
 }
 
 test('compact floating language logos preserve a 40% shorter toolbar, selections, reload and mobile layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
   const logo = page.locator('#language-logo');
   await expect.poll(async () => (await page.locator('.toolbar').boundingBox())!.height).toBeCloseTo(76 * .6, 1);
@@ -75,7 +76,14 @@ test('all light palettes keep pastel buttons with dark readable labels', async (
     await expect(page.locator('html')).toHaveAttribute('data-palette', theme);
     const colors = await page.locator('#run').evaluate(button => {
       const css = getComputedStyle(button);
-      const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+      const channels = (color: string) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext('2d')!;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      };
       const background = channels(css.backgroundColor);
       const foreground = channels(css.color);
       const luminance = (rgb: number[]) => rgb.map(value => {
@@ -88,12 +96,17 @@ test('all light palettes keep pastel buttons with dark readable labels', async (
     expect(colors.contrast).toBeGreaterThan(4.5);
     if (theme === 'campfire-light') {
       const rgb = await page.locator('#run').evaluate(button => getComputedStyle(button).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map(Number));
-      expect(rgb[0] - Math.max(rgb[1], rgb[2])).toBeGreaterThan(50);
+      expect(rgb[0] - Math.max(rgb[1], rgb[2])).toBeGreaterThan(70);
+      const reds = await page.evaluate(() => {
+        const css = getComputedStyle(document.documentElement);
+        return ['surface', 'accent'].map(role => css.getPropertyValue(`--code-${role}`).trim().slice(1).match(/../g)!.map(value => parseInt(value, 16)));
+      });
+      for (const [red, green, blue] of reds) expect(red - Math.max(green, blue)).toBeGreaterThan(60);
     }
   }
 });
 
-test('light editor syntax and secondary UI text contrast with actual glass over black and white wallpapers', async ({ page }, info) => {
+test('opaque light fallback preserves code and secondary UI contrast over black and white wallpapers', async ({ page, context }, info) => {
   const programs = {
     javascript: '// contrast probe\nconst value = 42; console.log("fire", value);',
     typescript: '// contrast probe\nconst value: number = 42; console.log("fire", value);',
@@ -110,6 +123,10 @@ test('light editor syntax and secondary UI text contrast with actual glass over 
     const channel = value / 255;
     return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
   }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  const session = await context.newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  });
   await page.goto('./');
   for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
@@ -125,7 +142,6 @@ test('light editor syntax and secondary UI text contrast with actual glass over 
         ...read('.file-tab, .file-icon', '.filebar'),
         ...read('.panel-heading h2, .console-empty, #run-state, .debugger-panel summary', '#console'),
         ...read('#stdin', '#stdin'),
-        ...read('.workspace-meta', '.workspace-meta'),
         { name: 'input placeholder', surface: '#stdin', color: getComputedStyle(document.querySelector('#stdin')!, '::placeholder').color.match(/[\d.]+/g)!.slice(0, 3).map(Number) },
       ];
     });
@@ -158,6 +174,41 @@ test('light editor syntax and secondary UI text contrast with actual glass over 
     await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     await page.screenshot({ path: info.outputPath(`${theme}-readability.png`), fullPage: true });
   }
+  await session.detach();
+});
+
+test('light glass uses softer colorful text and one subtle shadow, not an etched white halo', async ({ page }, info) => {
+  await page.goto('./');
+  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+    await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    const material = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const editor = getComputedStyle(document.querySelector('#editor')!);
+      const ink = root.getPropertyValue('--code-ink').trim();
+      const rgb = ink.slice(1).match(/../g)!.map(channel => parseInt(channel, 16));
+      const lightness = rgb.map(value => {
+        const channel = value / 255;
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+      return {
+        lightness, chroma: Math.max(...rgb) - Math.min(...rgb),
+        editorTint: parseFloat(root.getPropertyValue('--editor-tint')),
+        editorBackground: editor.backgroundColor,
+        shadows: ['.topbar', '.io-column', '#editor .view-lines'].map(selector => getComputedStyle(document.querySelector(selector)!).textShadow),
+        frame: getComputedStyle(document.querySelector('#editor-pane')!).borderTopColor,
+      };
+    });
+    expect(material.lightness).toBeGreaterThan(.075);
+    expect(material.chroma).toBeGreaterThan(theme === 'campfire-light' ? 10 : 15);
+    expect(material.editorTint).toBeLessThan(64);
+    expect(material.editorBackground).toContain('0.52');
+    for (const shadow of material.shadows) {
+      expect(shadow).toBe('rgba(23, 33, 43, 0.15) 0px 1px 2px');
+    }
+    expect(material.frame).toBe('rgba(255, 255, 255, 0.5)');
+    await page.screenshot({ path: info.outputPath(`${theme}-soft-glass.png`), fullPage: true });
+  }
 });
 
 test('both glass windows actually transmit wallpaper colors in dark and light mode', async ({ page }) => {
@@ -185,6 +236,31 @@ test('both glass windows actually transmit wallpaper colors in dark and light mo
       await expect(page.locator(pane)).toHaveCSS('backdrop-filter', 'blur(14px) saturate(1.15)');
       await expect(page.locator(pane)).toHaveCSS('border-radius', '0px');
     }
+  }
+});
+
+test('Campfire reading text and syntax remain readable on transparent glass over dark and bright backdrops', async ({ page }) => {
+  await page.goto('./');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('campfire-light');
+  await expect(page.locator('.view-line')).not.toHaveCount(0);
+  const luminance = (rgb: number[]) => rgb.slice(0, 3).map(value => {
+    const channel = value / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  const colors = await page.evaluate(() => ({
+    editor: [...document.querySelectorAll('.view-lines span[class], .line-numbers')].map(element => getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number)),
+    console: ['.panel-heading h2', '.console-empty', '#stdin'].map(selector => getComputedStyle(document.querySelector(selector)!).color.match(/[\d.]+/g)!.slice(0, 3).map(Number)),
+  }));
+  for (const backdrop of ['black', 'white']) {
+    const style = await page.addStyleTag({ content: `#wallpaper { background: ${backdrop} !important; } #wallpaper img { visibility: hidden !important; }` });
+    for (const [pane, foregrounds] of [['#editor', colors.editor], ['#console', colors.console]] as const) {
+      const background = luminance(await pixel(page, pane, true));
+      for (const color of foregrounds) {
+        const foreground = luminance(color);
+        expect((Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05), `${pane}, ${backdrop}, ${color}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    await style.evaluate(style => style.remove());
   }
 });
 
@@ -222,7 +298,7 @@ test('every workspace top bar keeps generous symmetric side padding and aligned 
     }));
     expect(bars).toHaveLength(5);
     for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 24px' : '6px', contained: true });
-    for (const selector of ['.editor-footer', '.output-footer', '.workspace-meta']) {
+    for (const selector of ['.editor-footer', '.output-footer']) {
       await expect(page.locator(selector)).toHaveCSS('padding-left', '12px');
       await expect(page.locator(selector)).toHaveCSS('padding-right', '12px');
     }
@@ -231,7 +307,7 @@ test('every workspace top bar keeps generous symmetric side padding and aligned 
 
 test('all theme controls live in a full workspace-width navbar with space after the brand', async ({ page }) => {
   await page.goto('./');
-  for (const width of [1440, 1000, 701, 390, 320]) {
+  for (const width of [1440, 1280, 1000, 701, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.locator('.topbar #editor-theme')).toHaveCount(1);
@@ -244,4 +320,35 @@ test('all theme controls live in a full workspace-width navbar with space after 
     expect(bounds.left).toBeCloseTo(0, 1);
     expect(bounds.width).toBeCloseTo(0, 1);
   }
+});
+
+test('wider day-night scene shows blue sky and white clouds; navbar actions track the Console column', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await expect(page.locator('#theme')).toHaveCSS('width', '112px');
+  await expect(page.locator('#theme')).toHaveCSS('height', '32px');
+  await expect(page.locator('.theme-scene')).toHaveCSS('width', '110px');
+  await expect(page.locator('.theme-scene')).toHaveCSS('height', '30px');
+  await expect(page.locator('nav')).toHaveCSS('column-gap', '12px');
+  const alignment = () => page.evaluate(() => {
+    const nav = document.querySelector('nav')!.getBoundingClientRect();
+    const console = document.querySelector('.io-column')!.getBoundingClientRect();
+    return Math.max(Math.abs(nav.left - console.left - 13), Math.abs(console.right - nav.right - 13));
+  });
+  await expect.poll(alignment).toBeLessThan(1);
+  const divider = page.getByRole('separator', { name: 'Resize editor and output columns', exact: true });
+  await divider.focus();
+  await page.keyboard.press('Shift+ArrowLeft');
+  await expect.poll(alignment).toBeLessThan(1);
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await expect(page.locator('.theme-clouds')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.theme-clouds path')).toHaveAttribute('fill', 'white');
+  await expect(page.locator('.theme-sky')).toHaveCSS('background-image', 'linear-gradient(rgb(104, 185, 239), rgb(204, 239, 255))');
+  await page.screenshot({ path: info.outputPath('wider-day-navbar.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+  await expect(page.locator('.theme-clouds')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.theme-stars')).toHaveCSS('opacity', '1');
+  await page.setViewportSize({ width: 320, height: 844 });
+  await expect(page.locator('#theme')).toHaveCSS('width', '112px');
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

@@ -55,6 +55,7 @@ export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
 export function themeControlMarkup() {
   return `<span class="theme-scene" aria-hidden="true">
     <span class="theme-sky"></span><span class="theme-stars">✦ · ✧</span>
+    <svg class="theme-clouds" viewBox="0 0 104 32"><path d="M3 19a4 4 0 0 1 4-4 6 6 0 0 1 11-2 4 4 0 0 1 2 8H5a2 2 0 0 1-2-2Zm69-9a4 4 0 0 1 5-4 6 6 0 0 1 11 1 4 4 0 1 1 3 7H76a4 4 0 0 1-4-4Z" fill="white"/></svg>
     <span class="theme-orbit">
       <svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <svg class="theme-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" fill="currentColor"/></svg>

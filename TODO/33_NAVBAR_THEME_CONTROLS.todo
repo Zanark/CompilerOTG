@@ -3,11 +3,14 @@ Workstream-ID: cotg-33
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/32
 
 Status: DONE
-Milestone: All appearance controls in the full-width workspace navbar
+Milestone: Console-aligned spaced navbar with a wider blue-sky day/night scene
 Dependencies: cotg-24, cotg-31
 Purpose: Move theme selection out of the editor bar and give the brand room.
 
 Tasks:
+  Expand the day/night scene width without growing its32pxcontrol height.
+  Show white clouds on blue sky in day mode; preserve sun/moon motion.
+  Spread navbar actions across the Console column and follow pane resizing.
   Move the whole-site theme dropdown into the navbar beside mode/wallpaper controls.
   Match navbar edges to the combined editor and console workspace at all widths.
   Add space between brand and actions without losing equal outer padding.
@@ -19,6 +22,23 @@ Acceptance criteria:
   Narrow screens wrap controls without clipping or horizontal page overflow.
 
 Completion evidence:
+  Final complete isolated browser suite passes all 112 cases on cf3c3d04.
+  Owner's final scene correction removes the inset frame: the artwork now fills
+  the button's entire110x30inner area, keeping the outer112x32control.
+  Theme dropdown may shrink for future additions; no speculative controls added.
+  Edge-to-edge scene regression passes in the final 23-case affected browser
+  gate, including sun/moon motion, Console alignment and narrow containment.
+  Actual all-theme/mobile renders reviewed on cf3c3d04.
+  Owner explicitly requested a wider day/night scene, white clouds with blue
+  sky in day mode, and spaced navbar controls aligned above Console.
+  Original33completed:112x32scene, actual white cloud SVG and blue day sky,
+ 12pxminimum action gaps, Console inner-width alignment through pane resizing.
+  All54affected browser cases pass, including actual alignment after keyboard
+  resize and320pxcontainment.1440pxdefault layout retains46pxnavbar; narrower
+  columns wrap rather than clip the wider controls. Existing motion/reduced
+  motion, themes, persisted layout and keyboard controls pass.
+  Strict build/33unit/24foundation pass; actual renders/media reviewed onb81194f2.
+  Earlier technical evidence below is historical.
   Theme dropdown now sits beside dark/light and wallpaper controls in navbar.
   Navbar aligns exactly to combined workspace edges, with24pxbrand/action gap,
   equal6pxouter insets and responsive wrapping. Real geometry/location checks
@@ -29,6 +49,8 @@ Completion evidence:
   preview; no user browser reload or public deployment occurred.
 
 Completion log:
+  2026-11-29 - Completed wider sky scene and Console-aligned responsive actions.
+  2026-11-29 - Reopened for wider sky scene and Console-aligned action spacing.
   2026-11-28 - Completed consolidated controls and full-width navbar with
   distinct brand spacing, preserving compact language logos and equal padding.
   2026-11-28 - Owner requested all theme options in the navbar, more space after

@@ -3,11 +3,13 @@ Workstream-ID: cotg-39
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/38
 
 Status: DONE
-Milestone: Consistent visible elevation without rounded corners or faded text
+Milestone: Reference-led translucent floating panes with sharp square edges
 Dependencies: cotg-08, cotg-35
 Purpose: Make the owner's navbar, windows and floating menus feel raised above the wallpaper.
 
 Tasks:
+  Follow supplied visual reference: transmitted color, luminous fine edges and
+  diffuse elevation, never rounded rectangles, copied icons or etched text.
   Share layered near/far shadows and a fine inset highlight across window frames.
   Strengthen light-theme elevation without applying opacity or filters to text.
   Preserve square geometry, pane resizing, compact controls and opaque fullscreen.
@@ -20,6 +22,16 @@ Acceptance criteria:
   Fullscreen does not retain an external window shadow.
 
 Completion evidence:
+  Latest owner reference clarifies translucent floating frosted glass, not heavy
+  outlined windows; curved corners are explicitly excluded. Original39reopened
+  alongside35for a coordinated material correction, now completed: fine
+  luminous frame edges, faint directional sheen and diffuse light elevation.
+  Fixed frame-border cascade that initially overrode the luminous edge.
+  All54affected browser cases pass: square geometry, transmitted photo colors,
+  opaque fallback, layout resizing, responsive bars and theme behavior.
+  Actual eight-theme/mobile and encoded README media reviewed onb81194f2.
+  Strict build/33unit/24foundation pass; no owner aesthetic approval inferred.
+  Earlier technical evidence below is historical, not owner visual approval.
   Shared layered near/far shadows and inset upper highlight now apply to navbar,
   editor/output windows, appearance popover and dialogs, with stronger light
   shadow color and no opacity/filter on foreground content. Fullscreen removes
@@ -30,5 +42,7 @@ Completion evidence:
   no owner browser reload. This is technical/agent review, not human acceptance.
 
 Completion log:
+  2026-11-29 - Completed reference-led square floating material and render review.
+  2026-11-29 - Reopened after owner supplied the intended frosted-glass reference.
   2026-11-29 - Completed raised square frames and isolated desktop/mobile review.
   2026-11-29 - Recorded the owner's request for floating tiles/windows/navbar.

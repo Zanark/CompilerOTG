@@ -4,7 +4,47 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Closable named tabs and readable floating appearance
+## Reference-led glass, footer-free workspace and wider day/night scene
+
+The final local candidate is **`cf3c3d04`**. A further actual-preview screenshot
+exposed unreadable red Campfire text on brown glass; the new transparent-pane
+regression reproduces **2.1206:1** on that preceding artifact. The correction
+uses bright ivory reading text and warm syntax on smoked-red glass, keeping
+red in the surface/accents and controlling the backdrop rather than dimming
+text. All **23 final affected browser cases** pass, including actual Campfire
+black/white-backdrop contrast, opaque ten-language checks, existing debugger/
+theme behavior and the edge-to-edge 110x30 sky scene inside its 112x32 button.
+The complete isolated suite also passes **112/112** in 7.2 minutes, including
+all nine execution engines. The 33 unit/24 foundation checks and strict build
+pass; actual all-theme/mobile/picker and newly encoded README media were
+reviewed again. Public release verification is still pending.
+
+The following local iterations are historical, not owner aesthetic acceptance:
+
+The owner rejected the preceding near-black light text and white etched halo,
+then supplied frosted/liquid-glass references with an explicit square-corner
+requirement. The follow-up uses softer colored text, one subtle neutral shadow,
+48% chrome/52% editor tint, luminous frame edges and diffuse elevation.
+Save/runtime details move from the removed bottom footer into Help; storage
+failures remain visible. Navbar actions follow the Console column and wrap
+when necessary, with 12px horizontal gaps and a 112x32 day/night scene showing
+white clouds on blue sky in day mode.
+
+All **54 affected browser cases**, **33 unit tests**, **24 foundation checks**,
+**370 exact runtime hashes** and strict build pass locally. Actual eight-theme,
+mobile/picker, named/empty-tab and runtime captures refresh every README GIF;
+representative encoded frames are reviewed. Immutable candidate `b81194f2`
+contains 600 files. A further explicit request for MUCH more red in Campfire
+supersedes its initial muted rose roles: scarlet/ember text and controls plus
+coral-red surfaces now qualify all15affected glass/theme cases and strict
+build on final immutable `0c8b5785`. Its all-theme/mobile and README media
+were freshly captured and reviewed again. Publication is not inferred from
+these local checks.
+The opaque fallback retains sampled 4.5:1 code/UI contrast; the owner's chosen
+transparent appearance is not certified over arbitrary wallpapers. Agent
+visual review remains distinct from owner aesthetic acceptance.
+
+## Earlier closable named tabs and floating appearance
 
 Application **`12dc380614376d86789e46247ff88ff7efac9650`** is published.
 [Exact workflow 46180475679](https://github.com/Zanark/CompilerOTG/actions/runs/46180475679)

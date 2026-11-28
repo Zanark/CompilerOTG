@@ -3,28 +3,69 @@ Workstream-ID: cotg-35
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/34
 
 Status: DONE
-Milestone: Readable light glass with pastel accents and ember-red Campfire
+Milestone: Softer colorful light text without etched halos and more transparent panes
 Dependencies: cotg-24, cotg-31
 Purpose: Address the owner's bright Sakura screenshot across every light theme.
 
 Tasks:
+  Remove rejected white etched halos and replace with one subtle neutral shadow.
+  Lighten and distinguish light-theme text/syntax roles; retain pastel accents.
+  Reduce pane tint further, following the owner's explicit latest choice.
   Correct owner-reported low text contrast over the lighter glass treatment.
   Qualify actual editor tokens, line numbers and UI text against composited panes.
   Make Campfire explicitly ember-red with warm reading surfaces, not icy-blue UI.
   Reduce pale pane/chrome tint while retaining actual frosted wallpaper transmission.
   Use coordinated pastel decorative/button accents with darker readable labels.
-  Preserve dark themes and opaque accessibility fallbacks; deepen light syntax
+  Preserve dark text palettes and opaque accessibility fallbacks; tune light syntax
   roles separately from pastel decorative fills to address the owner's correction.
   Check real composited pixels across all light variants and refresh preview/media.
 
 Acceptance criteria:
-  Actual sampled light-theme code and secondary UI contrast reaches4.5:1over
-  controlled black/white wallpaper extremes across all ten language fixtures.
+  Light themes use softer colorful foregrounds without white outlines or halos.
+  Pane tint is below the previous64%; dark palettes and sizing remain unchanged.
+  Opaque reduced-transparency fallback retains4.5:1sampled code/UI contrast.
+  Transparent mode is visually reviewed on supplied photographs, not certified
+  for arbitrary wallpaper extremes; the owner chose transparency/softer colors.
   Frosted panes continue to transmit wallpaper; foreground text stays opaque.
   All light variants have soft pastel accents without fading text or language marks.
   Reduced transparency still restores opaque reading surfaces.
 
 Completion evidence:
+  Final complete isolated browser suite passes all 112 cases on cf3c3d04,
+  including all nine execution engines and the dedicated reading regression.
+  Owner's actual scarlet preview screenshot still demonstrates unreadable red
+  reading text on brown glass. Reopened35again: before regression reproduces
+  transparent Campfire contrast2.1206:1. Bright ivory reading text and warm
+  distinct syntax now sit on smoked-red glass with a controlled backdrop, while
+  red remains in surfaces/accents rather than every glyph. This intentionally
+  replaces the pale Campfire pane treatment; family/day-mode identity remains.
+  All 23 final affected glass/theme/coastal cases pass on cf3c3d04, including the
+  failing-before actual transparent Campfire black/white contrast regression,
+  opaque ten-language checks and full-width sky geometry. Strict build passes.
+  Final Campfire, all-theme/mobile/picker and freshly encoded README renders
+  reviewed. Owner aesthetic acceptance remains separate; prior checks did not qualify
+  this newly identified failure and are not owner acceptance.
+  Owner's further review requires MUCH stronger red than the initial softer
+  Campfire candidate, which still felt too similar to Sakura. Scarlet/ember
+  text and controls plus coral-red surfaces now replace the muted rose/brown
+  roles. Final15glass/theme browser cases pass, including stronger red dominance
+  for body text, headings and keywords, pastel controls, ten-language opaque
+  contrast and every family/migration. Final strict build passes; actual
+  scarlet Campfire/all-theme/mobile/media renders reviewed on0c8b5785.
+  Latest owner review rejected the dark ink and etched appearance. Explicit
+  choice: softer colorful text, subtle shadow, transparent light panels, with
+  panes made a little more transparent. Previous technical contrast success
+  was not aesthetic acceptance. Completed48%chrome/52%editor tint, softer
+  colored light roles and one subtle neutral text shadow, without white halo.
+  Before regression fails rejected artifact at ink luminance.0202vs>.075.
+  All54affected browser cases pass, including ten-language opaque fallback
+  contrast and separate transparent material/photo checks. A first candidate
+  reduced pastel button-label contrast to4.256; corrected label role while
+  preserving softer general text.33unit/24foundation/strict build pass.
+  Actual all-theme/mobile and full Campfire/Sakura renders plus freshly encoded
+  README media reviewed onb81194f2. Transparent arbitrary-photo contrast is
+  explicitly not certified. Owner visual acceptance remains pending.
+  Historical qualification below is superseded by this new direction.
   Corrected64%light reading tint, deep ink/syntax and tight white text halo.
   Actual contrast regression passes four light themes, ten highlighter fixtures,
   black/white backgrounds, comments, line numbers and sampled secondary UI.
@@ -49,6 +90,10 @@ Completion evidence:
   This is local technical/agent visual evidence, not human acceptance or deployment.
 
 Completion log:
+  2026-11-29 - Corrected actual 2.1206 Campfire contrast with ivory text/red glass.
+  2026-11-29 - Strengthened Campfire again to scarlet/ember red after owner review.
+  2026-11-29 - Completed softer colorful text and more transparent reference glass.
+  2026-11-29 - Reopened original35after owner rejected etching and heavy dark text.
   2026-11-29 - Completed actual light-text contrast, red Campfire and fresh media.
   2026-11-28 - Reopened after owner reported difficult-to-read light-theme text.
   2026-11-28 - Completed lighter42%chrome/46%editor glass and pastel light accents.

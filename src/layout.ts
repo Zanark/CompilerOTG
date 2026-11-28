@@ -65,6 +65,7 @@ export function createPaneLayout(warn: (message: string) => void) {
     const availableWidth = workspace.clientWidth - 14;
     const editorWidth = clamp(availableWidth * state.columns, 260, availableWidth - 280);
     workspace.style.setProperty('--editor-width', `${editorWidth}px`);
+    document.documentElement.style.setProperty('--output-width', `${output.getBoundingClientRect().width}px`);
     output.style.height = `${mobile.matches ? state.output : editor.getBoundingClientRect().height}px`;
     const fixed = !open && !debuggerPane.hidden ? debuggerPane.getBoundingClientRect().height : 0;
     const availableHeight = output.clientHeight - (open ? 16 : 8) - fixed - 160;

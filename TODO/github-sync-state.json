@@ -96,7 +96,7 @@
     "cotg-08": {
       "baseline": {
         "title": "[cotg-08] Minimal coastal glass workspace",
-        "managed": "54ce2098693873448f092f760144a002c706256652c434abada7839cc6a50a1c",
+        "managed": "658b19dd43e6c9881b1e0e1ed6803f94933ecbc9a1f5a5934c7b3ad672678b69",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -471,7 +471,7 @@
     "cotg-33": {
       "baseline": {
         "title": "[cotg-33] Workspace-width navbar and consolidated theme controls",
-        "managed": "9b1acd90b00c4d5bfba554e83b19ff6cfd4376c06d1bebdf52ff1144bede9f9d",
+        "managed": "fd6ed9f078c77de1600865ce252976371d5bf0beab229f283fd1d4e873847b5b",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -501,7 +501,7 @@
     "cotg-35": {
       "baseline": {
         "title": "[cotg-35] Lighter transparent glass and pastel light-theme accents",
-        "managed": "f26bd96e5ce220e58330a932171dadd400d781a55abfdbf586eb78adf5d4f1ce",
+        "managed": "d66bc5fffe31162d79b251192430815791c430b299b084848378282b7b04ee00",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -561,7 +561,7 @@
     "cotg-39": {
       "baseline": {
         "title": "[cotg-39] Floating glass windows and navbar",
-        "managed": "e60b572cb87acd1472fab20f3f0ccd254bc80eca0c36fb2e97a609e2bd723a1d",
+        "managed": "6e20ae11cae54a06daa352aeecce9246ada2394988454a16a3322b648b0a3dbb",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"

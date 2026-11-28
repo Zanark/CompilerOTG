@@ -2,11 +2,13 @@ Minimal coastal glass workspace
 Workstream-ID: cotg-08
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/7
 Status: DONE
-Milestone: Minimal square-edged Material Design workspace
+Milestone: Footer-free square-edged workspace with secondary status in Help
 Dependencies: cotg-04
 Purpose: Apply DeepSeaFoam and Harbor Daylight without distracting from editing.
 
 Tasks:
+  Move save/runtime status from the visible bottom strip into Help.
+  Preserve visible storage-failure warnings and current status updates.
   [x] Apply canonical palette roles to the app and Monaco.
   [x] Use square frosted surfaces and Material Design control hierarchy.
   [x] Adapt the CareerOS sunrise/sunset interaction, including interruption.
@@ -22,6 +24,13 @@ Acceptance criteria:
   Public deployed version is unchanged unless separately authorized.
 
 Completion evidence:
+  Owner explicitly requested no footer after sharing the bottom-strip screenshot.
+  Original8reopened to move that information into Help, not hide save failures.
+  Final54affected browser cases pass, including no visible bottom strip,
+  save/runtime details revealed in Help and existing explicit storage warnings.
+  Strict build,33unit and24foundation checks pass. Actual desktop/mobile views
+  reviewed on immutableb81194f2; no owner aesthetic acceptance inferred.
+  Previous completion below is historical.
   Canonical dark/light app and token colors verified in actual Edge.
   Reviewed desktop dark/light and mobile screenshots after final compact navbar.
   Navbar is content-width and 52px high; 320px layout has no page overflow.
@@ -34,6 +43,8 @@ Completion evidence:
   Technical/visual review is not owner aesthetic approval or Pages publication.
 
 Completion log:
+  2026-11-29 - Completed footer removal; save/runtime details remain in Help.
+  2026-11-29 - Reopened to remove the visible footer at the owner's request.
   2026-11-28 - Owner selected lightweight Material styling, canonical themes,
   frosted texture, square rectangles and the CareerOS theme interaction.
   Owner explicitly requested removing unnecessary website information.

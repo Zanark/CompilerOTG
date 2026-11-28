@@ -17,17 +17,28 @@ Pinned SVG sources/hashes and the retained MIT notice are in
 endorsements or a grant of trademark rights.
 
 The editor and output windows blur independently, with 60% editor tint and
-50% chrome tint in dark variants. Light variants use a 64% reading tint, deep
-foreground colors and a tight white text halo. The previous 46% editor/42%
-chrome treatment transmitted the photograph but made code and secondary labels
-hard to read; it is superseded, not a contrast-qualified setting.
-Pastel UI fills remain separate from darker syntax, including bracket colors.
+50% chrome tint in dark variants. Light variants use 52% editor/48% chrome tint,
+softer colorful foregrounds and a single subtle neutral shadow. The owner
+rejected the previous near-black text and white etched halo; those are removed.
+Pastel UI fills remain separate from colored syntax, including bracket colors.
 Wallpaper remains visibly transmitted through code, console and input; text and
-controls are not faded. Shared layered shadows and a fine upper highlight lift
+controls are not faded. Fine luminous borders, a faint surface sheen and diffuse shadows lift
 the navbar, editor/output windows, dialogs and wallpaper popover above the image.
 Square edges remain. Reduced-transparency preferences
-restore opaque panes without blur; unsupported backdrop filtering also retains
+restore opaque panes without blur or text shadow; unsupported backdrop filtering also retains
 opaque fallbacks. Fullscreen keeps its opaque reading surface.
+The owner's supplied references guide the glass material, not their rounded
+corners, icons or layouts. Transparent mode cannot guarantee contrast over
+arbitrary photographs; the opaque reduced-transparency fallback retains the
+sampled 4.5:1 code/UI contrast check.
+
+Campfire deliberately separates reading text from its red theme accents:
+ivory text and warm syntax sit on smoked-red panes, not red glyphs on brown
+glass. A backdrop-only brightness filter controls flame highlights without
+dimming text. Its existing light-counterpart/day-mode identity is preserved;
+the reading surface is intentionally no longer pale pink. A dedicated real
+transparent-pane regression checks Campfire code/UI over black and white
+backdrops, separately from the opaque fallback.
 
 ## Brand
 
@@ -59,6 +70,8 @@ The editor is the main view. The header contains project import/export, Help,
 the theme selector, sun/moon button and icon-only wallpaper hamburger. There is no hero, slogan, marketing section or descriptive
 footer. Help holds secondary runtime/privacy guidance; actual failures remain
 visible beside the workspace.
+There is no bottom status footer. Help contains the current save status and
+selected runtime; storage failures still show a visible warning in the workspace.
 
 The language selector has a 12px left text inset in a 136x32 control. Compact
 4px inline gaps preserve compact controls and the complete Java editor-only
@@ -67,6 +80,11 @@ editor/output/status footers also have 12px side insets. At very narrow widths,
 controls wrap instead of clipping labels or reducing text size.
 The navbar spans the combined editor/output workspace, with space after the
 brand. Its controls wrap and remain directly available on narrow screens.
+On desktop its action group spans the Console column's inner width and follows
+pane resizing, with12pxminimum gaps. The day/night scene is112pxwide and32px
+high; day mode has white cloud artwork on blue sky. Narrow screens wrap the
+group without shrinking the scene back to its former miniature size.
+The artwork fills the entire 110x30 button interior with no inset frame.
 
 The owner selected **Material Design styling within the existing TypeScript
 application**, not a migration to React/MUI. Flat square geometry, clear action

@@ -49,6 +49,13 @@ with a12pxleft text inset, including Java's full editor-only label. At320px,
 the new larger side insets can wrap action groups rather than clip controls.
 Sakura retains `plum-light` storage identity; removed Paper selections migrate
 to Default without rejecting otherwise valid code projects.
+The layout observer publishes the actual Console width for the navbar action
+group: its bounds match that column's inner13pxinsets, including after resizing.
+Actions have12pxminimum horizontal gaps and wrap instead of squeezing the
+112x32day/night scene. The navbar retains46pxheight when the entire group fits
+on one row (1440pxdefault layout); narrower Console columns wrap instead of
+truncating labels. Its white clouds/blue day sky are decorative SVG/CSS;
+the existing sun/moon orbit and reduced-motion behavior remain unchanged.
 
 Theme selection explicitly resets the background override, but ordinary reload
 does not. Existing asynchronous revision guards prevent an older custom-image
@@ -63,11 +70,20 @@ are removed from this cache so a later selection can retry; genuine failures
 still report an error. Custom links/files retain their existing validation,
 storage and object-URL lifetimes and are not accumulated in this cache.
 
-Light surfaces enforce a64%reading tint with dark syntax/text, a restrained white
-halo and explicit light bracket colors. Validate text against actual composited
-pixels, including comments, line numbers, all ten language highlighters and
-secondary UI text; a pastel button contrast check alone does not qualify code.
-Campfire now has an ember-red focus rather than icy-blue chrome.
+Light surfaces use48%chrome/52%editor tint, softer colored syntax/text and one
+subtle neutral text shadow, not the rejected white etched halo or near-black ink.
+Fine luminous square edges and diffuse shadows follow the owner's supplied
+frosted-glass references; the wallpaper contributes color through the panes.
+Review actual supplied-photo renders, including comments, line numbers and
+secondary UI; arbitrary custom images can reduce contrast. The former4.5:1
+black/white-extreme requirement applies to the opaque reduced-transparency
+fallback, not the owner's newly chosen transparent appearance. Keep its ten-
+language sampled contrast regression. Campfire retains its ember-red focus.
+Following a further actual-preview rejection, Campfire uses ivory reading
+roles on smoked-red glass with a backdrop-only brightness filter. Its dedicated
+transparent black/white-pixel contrast regression fails the prior red-on-brown
+artifact at 2.1206:1 and passes the correction; do not substitute the opaque test
+or red-accent hue checks for this reading-surface check.
 
 For appearance-only verification, use `unified-themes.spec.ts`,
 `wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor

@@ -13,15 +13,18 @@ async function breakpoint(page: Page, line: number) {
   await expect(page.getByRole('button', { name: `Remove breakpoint at line ${line}` })).toBeVisible();
 }
 test('minimal square glass workspace uses canonical palettes and accessible help', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
-  await expect(page.locator('.intro, .details, footer')).toHaveCount(0);
+  await expect(page.locator('.intro, .details, footer, .workspace-meta')).toHaveCount(0);
+  await expect(page.locator('#save-state')).not.toBeVisible();
+  await expect(page.locator('#runtime')).not.toBeVisible();
   await expect(page.getByText('Small workspace. Real possibilities.', { exact: true })).toHaveCount(0);
   const navbar = await page.locator('.topbar').boundingBox();
   const workspace = await page.locator('.workspace').boundingBox();
   expect(navbar!.width).toBeCloseTo(workspace!.width, 1);
   expect(navbar!.height).toBe(46);
   for (const [theme, background, surface, ink] of [
-    ['dark', '#000f13', '#001e26', '#93a1a1'], ['light', '#f3f2e9', '#e3ece7', '#142b27'],
+    ['dark', '#000f13', '#001e26', '#93a1a1'], ['light', '#f3f2e9', '#e3ece7', '#405c55'],
   ]) {
     if (theme === 'light') await page.getByRole('button', { name: 'Switch to light theme' }).click();
     expect(await page.evaluate(() => {
@@ -39,11 +42,14 @@ test('minimal square glass workspace uses canonical palettes and accessible help
       const token = elements.find(element => !element.childElementCount && element.textContent === 'const');
       return token ? getComputedStyle(token).color : null;
     });
-    await expect.poll(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(0, 48, 39)');
+    await expect.poll(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(8, 116, 96)');
     await page.screenshot({ path: info.outputPath(`coastal-${theme}.png`), fullPage: true, animations: 'disabled' });
   }
   await page.getByRole('button', { name: 'Help', exact: true }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.locator('#help-dialog #save-state')).toBeVisible();
+  await expect(page.locator('#help-dialog #save-state')).toHaveText('Saved on this device');
+  await expect(page.locator('#help-dialog #runtime')).toContainText('QuickJS');
   await expect(page.getByRole('dialog')).toContainText('Do not run untrusted code');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();

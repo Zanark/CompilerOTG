@@ -173,7 +173,7 @@ test('restyled dropdowns support pointer, keyboard, mobile and opaque accessibil
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
   await expect(page.locator('.io-column')).toHaveCSS('backdrop-filter', 'none');
-  await expect(themes).toHaveCSS('background-color', 'rgb(241, 223, 213)');
+  await expect(themes).toHaveCSS('background-color', 'rgb(125, 48, 37)');
 });
 
 test('retired Midnight Light and dark Campfire saves restore the single light counterpart', async ({ browser }) => {
