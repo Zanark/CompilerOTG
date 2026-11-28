@@ -71,7 +71,7 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
 test('all light palettes keep pastel buttons with dark readable labels', async ({ page }) => {
   await page.goto('./');
   await page.addStyleTag({ content: '#wallpaper { background: black !important; } #wallpaper img { visibility: hidden !important; }' });
-  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
+  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light', 'glacier']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
     await expect(page.locator('html')).toHaveAttribute('data-palette', theme);
     const colors = await page.locator('#run').evaluate(button => {
@@ -128,7 +128,7 @@ test('opaque light fallback preserves code and secondary UI contrast over black 
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
   await page.goto('./');
-  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
+  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light', 'glacier']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
     await expect(page.locator('.view-lines .mtki').first()).toBeVisible();
     const text = await page.evaluate(() => {
@@ -264,12 +264,14 @@ test('Campfire reading text and syntax remain readable on transparent glass over
   }
 });
 
-test('Sakura has sky-blue frosted panes with readable text on its actual wallpaper', async ({ page }) => {
+for (const [theme, wallpaper] of [['plum-light', 'sakura'], ['aurora', 'aurora'], ['glacier', 'glacier']]) {
+test(`${wallpaper} has readable frosted panes on its actual wallpaper`, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
-  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
-  await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', 'sakura');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+  await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', wallpaper);
   await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  if (wallpaper === 'sakura') {
   const white = await page.addStyleTag({ content: '#wallpaper { background: white !important; } #wallpaper img { visibility: hidden !important; }' });
   for (const [pane, minimumBlue] of [['#editor', 18], ['#console', 28]] as const) {
     const [red, green, blue] = await pixel(page, pane, true);
@@ -277,6 +279,7 @@ test('Sakura has sky-blue frosted panes with readable text on its actual wallpap
     expect(green).toBeGreaterThan(red);
   }
   await white.evaluate(style => style.remove());
+  }
   const samples = await page.evaluate(() => [...document.querySelectorAll(
     '.view-lines span[class], .line-numbers, .panel-heading h2, .console-empty, #run-state, .debugger-panel summary, #stdin',
   )].flatMap(element => {
@@ -311,6 +314,7 @@ test('Sakura has sky-blue frosted panes with readable text on its actual wallpap
   expect(contrasts.length).toBeGreaterThan(10);
   expect(contrasts.filter(sample => sample.ratio < 4.5)).toEqual([]);
 });
+}
 
 test('reduced transparency restores opaque readable panes without blur', async ({ page, context }) => {
   const session = await context.newCDPSession(page);
@@ -377,9 +381,9 @@ test('wider day-night scene shows blue sky and white clouds; navbar actions trac
   await expect(page.locator('#theme')).toHaveCSS('height', '32px');
   await expect(page.locator('.theme-scene')).toHaveCSS('width', '110px');
   await expect(page.locator('.theme-scene')).toHaveCSS('height', '30px');
-  await expect(page.locator('nav')).toHaveCSS('column-gap', '12px');
+  await expect(page.locator('.topbar nav')).toHaveCSS('column-gap', '12px');
   const alignment = () => page.evaluate(() => {
-    const nav = document.querySelector('nav')!.getBoundingClientRect();
+    const nav = document.querySelector('.topbar nav')!.getBoundingClientRect();
     const console = document.querySelector('.io-column')!.getBoundingClientRect();
     return Math.max(Math.abs(nav.left - console.left - 13), Math.abs(console.right - nav.right - 13));
   });

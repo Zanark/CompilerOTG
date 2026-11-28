@@ -1,0 +1,171 @@
+# Workspace tools
+
+The expansion in this checkout is **local-review work, not a new Pages release**.
+The existing public IDE remains unchanged until owner review and publication
+approval. Qualification evidence belongs in
+[workstream 43](../TODO/43_LOCAL_WORKBENCH_PREVIEW.todo).
+
+Open the four-square **Workspace tools** button in the editor's file toolbar.
+The workspace itself stays focused on code: no new navbar row or bottom footer.
+
+## 1. Workspace command palette
+
+Press **Ctrl/Cmd + Shift + P**, or choose **Find a command** in Workspace tools.
+Search workspace actions, open tabs and every theme. Multiple words narrow the
+results; Up/Down selects, Enter applies, Escape closes. Results can also be clicked.
+Unavailable actions are omitted and availability is checked again on execution.
+Monaco's separate **F1** editor-command menu remains available.
+
+Commands reuse the existing controls and tab identities. A display filename is
+not substituted for a model URI. Opening the palette closes the other tools/help
+dialog rather than leaving a stack of inert windows.
+
+![Actual workspace command palette](assets/workbench-commands.webp)
+
+*Search commands with the keyboard; the selected result is highlighted without
+moving focus out of the search field.*
+
+## 2. Source-file import and drop
+
+Choose **Source files / Choose source files**, or drop files onto the code pane.
+Supported UTF-8 extensions are `.js`, `.ts`, `.py`, `.c`, `.cpp`, `.cs`, `.java`,
+`.php`, `.lua` and `.sql`. An empty source file is valid. Invalid UTF-8, binary
+NULs, unsafe names, unsupported extensions and oversized batches reject explicitly.
+
+Up to **16 files** open at once, each at most **128,000 characters**, within the
+existing **2 MB project** limit. Files become new named tabs, selecting the last
+file. Other language buffers start with their usual examples. Existing tabs,
+input, breakpoints and models are not replaced. Downloads retain the source text
+and use the tab name with the canonical language extension.
+
+The batch is all-or-nothing. Read/validate every file and validate the prospective
+workspace size before attaching any tab. A delayed read may merge with current
+edits in the same project, but cannot attach itself to a different project that
+replaced it while reading. Debugging and formatting lock document-changing actions.
+These tabs remain **independent console programs**, not a linked filesystem or
+multi-file module project. Java remains editor-only.
+
+**Import project JSON** remains the separate, confirmed replacement operation.
+Files are decoded by this browser; this feature has no upload endpoint.
+
+## 3. Explicit local project checkpoints
+
+In **Checkpoints**, enter a name and choose **Save checkpoint** before an
+experiment. This copies the entire project: open/closed state, names, all language
+buffers, input, breakpoints, selection and project theme. Preview the active
+source for any saved tab before deciding to restore.
+
+There are at most **six checkpoints and 2 MB total**. Nothing silently rotates
+out: delete an unwanted checkpoint before saving another when full. Restore
+requires confirmation, stops any run and replaces the whole project. Cancel
+leaves it alone. Restored objects are cloned through the workspace parser, not
+shared with the stored snapshot; subsequent edits cannot rewrite that checkpoint.
+An intentionally empty workspace can also be checkpointed.
+
+![Saved project with source preview](assets/workbench-checkpoints.webp)
+
+*An explicit checkpoint retains the whole project; the selected saved tab can
+be inspected before confirming a whole-project restore.*
+
+History is explicit browser-local storage, **not encrypted or a cloud backup**.
+Closing a tab does not remove its copies in previously saved checkpoints.
+**Delete selected** and **Clear history** require confirmation and do not edit
+the current project. Export important work as portable JSON before destructive
+changes or clearing browser data. Checkpoint history is separate from project
+exports, wallpaper files and editor-view preferences.
+
+Malformed saved history stays protected instead of being overwritten by an empty
+fallback. Explicitly clearing history permits a clean retry. Quota/blocked-storage
+failures report visibly; no checkpoint is shown as saved unless its write succeeds.
+
+## 4. Original code recipes
+
+**Recipes** contains ten small original examples: one per editor language,
+including nine runnable programs and one clearly editor-only Java example.
+Search by topic/language or use the language filter. Opening a recipe creates
+a new tab without touching existing programs. **Nothing runs automatically.**
+Use normal Run; debugger boundaries are unchanged.
+
+Examples include JavaScript array pipelines, TypeScript typed records, Python
+word counts, C binary search, C++ prefix sums, C# dictionaries, PHP JSON,
+Lua table mapping and SQLite grouping. C's binary search halves a sorted search
+range; prefix sums trade linear preprocessing/storage for constant-time range
+queries. These are learning examples, not claims that the IDE itself uses those
+algorithms. Their exact source is in `src/recipes.ts`.
+
+## 5. Persistent editor-view settings
+
+**Editor settings** offers **11-24px font size**, wrapping, minimap visibility,
+selection-only/all whitespace and absolute/relative/hidden line numbers.
+Changes affect the actual editor immediately and persist across tabs and reloads.
+Reset returns to 14px, no wrapping/minimap, selection-only whitespace and absolute
+line numbers.
+
+These are reading preferences, not source transformations or formatter settings.
+They remain usable during paused debugging. They are separate from project JSON;
+import/restore does not replace them. Bad saved settings remain protected until
+explicit reset. Failed writes leave the current view usable but are reported,
+not described as persistent success.
+
+![Persistent editor-view preferences](assets/workbench-editor-settings.webp)
+
+*Change the editor's reading layout without rewriting the program. These
+preferences are separate from project backups and checkpoints.*
+
+## Aurora and Glacier
+
+The new fifth family pairs **Aurora**, deep polar teal with mint/violet syntax,
+and **Glacier**, icy blue-white glass with cobalt/navy reading roles. The
+sun/moon control pairs them; editor, whole-site colors and background move together.
+Both backgrounds are original self-hosted SVG artwork, not downloaded photos or
+third-party generated assets. Credits distinguish this artwork from the eight
+existing Pexels photographs.
+
+Glacier's native **84% chrome / 82% editor tint** and backdrop-only lift deliberately
+favor a controlled reading surface. Existing theme defaults are unchanged.
+Global glass transparency and independent text brightness still apply. Arbitrary
+custom images or high gain/transparency are not universally contrast-certified;
+reduced-transparency/unsupported-blur fallbacks remain opaque.
+
+The public pre-expansion build does not know these new theme IDs. Select
+**Default (theme)** before exporting a project for that older build, or use the
+current local preview. New preferences/checkpoints themselves do not migrate or
+rewrite the existing v1 project schema.
+
+## Implementation boundaries
+
+```mermaid
+flowchart TD
+    A[Workspace tools and command palette] --> B[Typed local validators]
+    B --> C[Atomic named source-tab batch]
+    B --> D[Explicit project snapshots]
+    B --> E[Editor-only view preferences]
+    C --> F[Existing workspace and lazy tab models]
+    D --> F
+    F --> G[Existing browser-local execution]
+    E --> H[Monaco updateOptions]
+```
+
+`src/workbench.ts` owns the dialogs, keyboard interactions, file decoding,
+guarded storage and previews. `src/workbench-state.ts` owns pure validation,
+limits and schemas. `src/main.ts` provides bounded tab addition, shared project
+replacement and existing action callbacks. Commands scan a small local list;
+snapshots are bounded and explicitly requested. There is no backend, account,
+new runtime provider or external library dependency.
+
+Unit checks cover malformed/bounded preferences, source names and checkpoint
+schemas/byte budgets. `tests/browser/workbench.spec.ts` exercises actual UI,
+storage, cancellation, delayed reads, download bytes, debugging locks, mobile and
+every recipe runtime. Theme tests separately cover pairing, persistence, original
+image identity and sampled default/opaque reading contrast.
+
+The complete isolated browser suite passed **136/136**. Actual visual review
+then caught native-gray primary actions; a scoped style correction reuses the
+existing themed Run colors. All **38 affected browser cases** pass afterward,
+including explicit primary-button color checks in Aurora and Glacier. The
+39 unit/24 foundation checks, strict build and 370 exact runtime hashes pass.
+Fresh desktop/tools/mobile captures were reviewed, and the complete 602-file
+snapshot was also exercised through the versioned preview server before
+promotion. The root and five entry/artwork assets served at
+**http://127.0.0.1:4177/** independently match that snapshot. No owner browser was
+reloaded, and no new public deployment or aesthetic approval is claimed.

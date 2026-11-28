@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#081622"/><stop offset=".6" stop-color="#163842"/><stop offset="1" stop-color="#24505b"/></linearGradient>
+    <linearGradient id="curtain" x2=".2" y2="1"><stop stop-color="#a9ffd0" stop-opacity="0"/><stop offset=".5" stop-color="#61edcf" stop-opacity=".6"/><stop offset="1" stop-color="#74f6d2" stop-opacity="0"/></linearGradient>
+    <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#b3a5ff" stop-opacity="0"/><stop offset=".5" stop-color="#b3a5ff" stop-opacity=".4"/><stop offset="1" stop-color="#57d8c0" stop-opacity="0"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="55"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h3840v2160H0z"/>
+  <g filter="url(#blur)">
+    <path fill="url(#curtain)" d="M-200 300Q500 50 1100 650T2300 600T4000 100V1000Q3000 1300 2300 1050T1000 1000T-200 1400Z"/>
+    <path fill="url(#violet)" d="M-200 450Q700 150 1400 720T2700 500T4000 250V850Q3200 1200 2600 950T1300 1150T-200 1050Z"/>
+  </g>
+  <g fill="#e1fff6" opacity=".65">
+    <path d="M310 245h3v3h-3zm510 205h3v3h-3zm470-280h4v4h-4zm930 100h3v3h-3zm520-80h3v3h-3zm650 190h4v4h-4zm-500 510h3v3h-3z"/>
+  </g>
+  <path fill="#102c37" d="m0 1580 380-170 480 280 550-400 620 490 380-240 550 150 390-260 490 180v550H0Z"/>
+  <path fill="#0b202b" d="m0 1830 530-160 530 240 650-210 530 230 760-300 840 190v340H0Z"/>
+</svg>

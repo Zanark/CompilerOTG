@@ -8,6 +8,8 @@ export const editorThemes = [
   ['plum-light', 'Sakura'],
   ['dark-academia', 'Dark Academia'],
   ['light-academia', 'Light Academia'],
+  ['aurora', 'Aurora'],
+  ['glacier', 'Glacier'],
 ] as const;
 export type EditorTheme = typeof editorThemes[number][0];
 export function isEditorTheme(value: unknown): value is EditorTheme {
@@ -20,6 +22,7 @@ const themePairs = [
   ['midnight', 'campfire-light'],
   ['plum', 'plum-light'],
   ['dark-academia', 'light-academia'],
+  ['aurora', 'glacier'],
 ] as const satisfies readonly (readonly [ThemeVariant, ThemeVariant])[];
 
 export function themeMode(selection: ThemeVariant): ThemeMode {

@@ -192,6 +192,10 @@
     "cotg-42": {
       "file": "42_TEXT_BRIGHTNESS.todo",
       "public_safe": true
+    },
+    "cotg-43": {
+      "file": "43_LOCAL_WORKBENCH_PREVIEW.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

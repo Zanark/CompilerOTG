@@ -1,4 +1,5 @@
 const paths = {
+  workbench: '<path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/>',
   plus: '<path d="M12 4v16M4 12h16"/>',
   rename: '<path d="m15 3 6 6-12 12H3v-6Zm-2 2 6 6"/>',
   download: '<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>',

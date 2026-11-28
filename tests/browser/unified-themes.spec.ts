@@ -17,6 +17,7 @@ test('all families coordinate the entire website, switch both variants and survi
     ['midnight', 'campfire-light', 'midnight', 'campfire'],
     ['plum', 'plum-light', 'plum', 'sakura'],
     ['dark-academia', 'light-academia', 'dark-academia', 'light-academia'],
+    ['aurora', 'glacier', 'aurora', 'glacier'],
   ];
   for (const [dark, light, darkPhoto, lightPhoto] of pairs) {
     await selector.selectOption(dark);

@@ -4,6 +4,30 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Local workbench preview, not a new release
+
+The five-feature expansion and Aurora/Glacier are ready for owner review at
+**http://127.0.0.1:4177/**. They have **not been pushed or deployed**; the public
+site still serves the preceding release below. See
+[Workspace tools](workbench.md) and [workstream 43](../TODO/43_LOCAL_WORKBENCH_PREVIEW.todo).
+
+The complete isolated browser gate passes **136/136** in 9.7 minutes. Actual
+render review then identifies native-gray tool actions; a narrowly scoped
+themed-button correction passes all **38 affected cases**, including actual
+execution in nine languages, editor-only Java, imports/checkpoints/preferences,
+theme contrast and explicit button colors. The 39 unit/24 foundation checks,
+strict build and 370 exact runtime hashes pass.
+
+Fresh actual desktop/tools/mobile captures are reviewed. Final immutable
+candidate **`5b41cced866c915ec9904ac979d92da41f7d23a5e286e383a34191302a013556`**
+contains **602 files** and is exercised through the versioned test server,
+including C++ execution and both original backgrounds. Promotion retains older
+snapshots/assets and does not reload the owner's browser. Independent HTTP
+readback verifies the served root
+`924f1ad49db5a0ca0b0f4dbc93c6d87351279647504cffa1dc1ec6c72c6cd0bc`
+and five exact entry/artwork assets. This is local technical qualification,
+not owner aesthetic acceptance or publication clearance.
+
 ## Independent text brightness
 
 Source **`6cc860f44446e981685879495044e123298e92e7`** passes exact workflow

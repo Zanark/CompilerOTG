@@ -17,6 +17,37 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - Explicit completion sync as verified Zanark updates only original
+    cotg-43/issue42and its existing Project item. Readback verifies Closed/
+    completed/Doneand persistent backlink; immediate repeat is one no-op,
+    no creation/blockers. Receipts workbench-complete-{preview,apply,noop}.
+    This tracks technical local readiness, not permission to publish the app.
+  2026-11-29 - Local workbench is ready for owner review, not published.
+    Full136-casebrowsergatepassesin9.7minutes. Actual render review catches
+    native-gray primary tool actions; scoped themed-color correction passes
+    all38affected cases, including explicit new-button colors and nine actual
+    recipe runs.39unit/24foundation/strict build/370hashes pass. Fresh renders
+    and captioned README/guide images recorded. Final immutable602-file
+    5b41ccedsnapshot is exercised through versioned4173, then promoted to4177
+    without owner reload. Served root924f1ad49db5a0ca0b0f4dbc93c6d87351279647504cffa1dc1ec6c72c6cd0bc
+    and five entry/artwork assets match independently. Old snapshots retained.
+    No push/Pages deployment or owner aesthetic acceptance is inferred.
+  2026-11-29 - Workbench qualification first passes22/37; exact nested-select
+    labels and newly ambiguous generic nav stop the other fixtures before
+    recipe execution. Accessible-role/topbar scoping corrections retain all
+    behavior checks. Expanded38/38affected gate passes, including all nine real
+    recipe executions and Java editor-only, same-project delayed merge versus
+    project replacement, batch limits, empty checkpoints, capacity/no eviction,
+    paused restore locks and both new default/opaque theme reading surfaces.
+    39unit/24foundation/strict build/370hashes pass. Full browser gate and
+    actual visual review are running; protected4177remains unchanged.
+  2026-11-29 - New local-review workstream43 implements five bounded workbench
+    features and Aurora/Glacier. Original source examples/artwork, no new
+    dependencies or runtime provider. Strict build/39 unit checks pass before
+    current actual browser qualification. Foundation adoption gate correctly
+    rejects the unreviewed new TODO; its public-safe explicit config adoption
+    is now added. Full qualification and owner acceptance remain pending.
+    Owner reserves new publication until review: no push or Pages deployment.
   2026-11-29 - Published source 6cc860f44446e981685879495044e123298e92e7:
     exact workflow 46192976554 passes 115 hosted/35 unit/24 foundation/370 hashes/
     strict build, matching Pages 8136158475 succeeds. All 44 targeted actual HTTPS

@@ -34,6 +34,46 @@ Paused locals/parameters are supported; custom watches and expression evaluation
 
 Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
 
+## Local review preview
+
+The expansion in this checkout is ready at **http://127.0.0.1:4177/**.
+It is **not deployed** to the public IDE above; publication awaits owner review.
+Open the four-square **Workspace tools** button in the editor's file toolbar.
+
+1. **Workspace command palette** — Ctrl/Cmd + Shift + P searches actions, open tabs and themes.
+2. **Source-file import and drop** — open up to 16 UTF-8 files as named independent tabs, without replacing existing code.
+3. **Project checkpoints** — explicitly save, preview, restore or delete up to six browser-local project snapshots.
+4. **Code recipes** — ten original examples: nine executable languages plus editor-only Java, always opened in new tabs.
+5. **Editor preferences** — persistent font size, wrapping, minimap, whitespace and line-number controls.
+
+**Two new themes:** mint/violet **Aurora** and icy blue **Glacier**, paired through
+the sun/moon control with original self-hosted artwork. Square frosted tools,
+searchable cards and clearer action hierarchy extend the existing glass style
+without another navbar row or a bottom footer.
+
+[Usage, privacy and limits](docs/workbench.md). Checkpoints are explicit local
+copies, not encrypted/cloud backups; export important work. The previous public
+build does not understand the two new theme IDs: use Default before exporting
+a project for that older build.
+
+<details>
+<summary>Local preview screenshots</summary>
+
+![Aurora running the original C++ prefix-sum recipe](docs/assets/workbench-aurora.webp)
+
+*Aurora: mint/violet syntax on polar teal glass, with actual C++ output.*
+
+![Glacier running the same C++ recipe](docs/assets/workbench-glacier.webp)
+
+*Glacier: blue-white glass and navy/cobalt reading roles, paired with Aurora.*
+
+![Searchable original code recipes in Workspace tools](docs/assets/workbench-recipes.webp)
+
+*The square tools window adds searchable recipes without crowding the navbar.
+Opening an example creates a new tab; it does not run or replace your code.*
+
+</details>
+
 ## Local
 
 ```powershell

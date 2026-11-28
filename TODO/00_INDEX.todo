@@ -48,12 +48,19 @@ Tasks:
   cotg-40 | DONE | 40_TAB_NAMES_AND_DOWNLOADS.todo | Depends on cotg-38
   cotg-41 | DONE | 41_GLASS_TRANSPARENCY.todo | Depends on cotg-24, cotg-28
   cotg-42 | DONE | 42_TEXT_BRIGHTNESS.todo | Depends on cotg-41
+  cotg-43 | DONE | 43_LOCAL_WORKBENCH_PREVIEW.todo | Depends on cotg-38, cotg-40, cotg-42
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Local-only43is ready for owner review at http://127.0.0.1:4177/: five features,
+  Aurora/Glacier, updated README/guides and actual captured images. Full136-case
+  isolated suite passes; final scoped themed-button polish passes38affected
+  cases.39unit/24foundation/strict build/370hashes pass. Final602-file5b41cced
+  snapshot is exercised through the versioned server, safely promoted and
+  independently HTTP-verified. No new push/deployment or owner acceptance.
   Latest source 6cc860f delivers 35/41/42 through exact 115-case workflow46192976554,
   matching successful Pages 8136158475, all 44 targeted actual HTTPS cases and
   eight README/media/live-entry assets. Live JS/CSS match reviewed 67567416.

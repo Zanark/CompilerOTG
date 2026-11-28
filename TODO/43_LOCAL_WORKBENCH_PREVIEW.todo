@@ -1,0 +1,59 @@
+Local workbench expansion
+Workstream-ID: cotg-43
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/42
+
+Status: DONE
+Milestone: Five new features and two themes ready for local owner review
+Dependencies: cotg-38, cotg-40, cotg-42
+Purpose: Expand the static IDE without publishing unreviewed changes.
+
+Tasks:
+  Add searchable keyboard-accessible workspace commands.
+  Import/drop supported source files atomically into named independent tabs.
+  Save, preview, restore and delete explicit browser-local project checkpoints.
+  Offer original runnable recipes without overwriting existing programs.
+  Persist editor font size, wrapping, minimap, whitespace and line-number settings.
+  Add paired Aurora/Glacier themes and original self-hosted backgrounds.
+  Refine square glass tools, update README/guides and prepare isolated localhost.
+  Synchronize public-safe tracking; retain local-only publication boundary.
+
+Acceptance criteria:
+  All five features work through actual browser interactions and survive reload
+    where applicable; cancellation, invalid files/storage and debug locks preserve code.
+  Recipe examples execute in all nine supported runtimes; Java stays editor-only.
+  Both themes coordinate website/editor/background, pair correctly and remain readable.
+  Responsive keyboard-accessible UI preserves sharp corners and existing glass controls.
+  Full application/foundation checks pass; actual renders are reviewed.
+  Complete immutable localhost candidate is promoted without reloading the owner.
+  README distinguishes local additions from stable public site; no push/deployment.
+
+Completion evidence:
+  Five features and Aurora/Glacier implemented; 39 unit/24 foundation checks,
+    strict build and 370 exact runtime hashes pass.
+  All 38 affected actual browser cases pass, including nine recipe runtimes,
+    editor-only Java, atomic imports, concurrent reads, empty snapshots,
+    six-checkpoint capacity, real view settings, debug locks and theme contrast.
+  Complete isolated browser suite passes136/136in9.7minutes before scoped
+    themed-button polish; all38affected cases pass after that visual correction.
+  Fresh actual desktop/tools/mobile captures reviewed and embedded with captions.
+    Final602-file immutable5b41ccedcandidate also passes versioned-server
+    C++/theme/tools capture, then is safely promoted to http://127.0.0.1:4177/.
+    HTTP root924f1ad49db5a0ca0b0f4dbc93c6d87351279647504cffa1dc1ec6c72c6cd0bc
+    and five entry/artwork assets independently match; old assets retained.
+    No owner browser reload. README/guides distinguish local from public.
+  No owner acceptance, push or deployment claimed.
+
+Completion log:
+  2026-11-29 - Owner requests autonomous local expansion, README and localhost;
+    publication remains paused pending personal review.
+  2026-11-29 - First affected gate: 22/37 pass; remaining cases stop at exact
+    nested-select label locators or ambiguous generic nav, before recipe runs.
+    Correct fixtures to accessible combobox names and the actual topbar nav.
+    Add focused concurrent-read/capacity/empty-project/debug-restore coverage.
+    Corrected affected gate passes 38/38; all nine recipes actually execute.
+  2026-11-29 - Full136-casegatepasses. Actual renders reveal native-gray
+    primary tool buttons; scoped style correction uses existing themed Run
+    colors and passes38affected cases, including explicit primary-color checks.
+    Final actual renders reviewed; versioned602-file5b41ccedsnapshot exercised,
+    promoted and independently HTTP-verified. Ready for local owner review.
+    No push, new Pages release or human acceptance inferred.

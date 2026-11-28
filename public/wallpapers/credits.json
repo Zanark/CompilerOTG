@@ -1,6 +1,11 @@
 {
   "license": "https://www.pexels.com/license/",
+  "licenseScope": "The top-level Pexels license applies to photos only; the artwork entries identify original project art.",
   "use": "In-application coding-workspace backgrounds, not a wallpaper redistribution service or brand mark.",
+  "artwork": [
+    { "theme": "aurora", "file": "aurora.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160] },
+    { "theme": "glacier", "file": "glacier.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160] }
+  ],
   "photos": [
     {
       "theme": "deepseafoam",

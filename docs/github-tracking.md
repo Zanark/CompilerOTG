@@ -68,6 +68,14 @@ make its repository issues private.
   originals 35/41/42 with unchanged Closed/Done state and backlinks; immediate
   repeat verifies three no-ops, no creation or blockers. Receipts:
   `.todo-sync/text-brightness-delivery-{preview,apply,noop}.json`.
+  The subsequent local-only expansion explicitly adopts `cotg-43` / issue42:
+  five workbench features and Aurora/Glacier, without new publication authority.
+  Technical readiness for local review is separate from owner acceptance and
+  any future push/Pages release.
+  Scoped completion readback verifies the original issue Closed/completed,
+  original Project item Done and persistent local backlink; immediate repeat
+  is one no-op, with no creation or blockers. Receipts:
+  `.todo-sync/workbench-complete-{preview,apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

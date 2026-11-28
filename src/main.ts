@@ -11,6 +11,8 @@ import { action, icon } from './icons.ts';
 import { formatDocument } from './formatting.ts';
 import { createWallpapers, wallpaperMarkup } from './wallpapers.ts';
 import { createPaneLayout } from './layout.ts';
+import { createWorkbench } from './workbench.ts';
+import type { SourceDocument } from './workbench-state.ts';
 import './style.css';
 
 self.MonacoEnvironment = {
@@ -40,6 +42,7 @@ app.innerHTML = `
           <div class="run-actions">${action('stop', 'Stop', 'stop', 'stop-button', true)}${action('debug', 'Debug', 'debug', 'debug-button')}${action('run', 'Run code', 'play', 'run-button')}</div>
         </div>
         <div class="filebar"><div class="tab-strip"><div id="code-tabs" role="tablist" aria-label="Code tabs"></div>${action('new-tab', 'New code tab', 'plus')}</div><div class="file-actions">
+          ${action('workbench', 'Workspace tools', 'workbench')}
           ${action('rename-tab', 'Rename current tab', 'rename')}
           ${action('download-tab', 'Download current tab', 'download')}
           ${action('toggle-breakpoint', 'Toggle breakpoint at cursor', 'breakpoint')}
@@ -70,6 +73,8 @@ app.innerHTML = `
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
     <p><span id="save-state" role="status">Saved on this device</span> · <span id="runtime"></span></p>
+    <p>The four-square Workspace tools button in the file toolbar opens source-file import, local project checkpoints, original code recipes and editor-view settings. Ctrl/Cmd + Shift + P opens searchable workspace commands, tabs and themes; use arrow keys and Enter, or click a result. Monaco's own F1 editor commands remain available.</p>
+    <p>Source files open as new named independent tabs, never as a linked multi-file project. UTF-8 only; up to 16 files, 128,000 characters per source and 2 MB per project. Checkpoints explicitly copy all project documents, input and breakpoints to this browser/profile; they are not encrypted or cloud-backed. Up to six checkpoints/2 MB total; restore replaces the entire project after confirmation. Export portable backups. Editor font/wrap/minimap/whitespace/line-number preferences are separate from project JSON and do not rewrite source.</p>
     <p>Use + New code tab beside the file strip for an independent program. Each tab keeps its own language buffers, input and breakpoints. Double-click a tab, press F2 on it or use Rename current tab to name it; the current language supplies its file extension. Download current tab saves exactly that source file. Export project separately backs up all tabs and names as JSON. Arrow keys, Home and End switch focused tabs. Every tab can close, including the original; edited tabs require confirmation and the last close leaves an empty workspace. The console is shared: one program runs at a time, not a linked multi-file project. Debugging/formatting lock tab changes. Export important work; total project import/export size is 2 MB.</p>
     <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into, continue and live variables. JS/TS uses a synchronous ES5 interpreter with source maps; async/await, modules and newer runtime APIs are unsupported. C# uses real .NET with source checkpoints for synchronous console programs; user async, delegates, custom constructors/accessors and virtual/interface methods are unsupported. C/C++ uses the JSCPP educational interpreter for functions, loops, arrays, pointers and basic stdio/iostream; it is not a Clang debugger and does not support STL containers, classes or full C17/C++17. Normal Run is unchanged. Other languages have no qualified debugger.</p>
     <p>JS/TS have semantic IntelliSense. Other languages have snippets and document-word completion. Java is editor-only.</p>
@@ -776,6 +781,27 @@ element('download-tab').onclick = () => {
 };
 const fileInput = element<HTMLInputElement>('project-file');
 element('import').onclick = () => fileInput.click();
+function replaceProject(imported: typeof workspace) {
+  clearTimeout(saveTimer);
+  execution.dispose();
+  if (running) finish('Stopped for project replacement');
+  replacingWorkspace = true;
+  editor.setModel(null);
+  for (const model of models.values()) model.dispose();
+  models.clear();
+  viewStates.clear();
+  errorDecorations.clear();
+  breakpointDecorations.clear();
+  runSource = undefined;
+  workspace = imported;
+  current = tabState(tabId());
+  replacingWorkspace = false;
+  storageWritable = true;
+  notice.hidden = true;
+  selectLanguage();
+  applyTheme();
+  save();
+}
 fileInput.onchange = async () => {
   try {
     const file = fileInput.files?.[0];
@@ -783,24 +809,52 @@ fileInput.onchange = async () => {
     if (file.size > MAX_IMPORT) throw new Error('Project exceeds the 2 MB import limit.');
     const imported = parseWorkspace(await file.text());
     if (!confirm('Replace all language documents with this imported project?')) return;
-    execution.dispose();
-    if (running) finish('Stopped for import');
-    replacingWorkspace = true;
-    editor.setModel(null);
-    for (const model of models.values()) model.dispose();
-    models.clear();
-    viewStates.clear();
-    errorDecorations.clear();
-    breakpointDecorations.clear();
-    runSource = undefined;
-    workspace = imported;
-    current = tabState(tabId());
-    replacingWorkspace = false;
-    storageWritable = true;
-    notice.hidden = true;
-    selectLanguage();
-    applyTheme();
-    save();
+    if (debugging || formattingActive) throw new Error('Finish debugging or formatting before replacing the project.');
+    replaceProject(imported);
   } catch (error) { warn(`Import failed: ${errorText(error)} Your workspace was not replaced.`); }
   finally { fileInput.value = ''; }
 };
+function addSources(documents: SourceDocument[]) {
+  if (debugging || formattingActive) throw new Error('Finish debugging or formatting before opening source files.');
+  const additions = documents.map(document => {
+    const documents = newWorkspace().documents;
+    documents[document.language] = { source: document.source, stdin: '' };
+    return { id: crypto.randomUUID(), name: document.name, active: document.language, documents };
+  });
+  if (!additions.length) return;
+  const tabs = [...workspace.tabs ?? [], ...additions];
+  const activeTab = additions[additions.length - 1].id;
+  serializeWorkspace({ ...workspace, tabs, activeTab });
+  workspace.tabs = tabs;
+  selectTab(activeTab);
+}
+createWorkbench({
+  editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive,
+  addSources, replaceProject, warn,
+  clearWarning: message => { if (notice.textContent === message) { notice.hidden = true; notice.textContent = ''; } },
+  commands: () => [
+    ...[
+      ['new-tab', 'New code tab'], ['rename-tab', 'Rename current tab'], ['download-tab', 'Download current tab'],
+      ['run', 'Run code'], ['debug', 'Start debugger'], ['stop', 'Stop execution'],
+      ['format', 'Format code'], ['copy', 'Copy formatted code'], ['clear', 'Clear console'],
+      ['import', 'Import project JSON'], ['export', 'Export project JSON'],
+      ['appearance', 'Wallpaper and glass settings'], ['help', 'Workspace help'],
+    ].map(([id, title]) => ({
+      id, title, detail: 'Workspace action',
+      enabled: () => !element<HTMLButtonElement>(id).disabled,
+      run: () => element<HTMLButtonElement>(id).click(),
+    })),
+    ...editorThemes.map(([id, name]) => ({
+      id: `theme-${id}`, title: `Theme: ${name}`, detail: 'Appearance',
+      run: () => {
+        const select = element<HTMLSelectElement>('editor-theme');
+        select.value = id;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+    })),
+    ...Array.from(element('code-tabs').querySelectorAll<HTMLButtonElement>('[role="tab"]')).map(button => ({
+      id: button.id, title: `Switch to ${button.getAttribute('aria-label')}`, detail: 'Open tabs',
+      enabled: () => button.isConnected && !button.disabled, run: () => button.click(),
+    })),
+  ],
+});

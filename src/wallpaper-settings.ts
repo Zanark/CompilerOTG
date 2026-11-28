@@ -10,6 +10,8 @@ export const wallpaperPresets = [
   { id: 'dark-academia', name: 'Dark Academia', author: 'Pixabay', photo: 'spiral-staircase-in-between-bookshelves-256477' },
   { id: 'light-academia', name: 'Light Academia', author: 'Katia Miasoed', photo: 'piles-of-books-19027156' },
   { id: 'campfire', name: 'Campfire', author: 'Mikhail Nilov', photo: '6623922' },
+  { id: 'aurora', name: 'Aurora', author: 'CompilerOTG', artwork: 'aurora.svg' },
+  { id: 'glacier', name: 'Glacier', author: 'CompilerOTG', artwork: 'glacier.svg' },
 ] as const;
 export type WallpaperPreset = typeof wallpaperPresets[number]['id'];
 export type WallpaperChoice = WallpaperPreset | 'website' | 'editor' | 'custom' | 'none';

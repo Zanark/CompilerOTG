@@ -31,6 +31,32 @@ hosting must also return CORS headers on JS/WASM assets.
 
 ## Architecture
 
+### Local workbench
+
+The [workbench guide](workbench.md) documents the five new local-review features.
+`src/workbench.ts` owns dialogs and guarded optional local stores;
+`src/workbench-state.ts` validates source imports, editor preferences and complete
+checkpoint snapshots. `src/recipes.ts` contains original programs, not network
+templates. Source batches attach only after all decoding/name/size checks and
+prospective workspace serialization pass. A captured workspace-object identity
+prevents delayed imports crossing project replacement without discarding current
+edits in the same project.
+
+Project JSON and checkpoint restore share one model-disposal/reselection path.
+Checkpoint restore parses a fresh copy, preventing live edits from mutating
+saved history. Existing unreadable optional stores are write-protected until
+explicit reset/clear. Failed persistence is visible and does not manufacture a
+saved checkpoint. Preferences update Monaco without rewriting documents.
+Commands reuse existing action/disabled-state logic; F1 editor commands remain.
+All this remains local until owner review; do not infer push/Pages permission.
+
+Aurora/Glacier extend the existing theme pair/allowlists and finite wallpaper
+cache. Artwork presets use original SVG filenames and separate credit text;
+Pexels photo paths, attribution and Midnight cache identity remain unchanged.
+Glacier has an intentional native 84/82 reading-tint exception. New theme IDs
+are not understood by the previous public parser: use Default when transferring
+an export to that older build.
+
 ### Appearance state
 
 `src/editor-themes.ts` defines paired variants and default resolution.
