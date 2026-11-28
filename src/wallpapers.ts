@@ -24,6 +24,9 @@ export function wallpaperMarkup() {
       </select>
       <div class="brightness-label"><label for="wallpaper-brightness">Brightness</label><output id="wallpaper-level" for="wallpaper-brightness">45%</output></div>
       <input id="wallpaper-brightness" type="range" min="0" max="100" step="1" value="45" />
+      <div class="brightness-label"><label for="glass-transparency">Glass transparency</label><output id="glass-level" for="glass-transparency">50%</output></div>
+      <input id="glass-transparency" type="range" min="0" max="100" step="1" value="50" aria-describedby="glass-hint" />
+      <p id="glass-hint" class="wallpaper-hint">Changes glass surfaces, not text. High transparency may reduce contrast. Reduced-transparency mode stays opaque; Reset restores theme defaults.</p>
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>
@@ -106,6 +109,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   const button = element<HTMLButtonElement>('appearance');
   const preset = element<HTMLSelectElement>('wallpaper-preset');
   const brightness = element<HTMLInputElement>('wallpaper-brightness');
+  const glass = element<HTMLInputElement>('glass-transparency');
   const link = element<HTMLInputElement>('wallpaper-url');
   const file = element<HTMLInputElement>('wallpaper-file');
   const status = element('wallpaper-status');
@@ -154,11 +158,20 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       warn(`Wallpaper settings could not be saved: ${errorText(error)} Changes apply only to this page.`);
     }
   }
+  function syncGlass() {
+    const root = document.documentElement;
+    if (settings.glassTransparency === undefined) root.style.removeProperty('--glass-tint-override');
+    else root.style.setProperty('--glass-tint-override', `${100 - settings.glassTransparency}%`);
+    const level = settings.glassTransparency ?? 100 - parseFloat(getComputedStyle(root).getPropertyValue('--chrome-tint'));
+    glass.value = String(level);
+    element('glass-level').textContent = `${level}%`;
+  }
   function syncControls() {
     preset.value = settings.choice;
     brightness.value = String(settings.brightness);
     element('wallpaper-level').textContent = `${settings.brightness}%`;
     background.style.filter = `brightness(${settings.brightness / 100})`;
+    syncGlass();
     const savedLink = settings.custom?.type === 'url' ? settings.custom.url : '';
     // Image completion must not replace an unsubmitted link draft.
     if (link.value === syncedLink) link.value = savedLink;
@@ -203,8 +216,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
         if (token !== revision) return;
         fileWritable = saveError === undefined;
       }
-      // Brightness can change while an image is decoding.
-      settings = { ...next, brightness: settings.brightness };
+      // Appearance sliders can change while an image is decoding.
+      settings = { ...next, brightness: settings.brightness, glassTransparency: settings.glassTransparency };
       pending = undefined;
       if (selectedFile) cachedFile = selectedFile;
       if (image || !source) {
@@ -254,6 +267,11 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     element('wallpaper-level').textContent = `${settings.brightness}%`;
     persist();
   };
+  glass.oninput = () => {
+    settings.glassTransparency = Number(glass.value);
+    syncGlass();
+    persist();
+  };
   element('upload-wallpaper').onclick = () => file.click();
   file.onchange = async () => {
     const chosen = file.files?.[0];
@@ -279,6 +297,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     link.value = syncedLink = '';
     pending = defaultWallpaper();
     settings.brightness = defaultWallpaper().brightness;
+    delete settings.glassTransparency;
+    syncGlass();
     storageWritable = true;
     controls.disabled = true;
     try { await storedImage('delete'); }
@@ -295,6 +315,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       const changed = theme !== next || editorTheme !== editor;
       theme = next;
       editorTheme = editor;
+      syncGlass();
       const desired = reset ? { ...settings, choice: 'website' as const } : pending ?? settings;
       if (reset || !initialized || (changed && (desired.choice === 'website' || desired.choice === 'editor'))) void display(desired);
       initialized = true;

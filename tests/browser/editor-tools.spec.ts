@@ -30,7 +30,7 @@ test('icons are named, themes switch as a family and glass remains readable on m
   await expect(page.locator('#editor')).toHaveAttribute('data-code-theme', 'plum-light');
   const keyword = () => page.locator('.view-line').first().evaluate(element =>
     [...element.querySelectorAll('span')].filter(span => !span.children.length && span.textContent === 'const').map(span => getComputedStyle(span).color)[0]);
-  await expect.poll(keyword).toBe('rgb(163, 68, 126)');
+  await expect.poll(keyword).toBe('rgb(126, 44, 89)');
   await page.reload();
   await expect(page.getByLabel('Code editor theme', { exact: true })).toHaveValue('plum-light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

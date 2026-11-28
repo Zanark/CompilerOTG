@@ -36,7 +36,7 @@ test('all families coordinate the entire website, switch both variants and survi
     if (light === 'plum-light') {
       await expect(selector.locator('option:checked')).toHaveText('Sakura');
       await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /9207849/);
-      await expect(page.locator('html')).toHaveCSS('--code-background', '#eef8fc');
+      await expect(page.locator('html')).toHaveCSS('--code-background', '#dff3ff');
     }
     expect(await page.locator('#console').evaluate(element => {
       const css = getComputedStyle(element);

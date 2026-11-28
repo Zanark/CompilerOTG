@@ -38,6 +38,16 @@ test('malformed wallpaper preferences reject instead of overwriting existing sav
   ]) assert.throws(() => parseWallpaper(JSON.stringify(value)));
   assert.throws(() => parseWallpaper('{'));
 });
+test('glass transparency preserves legacy defaults, validates percentages and round-trips endpoints', () => {
+  assert.deepEqual(parseWallpaper(JSON.stringify(defaultWallpaper())), defaultWallpaper());
+  for (const glassTransparency of [0, 38, 100]) {
+    const saved = { ...defaultWallpaper(), glassTransparency };
+    assert.deepEqual(parseWallpaper(JSON.stringify(saved)), saved);
+  }
+  for (const glassTransparency of [-1, 101, 12.5, '50', null]) {
+    assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), glassTransparency })), /glass transparency/);
+  }
+});
 test('custom image links require HTTPS and reject credentials, executable schemes and oversized input', () => {
   assert.equal(wallpaperUrl('  https://example.com/my photo.webp  '), 'https://example.com/my%20photo.webp');
   for (const url of [

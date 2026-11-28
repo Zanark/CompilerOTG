@@ -17,6 +17,7 @@
   --error: #e84a5f;
   --selection: #00a59126;
   --glass: #001e2680;
+  --chrome-tint: 50%;
   --hover: #586e7533;
   --shadow: #00000066;
   --sky: #000f13;
@@ -95,11 +96,11 @@ body::before {
 .appearance-menu label { color: var(--heading); }
 .appearance-menu select { display: block; width: 100%; margin-top: 8px; }
 .brightness-label { display: flex; justify-content: space-between; margin-top: 20px; }
-#wallpaper-brightness { appearance: none; width: 100%; height: 20px; margin: 8px 0; background: transparent; accent-color: var(--accent); cursor: pointer; }
-#wallpaper-brightness::-webkit-slider-runnable-track { height: 4px; border-radius: 0; background: var(--line); }
-#wallpaper-brightness::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
-#wallpaper-brightness::-moz-range-track { height: 4px; border-radius: 0; background: var(--line); }
-#wallpaper-brightness::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+.appearance-menu input[type="range"] { appearance: none; width: 100%; height: 20px; margin: 8px 0; background: transparent; accent-color: var(--accent); cursor: pointer; }
+.appearance-menu input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 0; background: var(--line); }
+.appearance-menu input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+.appearance-menu input[type="range"]::-moz-range-track { height: 4px; border-radius: 0; background: var(--line); }
+.appearance-menu input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
 .wallpaper-file-row, .wallpaper-credit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 #wallpaper-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #wallpaper-link-form { display: flex; gap: 6px; margin: 8px 0; }
@@ -193,7 +194,7 @@ main { max-width: 1920px; margin: auto; padding: 14px 28px 0; position: relative
 #language-logo { display: block; width: 32px; height: 32px; object-fit: contain; flex: none; background: transparent; filter: drop-shadow(0 2px 2px #00000040); }
 select {
   appearance: none;
-  background-color: color-mix(in srgb, var(--surface) 66%, transparent);
+  background-color: color-mix(in srgb, var(--surface) var(--glass-tint-override, 66%), transparent);
   background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
   background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
   background-size: 5px 5px;
@@ -210,7 +211,7 @@ select {
   cursor: pointer;
   box-shadow: 0 3px 12px var(--shadow);
 }
-select:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--surface) 85%, transparent); }
+select:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--surface) var(--glass-tint-override, 85%), transparent); }
 #language { width: 136px; min-width: 136px; height: 32px; padding: 4px 18px 4px 12px; white-space: nowrap; }
 option { background: var(--surface); color: var(--heading); padding: 12px 16px; }
 @supports (appearance: base-select) {
@@ -235,7 +236,7 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
   option::checkmark { color: var(--accent); }
   @supports (backdrop-filter: blur(1px)) {
     select::picker(select) {
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) var(--glass-tint-override, 88%), transparent);
       backdrop-filter: blur(24px) saturate(115%);
     }
     option { background: transparent; }
@@ -303,10 +304,11 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
   --pastel-accent: #d8b8b0;
 }
 :root[data-palette="plum-light"] {
-  --code-background: #eef8fc; --code-surface: #e2edf6; --code-ink: #4a5e75;
-  --code-muted: #5c697d; --code-heading: #3b566e; --code-accent: #a3447e;
-  --code-string: #28715e; --code-number: #8b5e1d; --code-error: #af4059;
+  --code-background: #dff3ff; --code-surface: #c7e9fb; --code-ink: #304b63;
+  --code-muted: #304255; --code-heading: #2f4861; --code-accent: #7e2c59;
+  --code-string: #22513c; --code-number: #684413; --code-error: #812b44;
   --pastel-accent: #e5b3ce;
+  --glass-light-filter: brightness(1.6);
 }
 :root[data-palette="campfire-light"] {
   --code-background: #6d261d; --code-surface: #7d3025; --code-ink: #fff4e8;
@@ -330,14 +332,14 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
   --warning: var(--code-number);
   --error: var(--code-error);
   --selection: color-mix(in srgb, var(--code-accent) 18%, transparent);
-  --glass: color-mix(in srgb, var(--code-surface) 50%, transparent);
+  --glass: color-mix(in srgb, var(--code-surface) var(--glass-tint-override, var(--chrome-tint)), transparent);
   --hover: color-mix(in srgb, var(--code-muted) 18%, transparent);
   --sky: var(--code-background);
   --sky-glow: color-mix(in srgb, var(--code-accent) 28%, transparent);
 }
 :root[data-palette="harbor-daylight"] { --background: #f3f2e9; }
 :root[data-theme="light"][data-palette] {
-  --glass: color-mix(in srgb, var(--code-surface) 48%, transparent);
+  --chrome-tint: 48%;
   --editor-tint: 52%;
   --line: color-mix(in srgb, var(--code-muted) 28%, var(--code-background));
   --accent: var(--pastel-accent);
@@ -345,6 +347,10 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
   --button-ink: color-mix(in srgb, var(--code-heading) 90%, #000000);
 }
 :root[data-theme="light"][data-palette="campfire-light"] { --button-ink: #6b2018; }
+:root[data-theme="light"][data-palette="plum-light"] {
+  --chrome-tint: 80%;
+  --editor-tint: 78%;
+}
 [data-theme="light"] :is(.brand-accent, dialog a) { color: var(--code-accent); }
 [data-theme="light"] :is(.topbar, .editor-column, .io-column, .appearance-menu, dialog) {
   text-shadow: 0 1px 2px #17212b26;
@@ -353,7 +359,7 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
 .io-column { min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .toolbar, .filebar, .editor-footer, .io-column { background: var(--glass); }
-  #editor { background: color-mix(in srgb, var(--code-background) var(--editor-tint, 60%), transparent); }
+  #editor { background: color-mix(in srgb, var(--code-background) var(--glass-tint-override, var(--editor-tint, 60%)), transparent); }
   #editor .view-lines { text-shadow: 0 1px 2px var(--code-background); }
   [data-theme="light"] #editor .view-lines { text-shadow: 0 1px 2px #17212b26; }
   .input-panel textarea { background: transparent; }
@@ -380,6 +386,7 @@ dialog p { font-size: 13px; line-height: 1.8; }
 dialog a { color: var(--accent); text-underline-offset: 3px; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .topbar, .editor-column, .io-column, .appearance-menu, dialog { border-color: var(--glass-edge); }
+  dialog { background-color: var(--glass); }
 }
 .theme-toggle { display: grid; padding: 0; width: 112px; min-width: 112px; height: 32px; background: var(--input); border: 1px solid var(--line); overflow: hidden; flex-shrink: 0; }
 .theme-toggle:hover { border-color: var(--accent); }

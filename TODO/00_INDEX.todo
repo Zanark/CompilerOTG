@@ -46,12 +46,18 @@ Tasks:
   cotg-38 | DONE | 38_INDEPENDENT_CODE_TABS.todo | Depends on cotg-04, cotg-09, cotg-32, cotg-37
   cotg-39 | DONE | 39_FLOATING_GLASS_WINDOWS.todo | Depends on cotg-08, cotg-35
   cotg-40 | DONE | 40_TAB_NAMES_AND_DOWNLOADS.todo | Depends on cotg-38
+  cotg-41 | DONE | 41_GLASS_TRANSPARENCY.todo | Depends on cotg-24, cotg-28
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest 35/41 locally complete: readable sky-blue Sakura and global persistent
+  glass transparency below brightness. 34 unit/24 foundation/strict build pass.
+  60/61 affected cases pass; obsolete Sakura palette assertion corrected and its
+  full-family case passes separately. Actual final 324902d4 renders and refreshed
+  README media reviewed. Final exact 114-case hosted/public gate remains pending.
   Final delivery readback verifies all 39 original issue/Project/backlink
   mappings: 38 Closed/completed/Done, Java Open/Backlog; repeat 39 no-ops,
   zero creates/blockers. Receipts .todo-sync/reference-glass-delivery-{apply,noop}.json.

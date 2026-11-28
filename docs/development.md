@@ -70,7 +70,7 @@ are removed from this cache so a later selection can retry; genuine failures
 still report an error. Custom links/files retain their existing validation,
 storage and object-URL lifetimes and are not accumulated in this cache.
 
-Light surfaces use48%chrome/52%editor tint, softer colored syntax/text and one
+Most light surfaces use48%chrome/52%editor tint, softer colored syntax/text and one
 subtle neutral text shadow, not the rejected white etched halo or near-black ink.
 Fine luminous square edges and diffuse shadows follow the owner's supplied
 frosted-glass references; the wallpaper contributes color through the panes.
@@ -84,6 +84,22 @@ roles on smoked-red glass with a backdrop-only brightness filter. Its dedicated
 transparent black/white-pixel contrast regression fails the prior red-on-brown
 artifact at 2.1206:1 and passes the correction; do not substitute the opaque test
 or red-accent hue checks for this reading-surface check.
+
+Sakura now has explicit sky-blue tint and navy/berry reading roles. Its native
+80% chrome/78% editor tint is a deliberate readability exception, not the
+generic 48%/52% treatment. Actual default-wallpaper text coordinates are checked
+against composited pixels after temporarily hiding glyph fill, without moving
+the layout. Opaque ten-language contrast remains a separate check.
+
+The optional `glassTransparency` percentage in `cotg.wallpaper.v1` overrides
+the root `--glass-tint-override` for glass surfaces, never element opacity.
+Missing metadata preserves native theme defaults; invalid values reject without
+overwriting saved preferences. Image completion merges the current appearance
+slider values, so pending image work cannot restore stale transparency.
+Theme changes preserve the override; Reset clears it. Reduced transparency
+and fullscreen keep opaque reading fallbacks. Query Monaco token nodes and read
+their colors within one browser evaluation: a locator snapshot can detach while
+the editor asynchronously recolors.
 
 For appearance-only verification, use `unified-themes.spec.ts`,
 `wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor

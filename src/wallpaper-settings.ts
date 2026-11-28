@@ -18,6 +18,7 @@ export interface WallpaperSettings {
   version: 1;
   choice: WallpaperChoice;
   brightness: number;
+  glassTransparency?: number;
   custom?: CustomWallpaper;
 }
 export function defaultWallpaper(): WallpaperSettings {
@@ -42,6 +43,10 @@ export function parseWallpaper(json: string): WallpaperSettings {
     || !Number.isInteger(value.brightness) || value.brightness! < 0 || value.brightness! > 100) {
     throw new Error('Invalid wallpaper settings.');
   }
+  if (value.glassTransparency !== undefined && (!Number.isInteger(value.glassTransparency)
+    || value.glassTransparency < 0 || value.glassTransparency > 100)) {
+    throw new Error('Invalid glass transparency.');
+  }
   let custom: CustomWallpaper | undefined;
   if (value.custom !== undefined) {
     if (value.custom?.type === 'file') custom = { type: 'file' };
@@ -49,7 +54,11 @@ export function parseWallpaper(json: string): WallpaperSettings {
     else throw new Error('Invalid custom wallpaper.');
   }
   if (choice === 'custom' && !custom) throw new Error('Custom wallpaper is missing.');
-  return { version: 1, choice: choice as WallpaperChoice, brightness: value.brightness!, ...(custom ? { custom } : {}) };
+  return {
+    version: 1, choice: choice as WallpaperChoice, brightness: value.brightness!,
+    ...(value.glassTransparency !== undefined ? { glassTransparency: value.glassTransparency } : {}),
+    ...(custom ? { custom } : {}),
+  };
 }
 export function resolveWallpaper(choice: WallpaperChoice, theme: 'dark' | 'light', editor: EditorTheme): WallpaperPreset | 'custom' | 'none' {
   if (choice === 'website' || choice === 'editor') {

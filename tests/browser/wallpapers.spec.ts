@@ -93,6 +93,77 @@ test('custom raster file survives reload separately from code and reset removes 
   }))).toBe(true);
 });
 
+test('global glass slider controls surfaces without fading text and survives pending images, themes, reload and reset', async ({ page, context }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  const glass = page.getByLabel('Glass transparency', { exact: true });
+  expect((await glass.boundingBox())!.y).toBeGreaterThan((await page.getByLabel('Brightness', { exact: true }).boundingBox())!.y);
+  const ink = await page.locator('#editor').evaluate(element => getComputedStyle(element).color);
+  const setGlass = async (value: number) => {
+    await glass.evaluate((input: HTMLInputElement, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, value);
+    await expect(page.locator('#glass-level')).toHaveText(`${value}%`);
+  };
+  const alphas = () => page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d')!;
+    return ['.topbar', '#editor', '.io-column', '.toolbar', '.filebar', '.editor-footer', '#editor-theme', '.appearance-menu', '#help-dialog'].map(selector => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = getComputedStyle(document.querySelector(selector)!).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      return context.getImageData(0, 0, 1, 1).data[3];
+    });
+  });
+  for (const [value, alpha] of [[0, 255], [100, 0], [65, 89]]) {
+    await setGlass(value);
+    expect(await alphas()).toEqual(Array(9).fill(alpha));
+  }
+  await glass.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(glass).toHaveValue('64');
+  expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).color)).toBe(ink);
+  await expect(page.locator('#editor')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await wallpaper(page, 'sakura');
+  await openSettings(page);
+  await expect(glass).toHaveValue('64');
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('https://glass.example/held.png', async route => {
+    await gate;
+    await route.fulfill({ contentType: 'image/png', body: pixel });
+  });
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill('https://glass.example/held.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  try {
+    await expect(page.locator('#wallpaper-status')).toHaveText('Loading wallpaper...');
+    await setGlass(20);
+  } finally { release(); }
+  await wallpaper(page, 'custom');
+  await expect(glass).toHaveValue('20');
+  await page.reload();
+  await wallpaper(page, 'custom');
+  await openSettings(page);
+  await expect(glass).toHaveValue('20');
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).glassTransparency, KEY)).toBe(20);
+  const session = await context.newCDPSession(page);
+  await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+  await setGlass(100);
+  await expect(page.locator('.topbar')).toHaveCSS('background-color', 'rgb(199, 233, 251)');
+  await expect(page.locator('#editor')).toHaveCSS('background-color', 'rgb(223, 243, 255)');
+  await session.detach();
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await wallpaper(page, 'sakura');
+  await expect(glass).toHaveValue('20');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('');
+});
+
 test('Academia palettes have matching native 4K wallpapers and coordinated website colors', async ({ page }, info) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');

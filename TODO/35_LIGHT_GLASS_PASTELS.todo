@@ -3,11 +3,13 @@ Workstream-ID: cotg-35
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/34
 
 Status: DONE
-Milestone: Softer colorful light text without etched halos and more transparent panes
+Milestone: Readable sky-blue Sakura glass without etched text or lost pink accents
 Dependencies: cotg-24, cotg-31
 Purpose: Address the owner's bright Sakura screenshot across every light theme.
 
 Tasks:
+  Give Sakura explicitly sky-blue frosted panes while retaining pink accents.
+  Qualify actual text/syntax against its composited blue photograph-backed glass.
   Remove rejected white etched halos and replace with one subtle neutral shadow.
   Lighten and distinguish light-theme text/syntax roles; retain pastel accents.
   Reduce pane tint further, following the owner's explicit latest choice.
@@ -31,6 +33,19 @@ Acceptance criteria:
   Reduced transparency still restores opaque reading surfaces.
 
 Completion evidence:
+  Sky-blue Sakura correction qualified on immutable 324902d4: actual neutral-
+  backdrop blue tint and per-token/line-number/UI contrast on the default
+  photograph pass. Earlier candidates exposed 4.088/4.449 ratios and a dark
+  Debugger label; stronger 80% chrome/78% editor defaults and navy/berry roles
+  correct those samples. This is native readability, not a guarantee at every
+  user-selected transparency. Pink accents and sharp glass geometry remain.
+  Final actual Sakura/settings/all-theme/mobile and fresh README media reviewed.
+  34 unit/24 foundation/strict build pass. Broad 61-case gate passes 60; its sole
+  obsolete Sakura color assertion is updated and the whole-family case passes
+  separately. Final exact 114-case hosted/public qualification remains pending.
+  Owner follow-up requests sky-blue Sakura glass and explicitly readable,
+  attractive text against that background. Original35 reopened; earlier
+  completed Campfire/scene delivery below remains historical qualification.
   Source 5491ceb delivered: exact workflow 46186258450 passes 112 hosted cases;
   matching Pages 8135286533 succeeds. All 30 targeted actual HTTPS cases pass,
   including transparent Campfire contrast. No owner aesthetic approval inferred.
@@ -93,6 +108,7 @@ Completion evidence:
   This is local technical/agent visual evidence, not human acceptance or deployment.
 
 Completion log:
+  2026-11-29 - Completed readable sky-blue Sakura defaults and actual-pixel checks.
   2026-11-29 - Corrected actual 2.1206 Campfire contrast with ivory text/red glass.
   2026-11-29 - Strengthened Campfire again to scarlet/ember red after owner review.
   2026-11-29 - Completed softer colorful text and more transparent reference glass.

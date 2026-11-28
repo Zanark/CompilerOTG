@@ -1,0 +1,37 @@
+Global frosted-glass transparency control
+Workstream-ID: cotg-41
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/40
+
+Status: DONE
+Milestone: Persistent glass slider below wallpaper brightness
+Dependencies: cotg-24, cotg-28
+Purpose: Let the owner tune frosted surfaces everywhere without fading text.
+
+Tasks:
+  Add an accessible 0-100% transparency slider directly below brightness.
+  Update window, navbar, menu, dialog and dropdown glass together.
+  Persist independently of code and retain settings during image loads/theme changes.
+  Preserve theme-specific defaults until customized and opaque accessibility fallbacks.
+  Verify keyboard, endpoints, persistence, pending loads and reset behavior.
+
+Acceptance criteria:
+  Zero is opaque; 100 is clear tint. Text opacity and wallpaper brightness do not change.
+  Existing saved settings retain native theme glass until the slider is used.
+  Invalid settings fail explicitly without overwriting existing saved data.
+  Reduced transparency and fullscreen retain their existing opaque fallbacks.
+
+Completion evidence:
+  Global 0-100% control is directly below brightness; surface tint changes without
+  fading text or altering the image brightness. Default theme values remain
+  until customized. Optional validated metadata persists through reload/theme
+  changes; pending image completion cannot restore stale transparency.
+  Actual endpoints, nine surface roles including dialogs, keyboard, held image,
+  theme change, reload, reset and opaque accessibility behavior pass in-browser.
+  Fixed a later dialog background rule that initially prevented its alpha change.
+  Final actual blue Sakura/settings/default and customized glass renders reviewed
+  on 324902d4; fresh README appearance GIF includes the controls. 34 unit,
+  24 foundation and strict build pass. Final exact hosted/public gate pending.
+
+Completion log:
+  2026-11-29 - Completed persistent global slider and real endpoint/race checks.
+  2026-11-29 - Owner requested a global glass-transparency slider below brightness.

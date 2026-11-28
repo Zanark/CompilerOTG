@@ -17,7 +17,7 @@ make its repository issues private.
   `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
   `cotg-15` publishes and qualifies the latest application after explicit
   owner authorization.
-  Current adoption also includes `cotg-16` through `cotg-40`: language expansion,
+  Current adoption also includes `cotg-16` through `cotg-41`: language expansion,
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
   The owner explicitly resumed publication through `cotg-34`. Native debugging,
@@ -49,6 +49,13 @@ make its repository issues private.
   the final actual-delivery readback and repeat report 39 no-ops without
   creation or blockers. Receipts:
   `.todo-sync/reference-glass-delivery-{apply,noop}.json`.
+  The new global glass-transparency control uses `cotg-41`; sky-blue Sakura
+  readability reopens original `cotg-35`. Both preserve their original local
+  identities and keep technical completion distinct from public delivery.
+  Complete readback now verifies all 40 mappings: 39 Closed/completed/Done
+  and deferred Java Open/Backlog. Immediate apply repeats 40 no-ops, with no
+  creation or blockers. All local backlinks persist. Receipts:
+  `.todo-sync/glass-control-complete-{preview,apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

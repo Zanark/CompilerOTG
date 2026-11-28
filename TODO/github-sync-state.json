@@ -501,7 +501,7 @@
     "cotg-35": {
       "baseline": {
         "title": "[cotg-35] Lighter transparent glass and pastel light-theme accents",
-        "managed": "2035d664be15b05576680da7b112e470b6a026a98a5288c15826c1dfa7615c8d",
+        "managed": "18312e229f205ce838d5247016e4180a5cf6ff62c8d723b94ab978cc3a0046b8",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -587,6 +587,21 @@
       "number": 39,
       "url": "https://github.com/Zanark/CompilerOTG/issues/39",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMranc"
+    },
+    "cotg-41": {
+      "baseline": {
+        "title": "[cotg-41] Global frosted-glass transparency control",
+        "managed": "557c6a04d80a837af8d1b854655a44d817693acff74d75e0a21eea2175d63768",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjaEcrg",
+      "number": 40,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/40",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMseug"
     }
   }
 }

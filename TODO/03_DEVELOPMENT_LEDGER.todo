@@ -17,6 +17,32 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - Final blue Sakura/global slider candidate 324902d4 reviewed in
+    actual settings/default/custom-transparency/all-theme/mobile images and
+    regenerated README media (appearance 12 frames/16.8s; execution 7/11.2s).
+    Broad affected gate passes 60/61; its sole stale Sakura background-color
+    assertion is updated and the whole-family case passes separately.
+    All 34 unit/24 foundation/strict build checks pass. Complete 600-file
+    snapshot promoted to 4177 without owner-browser automation or reload;
+    served root independently matches e311c60ae2232b5ac7a39cc2a02dc3fb77b1426e379783b844957cfc74455272.
+    New Windows grep containing a spaced caret expression selected no tests;
+    unambiguous all.families selects and passes the intended case.
+    Original 35 and new 41 are technically complete; exact public gate pending.
+    Full tracking apply reads back all 40 original mappings: 39 Done and Java
+    Backlog, zero new objects/blockers and 40 immediate no-ops. Backlinks and
+    conflict baselines persist; receipts glass-control-complete-{apply,noop}.
+  2026-11-29 - Owner requests sky-blue Sakura glass with explicitly readable
+    text, then a global transparency slider immediately below brightness.
+    Original35 reopened; new41 owns the persistent control. The prior final
+    records workflow46187709676fails in token-color fixture sampling;
+    deployment skipped and qualified source5491ceb remains live. Collect token
+    nodes/colors atomically rather than reusing a stale locator snapshot.
+    New Sakura tint regression fails the old artifact at blue excess8vs18.
+    Initial reading candidates expose4.088/4.449text contrast and a dark
+    Debugger label; stronger blue reading defaults correct the real samples.
+    A late dialog surface rule also prevented global alpha changes; corrected
+    the cascade rather than excluding dialogs. All three focused new/opaque
+    cases pass,34unit/24foundation and strict build pass. Broad review active.
   2026-11-29 - Published source 5491ceb9d0f37b5cd5e1bb86b0ae874b181b28b2:
     exact workflow 46186258450 passes 112 hosted/33 unit/24 foundation/
     370 runtime hashes/strict build; successful matching Pages 8135286533.

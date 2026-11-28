@@ -40,6 +40,22 @@ the reading surface is intentionally no longer pale pink. A dedicated real
 transparent-pane regression checks Campfire code/UI over black and white
 backdrops, separately from the opaque fallback.
 
+Sakura uses a sky-blue reading tint with navy text, berry-pink keywords and
+pink accents. Its default 80% chrome/78% editor tint gives the text a controlled
+reading surface; a backdrop-only lift preserves the brighter frosted appearance
+without filtering text. A separate actual-wallpaper check measures background
+pixels behind the rendered tokens, line numbers and secondary labels.
+
+**Glass transparency** is directly below wallpaper brightness. It changes the
+tint opacity of frosted windows, navbar, menus, dialogs and dropdowns together:
+0% is opaque and 100% removes the colored tint while retaining blur and edges.
+It does not fade text or alter wallpaper brightness. The setting persists
+across reloads and themes, outside code exports. Before customization each theme
+keeps its own defaults; Reset restores those defaults. High transparency or
+custom photographs can reduce contrast. Reduced-transparency/unsupported-blur
+fallbacks and fullscreen retain opaque reading backgrounds; Monaco suggestions
+and hover widgets also retain their solid reading surfaces.
+
 ## Brand
 
 The owner renamed the product and GitHub repository **CompilerOTG**.

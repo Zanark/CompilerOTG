@@ -4,6 +4,30 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Sky-blue Sakura and global glass transparency
+
+Local candidate **`324902d4`** adds readable sky-blue Sakura glass and a
+persistent global transparency slider directly below wallpaper brightness.
+Zero is opaque, 100 removes the colored tint; text and image brightness remain
+independent. Actual surface endpoints, keyboard, pending-image ownership,
+theme/reload/reset and opaque fallbacks pass. Per-token background samples on
+Sakura's default photograph pass 4.5:1 after the earlier reading failures were
+corrected. High user transparency/custom photographs are not universally
+contrast-certified.
+
+The 34 unit/24 foundation checks and strict build pass. The broad affected gate
+passes 60/61; its sole obsolete Sakura palette assertion is corrected and the
+whole-family case passes separately. Final actual Sakura/settings/default and
+customized-glass/all-theme/mobile renders were reviewed. Both README GIFs are
+fresh: 12 appearance frames/16.8s and 7 execution frames/11.2s. Exact final
+hosted/public qualification remains pending.
+
+The preceding evidence-only workflow **46187709676** failed while parsing token
+colors in the opaque contrast fixture; its deployment was skipped. Token nodes
+and their styles are now collected atomically in one browser evaluation.
+Do not treat that run as a deployment or erase its failure. The following
+successful source release remains the preceding published qualification.
+
 ## Reference-led glass, footer-free workspace and wider day/night scene
 
 **Delivered source:** `5491ceb9d0f37b5cd5e1bb86b0ae874b181b28b2`.

@@ -152,7 +152,7 @@ test('opaque light fallback preserves code and secondary UI contrast over black 
       await page.keyboard.insertText(program);
       await page.keyboard.press('Escape');
       await expect(page.locator('.view-lines .mtki').first()).toContainText('contrast probe');
-      text.push(...await page.locator('.view-lines span[class], .line-numbers').evaluateAll((elements, language) => elements.map(element => ({
+      text.push(...await page.evaluate(language => [...document.querySelectorAll('.view-lines span[class], .line-numbers')].map(element => ({
         name: `${language}: ${element.textContent?.trim().slice(0, 40)}`,
         surface: '#editor',
         color: getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number),
@@ -199,10 +199,10 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
         frame: getComputedStyle(document.querySelector('#editor-pane')!).borderTopColor,
       };
     });
-    expect(material.lightness).toBeGreaterThan(.075);
+    expect(material.lightness).toBeGreaterThan(theme === 'plum-light' ? .06 : .075);
     expect(material.chroma).toBeGreaterThan(theme === 'campfire-light' ? 10 : 15);
-    expect(material.editorTint).toBeLessThan(64);
-    expect(material.editorBackground).toContain('0.52');
+    expect(material.editorTint).toBeLessThan(theme === 'plum-light' ? 82 : 64);
+    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.78' : '0.52');
     for (const shadow of material.shadows) {
       expect(shadow).toBe('rgba(23, 33, 43, 0.15) 0px 1px 2px');
     }
@@ -262,6 +262,53 @@ test('Campfire reading text and syntax remain readable on transparent glass over
     }
     await style.evaluate(style => style.remove());
   }
+});
+
+test('Sakura has sky-blue frosted panes with readable text on its actual wallpaper', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  const white = await page.addStyleTag({ content: '#wallpaper { background: white !important; } #wallpaper img { visibility: hidden !important; }' });
+  for (const [pane, minimumBlue] of [['#editor', 18], ['#console', 28]] as const) {
+    const [red, green, blue] = await pixel(page, pane, true);
+    expect(blue - red, `${pane} blue tint on a neutral backdrop`).toBeGreaterThanOrEqual(minimumBlue);
+    expect(green).toBeGreaterThan(red);
+  }
+  await white.evaluate(style => style.remove());
+  const samples = await page.evaluate(() => [...document.querySelectorAll(
+    '.view-lines span[class], .line-numbers, .panel-heading h2, .console-empty, #run-state, .debugger-panel summary, #stdin',
+  )].flatMap(element => {
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return [];
+    return [{
+      label: element.textContent?.trim().slice(0, 40) || element.id,
+      x: Math.floor(box.x + box.width / 2), y: Math.floor(box.y + box.height / 2),
+      color: getComputedStyle(element, element.id === 'stdin' ? '::placeholder' : null).color.match(/[\d.]+/g)!.slice(0, 3).map(Number),
+    }];
+  }));
+  const hidden = await page.addStyleTag({ content: '* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }' });
+  const screenshot = await page.screenshot();
+  await hidden.evaluate(style => style.remove());
+  const contrasts = await page.evaluate(async ({ bytes, samples }) => {
+    const image = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/png' }));
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    image.close();
+    const luminance = (rgb: number[]) => rgb.slice(0, 3).map(value => {
+      const channel = value / 255;
+      return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+    }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+    return samples.map(sample => {
+      const background = luminance([...context.getImageData(sample.x, sample.y, 1, 1).data]);
+      const foreground = luminance(sample.color);
+      return { label: sample.label, ratio: (Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05) };
+    });
+  }, { bytes: [...screenshot], samples });
+  expect(contrasts.length).toBeGreaterThan(10);
+  expect(contrasts.filter(sample => sample.ratio < 4.5)).toEqual([]);
 });
 
 test('reduced transparency restores opaque readable panes without blur', async ({ page, context }) => {
