@@ -28,10 +28,10 @@ Java is **editor-only; execution is unavailable** pending a compatible isolated
 runtime. Scratch-like blocks are a future direction, not implemented.
 
 An editor-first, square-edged frosted workspace in DeepSeaFoam/Harbor Daylight,
-a compact navbar and interrupted-motion
-safe sunrise/sunset switching. Real JS/TS breakpoints, pause, step and live
+a compact navbar and sunrise/sunset switching that stays continuous when
+interrupted. Real JS/TS breakpoints, pause, step and live
 variables use a separate **synchronous ES5-compatible** interpreter lane, not the
-normal nine-language Run engine. Icon-only actions, independent editor themes,
+normal Run engines. Icon-only actions, independent editor themes,
 language-aware Format, full formatted Copy, separate editor/console fullscreen
 and source-bound run-error highlights are included.
 See [workspace and debugging](docs/workspace.md).
@@ -57,6 +57,36 @@ not the brand logo; the logo is newly generated artwork, not a crop of this phot
 The compact navbar/favicon uses a hand-authored SVG adapter mark from the same
 visual direction. [Logo artwork](public/brand/compilerotg-logo.png) ·
 [Vector mark](public/favicon.svg) · [Reference photograph](docs/assets/otg-usb-reference.png).
+
+## Runnable languages
+
+All nine options execute locally in the browser; no execution service is used.
+
+| Language | Engine | Supplied input |
+|---|---|---|
+| JavaScript | QuickJS / WASI | `prompt()` or `readLine()` |
+| TypeScript | TypeScript transpilation, then QuickJS | `prompt()` or `readLine()` |
+| Python | CPython 3.11 / WASI | `input()` or `sys.stdin` |
+| C | Clang 8 / WASI, C17 | Standard input |
+| C++ | Clang 8 / WASI, C++17 | Standard input |
+| C# | Roslyn / .NET WebAssembly | `Console.ReadLine()` |
+| PHP | PHP 8.2 CGI / WASI | `php://input` request body |
+| Lua | Lua 5.4 / Wasmoon | `io.read()` |
+| SQL | SQLite / WASI | Editor statements; fresh database each Run |
+
+PHP, Lua and SQL include actual language-aware formatters, full formatted copy,
+snippets and native error-line highlights where the engine reports a location.
+Java remains available for editing/export only, not execution.
+
+## Use the IDE
+
+1. [Open CompilerOTG](https://zanark.github.io/CompilerOTG/) and select a language.
+2. Edit the example and supply input if needed, then select **Run**.
+3. Use **Format**, **Copy** or each pane's fullscreen icon as needed. Export your
+   project to keep a portable backup; local autosave stays in this browser.
+
+Breakpoints, stepping and variable inspection are available only in the
+separate JS/TS Debug mode. See [workspace and debugging](docs/workspace.md).
 
 ## Run locally
 
@@ -104,6 +134,13 @@ See [product boundaries](docs/product.md) and [runtime notices](docs/runtime-ass
 ## Local checks
 
 Python 3.11+ is needed for foundation/tracking checks, not browser execution.
+
+The nine-language release passed **15 unit tests**, **24 foundation checks**,
+**364 runtime-asset integrity checks** and **61 browser tests** in CI.
+All **61 browser tests also passed against the live HTTPS site**.
+Exact source revisions, workflow runs and deployment identities are retained in
+[deployment and verification](docs/deployment.md); these results do not imply
+universal browser support or human acceptance.
 
 ```powershell
 python -m unittest discover -s tests -p "test_*.py"

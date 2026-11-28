@@ -17,6 +17,12 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Owner requested README refresh and latest-source push after release.
+    Added a nine-language engine/input matrix, direct browser quickstart and
+    observed CI/live qualification totals. Clarified separate Run/Debug lanes
+    and preserved original captioned OTG artwork. Updated the existing cotg16
+    evidence to actual hosted/live delivery; no new workstream/card, application,
+    dependency, runtime, browser-profile or protected-preview changes.
   2026-11-28 - Published and live-qualified the complete nine-language expansion.
     Applicationb0bf809uses verified Zanark author/committer and required trailers.
     Normal main push, exact workflow46091882702and successful Pages deployment

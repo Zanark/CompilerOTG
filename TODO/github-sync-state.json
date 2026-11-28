@@ -216,7 +216,7 @@
     "cotg-16": {
       "baseline": {
         "title": "[cotg-16] Complete browser-local language expansion",
-        "managed": "ef291921b3c494ba39caca3f7f16d07801d633637c1fbe9271846e1049b40d10",
+        "managed": "fb89595070f51acf8d2cd35b58cd24fb19e37063ca1e850c3c71fa2ce9720b11",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"

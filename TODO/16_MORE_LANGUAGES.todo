@@ -32,8 +32,11 @@ Completion evidence:
   Old v1 projects retain original edits and receive only missing new samples.
   Forty-four original notices/source archives have acquisition hashes, including
   complete PHP/libmbfl and StyLua source availability. New public npm lockfile
-  URLs preserve all versions and integrities. Hosted restore/publication is
-  a separate follow-through, not inferred from these local checks.
+  URLs preserve all versions and integrities. Separate hosted clean restore,
+  all 61 CI browser cases and all 61 actual live HTTPS cases subsequently pass.
+  Application b0bf809 has exact workflow46091882702/deployment8122487499;
+  final evidence source fbd7305 has workflow46092843518/deployment8122624336.
+  See docs/deployment.md for full source identities and qualification boundaries.
   Original workstream issue: https://github.com/Zanark/CompilerOTG/issues/15
 
 Completion log:
@@ -45,3 +48,6 @@ Completion log:
   ExitStatus preserves os.exit codes. Initial full regression exposed hidden
   failure messages at the output cap; bounded tail trimming fixes the reason
   without increasing limits. No owner aesthetic acceptance is inferred.
+  2026-11-28 - Owner requested README update and latest push. Refreshed the
+  nine-language engine/input matrix, browser quickstart and actual release
+  verification evidence; preserved original artwork and runtime boundaries.
