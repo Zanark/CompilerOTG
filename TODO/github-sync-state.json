@@ -201,12 +201,12 @@
     "cotg-15": {
       "baseline": {
         "title": "[cotg-15] CompilerOTG verified release",
-        "managed": "bc7d95f80b03468c9a527a7a547ee93eb42ab7a6960f8f670c0d5ebfffff2b48",
+        "managed": "3fcf9681fe2c4969950d27ee5778f0dc5323886d5c819768bde27a02ea9e4f04",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjMDYnQ",
       "number": 14,

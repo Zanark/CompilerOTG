@@ -1,6 +1,6 @@
 CompilerOTG workstream index
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -20,13 +20,20 @@ Tasks:
   cotg-12 | DONE | 12_FORMAT_AND_COPY.todo | Depends on cotg-04
   cotg-13 | DONE | 13_RUN_DIAGNOSTICS.todo | Depends on cotg-05, cotg-09
   cotg-14 | DONE | 14_COMPILEROTG_BRAND.todo | Depends on cotg-11, cotg-12, cotg-13
-  cotg-15 | IN_PROGRESS | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
+  cotg-15 | DONE | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest published application414c3ad: exact hosted workflow46086501958and
+  Pages deployment8121786976pass clean public install,12unit/24foundation
+  cases, strict build/357runtime hashes and42browser cases. All42also pass
+  against the actual CompilerOTG HTTPS site in a disposable Edge profile.
+  Final all14workstream apply:14no-ops,13closed/COMPLETED/Done and Java Backlog.
+  Receipt: .todo-sync/compilerotg-release-noop.json. Original release issue14Done.
+  Following local-only and earlier release entries retain historical evidence.
   Latest rebrand gate:42browser/12unit/24foundation cases, strict build and
   357runtime hashes pass. Canonical repository is Zanark/CompilerOTG with its
   original node ID. All13issue/card identities survive canonical URL migration.

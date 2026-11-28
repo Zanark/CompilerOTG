@@ -18,6 +18,9 @@ checks, a production build and real browser tests before publishing its Pages
 artifact. Exact revision and live-site evidence are recorded in
 [deployment and verification](docs/deployment.md).
 
+The latest application passed **42 browser tests in CI and again on the live
+site**, plus 12 unit tests, 24 foundation checks and all 357 runtime asset hashes.
+
 **Run JavaScript, TypeScript, Python, C, C++ and C# on your device.**
 Monaco provides syntax highlighting, JS/TS semantic IntelliSense and labelled
 snippet/word suggestions for the other languages. Includes supplied stdin,

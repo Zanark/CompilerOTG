@@ -4,17 +4,31 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Current release qualification
+## Verified CompilerOTG application
 
 The owner authorized publishing the latest CompilerOTG branding, coastal UI,
-debugger and editor tools on November 28, 2026. Local qualification passes
-42 browser, 12 unit and 24 foundation cases plus the strict build and all
-357 runtime hashes. Application source
-`6f77f5bc45dcddf7db6bd9e166aaa13f4c86fd50` is pushed; exact
-[workflow 46085791640](https://github.com/Zanark/CompilerOTG/actions/runs/46085791640)
-passed clean restore/unit/foundation/build but failed two browser cases, so
-deployment was skipped. Replacement hosted completion and live-site qualification
-are pending; see
+debugger and editor tools on November 28, 2026. Application source is
+`414c3ad7b8ea605bea00ba8bfd9ff795b33f2766`. Exact
+[workflow 46086501958](https://github.com/Zanark/CompilerOTG/actions/runs/46086501958)
+passed clean public npm restore, 12 unit tests, 24 foundation cases,
+357 runtime hashes, strict production build and all 42 Chromium browser cases.
+Pages deployment **8121786976** was independently verified successful at that
+same SHA and the canonical HTTPS URL.
+
+All **42 browser cases also passed on the actual live site** in a disposable
+Edge profile: brand and legacy project compatibility, both coastal themes,
+JS/TS breakpoints/step/locals and cumulative timeout, seven-language formatting,
+full Unicode formatted clipboard copy, both pane fullscreen controls, actual
+source-error locations, six executable runtimes, Stop/recovery and mobile fit.
+The user's running local previews and browser data were not driven or replaced.
+Subsequent documentation/tracking commits do not change this application source.
+
+The initial source `6f77f5b` failed two hosted browser cases; deployment was
+correctly skipped. One palette assertion raced tokenization. Continue also
+optimistically reported Running before its worker acknowledgement, allowing a
+virtual clock to advance too early. Rendering checks now await actual tokens,
+and Resume stays transitional until the real running event. No timeout budget,
+expected palette or isolation boundary was weakened. See
 [the release workstream](../TODO/15_COMPILEROTG_RELEASE.todo).
 
 Before this release, an actual HTTP check returned 200 at the renamed address

@@ -1,7 +1,7 @@
 CompilerOTG verified release
 Workstream-ID: cotg-15
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/14
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Publish the latest qualified IDE and OTG identity to GitHub Pages
 Dependencies: cotg-14
 Purpose: Fulfill the owner's explicit README, push and tested deployment request.
@@ -10,8 +10,8 @@ Tasks:
   [x] Update the README for the latest IDE and canonical CompilerOTG address.
   [x] Review and commit intended implementation, artwork, tests and documentation.
   [x] Push through verified owner credentials and verify the exact remote SHA.
-  [ ] Require the existing hosted build/test gate and exact Pages deployment.
-  [ ] Exercise the actual live site and record original tracking identities.
+  [x] Require the existing hosted build/test gate and exact Pages deployment.
+  [x] Exercise the actual live site and record original tracking identities.
 
 Acceptance criteria:
   Current README describes actual functionality without stale local-only claims.
@@ -22,8 +22,14 @@ Acceptance criteria:
   unchanged. Completion is not inferred from a push, green unrelated run or HTTP200.
 
 Completion evidence:
-  Existing local gate: strict build/357runtime hashes,42browser/12unit/24foundation
-  cases pass. Hosted and live qualification for the new release is pending.
+  Application source414c3ad7b8ea605bea00ba8bfd9ff795b33f2766passes exact
+  hosted workflow46086501958: clean public dependency restore,12unit/24foundation
+  cases, strict build/357runtime hashes and42Chromium browser cases. Successful
+  Pages deployment8121786976is independently read back at that same SHA.
+  All42browser cases also pass on https://zanark.github.io/CompilerOTG/
+  in a disposable Edge profile, including real execution, debugger, formatting,
+  clipboard, fullscreen, source diagnostics, persistence and responsive branding.
+  Active local previews remain separate, with no user browser automation.
   Initial application commit6f77f5bpushed and remote main verified. Exact
   workflow46085791640passed clean install/unit/foundation/build but failed two
   browser cases; deployment was correctly skipped. Source preserves upstream
@@ -37,4 +43,7 @@ Completion log:
   race and optimistic Continue UI reporting Running before worker acknowledgement.
   Palette checks now await actual tokens; Resume reports a transitional state
   until the real running event, so timeout tests advance the clock only after
-  execution actually starts. Replacement hosted/live qualification is pending.
+  execution actually starts. Three focused disposable candidate repetitions pass.
+  2026-11-28 - Corrected source414c3adpasses the exact hosted gate/deployment,
+  then all42actual live browser cases. Local publication-only assertions are
+  superseded by these observed hosted/public outcomes, not erased from history.

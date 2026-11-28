@@ -15,6 +15,8 @@ make its repository issues private.
   `cotg-08` coastal workspace, `cotg-09` debugger and `cotg-10` Kanban.
   Later additions: `cotg-11` editor controls, `cotg-12` formatting/copy,
   `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
+  `cotg-15` publishes and qualifies the latest application after explicit
+  owner authorization.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
