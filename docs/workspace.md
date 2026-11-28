@@ -190,6 +190,10 @@ explicit warnings; resizing never replaces a code project.
 
 ## Wallpapers
 
+An unsubmitted image-link draft is separate from the applied wallpaper. A theme
+image finishing in the background does not replace what you are typing.
+**Apply wallpaper link** submits the draft; **Reset wallpaper settings** clears it.
+
 The three-line navbar button opens a square, frosted native popover. Escape,
 outside click or its close icon dismisses it. The controls remain inside the
 viewport at 320px; the navbar wraps without horizontal page overflow.

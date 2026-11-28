@@ -122,6 +122,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   let activeObjectUrl: string | undefined;
   let cachedFile: StoredImage | undefined;
   let loadedSource = '';
+  let syncedLink = '';
   const presetImages = new Map<WallpaperPreset, Promise<HTMLImageElement>>();
   function presetImage(preset: WallpaperPreset, source: string): Promise<HTMLImageElement> {
     const cached = presetImages.get(preset);
@@ -158,7 +159,10 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     brightness.value = String(settings.brightness);
     element('wallpaper-level').textContent = `${settings.brightness}%`;
     background.style.filter = `brightness(${settings.brightness / 100})`;
-    link.value = settings.custom?.type === 'url' ? settings.custom.url : '';
+    const savedLink = settings.custom?.type === 'url' ? settings.custom.url : '';
+    // Image completion must not replace an unsubmitted link draft.
+    if (link.value === syncedLink) link.value = savedLink;
+    syncedLink = savedLink;
     preset.querySelector<HTMLOptionElement>('option[value="custom"]')!.disabled = !settings.custom;
   }
   async function display(next: WallpaperSettings, prepared?: StoredImage, token = ++revision) {
@@ -267,6 +271,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   };
   element('reset-wallpaper').onclick = async () => {
     const token = ++revision;
+    link.value = syncedLink = '';
     pending = defaultWallpaper();
     settings.brightness = defaultWallpaper().brightness;
     storageWritable = true;

@@ -14,6 +14,7 @@ Tasks:
   Reuse successful and in-flight bundled image loads, retaining latest-intent
   revision guards and retryable explicit failures.
   Verify rapid reversals, final selection, saved brightness and warm-cache reuse.
+  Preserve an unsubmitted custom link when a pending theme image finishes loading.
   Promote the completed build to the refresh-only local preview without reload.
 
 Acceptance criteria:
@@ -24,6 +25,18 @@ Acceptance criteria:
   No remote photo host or execution-isolation relaxation is introduced.
 
 Completion evidence:
+  Follow-up correction passes strict build/370runtime hashes,30unit/24foundation
+  and all105local browser cases on immutable694ae76f. Held-image regression
+  fails on the previous released build, then passes draft preservation, actual
+  Apply/persistence and explicit Reset with the correction. All17affected
+  wallpaper/glass cases also pass. No timeout, sleep or retry hides the race.
+  Complete694ae76fpreview promoted without owner reload/restart.
+  Latest local correction is complete; hosted/live follow-up belongs to cotg34.
+  Follow-up reopened: evidence-only workflow46167753396passed103/104and
+  correctly skipped deployment. A delayed theme image resynchronized the link
+  field between typing and Apply, replacing the draft with the previous URL.
+  Add a deterministic held-image regression and fix control synchronization;
+  do not hide the race with a wait or rerun. Earlier qualification is historical.
   Reproduced11redundant bundled decodes during21rapid reversals. Finite
   preset-keyed ready/in-flight sharing now decodes once per image per page;
   latest-intent guards retain newer theme and brightness. Failed entries are
@@ -36,6 +49,9 @@ Completion evidence:
   changing the owner's open document or automatically reloading their browser.
 
 Completion log:
+  2026-11-28 - Completed unsubmitted-link ownership and deterministic regression;
+  final105local cases pass before immutable preview promotion.
+  2026-11-28 - Reopened original workstream for the observed draft-overwrite race.
   2026-11-28 - Completed shared image readiness, honest retry/recovery and
   version-pinned preview promotion. Genuine external/server failures remain
   explicit; this is not a promise that an unreachable service can always load.

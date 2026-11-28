@@ -180,6 +180,35 @@ test('a late image request cannot overwrite a newer preset, brightness or websit
   expect(saved.brightness).toBe(27);
 });
 
+test('a pending theme image preserves an unsubmitted wallpaper link and Apply uses that draft', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/wallpapers/harbor-daylight.webp', async route => { await gate; await route.continue(); });
+  await page.route('https://draft.example/*.png', route => route.fulfill({ contentType: 'image/png', body: pixel }));
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  const link = page.getByLabel('HTTPS wallpaper image link', { exact: true });
+  await openSettings(page);
+  await link.fill('https://draft.example/previous.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await expect(page.locator('#wallpaper img')).toHaveAttribute('src', 'https://draft.example/previous.png');
+  await page.keyboard.press('Escape');
+  const requested = page.waitForRequest('**/wallpapers/harbor-daylight.webp');
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await requested;
+  await openSettings(page);
+  await link.fill('https://draft.example/draft.png');
+  release();
+  await wallpaper(page, 'harbor-daylight');
+  await expect(link).toHaveValue('https://draft.example/draft.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await expect(page.locator('#wallpaper img')).toHaveAttribute('src', 'https://draft.example/draft.png');
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).custom.url, KEY)).toBe('https://draft.example/draft.png');
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await expect(link).toHaveValue('');
+  await wallpaper(page, 'harbor-daylight');
+});
+
 test('rapid theme reversals share bundled decodes and reuse loaded images without network', async ({ page }) => {
   await page.addInitScript(() => {
     const decode = HTMLImageElement.prototype.decode;

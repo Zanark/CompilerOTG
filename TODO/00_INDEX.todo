@@ -39,7 +39,7 @@ Tasks:
   cotg-31 | DONE | 31_EQUAL_TOPBAR_PADDING.todo | Depends on cotg-22, cotg-25
   cotg-32 | DONE | 32_RESIZABLE_WORKSPACE.todo | Depends on cotg-09, cotg-31
   cotg-33 | DONE | 33_NAVBAR_THEME_CONTROLS.todo | Depends on cotg-24, cotg-31
-  cotg-34 | DONE | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
+  cotg-34 | IN_PROGRESS | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
   cotg-35 | DONE | 35_LIGHT_GLASS_PASTELS.todo | Depends on cotg-24, cotg-31
   cotg-36 | DONE | 36_MIDNIGHT_CAMPFIRE_PAIR.todo | Depends on cotg-21, cotg-26, cotg-27
   cotg-37 | DONE | 37_CRISP_LANGUAGE_TOOLBAR.todo | Depends on cotg-22, cotg-31
@@ -50,6 +50,13 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Draft-loss correction locally complete: strict build/370runtime hashes,
+  30unit/24foundation and105browser cases pass on694ae76f. Preview promoted;
+  original28locally DONE again,34awaits actual105hosted/live follow-up.
+  Final-record workflow46167753396failed103/104on an actual draft URL being
+  overwritten by a pending theme-image completion. Deployment correctly skipped;
+  cf6f119remains the live qualified release. Original28/34reopened for a
+  deterministic regression, synchronization fix and exact follow-up delivery.
   Latest applicationcf6f119is published: exact workflow46165747245and
   Pages deployment8132422254match source.30unit/24foundation/370runtime
   hashes/strict build/104hosted cases pass; all104also pass on actual HTTPS.

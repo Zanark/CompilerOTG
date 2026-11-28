@@ -45,6 +45,16 @@ owner aesthetic acceptance. [Release workstream](../TODO/34_NATIVE_APPEARANCE_RE
 Later documentation/tracking-only commits preserve this qualified application
 tree. Earlier releases below remain historical.
 
+The subsequent evidence-only workflow **46167753396** passed 103/104 and
+correctly skipped deployment. It exposed a real race: a pending theme image
+could finish between typing a custom URL and pressing Apply, replacing the
+unsubmitted draft with the previous saved URL. A held-image regression reproduces
+the loss deterministically; the follow-up preserves draft ownership rather than
+adding sleeps or retrying away the failure. Follow-up delivery remains in progress.
+The corrected immutable local build passes **30 unit tests, 24 foundation checks,
+370 runtime hashes, strict build and all 105 browser cases**, including the new
+held-image/draft/Apply/Reset regression. It is promoted to the refresh-only preview.
+
 ## Translucent glass, language identities and visual README
 
 Application source **`28393f559031bb5dbb9b442c956146a4656579ac`** is published.

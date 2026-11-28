@@ -2,7 +2,7 @@ Native debugging, appearance and resizable-workspace release
 Workstream-ID: cotg-34
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/33
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Fresh README media and verified publication of the latest IDE
 Dependencies: cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
 Purpose: Fulfil the owner's explicit request to refresh the README and every
@@ -27,6 +27,14 @@ Acceptance criteria:
   No custom-watch capability, human acceptance or unobserved delivery is claimed.
 
 Completion evidence:
+  Corrected694ae76fcandidate passes strict build/370runtime hashes,30unit/
+  24foundation and all105local browser cases, including deterministic draft
+  preservation/Apply/Reset. Promoted complete4177preview without reload/restart.
+  Exact follow-up hosted/live qualification remains pending.
+  Follow-up final-record workflow46167753396failed a real pending-image/link
+  editing race and skipped deployment. Previously qualifiedcf6f119remains live.
+  Reopened cotg28and this release gate for a deterministic correction; final
+  source/publication qualification is pending. Earlier successful release follows:
   Applicationcf6f11990db4647d6d62a10570296b4be624aa55pushed as verified
   Zanark. Exact workflow46165747245passes30unit/24foundation checks,
   370runtime hashes, strict build and104browser cases. Matching Pages
@@ -40,6 +48,9 @@ Completion evidence:
   No custom watches, unverified Java provider or human aesthetic acceptance claimed.
 
 Completion log:
+  2026-11-28 - After all105local cases pass, promoted694ae76fand recaptured
+  both README GIFs again from that exact build.11/7frames and15.4/11.2s
+  retained; every frame decodes and fresh source/encoded contacts reviewed.
   2026-11-28 - Completed authorized push, exact hosted/deployment monitoring,
   full104live cases and47published-file byte comparisons. Original native20
   and release34retain their issue/Project identities; no replacement cards.

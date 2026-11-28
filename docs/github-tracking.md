@@ -25,6 +25,9 @@ make its repository issues private.
   104 hosted and live browser cases passing. All 37 original mappings have been
   read back: 36 Closed/completed/Done and Java Open/Backlog. Technical completion
   does not imply owner visual acceptance.
+  The subsequent draft-ownership correction reopened original `cotg-28` and
+  `cotg-34`, without replacement issues/cards. The fix is locally qualified;
+  release `cotg-34` remains In progress for follow-up hosted/live delivery.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
