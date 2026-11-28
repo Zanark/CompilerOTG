@@ -31,9 +31,16 @@ Completion evidence:
   Latest language expansion: nine executable languages; PHP8.2 CGI, Lua5.4 and
   SQLite add real native execution, formatting, copy, snippets and diagnostics.
   Strict build/364runtime hashes,15unit/24foundation and61browser cases pass
-  locally. Original issue15 belongs to the existing Project16. Publication
-  evidence is separate; preceding release results below remain historical.
-  Latest published application414c3ad: exact hosted workflow46086501958and
+  locally. Published applicationb0bf809also passes exact hosted workflow
+  46091882702and successful Pages deployment8122487499at the same SHA.
+  Clean public restore/15unit/24foundation/364runtime hashes/61hosted cases;
+  all61also pass on the actual HTTPS site. Exact public new engine/source
+  archive hashes verified. Original issue15closed/COMPLETED/Done in Project16.
+  Full15mapping repeat15no-ops,14Done and Java Open/Backlog. Receipts:
+  .todo-sync/more-languages-noop.json, additional-languages-deployment.json,
+  additional-languages-hosted-checks.json and additional-languages-live-assets.json.
+  Preceding release results below remain historical.
+  Previous published application414c3ad: exact hosted workflow46086501958and
   Pages deployment8121786976pass clean public install,12unit/24foundation
   cases, strict build/357runtime hashes and42browser cases. All42also pass
   against the actual CompilerOTG HTTPS site in a disposable Edge profile.
@@ -85,6 +92,8 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-28 - Nine-language applicationb0bf809published and actual live61case
+  suite passes; original issue15Done, all15mappings converge without creates.
   2026-11-28 - cotg16adds qualified PHP/Lua/SQLite; all61local browser cases pass,
   preserving original saved projects, debugger, visual design and protected lanes.
   2026-11-28 - CompilerOTG branding, OTG artwork/reference README, actual repository

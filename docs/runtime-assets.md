@@ -10,7 +10,9 @@ Git preserves the runtime tree as exact bytes through `.gitattributes`; do not
 normalize vendor line endings or trim upstream notices. The build-output ignore
 is root-anchored so the dependency's nested `roslyn/dist` remains versioned.
 Initial release review compared all 357 manifest entries with staged Git blobs,
-not only working-tree files.
+not only working-tree files. The PHP/Lua/SQLite expansion independently verifies
+all 364 committed runtime blobs and all 44 additional notice/source receipt
+entries, not only their working-tree copies.
 
 ## Runno WASI family
 
@@ -69,8 +71,10 @@ MPL-2.0 and the required PHP acknowledgement are indexed in
 
 All fifteen new lockfile tarball URLs use public npm with original versions and
 integrities unchanged; installs used `--ignore-scripts`. Hosted clean restore
-for these additions must pass the new release gate before publication. The
-previous release's restore does not qualify new packages. Vite's optional Node
+for these additions passed exact workflow `46091882702` at application `b0bf809`,
+followed by all 61 hosted and all 61 actual live browser cases. Public downloads
+of all seven new runtime/provenance/source files match their committed hashes.
+The previous release's restore was not used to qualify new packages. Vite's optional Node
 `module`/`fs`/`path` externalization warnings are not hidden by shims: real
 browser execution/formatting qualifies the selected web paths.
 

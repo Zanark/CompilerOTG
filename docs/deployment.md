@@ -6,14 +6,28 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
 ## Nine-language expansion
 
-The PHP/Lua/SQLite expansion passes the complete local release gate: strict
-production build, 364 runtime hashes, 15 unit tests, 24 foundation checks and
-61 actual browser cases, including all 19 new language cases. Java remains
-editor-only. This result is not a new hosted clean restore or deployment;
-the following exact published evidence remains distinct until the new gate.
+The PHP/Lua/SQLite expansion is published from application
+`b0bf80944d97e490191f16b52d2119d87a61dc55`.
+[Exact workflow 46091882702](https://github.com/Zanark/CompilerOTG/actions/runs/46091882702)
+passed clean public npm restore, 15 unit tests, 24 foundation checks, 364 runtime
+hashes, strict production build and all 61 Chromium browser cases, including
+the 19 new language cases. Successful Pages deployment **8122487499** was
+independently matched to that exact source and the canonical HTTPS URL.
+
+All **61 browser cases also passed on the actual live site** in a disposable
+Edge profile. These include native PHP/Lua/SQLite execution, Unicode/input/EOF
+or fresh database state, native error lines and exits, genuine formatting,
+undo/full formatted copy, snippets, Stop, automatic timeout, output-limit
+explanations and recovery, plus the existing editor/debugger regression.
+The public manifest and all seven new runtime/provenance/source-archive files
+match exact committed bytes; the original logo remains unchanged.
+Java remains editor-only. Original issue 15 and its existing Kanban card are
+completed; a full repeat verifies 15 no-ops, 14 Done and Java Open/Backlog.
+The three protected local previews were preserved; only the separate mutable
+test helper was stopped. Passing checks do not imply owner aesthetic approval.
 See [the language workstream](../TODO/16_MORE_LANGUAGES.todo).
 
-## Verified CompilerOTG application
+## Previous CompilerOTG application
 
 The owner authorized publishing the latest CompilerOTG branding, coastal UI,
 debugger and editor tools on November 28, 2026. Application source is
