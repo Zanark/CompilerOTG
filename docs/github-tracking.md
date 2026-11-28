@@ -41,6 +41,14 @@ make its repository issues private.
   gate and 20 targeted actual HTTPS cases. Final evidence sync verifies all39
   mappings again; the immediate full preview reports39no-ops with no creation
   or blockers. Receipts: `.todo-sync/named-tabs-delivery-{apply,noop}.json`.
+  The subsequent reference-glass/footer/navbar/Campfire corrections reuse
+  original `cotg-08`, `cotg-33`, `cotg-35` and `cotg-39`. Source `5491ceb`
+  passes 112 local/hosted and 30 targeted actual HTTPS browser cases, with
+  exact workflow `46186258450` and matching successful Pages `8135286533`.
+  All 39 original mappings retain 38 Done/Java Backlog and persistent backlinks;
+  the final actual-delivery readback and repeat report 39 no-ops without
+  creation or blockers. Receipts:
+  `.todo-sync/reference-glass-delivery-{apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

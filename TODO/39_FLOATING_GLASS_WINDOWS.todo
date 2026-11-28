@@ -22,6 +22,9 @@ Acceptance criteria:
   Fullscreen does not retain an external window shadow.
 
 Completion evidence:
+  Source 5491ceb passes 112 local/hosted cases and 30 targeted actual HTTPS cases,
+  including square/transmitting panes and opaque fallback. Matching exact
+  workflow 46186258450 and successful Pages 8135286533 verify publication.
   Latest owner reference clarifies translucent floating frosted glass, not heavy
   outlined windows; curved corners are explicitly excluded. Original39reopened
   alongside35for a coordinated material correction, now completed: fine

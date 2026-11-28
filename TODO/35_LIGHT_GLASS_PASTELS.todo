@@ -31,6 +31,9 @@ Acceptance criteria:
   Reduced transparency still restores opaque reading surfaces.
 
 Completion evidence:
+  Source 5491ceb delivered: exact workflow 46186258450 passes 112 hosted cases;
+  matching Pages 8135286533 succeeds. All 30 targeted actual HTTPS cases pass,
+  including transparent Campfire contrast. No owner aesthetic approval inferred.
   Final complete isolated browser suite passes all 112 cases on cf3c3d04,
   including all nine execution engines and the dedicated reading regression.
   Owner's actual scarlet preview screenshot still demonstrates unreadable red

@@ -6,7 +6,17 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
 ## Reference-led glass, footer-free workspace and wider day/night scene
 
-The final local candidate is **`cf3c3d04`**. A further actual-preview screenshot
+**Delivered source:** `5491ceb9d0f37b5cd5e1bb86b0ae874b181b28b2`.
+Exact [workflow 46186258450](https://github.com/Zanark/CompilerOTG/actions/runs/46186258450)
+passes all **112 hosted browser cases**, 33 unit tests, 24 foundation checks,
+370 exact runtime hashes and strict build. Matching Pages deployment
+**8135286533** succeeds. All **30 targeted actual HTTPS cases** pass, including
+Campfire transparent reading contrast, edge-to-edge scene, footer/Help and tab
+lifecycle/naming. This is not a full 112-case actual-live run.
+Eight published README/media and live entry assets are independently verified;
+live JavaScript/CSS bytes match the qualified local build.
+
+The qualified local candidate is **`cf3c3d04`**. A further actual-preview screenshot
 exposed unreadable red Campfire text on brown glass; the new transparent-pane
 regression reproduces **2.1206:1** on that preceding artifact. The correction
 uses bright ivory reading text and warm syntax on smoked-red glass, keeping
@@ -17,7 +27,7 @@ theme behavior and the edge-to-edge 110x30 sky scene inside its 112x32 button.
 The complete isolated suite also passes **112/112** in 7.2 minutes, including
 all nine execution engines. The 33 unit/24 foundation checks and strict build
 pass; actual all-theme/mobile/picker and newly encoded README media were
-reviewed again. Public release verification is still pending.
+reviewed again. Technical qualification does not imply owner aesthetic approval.
 
 The following local iterations are historical, not owner aesthetic acceptance:
 

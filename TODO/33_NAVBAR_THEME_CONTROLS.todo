@@ -22,6 +22,9 @@ Acceptance criteria:
   Narrow screens wrap controls without clipping or horizontal page overflow.
 
 Completion evidence:
+  Source 5491ceb delivered: exact workflow 46186258450 passes 112 hosted cases;
+  matching Pages 8135286533 succeeds. All 30 targeted actual HTTPS cases pass,
+  including full-width sky artwork, Console alignment and narrow containment.
   Final complete isolated browser suite passes all 112 cases on cf3c3d04.
   Owner's final scene correction removes the inset frame: the artwork now fills
   the button's entire110x30inner area, keeping the outer112x32control.

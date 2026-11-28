@@ -24,6 +24,9 @@ Acceptance criteria:
   Public deployed version is unchanged unless separately authorized.
 
 Completion evidence:
+  Final source 5491ceb passes 112 local/hosted cases and 30 targeted actual HTTPS
+  cases, including no footer and secondary save/runtime details in Help.
+  Exact workflow 46186258450 and matching Pages 8135286533 succeed.
   Owner explicitly requested no footer after sharing the bottom-strip screenshot.
   Original8reopened to move that information into Help, not hide save failures.
   Final54affected browser cases pass, including no visible bottom strip,
