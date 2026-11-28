@@ -1,0 +1,31 @@
+CompilerOTG verified release
+Workstream-ID: cotg-15
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/14
+Status: IN_PROGRESS
+Milestone: Publish the latest qualified IDE and OTG identity to GitHub Pages
+Dependencies: cotg-14
+Purpose: Fulfill the owner's explicit README, push and tested deployment request.
+
+Tasks:
+  [x] Update the README for the latest IDE and canonical CompilerOTG address.
+  [ ] Review and commit intended implementation, artwork, tests and documentation.
+  [ ] Push through verified owner credentials and verify the exact remote SHA.
+  [ ] Require the existing hosted build/test gate and exact Pages deployment.
+  [ ] Exercise the actual live site and record original tracking identities.
+
+Acceptance criteria:
+  Current README describes actual functionality without stale local-only claims.
+  Intended public source only is committed with verified author/committer identity.
+  The exact pushed SHA passes hosted clean install, unit/foundation/build/browser
+  gates and deploys to the canonical Pages URL. Actual live branding, runtime,
+  debugging and editor tools pass browser checks. Active local previews remain
+  unchanged. Completion is not inferred from a push, green unrelated run or HTTP200.
+
+Completion evidence:
+  Existing local gate: strict build/357runtime hashes,42browser/12unit/24foundation
+  cases pass. Hosted and live qualification for the new release is pending.
+
+Completion log:
+  2026-11-28 - Owner explicitly requested updating README, pushing the latest
+  changes and deploying with tests. Existing pinned, minimal-permission Pages
+  workflow is retained; no hosted PAT or scheduled tracking is introduced.

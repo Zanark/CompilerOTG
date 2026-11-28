@@ -1,6 +1,6 @@
-CompilerOnTheGo workstream index
+CompilerOTG workstream index
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -13,12 +13,37 @@ Tasks:
   cotg-05 | DONE | 05_BROWSER_RUNTIMES.todo | Depends on cotg-04
   cotg-06 | DONE | 06_PAGES_DELIVERY.todo | Depends on cotg-04, cotg-05
   cotg-07 | DEFERRED | 07_JAVA_RUNTIME.todo | Depends on cotg-05
+  cotg-08 | DONE | 08_COASTAL_WORKSPACE.todo | Depends on cotg-04
+  cotg-09 | DONE | 09_BROWSER_DEBUGGER.todo | Depends on cotg-04, cotg-05
+  cotg-10 | DONE | 10_PROJECT_KANBAN.todo | Depends on cotg-02
+  cotg-11 | DONE | 11_EDITOR_CONTROLS.todo | Depends on cotg-08, cotg-09
+  cotg-12 | DONE | 12_FORMAT_AND_COPY.todo | Depends on cotg-04
+  cotg-13 | DONE | 13_RUN_DIAGNOSTICS.todo | Depends on cotg-05, cotg-09
+  cotg-14 | DONE | 14_COMPILEROTG_BRAND.todo | Depends on cotg-11, cotg-12, cotg-13
+  cotg-15 | IN_PROGRESS | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest rebrand gate:42browser/12unit/24foundation cases, strict build and
+  357runtime hashes pass. Canonical repository is Zanark/CompilerOTG with its
+  original node ID. All13issue/card identities survive canonical URL migration.
+  New frozen CompilerOTG preview http://127.0.0.1:4175/; prior4173and5173preserved.
+  Actual Pages check: new path200with previous title, old path404; no new deploy.
+  Final all13mapping repeat:13no-ops,12closed/COMPLETED/Done,Java Open/Backlog.
+  Original Project/view/item/Status identities independently verified; board
+  title is now CompilerOTG. Receipts: .todo-sync/compilerotg-final-apply.json,
+  .todo-sync/compilerotg-final-noop.json and
+  .todo-sync/compilerotg-independent-final.json.
+  Latest local editor-tools gate:41browser/12unit/24foundation checks pass.
+  New frozen preview http://127.0.0.1:4173/; old5173snapshot unchanged.
+  cotg11/#10,12/#11,13/#12 closed/COMPLETED/Done; all12mappings verified,
+  twelve no-ops, eleven Done and deferred Java Backlog. Original Kanban view,
+  Status vertical grouping and five columns independently read back unchanged.
+  Receipts: .todo-sync/editor-tools-final-apply.json and
+  .todo-sync/editor-tools-final-noop-apply.json. No new publication.
   Foundation checks: 24 unittest cases passed.
   cotg-01 issue: https://github.com/Zanark/CompilerOnTheGo/issues/1
   cotg-02 issue: https://github.com/Zanark/CompilerOnTheGo/issues/2
@@ -32,8 +57,28 @@ Completion evidence:
   under approved scope. Published application c6b6887, exact workflow
   46068767504, deployment 8119447805; all 16 live browser cases passed.
   Current release is complete; deferred Java is a separate open workstream.
+  Current checkout adds qualified coastal UI and real JS/TS debugging; these
+  changes remain local and are not represented as a new Pages release.
+  Kanban: https://github.com/users/Zanark/projects/16/views/1
+  Existing saved view now BOARD_LAYOUT, Status-grouped in five original columns.
+  Final focused gate: strict build, 357 exact runtime assets and seven browser
+  cases pass; eight unit and 24 foundation cases passed at the prior gate.
+  Local preview HTTP200 with exact frozen index match: http://127.0.0.1:5173/.
+  cotg-08 issue7, cotg-09 issue8 and cotg-10 issue9 closed/COMPLETED/Done.
+  Final all-workstream repeat: nine reused, nine no-ops, zero creates/blockers.
+  Independent board readback: nine cards, eight Done and deferred Java Backlog,
+  unchanged original view/item identities and verified Status columns.
+  Receipts: .todo-sync/coastal-kanban-final-apply.json and
+  .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-28 - CompilerOTG branding, OTG artwork/reference README, actual repository
+  rename and legacy-data compatibility completed locally; no source publication.
+  2026-11-28 - Editor icons/themes/glass/fullscreen, real formatting/copy and
+  source-bound diagnostics completed locally:41browser/12unit/24foundation
+  checks pass. New frozen preview4173verified independently; old5173unchanged.
   2026-11-28 - Created for the owner's foundation-only setup request.
   2026-11-28 - Foundation/tracking complete, including final closure/readback.
   2026-11-28 - Owner authorized the browser IDE and verified Pages publication.
+  2026-11-28 - Completed the local coastal/debugger change and actual Kanban;
+  no new source publication or deployment.

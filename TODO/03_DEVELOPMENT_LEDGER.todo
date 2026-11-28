@@ -1,4 +1,4 @@
-CompilerOnTheGo development ledger
+CompilerOTG development ledger
 
 Status: IN_PROGRESS
 Milestone: Ongoing causal development history
@@ -17,6 +17,94 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - CompilerOTG brand and identity-preserving repository rename.
+    Owner supplied a gold USB OTG adapter reference and explicitly requested
+    CompilerOTG, repository rename, README imagery and a distinctive new logo.
+    Created original gold adapter/code/play artwork and a compact geometric SVG
+    mark; README embeds/captions both original artwork and the unchanged photo.
+    Website/package/export filename renamed; workspace key/version unchanged.
+    Actually renamed repository to Zanark/CompilerOTG and updated this checkout's
+    origin, preserving repository node identity. Archived pre-migration tracking
+    state/config, then reconciled only canonical config/backlinks/record URLs;
+    no issue/item IDs or conflict baselines reset. Full apply reuses13mappings.
+    Strict build,357vendor hashes,42browser/12unit/24foundation cases pass.
+    Initial full browser gates exposed two asynchronous Monaco assertion races:
+    resize layout and tokenization after theme switching. Eventual assertions
+    now await the real result; no fixed sleeps or weakened expected values.
+    Legacy Unicode source/input/breakpoints/palette export/import/run verified.
+    Reviewed actual desktop dark/light and320px branding renders.
+    Final immutable compilerotg-20261128-051735 candidate serves4175, separate
+    from protected4173/5173. No user browser reload or local directory rename.
+    Actual Pages checks distinguish rename from deployment: new path200serves
+    prior release, old path404. Rebrand source/README remains local/unpublished.
+    Closed original branding issue13/Done. Final full repeat verifies13no-ops,
+    twelve closed/COMPLETED/Done and Java Open/Backlog. Independent GraphQL
+    compares all13original issue/item IDs and saved Kanban/Status/five columns;
+    original Project title updated to CompilerOTG. gh project edit failed with
+    unknown owner type; direct supported GraphQL mutation/readback succeeded.
+    Receipts: .todo-sync/compilerotg-final-apply.json,
+    .todo-sync/compilerotg-final-noop.json,
+    .todo-sync/compilerotg-independent-final.json.
+  2026-11-28 - Editor tools, independent themes and source-bound diagnostics.
+    Owner supplied glass-editor references and requested icon actions, code-only
+    themes, Format, full formatted Copy and independent editor/console fullscreen.
+    Added accessible original SVG controls, transparent Monaco over tinted glass,
+    six persistent code palettes and native fullscreen with capture-phase Escape.
+    Real pinned Prettier/Ruff/ClangFormat run in terminable30-second workers.
+    Format uses undoable minimal edits, preserving moving breakpoint ranges;
+    late results reject changed source. Copy preserves complete Unicode and
+    never replaces source. Actual asset/parser/timeout/clipboard failures pass.
+    Error markers bind to exact run source/version. QuickJS unexpectedly returned
+    zero on uncaught exceptions and exposed only console.log: a native std host
+    now loads original scripts, reports stderr and exits nonzero on actual errors.
+    Ordinary stderr remains successful. Roslyn coordinates proved one-based.
+    Loading a PDB did not produce source stack strings; actual frame IL offsets
+    now map through portable PDB sequence points, qualified at lines2and5.
+    Unlocated traps/infrastructure failures retain console errors, never guessed
+    markers. No runtime vendor bytes or isolation permissions changed.
+    Strict build/357runtime hashes,41browser/12unit/24foundation checks pass.
+    Reviewed actual dark/light/320px glass renders and verified opaque reduced-
+    transparency behavior in Edge. No owner aesthetic acceptance inferred.
+    Frozen new candidate .local/previews/editor-tools-20261128-0457 serves4173;
+    exact index match and five browser smoke cases pass. Old5173index unchanged.
+    Formatter package/upstream licenses retained; public clean restore for new
+    dependencies remains unverified. No new commit, push or Pages deployment.
+    Original issues10/11/12 closed/COMPLETED/Done. Full repeat verifies12reused
+    mappings/12no-ops/zero creates or blockers, eleven Done and Java Backlog.
+    Independently read back original BOARD_LAYOUT/Status/five-column view.
+    Receipts: .todo-sync/editor-tools-final-apply.json and
+    .todo-sync/editor-tools-final-noop-apply.json.
+  2026-11-28 - Local coastal workspace, real debugger and actual Kanban.
+    Owner selected lightweight Material styling, canonical DeepSeaFoam/Harbor
+    Daylight, square frosted panels and CareerOS-inspired sunrise/sunset.
+    Rejected hero/promotional/info-wall copy, then requested a compact navbar.
+    Implemented continuous interrupted orbit and reduced-motion behavior;
+    removed duplicate precompiled Monaco CSS overriding custom token colors.
+    Existing WASI/.NET adapters expose no debugger. Qualified a separate
+    cooperative ES5 JS/TS interpreter with original-source maps, actual paused
+    state/live locals, persistent gutter/F9 points and step/pause/continue/Stop.
+    Initial module-None transpile failed; ES2015 module mode is required by
+    transpileModule's isolatedModules behavior. Internal polyfill nodes without
+    source code must not acquire user breakpoints. Paused inspection is excluded
+    from, but resumes share, the cumulative active execution allowance.
+    Eight unit cases and preceding full 22-case browser run passed. Final strict
+    build and seven focused cases pass after compact-navbar/gutter additions.
+    All357runtime byte checks and24foundation checks pass. Reviewed final actual
+    desktop dark/light/mobile screenshots. New dependency public metadata/clean
+    hosted restore remain unverified due local registry TLS; no new CI claimed.
+    Froze the verified build for a persistent loopback preview without tying
+    the user's files to later dist builds. Public Pages and user data unchanged.
+    Owner requested Kanban: actual view was a table despite existing status
+    cards. Converted the original saved view to BOARD_LAYOUT / Kanban and read
+    back Status in verticalGroupByFields, all five options and eight old items.
+    Board https://github.com/users/Zanark/projects/16/views/1 remains private.
+    Final sync closes original issues7/8 and creates only issue9 for Kanban.
+    Complete repeat has nine reused mappings/nine no-ops, zero creates/blockers.
+    Independent API readback verifies eight Done and deferred Java Backlog,
+    Status column grouping and all original item/view identities.
+    Frozen preview passes actual breakpoint/locals/step/continue smoke in a
+    disposable Edge profile; current24foundation checks pass again.
+    Public source commit/push/deployment not performed for this local change.
   2026-11-28 - Verified release published to actual GitHub Pages.
     Committed c6b6887 with verified owner identities and trailers, then pushed.
     Configured workflow hosting and read back HTTPS URL. Exact run46068767504

@@ -1,13 +1,15 @@
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
+import { diagnosticsFromStderr } from './run-diagnostics.ts';
 
 interface Compilation {
   success: boolean;
   peBase64?: string;
+  pdbBase64?: string;
   diagnostics?: { severity: string; startLine: number; startColumn: number; message: string; id: string }[];
   error?: { message: string };
 }
 interface Compiler {
-  compile(source: string, options?: { assemblyName?: string }): Promise<Compilation>;
+  compile(source: string, options?: { assemblyName?: string; emitPdb?: boolean }): Promise<Compilation>;
   run(assembly: Compilation, options: { backend: 'wasm' }): Promise<{
     success: boolean; stdout: string; stderr: string; exitCode: number; error?: { message: string };
   }>;
@@ -16,6 +18,7 @@ interface Compiler {
 const send = (event: RunEvent) => postMessage(event);
 onmessage = async ({ data }: MessageEvent<RunRequest>) => {
   let compiler: Compiler | undefined;
+  let stderr = '';
   try {
     send({ type: 'status', text: 'Loading Roslyn and .NET WebAssembly… First use may take a minute.' });
     const url = new URL('runtimes/roslyn/src/browser.js', data.base).href;
@@ -29,14 +32,19 @@ onmessage = async ({ data }: MessageEvent<RunRequest>) => {
       onEvent: event => {
         if (event.type === 'progress' && event.message) send({ type: 'status', text: event.message });
         if ((event.type === 'stdout' || event.type === 'stderr') && event.text) {
+          if (event.type === 'stderr') stderr += event.text.slice(0, Math.max(0, OUTPUT_LIMIT - stderr.length)) + '\n';
           send({ type: 'output', stream: event.type, text: event.text + '\n' });
         }
       },
     });
     send({ type: 'status', text: 'Compiling C# with Roslyn…' });
-    const assembly = await compiler.compile(data.source, { assemblyName: 'UserProgram' });
+    const assembly = await compiler.compile(data.source, { assemblyName: 'UserProgram', emitPdb: true });
     for (const diagnostic of assembly.diagnostics ?? []) {
-      send({ type: 'output', stream: 'stderr', text: `Program.cs(${diagnostic.startLine + 1},${diagnostic.startColumn + 1}): ${diagnostic.severity} ${diagnostic.id}: ${diagnostic.message}\n` });
+      if (diagnostic.severity.toLowerCase() === 'error') {
+        send({ type: 'diagnostic', line: diagnostic.startLine, column: diagnostic.startColumn,
+          message: `${diagnostic.id}: ${diagnostic.message}`.slice(0, 4096) });
+      }
+      send({ type: 'output', stream: 'stderr', text: `Program.cs(${diagnostic.startLine},${diagnostic.startColumn}): ${diagnostic.severity} ${diagnostic.id}: ${diagnostic.message}\n` });
     }
     if (!assembly.success || !assembly.peBase64) {
       throw new Error(assembly.error?.message ?? 'C# compilation failed. See diagnostics above.');
@@ -46,9 +54,31 @@ onmessage = async ({ data }: MessageEvent<RunRequest>) => {
 using System;
 using System.IO;
 using System.Reflection;
+using System.Diagnostics;
+using System.Reflection.Metadata;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 class CotgHost {
+  static void ReportLocation(Exception error, Assembly userAssembly) {
+    ${assembly.pdbBase64 ? `
+    using var stream = new MemoryStream(Convert.FromBase64String("${assembly.pdbBase64}"));
+    using var provider = MetadataReaderProvider.FromPortablePdbStream(stream);
+    var reader = provider.GetMetadataReader();
+    foreach (var frame in new StackTrace(error, true).GetFrames()) {
+      var method = frame.GetMethod();
+      int offset = frame.GetILOffset();
+      if (method == null || method.Module.Assembly != userAssembly || offset < 0) continue;
+      var handle = MetadataTokens.MethodDefinitionHandle(method.MetadataToken & 0x00ffffff);
+      SequencePoint? selected = null;
+      foreach (var point in reader.GetMethodDebugInformation(handle).GetSequencePoints())
+        if (!point.IsHidden && point.Offset <= offset) selected = point;
+      if (selected is SequencePoint location) {
+        Console.Error.WriteLine("  in Program.cs:line " + location.StartLine);
+        break;
+      }
+    }` : ''}
+  }
   sealed class LimitedWriter : TextWriter {
     readonly TextWriter target; int count;
     public LimitedWriter(TextWriter target) { this.target = target; }
@@ -62,7 +92,9 @@ class CotgHost {
     Console.SetIn(new StringReader(Encoding.UTF8.GetString(Convert.FromBase64String("${stdinBase64}"))));
     Console.SetOut(new LimitedWriter(Console.Out));
     Console.SetError(new LimitedWriter(Console.Error));
-    var entry = Assembly.Load(Convert.FromBase64String("${assembly.peBase64}")).EntryPoint!;
+    var userAssembly = Assembly.Load(Convert.FromBase64String("${assembly.peBase64}")${assembly.pdbBase64 ? `, Convert.FromBase64String("${assembly.pdbBase64}")` : ''});
+    try {
+    var entry = userAssembly.EntryPoint!;
     if (entry.Name == "<Main>") {
       foreach (var method in entry.DeclaringType!.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
         if ((method.Name == "Main" || method.Name == "<Main>$") && typeof(Task).IsAssignableFrom(method.ReturnType)) { entry = method; break; }
@@ -71,13 +103,25 @@ class CotgHost {
     if (result is Task<int> code) return await code;
     if (result is Task task) { await task; return 0; }
     return result is int value ? value : 0;
+    } catch (Exception error) {
+      var actual = error is TargetInvocationException && error.InnerException != null ? error.InnerException : error;
+      Console.Error.WriteLine(actual);
+      ReportLocation(actual, userAssembly);
+      return 1;
+    }
   }
 }`);
     if (!harness.success) throw new Error('C# input/output host compilation failed.');
     send({ type: 'running' });
     const result = await compiler.run(harness, { backend: 'wasm' });
     if (result.stdout) send({ type: 'output', stream: 'stdout', text: result.stdout.slice(0, OUTPUT_LIMIT) });
-    if (result.stderr) send({ type: 'output', stream: 'stderr', text: result.stderr.slice(0, OUTPUT_LIMIT) });
+    if (result.stderr) {
+      stderr += result.stderr.slice(0, Math.max(0, OUTPUT_LIMIT - stderr.length));
+      send({ type: 'output', stream: 'stderr', text: result.stderr.slice(0, OUTPUT_LIMIT) });
+    }
+    if (!result.success || result.exitCode !== 0) {
+      for (const diagnostic of diagnosticsFromStderr('csharp', stderr)) send({ type: 'diagnostic', ...diagnostic });
+    }
     if (!result.success) throw new Error(result.error?.message ?? 'C# execution failed.');
     send({ type: 'done', exitCode: result.exitCode });
   } catch (error) { send({ type: 'error', text: errorText(error) }); }

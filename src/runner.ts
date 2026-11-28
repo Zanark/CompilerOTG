@@ -1,5 +1,6 @@
 import wasiWorkerUrl from './wasi-worker.ts?worker&url';
 import csharpWorkerUrl from './csharp-worker.ts?worker&url';
+import debugWorkerUrl from './debug-worker.ts?worker&url';
 import { isLanguage } from './languages.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
 
@@ -27,14 +28,20 @@ addEventListener('message', async event => {
     if (request.language === 'java') {
       throw new Error('Java execution is unavailable until an isolated runtime is verified.');
     }
-    const url = new URL(request.language === 'csharp' ? csharpWorkerUrl : wasiWorkerUrl, location.href);
+    if (request.debug && !['javascript', 'typescript'].includes(request.language)) {
+      throw new Error('Debugging is available only for JavaScript and TypeScript.');
+    }
+    const url = new URL(request.debug ? debugWorkerUrl : request.language === 'csharp' ? csharpWorkerUrl : wasiWorkerUrl, location.href);
     const bootstrap = URL.createObjectURL(new Blob([
       `onmessage = async event => {
-        onmessage = null;
+        const pending = [event];
+        const queue = event => pending.push(event);
+        onmessage = queue;
         try {
           await import(${JSON.stringify(url.href)});
-          if (!onmessage) throw new Error("Runtime module has no request handler.");
-          onmessage.call(self, event);
+          if (!onmessage || onmessage === queue) throw new Error("Runtime module has no request handler.");
+          const handle = onmessage;
+          for (const queued of pending) handle.call(self, queued);
         } catch (error) {
           postMessage({type:"error",text:"Runtime module failed: " + error.message});
         }
@@ -43,6 +50,9 @@ addEventListener('message', async event => {
     const worker = new Worker(bootstrap);
     worker.onmessage = event => boundedSend(event.data);
     worker.onerror = event => send({ type: 'error', text: event.message || 'Browser runtime worker failed to load.' });
+    port.onmessage = ({ data }) => {
+      if (request.debug && data && ['continue', 'step', 'pause'].includes(data.type)) worker.postMessage({ type: data.type });
+    };
     worker.postMessage(request);
     addEventListener('pagehide', () => { worker.terminate(); URL.revokeObjectURL(bootstrap); }, { once: true });
   } catch (error) { send({ type: 'error', text: errorText(error) }); }

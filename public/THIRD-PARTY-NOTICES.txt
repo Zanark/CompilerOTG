@@ -1,0 +1,44 @@
+CompilerOTG browser dependencies
+
+js-interpreter 6.0.2 (npm packaging by Amin Marashi)
+https://github.com/aminmarashi/JS-Interpreter
+Interpreter implementation: Copyright 2013 Neil Fraser, Apache-2.0.
+Acorn parser: Copyright 2012 Marijn Haverbeke, MIT.
+See licenses/js-interpreter-APACHE-2.0.txt and licenses/acorn-MIT.txt.
+
+@jridgewell/trace-mapping 0.3.31, @jridgewell/resolve-uri 3.1.3,
+and @jridgewell/sourcemap-codec 1.6.0: MIT.
+See licenses/trace-mapping-MIT.txt, licenses/resolve-uri-MIT.txt,
+and licenses/sourcemap-codec-MIT.txt.
+
+TypeScript 5.9.3 (Microsoft): Apache-2.0.
+See licenses/typescript-APACHE-2.0.txt.
+
+These are bundled browser dependencies, not an external debugging service.
+Normal execution dependencies retain their notices under runtimes/wasi and
+runtimes/roslyn. See the repository docs/runtime-assets.md for provenance.
+
+Theme roles are adopted from Zanark/DeepSeaFoam (dark DeepSeaFoam and light
+Harbor Daylight), with SpriteCanvas/Solarized lineage retained in that source.
+Theme switching follows the owner-requested east-to-west CareerOS interaction;
+the implementation here is plain TypeScript, not a React component port.
+
+Browser-local formatting
+
+Prettier 3.10.1: MIT, Copyright James Long and contributors.
+https://github.com/prettier/prettier
+See licenses/prettier-MIT.txt and licenses/prettier-THIRD-PARTY-NOTICES.md.
+
+@wasm-fmt/clang-format 23.1.1: MIT, Copyright 2023 wasm-fmt.
+https://github.com/wasm-fmt/clang-format/tree/v23.1.1
+LLVM/Clang 23.1.1: Apache-2.0 WITH LLVM-exception and retained component notices.
+https://github.com/llvm/llvm-project/tree/llvmorg-23.1.1
+See licenses/wasm-fmt-clang-MIT.txt and licenses/LLVM-23.1.1-LICENSE.txt.
+
+@wasm-fmt/ruff_fmt 0.15.20: MIT, Copyright 2023 wasm-fmt.
+https://github.com/wasm-fmt/ruff_fmt/tree/v0.15.20
+Ruff 0.15.20: MIT, Copyright 2022 Charles Marsh and retained component notices.
+https://github.com/astral-sh/ruff/tree/0.15.20
+See licenses/wasm-fmt-ruff-MIT.txt and licenses/ruff-0.15.20-MIT.txt.
+
+Formatting workers are bundled local dependencies, not an external service.

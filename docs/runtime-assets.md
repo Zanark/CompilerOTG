@@ -48,6 +48,59 @@ The browser bridge is MIT; .NET/Roslyn and other included components retain
 their upstream licenses. The dependency manifest records exact retained bytes.
 Do not silently pull a newer Pages deployment in place of these assets.
 
+## Separate debugger dependencies
+
+The current checkout adds `js-interpreter` **6.0.2** and
+`@jridgewell/trace-mapping` **0.3.31** as exact direct dependencies. The former
+supplies the actual cooperative ES5 interpreter; TypeScript **5.9.3** produces
+ES5 and source maps, and the latter maps pause locations back to JS/TS source.
+This does not replace the ordinary Run providers.
+
+The new source-map transitive dependencies are `@jridgewell/resolve-uri`
+**3.1.3** and `@jridgewell/sourcemap-codec` **1.6.0**; the interpreter also
+resolves `minimist` **1.2.8**. Exact versions and integrity values remain in
+`package-lock.json`. Package license texts and Acorn attribution are retained
+under `public/licenses`; `public/THIRD-PARTY-NOTICES.txt` indexes provenance.
+No dependency install scripts were run.
+
+Five new developer-feed tarball URLs were normalized to the corresponding
+public npm URLs without changing their versions or integrity values. Local
+public-registry requests failed at TLS/transport, so an independent public
+metadata comparison and a new hosted clean restore are **not verified**.
+The earlier release's hosted restore does not qualify these new dependencies.
+
+Vite reports `vm` externalized from the interpreter's optional Node regex
+fallback. The browser worker path was exercised in actual browser qualification;
+no fake `vm` shim or weakened sandbox was introduced.
+
+## Browser formatter dependencies
+
+Exact direct packages are Prettier **3.10.1**, `@wasm-fmt/clang-format`
+**23.1.1** and `@wasm-fmt/ruff_fmt` **0.15.20**. Only the matching formatter
+and its WASM/plugins load in a dedicated worker when requested. Java's formatter
+does not enable Java execution. Installs used `--ignore-scripts`; no upstream
+build script was executed on this machine.
+
+The clang wrapper's release `v23.1.1` CMake source pins the LLVM **23.1.1**
+source archive (SHA256
+`ebe9be46fe8756d58c5b198ffad0fa2a766257add81a4dc52179bfacc7888ee6`).
+The Ruff wrapper's `v0.15.20` Cargo manifest and lock pin Ruff tag **0.15.20**,
+revision `f82a36b6baf8c0547a17bbde6c0d927ccd45d938`.
+These are reviewed upstream build references, not a claim of a local reproducible
+WASM rebuild.
+
+Original package license bytes, Prettier's third-party notices and the complete
+corresponding LLVM/Ruff upstream license files are retained in `public/licenses`
+and indexed by `public/THIRD-PARTY-NOTICES.txt`. The upstream license Git blobs
+are LLVM `fa6ac540007032cbd0ec772a1c72e6cb5527a4fe` and Ruff
+`655a0c76fc5539b2f8e63b673741a5fd0e0c5799`.
+
+The three new formatter lockfile tarball URLs were normalized to public npm
+URLs with versions/integrities unchanged. Independent public-registry metadata
+comparison and a new hosted clean restore remain **not verified** because of
+the local TLS/transport limitation. The existing public release's restore is
+not evidence for these additions.
+
 ## Deferred Java / CheerpJ investigation
 
 The attempted Java integration used CheerpJ **5.0** from its official CDN.

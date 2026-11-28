@@ -1,0 +1,36 @@
+Browser-local formatting and full formatted copy
+Workstream-ID: cotg-12
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/11
+Status: DONE
+Milestone: Actual language-aware format and copy
+Dependencies: cotg-04
+Purpose: Format code with real language tooling, not whitespace heuristics.
+
+Tasks:
+  [x] Qualify pinned browser-local formatters for all editor languages.
+  [x] Add bounded worker formatting with undo and source-version protection.
+  [x] Copy the entire formatted document without silently modifying the source.
+  [x] Handle invalid source, missing assets and clipboard failures explicitly.
+  [x] Retain dependency provenance and actual browser evidence.
+
+Acceptance criteria:
+  Real formatters cover JS/TS, Python, C/C++, C# and editor-only Java.
+  Format is undoable; asynchronous results never overwrite newer edits.
+  Copy includes the entire formatted document, not only the selection/viewport.
+  Formatting never executes user programs or uploads code.
+  No success is shown on parser, download, timeout or clipboard failure.
+
+Completion evidence:
+  Prettier3.10.1, wasm-fmt clang-format23.1.1 and ruff_fmt0.15.20 qualified
+  in the actual browser across all seven editor languages, including undo.
+  Actual full Unicode clipboard copy, parser/download/timeout/clipboard failure
+  preservation, changed-source rejection and breakpoint-through-format pass.
+  All41browser/12unit/24foundation checks pass; five frozen-preview checks pass.
+  Original package/upstream notices retained. New hosted restore remains
+  unverified; this local qualification does not borrow old release CI evidence.
+
+Completion log:
+  2026-11-28 - Owner requested language-aware prettify and full formatted copy.
+  2026-11-28 - Completed locally. Corrected test baselines for Monaco's input
+  autoindent/autoclosing and Windows clipboard CRLF, not by weakening source
+  preservation. Unified nonempty formatter output with a final newline.

@@ -6,12 +6,15 @@ The owner authorized public-safe setup issues and a dedicated private Project
 on 2026-11-28. The repository is public; private Project visibility does **not**
 make its repository issues private.
 
-- Repository: `Zanark/CompilerOnTheGo`, node `R_kgDOV-dgaA`.
+- Repository: `Zanark/CompilerOTG`, node `R_kgDOV-dgaA`.
 - Project: https://github.com/users/Zanark/projects/16 (private, linked only to this repository).
 - Canonical descriptions and completion: reviewed local numbered workstreams.
 - Stable identity: repository node ID plus `cotg-NN`, never title or issue number.
 - Included: `cotg-01` foundation, `cotg-02` tracking adoption, `cotg-04` IDE,
-  `cotg-05` runtimes, `cotg-06` delivery and deferred `cotg-07` Java.
+  `cotg-05` runtimes, `cotg-06` delivery, deferred `cotg-07` Java,
+  `cotg-08` coastal workspace, `cotg-09` debugger and `cotg-10` Kanban.
+  Later additions: `cotg-11` editor controls, `cotg-12` formatting/copy,
+  `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
@@ -23,8 +26,23 @@ the markers and issue comments remain untouched. Local source paths in issues
 are explicitly identified as unpublished until an authorized commit/push;
 creating an issue does not publish this checkout.
 
-The Project's actual Status option IDs are in config. This setup verifies
-Project membership/status, not a Kanban view or visually reviewed board columns.
+The Project's actual Status option IDs are in config.
+
+## Kanban
+
+Open https://github.com/users/Zanark/projects/16/views/1.
+On November 28 the owner explicitly requested Kanban. The existing view was
+initially `TABLE_LAYOUT`; it is now saved as **Kanban**, `BOARD_LAYOUT`.
+Independent GraphQL readback verifies the existing **Status** field as
+`verticalGroupByFields`, with columns **Backlog**, **Ready**, **In progress**,
+**In review** and **Done**. `groupByFields` is empty: that is not the board's
+column field. All original issue-backed items and five status options were
+preserved. No visibility or permission changes were made.
+
+This is saved API-verified layout/grouping, not a claimed authenticated visual
+review. The Project remains private; repository issues remain public. Local
+TODOs own managed status: manual board moves are detected as conflicts rather
+than silently copied back into local files.
 
 | Local status | Issue | Project Status |
 |---|---|---|
@@ -74,6 +92,13 @@ unattended/two-way service. No backlink commit or push is automatic.
 
 ## Failure and recovery
 
+The owner explicitly requested the CompilerOTG rename on November 28.
+The repository node ID remains `R_kgDOV-dgaA`; the local checkout directory and
+stable `cotg-NN` identities remain unchanged. Current config, issue URLs and
+backlinks are reconciled to the canonical slug without resetting conflict
+baselines or recreating issues/Project cards. Historical receipts retain their
+original names and URLs. Git redirects are not proof of Pages redirection.
+
 Keep one writer. The local PID lock coordinates this checkout only, not other
 clones or remote edits. Never delete an existing lock without inspecting its
 actual owner and unfinished operation.
@@ -119,6 +144,25 @@ They do not establish that every simulated failure occurred live.
 
 ## Adoption evidence
 
+### CompilerOTG rename qualification
+
+The November 28 rename retained the repository node ID and all 13 issue/item
+pairs. An ignored pre-migration receipt preserves original config/state;
+only canonical config, issue URL fields and backlink lines were reconciled.
+Conflict baselines were retained during that migration, then advanced only by
+successful ordinary sync/readback of the new canonical source links.
+
+The original private Project title is now CompilerOTG. Independent GraphQL
+readback verifies the same saved Kanban view, Status field and five columns,
+12 closed/completed/Done workstreams and deferred Java Open/Backlog. The final
+complete apply reused all 13 mappings with **13 no-ops**, zero creates/blockers.
+Local receipts: `.todo-sync/compilerotg-rename-identity-before.json`,
+`.todo-sync/compilerotg-final-noop.json` and
+`.todo-sync/compilerotg-independent-final.json`. These are actual rename
+observations, not automatic compatibility with arbitrary future renames.
+
+### Original foundation adoption
+
 Initial complete discovery authenticated Zanark/ADMIN, found zero repository
 issues and no dedicated Project among all 14 owner Projects. Created private
 Project 16, verified its sole repository link, edit access and all five actual
@@ -142,3 +186,11 @@ tracking checks, not compiler, website, browser, deployment or human acceptance.
 That adoption gate predates application publication. Current hosting evidence
 is in [deployment and verification](deployment.md); tracking itself remains
 manually invoked, not scheduled.
+
+The later coastal/debugger/Kanban update retains all original mappings and adds
+only issue 9 for `cotg-10`. Independent readback verifies nine issue-backed
+cards: eight closed/COMPLETED/Done, deferred Java issue 6 Open/Backlog.
+The full explicit repeat reports nine reused mappings, nine no-ops and zero
+creates/blockers. Local receipts are `.todo-sync/coastal-kanban-final-apply.json`
+and `coastal-kanban-final-noop.json`. This tracking update does not publish the
+local application redesign.

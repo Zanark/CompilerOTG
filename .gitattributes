@@ -4,3 +4,4 @@
 *.json text eol=lf
 *.py text eol=lf
 public/runtimes/** -text -whitespace
+public/licenses/** -text -whitespace

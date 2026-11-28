@@ -1,0 +1,34 @@
+Actual Project Kanban view
+Workstream-ID: cotg-10
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/9
+Status: DONE
+Milestone: Status-grouped Kanban for ongoing development
+Dependencies: cotg-02
+Purpose: Make the configured GitHub Project usable as a real Kanban board.
+
+Tasks:
+  [x] Inspect actual Project view layout rather than infer it from status fields.
+  [x] Configure and read back a Kanban board view.
+  [x] Verify Status grouping and preserve all existing issue/card identities.
+  [x] Document the actual board URL and adopt this workstream for synchronization.
+
+Acceptance criteria:
+  Project 16 has a saved BOARD_LAYOUT view grouped by its existing Status field.
+  Existing Backlog/Ready/In progress/In review/Done options and issue mappings
+  remain intact. Cards reflect actual TODO state; no fabricated completion.
+  No board visibility or repository permissions are changed.
+
+Completion evidence:
+  Actual initial view was View 1 / TABLE_LAYOUT, not a Kanban.
+  Authenticated schema exposes updateProjectV2View and BOARD_LAYOUT.
+  Original view identity preserved; renamed Kanban and saved BOARD_LAYOUT.
+  Independent readback confirms Status in verticalGroupByFields, five original
+  options and all eight original issue-containing item identities.
+  Board URL: https://github.com/users/Zanark/projects/16/views/1
+  No repository/Project visibility or permission changes.
+  API-qualified saved layout/grouping; no authenticated visual review claimed.
+  Final synchronization receipts belong in the excluded index/ledger.
+
+Completion log:
+  2026-11-28 - Owner explicitly requested maintaining TODOs and using Kanban.
+  2026-11-28 - Saved and independently verified the actual Status-grouped board.

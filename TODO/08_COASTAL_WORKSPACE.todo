@@ -1,0 +1,41 @@
+Minimal coastal glass workspace
+Workstream-ID: cotg-08
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/7
+Status: DONE
+Milestone: Minimal square-edged Material Design workspace
+Dependencies: cotg-04
+Purpose: Apply DeepSeaFoam and Harbor Daylight without distracting from editing.
+
+Tasks:
+  [x] Apply canonical palette roles to the app and Monaco.
+  [x] Use square frosted surfaces and Material Design control hierarchy.
+  [x] Adapt the CareerOS sunrise/sunset interaction, including interruption.
+  [x] Remove marketing copy and move secondary guidance behind Help.
+  [x] Verify desktop/mobile, both themes, keyboard and reduced motion.
+
+Acceptance criteria:
+  Editor is the primary content; no hero or marketing/footer information wall.
+  Rectangular surfaces have square corners, including editor widgets.
+  Glass has readable solid fallback; theme preference and workspace persist.
+  Sun rises from the right and sets on the left without jumps on repeated clicks.
+  Reduced motion snaps to the final state. No React migration or new UI framework.
+  Public deployed version is unchanged unless separately authorized.
+
+Completion evidence:
+  Canonical dark/light app and token colors verified in actual Edge.
+  Reviewed desktop dark/light and mobile screenshots after final compact navbar.
+  Navbar is content-width and 52px high; 320px layout has no page overflow.
+  Interrupted orbit, preference persistence, reduced motion and Help checks pass.
+  Removed redundant precompiled Monaco CSS that overrode custom token colors.
+  Latest build and all seven focused coastal/debug browser cases pass.
+  The preceding complete browser run passed 22 cases before the added gutter
+  case; no claim of running the now-23-case suite as one invocation.
+  Protected production preview is available at http://127.0.0.1:5173/.
+  Technical/visual review is not owner aesthetic approval or Pages publication.
+
+Completion log:
+  2026-11-28 - Owner selected lightweight Material styling, canonical themes,
+  frosted texture, square rectangles and the CareerOS theme interaction.
+  Owner explicitly requested removing unnecessary website information.
+  2026-11-28 - Completed and locally qualified the minimal editor-first design,
+  then reduced the navbar at the owner's request. Public Pages unchanged.

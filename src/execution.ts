@@ -1,4 +1,4 @@
-import { EXECUTION_MS, STARTUP_MS, isRunEvent, type RunEvent, type RunRequest } from './protocol.ts';
+import { EXECUTION_MS, STARTUP_MS, isRunEvent, type DebugCommand, type RunEvent, type RunRequest } from './protocol.ts';
 
 export class Execution {
   private frame?: HTMLIFrameElement;
@@ -14,6 +14,8 @@ export class Execution {
     const channel = new MessageChannel();
     this.frame = frame;
     this.port = channel.port1;
+    let remaining = EXECUTION_MS;
+    let activeSince: number | undefined;
     const timeout = (ms: number, message: string) => {
       clearTimeout(this.timer);
       this.timer = setTimeout(() => {
@@ -24,7 +26,16 @@ export class Execution {
     channel.port1.onmessage = event => {
       if (!isRunEvent(event.data)) return;
       const message = event.data;
-      if (message.type === 'running') timeout(EXECUTION_MS, 'Execution stopped after 15 seconds.');
+      if (message.type === 'running' && activeSince === undefined) {
+        activeSince = performance.now();
+        timeout(remaining, 'Execution stopped after 15 seconds of active execution.');
+      }
+      if (message.type === 'paused') {
+        if (!request.debug) return;
+        if (activeSince !== undefined) remaining = Math.max(0, remaining - (performance.now() - activeSince));
+        activeSince = undefined;
+        clearTimeout(this.timer);
+      }
       if (message.type === 'done' || message.type === 'error') this.dispose();
       receive(message);
     };
@@ -33,6 +44,7 @@ export class Execution {
     document.body.append(frame);
     timeout(STARTUP_MS, 'Compiler startup exceeded four minutes. Check your connection and retry.');
   }
+  command(command: DebugCommand['type']) { this.port?.postMessage({ type: command }); }
   dispose() {
     clearTimeout(this.timer);
     this.port?.close();

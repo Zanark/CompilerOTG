@@ -2,7 +2,7 @@
 
 ## Selected scope
 
-CompilerOnTheGo is a static GitHub Pages IDE. The visitor edits, compiles and
+CompilerOTG is a static GitHub Pages IDE. The visitor edits, compiles and
 runs console programs on their own device. GitHub serves files; it does not
 execute submitted programs. No code-execution server, account or API key is used.
 
@@ -12,6 +12,13 @@ release with Java clearly editor-only until its isolation issue is solved.
 The first release includes real Monaco editing, suggestions, source diagnostics where
 available, input/output, Run/Stop, per-language local autosave, project
 import/export and a responsive light/dark interface.
+
+The current checkout adds a minimal square-edged, frosted Material Design
+workspace using DeepSeaFoam / Harbor Daylight, a sunrise/sunset theme control
+and real JS/TS debugging. Marketing/introductory sections are removed. Runtime
+guidance belongs behind Help, not in an always-visible information wall.
+See [workspace and debugging](workspace.md) for the exact supported subset;
+local implementation is separate from the published release.
 
 Scratch-like block composition is an explicit **future direction**, not a
 first-release feature. Runtime providers and editor documents are separate so a
@@ -58,7 +65,8 @@ development origins. These controls are defense in depth, not
 a proof that arbitrary hostile code is safe. Browser/runtime vulnerabilities
 and resource exhaustion remain possible. Do not run untrusted code.
 
-Startup/compilation is limited to four minutes; execution to fifteen seconds.
+Startup/compilation is limited to four minutes; active execution to a cumulative
+fifteen seconds. Debug inspection time while paused is excluded.
 Combined displayed output is limited to 64,000 characters, source to 128,000,
 and stdin to 64,000. Browser memory is **not** a hard per-program quota.
 Timeout, Stop or completion destroys the execution context and its state.

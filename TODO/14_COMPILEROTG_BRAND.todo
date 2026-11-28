@@ -1,0 +1,45 @@
+CompilerOTG identity and repository rename
+Workstream-ID: cotg-14
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/13
+Status: DONE
+Milestone: OTG-inspired brand and canonical repository identity
+Dependencies: cotg-11, cotg-12, cotg-13
+Purpose: Adopt the owner's CompilerOTG name and USB adapter reference.
+
+Tasks:
+  [x] Create an original OTG-inspired logo, compact mark and favicon.
+  [x] Include the supplied reference image with an explanatory README caption.
+  [x] Update website/package identity without changing saved workspace format.
+  [x] Rename the actual repository and reconcile canonical links and tracking.
+  [x] Verify branding, persistent data, original issue identities and previews.
+
+Acceptance criteria:
+  Website and README use CompilerOTG. Logo is original, not a copied product
+  photo or third-party trademark. Reference photograph is labelled separately.
+  Repo rename retains its node ID, issues, Project items and conflict baselines.
+  Existing local storage and old exports still work; active previews are not
+  overwritten/reloaded. Rename and source publication remain distinct actions.
+
+Completion evidence:
+  Website/package/export identity is CompilerOTG. Original generated artwork:
+  public/brand/compilerotg-logo.png; exact supplied photo:
+  docs/assets/otg-usb-reference.png. README labels/captions distinguish them.
+  Actual repository is Zanark/CompilerOTG, same repository node ID and ADMIN
+  access. Canonical backlink/state migration retains all13issue/Project item
+  IDs and conflict baselines; full rename apply verifies13reused, zero creates.
+  Strict build and357runtime hashes,42browser/12unit/24foundation checks pass.
+  Legacy storage, Unicode source, stdin, breakpoints, editor palette, export,
+  reimport and actual execution are browser-qualified. Desktop/light/mobile
+  branding renders reviewed; no owner aesthetic approval inferred.
+  New frozen preview http://127.0.0.1:4175/; original4173and5173snapshots protected.
+  New Pages URL returns200with previous release branding; old Pages path404.
+  Source/README rebrand remains local, not committed/pushed/newly deployed.
+
+Completion log:
+  2026-11-28 - Owner requested CompilerOTG, repository rename, README reference
+  photograph and a distinctive OTG-inspired brand logo.
+  2026-11-28 - Completed artwork, compact SVG identity, README and actual remote
+  rename without changing workspace schema/key or replacing issue/card IDs.
+  Qualified final frozen candidate in42browser cases. Earlier full runs exposed
+  assertions racing Monaco resize/tokenization; checks now wait for actual
+  rendering rather than use fixed sleeps or change application behavior.

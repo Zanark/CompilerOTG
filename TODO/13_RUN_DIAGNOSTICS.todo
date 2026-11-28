@@ -1,0 +1,38 @@
+Source-bound error highlights after execution
+Workstream-ID: cotg-13
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/12
+Status: DONE
+Milestone: Actual compiler/runtime locations in the editor
+Dependencies: cotg-05, cotg-09
+Purpose: Reveal and highlight reported error lines without inventing locations.
+
+Tasks:
+  [x] Carry real provider compiler/runtime locations through the private protocol.
+  [x] Preserve JS filenames/lines and TypeScript generated-source maps.
+  [x] Apply bounded Monaco markers and whole-line highlights to the run source.
+  [x] Clear stale highlights on edits/reruns and never annotate another document.
+  [x] Qualify actual failing programs and explicit unlocated-error behavior.
+
+Acceptance criteria:
+  Located errors highlight their actual original source lines after Run.
+  Output remains visible. Infrastructure/linker/unlocated errors do not acquire
+  fabricated line numbers. Successful stderr text is not an error annotation.
+  Source changes during execution cannot mislabel the edited document.
+  Existing execution limits, isolation and normal Run behavior are preserved.
+
+Completion evidence:
+  Qualification corrected the initial coordinate assumption: Roslyn's
+  structured compilation coordinates are already one-based. Actual C# runtime
+  lines are recovered from frame IL offsets and portable PDB sequence points.
+  JS syntax/runtime, TS syntax/original mapped runtime, Python, Clang C/C++
+  compiler and C# compiler/runtime lines pass actual browser checks, including
+  a nested C# exception on line5. Successful stderr remains successful.
+  All41browser/12unit/24foundation checks pass. No vendor bytes changed.
+
+Completion log:
+  2026-11-28 - Owner requested identifying the error line after running code.
+  2026-11-28 - Completed locally. QuickJS CLI returned zero on actual uncaught
+  exceptions; native std.loadScript/error/exit host now preserves filename and
+  failure status. Raw managed stacks lacked source despite loaded PDBs, so
+  actual frame IL offsets are mapped to portable sequence points. Unlocated
+  traps/infrastructure failures stay explicit without guessed annotations.

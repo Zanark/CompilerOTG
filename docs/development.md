@@ -22,7 +22,9 @@ using that test command. No tests run submitted programs on the host.
 There is no separate linter configured; strict TypeScript is part of the build.
 
 The runner's CSP explicitly permits the deployed Pages origin and loopback
-ports 5173/4173. A custom host requires a deliberate CSP update. Vite serves
+ports 5173/4173/4175. The third exact loopback origin is the rebrand candidate
+lane while the two older snapshots are protected; no wildcard local origins
+or sandbox permissions were added. A custom host requires a deliberate CSP update. Vite serves
 development/preview assets with CORS for the opaque-origin runner. Production
 hosting must also return CORS headers on JS/WASM assets.
 
@@ -34,8 +36,10 @@ flowchart TD
     B --> C[Disposable opaque-origin iframe]
     C --> D[WASI worker: JS / TS / Python / C / C++]
     C --> E[Roslyn and .NET worker: C#]
+    C --> F[Separate JS/TS ES5 debugger worker]
     D --> G[Private channel: bounded output and status]
     E --> G
+    F --> G
     G --> H[Console; context removed on completion or Stop]
 ```
 
@@ -44,6 +48,8 @@ flowchart TD
 lifetime/timeouts. Providers never access Monaco or persisted workspace state.
 `src/runner.ts` is the bridge; `src/protocol.ts` is the shared boundary.
 Future block editing should produce ordinary source rather than bypass it.
+See [workspace and debugging](workspace.md) for breakpoint/source-map behavior,
+the cumulative active-time budget and the separate ES5 debugging boundary.
 
 The WASI provider deliberately uses synchronous `WASI` inside our own worker,
 with pre-supplied stdin. Unlike Runno's `WASIWorkerHost`, this does not require

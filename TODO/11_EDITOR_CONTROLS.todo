@@ -1,0 +1,35 @@
+Icon controls, independent code themes and glass panes
+Workstream-ID: cotg-11
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/10
+Status: DONE
+Milestone: Minimal reference-informed editor controls
+Dependencies: cotg-08, cotg-09
+Purpose: Add icon-only actions, independent code appearance and pane fullscreen.
+
+Tasks:
+  [x] Replace action text with accessible titled SVG icons.
+  [x] Persist code-only theme separately from the two website themes.
+  [x] Refine readable frosted panes using the owner's visual references.
+  [x] Add independent native editor and console fullscreen with exit controls.
+  [x] Qualify keyboard, mobile, imports and reduced-transparency behavior.
+
+Acceptance criteria:
+  Website stays DeepSeaFoam/Harbor Daylight; changing code theme affects only
+  the code area. Old projects still import. Rectangular edges remain square.
+  Every icon action has an accessible name, tooltip and keyboard focus.
+  Fullscreen preserves source/output and exits safely. No user preview is
+  overwritten, restarted or reloaded; candidate has isolated static assets.
+
+Completion evidence:
+  Strict build, all41browser cases,12unit cases and24foundation checks pass.
+  Actual dark/light/320px glass renders reviewed; no owner approval inferred.
+  Native exit controls and Escape, isolated code-theme persistence, old imports
+  and accessible icon names pass. Solid/reduced-transparency fallback retained.
+  New frozen candidate: http://127.0.0.1:4173/; five exact-preview smoke cases pass.
+  Existing5173snapshot/index unchanged. No source publication/deployment.
+
+Completion log:
+  2026-11-28 - Owner supplied three glass-editor references and requested
+  icon-only actions, code-only themes and separate pane fullscreen.
+  2026-11-28 - Completed locally; actual keyboard Escape qualification exposed
+  the need for an explicit capture-phase exit handler alongside native behavior.

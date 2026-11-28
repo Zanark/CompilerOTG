@@ -1,10 +1,13 @@
 import { WASI, type WASIFS } from '@runno/wasi';
 import { Tarball } from '@obsidize/tar-browserify';
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
+import { diagnosticsFromStderr } from './run-diagnostics.ts';
 
 const send = (event: RunEvent) => postMessage(event);
 let outputSize = 0;
+let stderr = '';
 const output = (stream: 'stdout' | 'stderr', text: string) => {
+  if (stream === 'stderr') stderr += text.slice(0, Math.max(0, OUTPUT_LIMIT - stderr.length));
   const remaining = OUTPUT_LIMIT - outputSize;
   if (remaining > 0) send({ type: 'output', stream, text: text.slice(0, remaining) });
   outputSize += text.length;
@@ -33,23 +36,45 @@ async function filesystem(url: string): Promise<WASIFS> {
 async function execute(request: RunRequest) {
   const root = new URL('runtimes/wasi/', request.base).href;
   let source = request.source;
+  let jsHost = '';
+  let sourceMap: string | undefined;
+  const lineOffset = 0;
   if (request.language === 'typescript') {
     send({ type: 'status', text: 'Transpiling TypeScript…' });
     const ts = await import('typescript');
     const result = ts.transpileModule(source, {
-      compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS },
+      fileName: 'main.ts',
+      compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, sourceMap: true, inlineSources: true },
       reportDiagnostics: true,
     });
     const errors = result.diagnostics?.filter(item => item.category === ts.DiagnosticCategory.Error) ?? [];
-    if (errors.length) throw new Error(errors.map(item => ts.flattenDiagnosticMessageText(item.messageText, '\n')).join('\n'));
+    if (errors.length) {
+      for (const item of errors.slice(0, 20)) {
+        if (item.file && item.start !== undefined) {
+          const position = item.file.getLineAndCharacterOfPosition(item.start);
+          send({ type: 'diagnostic', line: position.line + 1, column: position.character + 1,
+            message: ts.flattenDiagnosticMessageText(item.messageText, '\n').slice(0, 4096) });
+        }
+      }
+      throw new Error(errors.map(item => ts.flattenDiagnosticMessageText(item.messageText, '\n')).join('\n'));
+    }
     source = result.outputText;
+    sourceMap = result.sourceMapText;
   }
   const js = request.language === 'javascript' || request.language === 'typescript';
   if (js) {
-    source = `globalThis.prompt = globalThis.readLine = (() => {
+    jsHost = `import * as runtime from 'std';
+    globalThis.prompt = globalThis.readLine = (() => {
       const lines = ${JSON.stringify(request.stdin ? request.stdin.replace(/\n$/, '').split('\n') : [])};
       let index = 0; return () => index < lines.length ? lines[index++] : null;
-    })();\n${source}`;
+    })();
+    // This QuickJS CLI otherwise prints uncaught exceptions but returns zero.
+    // Load the untouched script separately so native stacks retain its filename.
+    (function(load, report, stop) {
+      console.error = console.warn = (...values) => report(values.map(String).join(" ") + "\\n");
+      try { load("/main.js"); }
+      catch (error) { report(String(error) + (error && error.stack ? "\\n" + String(error.stack) : "") + "\\n"); stop(1); }
+    })(runtime.loadScript, text => { runtime.err.puts(text); runtime.err.flush(); }, runtime.exit);`;
   }
   const path = js ? '/main.js' : request.language === 'python' ? '/main.py' : request.language === 'cpp' ? '/main.cpp' : '/main.c';
   let fs: WASIFS = {};
@@ -88,14 +113,23 @@ async function execute(request: RunRequest) {
     if (running) send({ type: 'running' });
     const result = wasi.start(module);
     fs = result.fs;
+    if (result.exitCode !== 0) {
+      for (const diagnostic of diagnosticsFromStderr(request.language, stderr, lineOffset, sourceMap)) {
+        send({ type: 'diagnostic', ...diagnostic });
+      }
+    }
     return result.exitCode;
   }
   send({ type: 'status', text: 'Loading browser compiler… First use downloads runtime assets.' });
   if (request.language === 'python') fs = await filesystem(root + 'python-3.11.3.tar.bin');
   if (request.language === 'c' || request.language === 'cpp') fs = await filesystem(root + 'clang-fs.tar.bin');
   fs[path] = { path, content: source, mode: 'string', timestamps: { access: new Date(), change: new Date(), modification: new Date() } };
+  if (js) fs['/host.js'] = {
+    path: '/host.js', content: jsHost, mode: 'string',
+    timestamps: { access: new Date(), change: new Date(), modification: new Date() },
+  };
   if (js || request.language === 'python') {
-    return command(js ? 'wasmedge_quickjs.wasm' : 'python-3.11.3.wasm', [js ? 'quickjs' : 'python', path], true);
+    return command(js ? 'wasmedge_quickjs.wasm' : 'python-3.11.3.wasm', [js ? 'quickjs' : 'python', js ? '/host.js' : path], true);
   }
   send({ type: 'status', text: 'Compiling with Clang in WebAssembly…' });
   const cpp = request.language === 'cpp';

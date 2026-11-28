@@ -1,0 +1,45 @@
+Real browser debugging
+Workstream-ID: cotg-09
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/8
+Status: DONE
+Milestone: Qualified breakpoints, stepping and variable inspection
+Dependencies: cotg-04, cotg-05
+Purpose: Add actual debugging rather than decorative breakpoint markers.
+
+Tasks:
+  [x] Qualify a cooperative isolated debugger and document language limits.
+  [x] Add persistent gutter/keyboard breakpoints and source-line mapping.
+  [x] Add pause, continue, step and safe variable inspection.
+  [x] Preserve normal execution, Stop, output/time bounds and workspace data.
+  [x] Verify real state changes, loops, cancellation and unsupported behavior.
+
+Acceptance criteria:
+  A breakpoint genuinely stops before the selected statement; variables and
+  subsequent steps reflect interpreter state, not inferred or replayed values.
+  Supported language/subset is explicit; other languages cannot start debugging.
+  Editing cannot make an active debug session refer to a different source.
+  Paused user inspection does not consume the execution timeout; active time
+  remains bounded cumulatively. Stop removes the entire isolated context.
+  Old projects still import. Invalid breakpoint metadata does not replace work.
+  No execution server, SharedArrayBuffer requirement or same-origin relaxation.
+
+Completion evidence:
+  Actual isolated js-interpreter state backs synchronous ES5-compatible JS/TS
+  debugging. Other languages' debugging is unavailable, not simulated.
+  Real gutter/F9 points pause before execution; source-mapped TypeScript,
+  changing live locals, step/continue/pause/Stop and import/reload are exercised.
+  Optional breakpoint metadata preserves the original workspace version/key.
+  Invalid metadata and non-executable points produce explicit errors.
+  Active time remains cumulative across resumes; paused inspection is excluded.
+  Source/edit controls lock during debugging. Opaque-origin isolation retained.
+  All eight unit cases pass; preceding complete 22-case browser run and final
+  seven-case focused run pass, including the newly added actual gutter click.
+  Strict build and all 357 existing runtime-asset hashes pass.
+  Full subset and dependency qualification limits are documented separately.
+  No new commit, push or Pages deployment performed.
+
+Completion log:
+  2026-11-28 - Owner chose working pause/step/variable inspection and requested
+  qualification of supported languages first, not marker-only placeholders.
+  2026-11-28 - Implemented and browser-qualified actual pause/step/inspection
+  with source maps, bounded scopes and cooperative cancellation.

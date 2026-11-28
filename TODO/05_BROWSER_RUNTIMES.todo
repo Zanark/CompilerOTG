@@ -1,6 +1,6 @@
 Real browser compilation and execution
 Workstream-ID: cotg-05
-GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/4
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/4
 Status: DONE
 Milestone: Six verified executable languages without an execution server
 Dependencies: cotg-04

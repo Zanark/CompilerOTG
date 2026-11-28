@@ -1,6 +1,6 @@
 Isolated browser Java runtime
 Workstream-ID: cotg-07
-GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/6
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/6
 Status: DEFERRED
 Milestone: Java compilation and execution without weakening workspace isolation
 Dependencies: cotg-05

@@ -5,6 +5,10 @@ import { languages, languageFor, type LanguageId } from './languages.ts';
 import { newWorkspace, parseWorkspace, STORAGE_KEY, MAX_SOURCE, MAX_INPUT, MAX_IMPORT } from './workspace.ts';
 import { Execution } from './execution.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent } from './protocol.ts';
+import { applyEditorTheme, createAppearance, themeControlMarkup } from './appearance.ts';
+import { editorThemes } from './editor-themes.ts';
+import { action, icon } from './icons.ts';
+import { formatDocument } from './formatting.ts';
 import './style.css';
 
 self.MonacoEnvironment = {
@@ -14,37 +18,55 @@ self.MonacoEnvironment = {
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   <header class="topbar">
-    <a class="brand" href="./" aria-label="CompilerOnTheGo home"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><span>Compiler<span class="brand-soft">OnTheGo</span><small>YOUR BROWSER. YOUR WORKSPACE.</small></span></a>
-    <span class="local-badge"><i></i> Runs on your device</span>
+    <a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
     <nav aria-label="Workspace actions">
-      <button id="import" class="quiet" title="Import a saved project">Import</button>
-      <button id="export" class="quiet" title="Download all language documents">Export project <span aria-hidden="true">↗</span></button>
-      <button id="theme" class="icon-button" aria-label="Switch to light theme" title="Switch theme">☀</button>
-      <a class="github" href="https://github.com/Zanark/CompilerOnTheGo" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">GitHub ↗</a>
+      ${action('import', 'Import project', 'import')}
+      ${action('export', 'Export project', 'export')}
+      ${action('help', 'Help', 'help')}
+      <button id="theme" class="theme-toggle" aria-label="Switch to light theme">${themeControlMarkup()}</button>
     </nav>
   </header>
   <main>
-    <section class="intro"><div><p class="eyebrow"><span></span> A LITTLE SPACE FOR BIG IDEAS</p><h1>What will you build <em>today?</em></h1><p>Pick a language. Follow a thought. Make it run.</p></div><div class="intro-note"><strong>No setup. No execution server.</strong><span>Real compilers, right in your browser.</span></div></section>
     <div id="notice" role="alert" hidden></div>
     <section class="workspace" aria-label="Coding workspace">
-      <div class="editor-column">
+      <div id="editor-pane" class="editor-column">
         <div class="toolbar">
           <label class="language-label">Language <select id="language" aria-label="Programming language">${languages.map(language => `<option value="${language.id}">${language.name}</option>`).join('')}</select></label>
-          <div class="run-actions"><button id="stop" class="stop-button" disabled>■ Stop</button><button id="run" class="run-button">▶ Run code <kbd>Ctrl ↵</kbd></button></div>
+          <div class="run-actions">${action('stop', 'Stop', 'stop', 'stop-button', true)}${action('debug', 'Debug', 'debug', 'debug-button')}${action('run', 'Run code', 'play', 'run-button')}</div>
         </div>
-        <div class="filebar"><span class="file-tab"><span id="file-icon">JS</span><span id="filename">main.js</span><span class="file-dot" aria-hidden="true"></span></span><button id="reset" class="text-button">Reset example</button></div>
+        <div class="filebar"><span class="file-tab"><span id="file-icon">JS</span><span id="filename">main.js</span></span><div class="file-actions">
+          <select id="editor-theme" aria-label="Code editor theme" title="Code editor theme only">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
+          ${action('toggle-breakpoint', 'Toggle breakpoint at cursor', 'breakpoint')}
+          ${action('format', 'Format code', 'format')}
+          ${action('copy', 'Copy formatted code', 'copy')}
+          ${action('reset', 'Reset example', 'reset')}
+          ${action('editor-fullscreen', 'Enter editor fullscreen', 'expand')}
+        </div></div>
         <div id="editor" aria-label="Source code editor"></div>
-        <div class="editor-footer"><span id="completion"></span><span id="cursor">Ln 1, Col 1</span></div>
+        <div class="editor-footer"><span id="completion"></span><span id="code-status" role="status"></span><span id="cursor">Ln 1, Col 1</span></div>
       </div>
       <aside class="io-column" aria-label="Program input and output">
-        <section class="output-panel"><div class="panel-heading"><h2><span aria-hidden="true">›_</span> Console</h2><button id="clear" class="text-button">Clear</button></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><div class="console-empty"><span aria-hidden="true">⌘</span><strong>Your next idea starts here.</strong><p>Run your code to see output.<br>Everything executes on your device.</p></div></div><div class="output-footer"><span id="run-state" role="status">Ready when you are</span><span id="elapsed"></span></div></section>
-        <section class="input-panel"><div class="panel-heading"><h2>Standard input</h2><span class="optional">OPTIONAL</span></div><label class="sr-only" for="stdin">Standard input supplied before execution</label><textarea id="stdin" spellcheck="false" maxlength="${MAX_INPUT}" placeholder="Input your program needs, one value per line…"></textarea><p class="input-note">Provided before Run · EOF after the last character</p></section>
+        <section id="console-pane" class="output-panel"><div class="panel-heading"><h2>Console</h2><div class="panel-actions">${action('clear', 'Clear console', 'clear')}${action('console-fullscreen', 'Enter console fullscreen', 'expand')}</div></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><span class="console-empty">Output</span></div><div class="output-footer"><span id="run-state" role="status">Ready</span><span id="elapsed"></span></div></section>
+        <details id="debugger-panel" class="debugger-panel"><summary>Debugger</summary>
+          <div class="debug-controls">${action('continue', 'Continue', 'continue', '', true)}${action('step', 'Step into', 'step', '', true)}${action('pause', 'Pause', 'pause', '', true)}</div>
+          <p id="debug-location" role="status">JS/TS · synchronous ES5-compatible debugging</p>
+          <div id="breakpoint-list" aria-label="Breakpoints"></div>
+          <dl id="variables" aria-label="Variables"></dl>
+        </details>
+        <section class="input-panel"><div class="panel-heading"><h2>Standard input</h2></div><label class="sr-only" for="stdin">Standard input supplied before execution</label><textarea id="stdin" spellcheck="false" maxlength="${MAX_INPUT}" placeholder="Input before execution"></textarea></section>
       </aside>
     </section>
-    <div class="workspace-meta"><span><span class="tiny-dot"></span><span id="save-state" role="status">Saved on this device</span></span><span id="runtime"></span></div>
-    <section class="details"><div><h2>Small workspace. Real possibilities.</h2><p>Six executable languages. Real browser-local execution. No account needed. Your project stays in this browser unless you export it.</p></div><details><summary>Runtime, privacy &amp; autocomplete details</summary><p>JavaScript and TypeScript have semantic IntelliSense. Python, C, C++, C# and Java offer snippets, keywords and document-word suggestions, not full language servers. Compiler errors appear in the console.</p><p>Runtimes load on demand and can be large. Console programs only: no DOM, Node.js, native operating-system access, arbitrary package installation or server. C/C++ use Clang 8 with C17/C++17. JavaScript/TypeScript input uses <code>prompt()</code> or <code>readLine()</code>.</p><p>Programs run in disposable contexts with 15-second execution and four-minute startup limits, and 64,000 characters of combined output. Browser memory is not a hard per-program quota. Do not run code you do not trust.</p><p>Java is editor-only: execution is unavailable until a compatible isolated runtime is verified. No Java runtime or third-party execution service is loaded. Java documents remain editable and exportable.</p><p>Local saves are browser/profile-specific, not cloud backups. Export to keep a portable copy. Block-based, Scratch-like programming is a future direction, not implemented here.</p></details></section>
+    <div class="workspace-meta"><span id="save-state" role="status">Saved on this device</span><span id="runtime"></span></div>
   </main>
-  <footer><span>CompilerOnTheGo <span class="footer-divider">/</span> Less setup. More possibility.</span><span>Made for curious minds.</span></footer>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
+    <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into and variables for JavaScript/TypeScript through a separate synchronous ES5 interpreter; modern syntax is transpiled with source maps. Async/await, modules and newer runtime APIs are not supported in Debug. Normal Run uses separate language VMs. Other languages do not have a qualified debugger.</p>
+    <p>JS/TS have semantic IntelliSense. Other languages have snippets and document-word completion. Java is editor-only.</p>
+    <p>Format (Shift + Alt + F) uses Prettier for JS/TS, Ruff for Python and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Code theme affects only the editor; Follow website links it to the coastal theme.</p>
+    <p>Each pane has its own fullscreen control; Escape returns to the workspace. Reported run errors highlight their source lines. Unlocated runtime or infrastructure failures remain in the console; source edits clear stale highlights.</p>
+    <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
+    <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>
+    <p>DeepSeaFoam / Harbor Daylight palettes. <a href="https://github.com/Zanark/CompilerOTG" target="_blank" rel="noopener noreferrer">Source and runtime notices</a>.</p>
+  </dialog>
   <input id="project-file" type="file" accept=".json,application/json" hidden />
 `;
 
@@ -66,17 +88,38 @@ const editor = monaco.editor.create(element('editor'), {
   fontFamily: '"Cascadia Code", "SFMono-Regular", Consolas, monospace',
   fontSize: 14, lineHeight: 24, padding: { top: 22, bottom: 20 },
   minimap: { enabled: false }, automaticLayout: true, scrollBeyondLastLine: false,
-  editContext: false,
+  editContext: false, roundedSelection: false, glyphMargin: true,
   smoothScrolling: true, tabSize: 4, insertSpaces: true,
   wordBasedSuggestions: 'currentDocument', quickSuggestions: true,
   bracketPairColorization: { enabled: true },
 });
 const models = new Map<LanguageId, monaco.editor.ITextModel>();
+const breakpointDecorations = new Map<LanguageId, string[]>();
+let replacingWorkspace = false;
+let debugging = false;
+let paused = false;
+let running = false;
+let formattingActive = false;
+let runSource: { language: LanguageId; source: string; version: number } | undefined;
+const errorDecorations = new Map<LanguageId, string[]>();
+function clearErrors(language: LanguageId) {
+  const model = models.get(language)!;
+  monaco.editor.setModelMarkers(model, 'execution', []);
+  errorDecorations.set(language, model.deltaDecorations(errorDecorations.get(language) ?? [], []));
+  if (workspace.active === language && element('code-status').textContent?.startsWith('Error at line')) element('code-status').textContent = '';
+}
+const executionLine = editor.createDecorationsCollection();
 for (const language of languages) {
   const model = monaco.editor.createModel(workspace.documents[language.id].source, language.id, monaco.Uri.parse(`file:///${language.file}`));
   models.set(language.id, model);
   model.onDidChangeContent(() => {
+    if (replacingWorkspace) return;
+    clearErrors(language.id);
     workspace.documents[language.id].source = model.getValue();
+    const points = (breakpointDecorations.get(language.id) ?? [])
+      .map(id => model.getDecorationRange(id)?.startLineNumber).filter((line): line is number => line !== undefined);
+    if (workspace.documents[language.id].breakpoints) workspace.documents[language.id].breakpoints = [...new Set(points)].sort((a, b) => a - b);
+    if (workspace.active === language.id) renderBreakpoints();
     scheduleSave();
   });
 }
@@ -85,6 +128,11 @@ monaco.typescript.typescriptDefaults.setCompilerOptions({
   module: monaco.typescript.ModuleKind.None,
   strict: true, noEmit: true,
 });
+for (const defaults of [monaco.typescript.typescriptDefaults, monaco.typescript.javascriptDefaults]) {
+  defaults.setModeConfiguration({
+    ...defaults.modeConfiguration, documentRangeFormattingEdits: false,
+  });
+}
 const snippets: Partial<Record<LanguageId, [string, string][]>> = {
   python: [['print', 'print(${1:value})'], ['for', 'for ${1:item} in ${2:items}:\n    ${0:pass}'], ['def', 'def ${1:name}(${2:args}):\n    ${0:pass}'], ['input', 'input(${1:""})']],
   c: [['printf', 'printf("${1:Hello}\\\\n"${2});'], ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n    $0\n}'], ['scanf', 'scanf("${1:%d}", &${2:value});']],
@@ -109,6 +157,61 @@ for (const language of languages) {
 }
 const selector = element<HTMLSelectElement>('language');
 const stdin = element<HTMLTextAreaElement>('stdin');
+const supportsDebug = () => workspace.active === 'javascript' || workspace.active === 'typescript';
+function decorateBreakpoints(language: LanguageId) {
+  const model = models.get(language)!;
+  const ids = model.deltaDecorations(breakpointDecorations.get(language) ?? [],
+    (workspace.documents[language].breakpoints ?? []).map(line => ({
+      range: new monaco.Range(line, 1, line, 1),
+      options: {
+        glyphMarginClassName: 'breakpoint-glyph', glyphMarginHoverMessage: { value: `Breakpoint · line ${line}` },
+        stickiness: monaco.editor.TrackedRangeStickiness.NeverGrowsWhenTypingAtEdges,
+      },
+    })));
+  breakpointDecorations.set(language, ids);
+}
+function renderBreakpoints() {
+  const list = element('breakpoint-list');
+  list.replaceChildren();
+  for (const line of workspace.documents[workspace.active].breakpoints ?? []) {
+    const chip = document.createElement('span');
+    chip.className = 'breakpoint-chip';
+    const label = document.createElement('span');
+    label.textContent = `L${line}`;
+    const button = document.createElement('button');
+    button.className = 'icon-button';
+    button.innerHTML = icon('close');
+    button.setAttribute('aria-label', `Remove breakpoint at line ${line}`);
+    button.title = `Remove breakpoint at line ${line}`;
+    button.disabled = debugging;
+    button.onclick = () => toggleBreakpoint(line);
+    chip.append(label, button);
+    list.append(chip);
+  }
+}
+function toggleBreakpoint(line = editor.getPosition()?.lineNumber) {
+  if (!supportsDebug() || debugging || line === undefined) return;
+  const document = workspace.documents[workspace.active];
+  const points = new Set(document.breakpoints ?? []);
+  if (points.has(line)) points.delete(line);
+  else {
+    if (points.size >= 1000) { warn('A document supports at most 1,000 breakpoints.'); return; }
+    points.add(line);
+  }
+  document.breakpoints = [...points].sort((a, b) => a - b);
+  decorateBreakpoints(workspace.active);
+  renderBreakpoints();
+  element<HTMLDetailsElement>('debugger-panel').open = true;
+  save();
+}
+for (const language of languages) decorateBreakpoints(language.id);
+element('toggle-breakpoint').onclick = () => toggleBreakpoint();
+editor.addCommand(monaco.KeyCode.F9, () => toggleBreakpoint());
+editor.onMouseDown(event => {
+  if (event.target.type === monaco.editor.MouseTargetType.GUTTER_GLYPH_MARGIN && event.target.position) {
+    toggleBreakpoint(event.target.position.lineNumber);
+  }
+});
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 function save() {
   if (!storageWritable) { element('save-state').textContent = 'Not saved · export your project'; return; }
@@ -125,32 +228,49 @@ function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(save, 250);
 }
-function applyTheme() {
-  document.documentElement.dataset.theme = workspace.theme;
-  monaco.editor.setTheme(workspace.theme === 'dark' ? 'vs-dark' : 'vs');
-  const theme = element<HTMLButtonElement>('theme');
-  theme.textContent = workspace.theme === 'dark' ? '☀' : '☾';
-  theme.setAttribute('aria-label', `Switch to ${workspace.theme === 'dark' ? 'light' : 'dark'} theme`);
+const appearance = createAppearance(element<HTMLButtonElement>('theme'));
+function applyTheme(animate = false) {
+  appearance.apply(workspace.theme, animate);
+  element<HTMLSelectElement>('editor-theme').value = workspace.editorTheme ?? 'auto';
+  applyEditorTheme(element('editor'), workspace.editorTheme ?? 'auto');
 }
+element<HTMLSelectElement>('editor-theme').onchange = () => {
+  const selected = editorThemes.find(([id]) => id === element<HTMLSelectElement>('editor-theme').value);
+  if (!selected) return;
+  workspace.editorTheme = selected[0];
+  applyTheme();
+  save();
+};
+const help = element<HTMLDialogElement>('help-dialog');
+element('help').onclick = () => help.showModal();
+element('close-help').onclick = () => help.close();
 function selectLanguage() {
   selector.value = workspace.active;
   const language = languageFor(workspace.active);
   editor.setModel(models.get(workspace.active)!);
+  const errors = monaco.editor.getModelMarkers({ resource: models.get(workspace.active)!.uri, owner: 'execution' });
+  element('code-status').textContent = errors.length ? `Error at line ${errors[errors.length - 1].startLineNumber}` : '';
+  editor.updateOptions({ glyphMargin: supportsDebug() });
   stdin.value = workspace.documents[workspace.active].stdin;
   element('filename').textContent = language.file;
   element('file-icon').textContent = language.short;
   element('completion').textContent = language.completion;
   element('runtime').textContent = language.runtime;
   const unavailable = workspace.active === 'java';
-  element<HTMLButtonElement>('run').disabled = unavailable || !element<HTMLButtonElement>('stop').disabled;
+  element<HTMLButtonElement>('run').disabled = unavailable || formattingActive || !element<HTMLButtonElement>('stop').disabled;
   element('run').title = unavailable ? 'Java execution is unavailable; editing and export still work.' : 'Run code on your device';
+  element<HTMLButtonElement>('debug').disabled = !supportsDebug() || running || formattingActive;
+  element('debug').title = supportsDebug() ? 'Debug synchronous ES5-compatible JS/TS with breakpoints' : 'No qualified debugger for this language';
+  element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
+  element('debugger-panel').hidden = !supportsDebug();
+  renderBreakpoints();
   if (element<HTMLButtonElement>('stop').disabled) {
-    element('run-state').textContent = unavailable ? 'Java execution unavailable · editor only' : 'Ready when you are';
+    element('run-state').textContent = unavailable ? 'Java execution unavailable · editor only' : 'Ready';
   }
 }
 selector.onchange = () => { workspace.active = selector.value as LanguageId; selectLanguage(); save(); };
 stdin.oninput = () => { workspace.documents[workspace.active].stdin = stdin.value; scheduleSave(); };
-element('theme').onclick = () => { workspace.theme = workspace.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
+element('theme').onclick = () => { workspace.theme = workspace.theme === 'dark' ? 'light' : 'dark'; applyTheme(true); save(); };
 editor.onDidChangeCursorPosition(({ position }) => { element('cursor').textContent = `Ln ${position.lineNumber}, Col ${position.column}`; });
 applyTheme();
 selectLanguage();
@@ -160,12 +280,33 @@ const execution = new Execution();
 const runButton = element<HTMLButtonElement>('run');
 const stopButton = element<HTMLButtonElement>('stop');
 const consolePanel = element('console');
-let running = false;
 let outputSize = 0;
 let started = 0;
+function debugControls() {
+  element<HTMLButtonElement>('continue').disabled = !debugging || !paused;
+  element<HTMLButtonElement>('step').disabled = !debugging || !paused;
+  element<HTMLButtonElement>('pause').disabled = !debugging || paused;
+  element<HTMLButtonElement>('debug').disabled = !supportsDebug() || running || formattingActive;
+  runButton.disabled = workspace.active === 'java' || running || formattingActive;
+  element<HTMLButtonElement>('format').disabled = debugging || formattingActive;
+  element<HTMLButtonElement>('copy').disabled = formattingActive;
+  element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
+  element<HTMLButtonElement>('reset').disabled = debugging;
+  selector.disabled = debugging || formattingActive;
+  stdin.readOnly = debugging;
+  editor.updateOptions({ readOnly: debugging });
+  renderBreakpoints();
+}
 function finish(text: string, error = false) {
+  if (debugging) {
+    element('debug-location').textContent = text;
+    element('variables').replaceChildren();
+  }
   running = false;
-  runButton.disabled = workspace.active === 'java';
+  debugging = false;
+  paused = false;
+  executionLine.clear();
+  debugControls();
   stopButton.disabled = true;
   element('run-state').textContent = text;
   element('run-state').classList.toggle('failed', error);
@@ -182,7 +323,52 @@ function appendOutput(text: string, stream: 'stdout' | 'stderr' = 'stdout') {
 function receive(event: RunEvent) {
   if (event.type === 'status') element('run-state').textContent = event.text;
   if (event.type === 'running') element('run-state').textContent = 'Running on your device…';
+  if (event.type === 'paused') {
+    paused = true;
+    const text = `Paused at line ${event.line}`;
+    element('run-state').textContent = text;
+    element('debug-location').textContent = text;
+    element<HTMLDetailsElement>('debugger-panel').open = true;
+    executionLine.set([{ range: new monaco.Range(event.line, 1, event.line, 1), options: { isWholeLine: true, className: 'debug-current-line' } }]);
+    editor.revealLineInCenterIfOutsideViewport(event.line);
+    const variables = element('variables');
+    variables.replaceChildren();
+    for (const variable of event.variables) {
+      const row = document.createElement('div');
+      row.className = 'variable';
+      const name = document.createElement('dt');
+      const value = document.createElement('dd');
+      name.textContent = variable.name;
+      value.textContent = variable.value;
+      row.append(name, value);
+      variables.append(row);
+    }
+    debugControls();
+  }
   if (event.type === 'output') appendOutput(event.text, event.stream);
+  if (event.type === 'diagnostic' && runSource) {
+    const model = models.get(runSource.language)!;
+    if (model.getVersionId() === runSource.version && model.getValue() === runSource.source
+      && event.line <= model.getLineCount()) {
+      const column = Math.min(event.column, model.getLineMaxColumn(event.line));
+      const markers = monaco.editor.getModelMarkers({ resource: model.uri, owner: 'execution' });
+      if (markers.length >= 20) return;
+      monaco.editor.setModelMarkers(model, 'execution', [...markers, {
+        startLineNumber: event.line, startColumn: column, endLineNumber: event.line,
+        endColumn: model.getLineMaxColumn(event.line), message: event.message, severity: monaco.MarkerSeverity.Error,
+      }]);
+      errorDecorations.set(runSource.language, model.deltaDecorations(errorDecorations.get(runSource.language) ?? [],
+        monaco.editor.getModelMarkers({ resource: model.uri, owner: 'execution' }).map(marker => ({
+          range: new monaco.Range(marker.startLineNumber, 1, marker.startLineNumber, 1),
+          options: { isWholeLine: true, className: 'run-error-line', glyphMarginClassName: 'run-error-glyph',
+            glyphMarginHoverMessage: { value: marker.message, isTrusted: false } },
+        }))));
+      if (workspace.active === runSource.language) {
+        element('code-status').textContent = `Error at line ${event.line}`;
+        editor.revealLineInCenterIfOutsideViewport(event.line);
+      }
+    }
+  }
   if (event.type === 'done') {
     if (!consolePanel.textContent) appendOutput('(Program completed without output.)\n');
     finish(`Exited with code ${event.exitCode}`, event.exitCode !== 0);
@@ -192,13 +378,25 @@ function receive(event: RunEvent) {
     finish('Run failed', true);
   }
 }
-function run() {
-  if (running) return;
+function run(debug = false) {
+  if (running || formattingActive) return;
+  if (debug && !supportsDebug()) { warn('Debugging is available only for JavaScript and TypeScript.'); return; }
   if (workspace.active === 'java') { warn('Java execution is unavailable. You can edit and export Java documents.'); return; }
   const document = workspace.documents[workspace.active];
   if (document.source.length > MAX_SOURCE) { warn('Source exceeds the 128,000-character limit. Reduce it before running.'); return; }
   save();
+  clearErrors(workspace.active);
+  runSource = { language: workspace.active, source: document.source, version: models.get(workspace.active)!.getVersionId() };
   running = true;
+  debugging = debug;
+  paused = false;
+  executionLine.clear();
+  debugControls();
+  if (debug) {
+    element<HTMLDetailsElement>('debugger-panel').open = true;
+    element('debug-location').textContent = 'Starting JS/TS debugger…';
+    element('variables').replaceChildren();
+  }
   outputSize = 0;
   started = performance.now();
   consolePanel.replaceChildren();
@@ -210,16 +408,106 @@ function run() {
   execution.start({
     language: workspace.active, source: document.source, stdin: document.stdin,
     base: new URL('./', location.href).href,
+    debug, breakpoints: document.breakpoints,
   }, receive);
 }
-runButton.onclick = run;
-editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run);
+runButton.onclick = () => run();
+element('debug').onclick = () => run(true);
+editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, () => run());
+for (const command of ['continue', 'step'] as const) {
+  element(command).onclick = () => {
+    if (!debugging || !paused) return;
+    paused = false;
+    executionLine.clear();
+    element('run-state').textContent = 'Running on your device…';
+    element('debug-location').textContent = 'Running…';
+    element('variables').replaceChildren();
+    debugControls();
+    execution.command(command);
+  };
+}
+element('pause').onclick = () => execution.command('pause');
 stopButton.onclick = () => {
   execution.dispose();
   appendOutput('\nExecution stopped.\n', 'stderr');
   finish('Stopped');
 };
 element('clear').onclick = () => { consolePanel.replaceChildren(); outputSize = 0; };
+for (const language of languages) {
+  monaco.languages.registerDocumentFormattingEditProvider(language.id, {
+    displayName: 'CompilerOTG formatter',
+    async provideDocumentFormattingEdits(model, _options, token) {
+      if (debugging || formattingActive) throw new Error('Finish the active editor action before formatting.');
+      const version = model.getVersionId();
+      formattingActive = true;
+      debugControls();
+      element('code-status').textContent = `Formatting ${language.file}…`;
+      try {
+        const code = await formatDocument(language.id, model.getValue());
+        if (token.isCancellationRequested || version !== model.getVersionId()) {
+          throw new Error('Source changed while formatting. Your edits were preserved; format again.');
+        }
+        element('code-status').textContent = 'Formatted';
+        return [{ range: model.getFullModelRange(), text: code }];
+      } catch (error) {
+        element('code-status').textContent = 'Format failed';
+        warn(`Format failed: ${errorText(error)} Your code was not changed.`);
+        throw error;
+      } finally { formattingActive = false; debugControls(); }
+    },
+  });
+}
+element('format').onclick = () => {
+  editor.focus();
+  void editor.getAction('editor.action.formatDocument')?.run().catch(error => warn(`Format failed: ${errorText(error)}`));
+};
+element('copy').onclick = async () => {
+  if (formattingActive) return;
+  const language = languageFor(workspace.active);
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard access is unavailable in this browser/context.');
+    formattingActive = true;
+    debugControls();
+    element('code-status').textContent = `Copying ${language.file}…`;
+    const formatted = formatDocument(language.id, models.get(language.id)!.getValue());
+    if (typeof ClipboardItem !== 'undefined' && navigator.clipboard.write) {
+      await Promise.all([formatted, navigator.clipboard.write([
+        new ClipboardItem({ 'text/plain': formatted.then(code => new Blob([code], { type: 'text/plain' })) }),
+      ])]);
+    } else await navigator.clipboard.writeText(await formatted);
+    element('code-status').textContent = `Copied formatted ${language.file}`;
+  } catch (error) {
+    element('code-status').textContent = 'Copy failed';
+    warn(`Copy failed: ${errorText(error)} Your code was not changed.`);
+  } finally { formattingActive = false; debugControls(); }
+};
+for (const name of ['editor', 'console'] as const) {
+  const button = element<HTMLButtonElement>(`${name}-fullscreen`);
+  const pane = element(`${name}-pane`);
+  button.disabled = !document.fullscreenEnabled;
+  button.onclick = async () => {
+    try {
+      if (document.fullscreenElement === pane) await document.exitFullscreen();
+      else await pane.requestFullscreen();
+    } catch (error) { warn(`Fullscreen failed: ${errorText(error)}`); }
+  };
+}
+document.addEventListener('fullscreenchange', () => {
+  for (const name of ['editor', 'console'] as const) {
+    const active = document.fullscreenElement === element(`${name}-pane`);
+    const button = element<HTMLButtonElement>(`${name}-fullscreen`);
+    const label = `${active ? 'Exit' : 'Enter'} ${name} fullscreen`;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.innerHTML = icon(active ? 'collapse' : 'expand');
+  }
+  editor.layout();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.fullscreenElement) {
+    void document.exitFullscreen().catch(error => warn(`Fullscreen failed: ${errorText(error)}`));
+  }
+}, true);
 addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run(); }
 });
@@ -233,7 +521,7 @@ element('export').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(workspace, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'compiler-on-the-go.json';
+  link.download = 'compilerotg.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
@@ -249,7 +537,13 @@ fileInput.onchange = async () => {
     execution.dispose();
     if (running) finish('Stopped for import');
     workspace = imported;
-    for (const language of languages) models.get(language.id)!.setValue(workspace.documents[language.id].source);
+    replacingWorkspace = true;
+    for (const language of languages) {
+      models.get(language.id)!.setValue(workspace.documents[language.id].source);
+      clearErrors(language.id);
+    }
+    for (const language of languages) decorateBreakpoints(language.id);
+    replacingWorkspace = false;
     storageWritable = true;
     notice.hidden = true;
     selectLanguage();

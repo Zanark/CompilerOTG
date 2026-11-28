@@ -6,7 +6,7 @@
     "cotg-01": {
       "baseline": {
         "title": "[cotg-01] Development and documentation foundation",
-        "managed": "2c84611a15f8870b4cc1a9920effafc016e9e4f807dd014c1c4795d630c0c79e",
+        "managed": "8f0c4098620309a097c760c1e94c5cdb9ce0aefe5de2be96b4aabeb1650ec383",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -15,13 +15,13 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjIaN9Q",
       "number": 1,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/1",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/1",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMeRWo"
     },
     "cotg-02": {
       "baseline": {
         "title": "[cotg-02] Explicit GitHub workstream tracking adoption",
-        "managed": "d4ae0b4405ab2743a3808b282f2a78afb08be65dbac9c78f323b7b8a2a7142a8",
+        "managed": "3b5e383ac4f94d2ca601c9746f316d6b227de5f1536075fbe851b04a05d98b9b",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -30,13 +30,13 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjIbc1Q",
       "number": 2,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/2",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/2",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMeSqc"
     },
     "cotg-04": {
       "baseline": {
         "title": "[cotg-04] Browser IDE workspace foundation",
-        "managed": "a35e6945fdfd53896aa0053eb7ba1f8318c1cceb2d93d4212f7d1e53f7ef5495",
+        "managed": "f35cf769492b9cc1343159592d6c2ace8ca18b372ac283b893552d9b0c0435fe",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -45,13 +45,13 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjJHlzw",
       "number": 3,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/3",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/3",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_q8"
     },
     "cotg-05": {
       "baseline": {
         "title": "[cotg-05] Real browser compilation and execution",
-        "managed": "ae0ee548cd291855e21c6e63e8d122e77c9c05b84d8955ad34e55bfa2586539b",
+        "managed": "170a60684e778c5dcae8ebea6dd1c34ee512fd7295434881f1335d76df2c6aa9",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -60,13 +60,13 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjJHrlQ",
       "number": 4,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/4",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/4",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_zI"
     },
     "cotg-06": {
       "baseline": {
         "title": "[cotg-06] Verified GitHub Pages delivery",
-        "managed": "2646076b0bff0e10707263c79c0d3b624f1e76441c54d1de5168fc886b80802b",
+        "managed": "b6836828f8648fbada860cf29f0e4b4f09daa9060d9084df7f38347d262aab3e",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -75,13 +75,13 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjJHwNQ",
       "number": 5,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/5",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/5",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMe_3g"
     },
     "cotg-07": {
       "baseline": {
         "title": "[cotg-07] Isolated browser Java runtime",
-        "managed": "7b082477c6f2ed2ee2ceece786cbcd9667c67bb2fd652a59d2cec208c28f9c70",
+        "managed": "15907a300c1f29cbea9fb33695b41166f102d532bf913bba2a2daed1072369de",
         "lifecycle": [
           "OPEN",
           null
@@ -90,8 +90,128 @@
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjKQYrQ",
       "number": 6,
-      "url": "https://github.com/Zanark/CompilerOnTheGo/issues/6",
+      "url": "https://github.com/Zanark/CompilerOTG/issues/6",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMgEjE"
+    },
+    "cotg-08": {
+      "baseline": {
+        "title": "[cotg-08] Minimal coastal glass workspace",
+        "managed": "54ce2098693873448f092f760144a002c706256652c434abada7839cc6a50a1c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLGsZA",
+      "number": 7,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/7",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMg6h0"
+    },
+    "cotg-09": {
+      "baseline": {
+        "title": "[cotg-09] Real browser debugging",
+        "managed": "f1612a89d21dd3a0331bf8e5d103e0f62514f12531a7d6e8e0c15e2d5837daff",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLGw0g",
+      "number": 8,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/8",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMg6mw"
+    },
+    "cotg-10": {
+      "baseline": {
+        "title": "[cotg-10] Actual Project Kanban view",
+        "managed": "e60495984e725897e61e450a58887e8feb7a58f254bc65ebe1cb94473eedfdc3",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLSWxg",
+      "number": 9,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/9",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMhGa8"
+    },
+    "cotg-11": {
+      "baseline": {
+        "title": "[cotg-11] Icon controls, independent code themes and glass panes",
+        "managed": "73734a1f5699c82e70d6dab332271eb360baf96f7635926be09ab28b7cf292b6",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLYffQ",
+      "number": 10,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/10",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMhMY4"
+    },
+    "cotg-12": {
+      "baseline": {
+        "title": "[cotg-12] Browser-local formatting and full formatted copy",
+        "managed": "2e22d65faf5407d74af83d39eec9844a9781f7a06ca9895416d1a8a4f588f8a0",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLYjGg",
+      "number": 11,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/11",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMhMeE"
+    },
+    "cotg-13": {
+      "baseline": {
+        "title": "[cotg-13] Source-bound error highlights after execution",
+        "managed": "4b58b93acb224b1e775d09a2be0d10e7d3d7ea7675506def825840823342cb7c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjLYnRw",
+      "number": 12,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/12",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMhMi4"
+    },
+    "cotg-14": {
+      "baseline": {
+        "title": "[cotg-14] CompilerOTG identity and repository rename",
+        "managed": "c27f604d83bb9ef927b870ea192bf927b8bcaa9f172bdabf9dec784092380f4b",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjL0YMg",
+      "number": 13,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/13",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMhmcM"
+    },
+    "cotg-15": {
+      "baseline": {
+        "title": "[cotg-15] CompilerOTG verified release",
+        "managed": "41cd2d43534146e81919e0ac1b359b6c9a40e0d9b70a918f93bc2d12ac85fd3f",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjMDYnQ",
+      "number": 14,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/14",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMh0pU"
     }
   }
 }

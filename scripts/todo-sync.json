@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "repository": "Zanark/CompilerOnTheGo",
+  "repository": "Zanark/CompilerOTG",
   "repository_id": "R_kgDOV-dgaA",
   "account": "Zanark",
   "project": {
@@ -51,6 +51,38 @@
     },
     "cotg-07": {
       "file": "07_JAVA_RUNTIME.todo",
+      "public_safe": true
+    },
+    "cotg-08": {
+      "file": "08_COASTAL_WORKSPACE.todo",
+      "public_safe": true
+    },
+    "cotg-09": {
+      "file": "09_BROWSER_DEBUGGER.todo",
+      "public_safe": true
+    },
+    "cotg-10": {
+      "file": "10_PROJECT_KANBAN.todo",
+      "public_safe": true
+    },
+    "cotg-11": {
+      "file": "11_EDITOR_CONTROLS.todo",
+      "public_safe": true
+    },
+    "cotg-12": {
+      "file": "12_FORMAT_AND_COPY.todo",
+      "public_safe": true
+    },
+    "cotg-13": {
+      "file": "13_RUN_DIAGNOSTICS.todo",
+      "public_safe": true
+    },
+    "cotg-14": {
+      "file": "14_COMPILEROTG_BRAND.todo",
+      "public_safe": true
+    },
+    "cotg-15": {
+      "file": "15_COMPILEROTG_RELEASE.todo",
       "public_safe": true
     }
   },

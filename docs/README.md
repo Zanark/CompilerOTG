@@ -5,6 +5,7 @@
 | What exists? | [Repository overview](../README.md) |
 | What is intended and undecided? | [Product boundaries](product.md) |
 | How do I work here? | [Development workflow](development.md) |
+| How do themes and real breakpoints work? | [Workspace and debugging](workspace.md) |
 | Which compilers are actually used? | [Runtime assets and licenses](runtime-assets.md) |
 | What was published and checked? | [Deployment and verification](deployment.md) |
 | How do workstreams reach GitHub? | [Tracking adoption](github-tracking.md) |

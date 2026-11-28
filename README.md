@@ -1,8 +1,22 @@
-# CompilerOnTheGo
+<p align="center">
+  <img src="./public/brand/compilerotg-logo.png" width="960" alt="CompilerOTG: a gold OTG adapter with code brackets and a play symbol in its USB socket" />
+</p>
+
+*Original CompilerOTG logo: an OTG connector reimagined as a portable compiler.*
+
+# CompilerOTG
 
 A browser-local coding workspace, built for static GitHub Pages hosting.
 
-**Live IDE:** https://zanark.github.io/CompilerOnTheGo/
+**Repository:** https://github.com/Zanark/CompilerOTG
+
+**Open the IDE:** https://zanark.github.io/CompilerOTG/
+
+[Build and deploy](https://github.com/Zanark/CompilerOTG/actions/workflows/pages.yml)
+requires a clean dependency install, unit/foundation tests, runtime integrity
+checks, a production build and real browser tests before publishing its Pages
+artifact. Exact revision and live-site evidence are recorded in
+[deployment and verification](docs/deployment.md).
 
 **Run JavaScript, TypeScript, Python, C, C++ and C# on your device.**
 Monaco provides syntax highlighting, JS/TS semantic IntelliSense and labelled
@@ -12,6 +26,37 @@ project import/export, and responsive light/dark themes.
 
 Java is **editor-only; execution is unavailable** pending a compatible isolated
 runtime. Scratch-like blocks are a future direction, not implemented.
+
+An editor-first, square-edged frosted workspace in DeepSeaFoam/Harbor Daylight,
+a compact navbar and interrupted-motion
+safe sunrise/sunset switching. Real JS/TS breakpoints, pause, step and live
+variables use a separate **synchronous ES5-compatible** interpreter lane, not the
+normal six-language Run engine. Icon-only actions, independent editor themes,
+language-aware Format, full formatted Copy, separate editor/console fullscreen
+and source-bound run-error highlights are included.
+See [workspace and debugging](docs/workspace.md).
+
+**Project Kanban:** https://github.com/users/Zanark/projects/16/views/1
+(private; sign in as an authorized Project collaborator).
+
+## The OTG idea
+
+OTG means **On-The-Go**. The brand takes its shape from the compact USB adapter
+below: a small connector that makes two things work together. The original logo
+turns its socket into code brackets and a Run symbol, with champagne-gold facets,
+seafoam accents and a deep-ocean background. The website keeps its minimal
+DeepSeaFoam / Harbor Daylight design.
+
+<p align="center">
+  <img src="./docs/assets/otg-usb-reference.png" width="300" alt="Owner-supplied reference photograph of a gold USB OTG adapter" />
+</p>
+
+*Owner-supplied OTG reference, preserved unchanged. It is the design inspiration,
+not the brand logo; the logo is newly generated artwork, not a crop of this photo.*
+
+The compact navbar/favicon uses a hand-authored SVG adapter mark from the same
+visual direction. [Logo artwork](public/brand/compilerotg-logo.png) ·
+[Vector mark](public/favicon.svg) · [Reference photograph](docs/assets/otg-usb-reference.png).
 
 ## Run locally
 
@@ -59,7 +104,9 @@ npx playwright install chromium
 npm test
 ```
 
-Browser tests own a disposable production preview on port 4173. See the
+By default browser tests own a disposable production preview on port 4173.
+If that port serves a protected user preview, set `LIVE_URL` to an explicitly
+chosen candidate instead of stopping it. See the
 [development guide](docs/development.md) for ownership and live verification.
 Publication evidence is recorded separately from local checks in the
 [delivery workstream](TODO/06_PAGES_DELIVERY.todo).

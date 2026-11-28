@@ -1,6 +1,6 @@
 Browser IDE workspace foundation
 Workstream-ID: cotg-04
-GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/3
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/3
 Status: DONE
 Milestone: Usable static IDE shell
 Dependencies: cotg-01

@@ -1,6 +1,6 @@
 Explicit GitHub workstream tracking adoption
 Workstream-ID: cotg-02
-GitHub-Issue: https://github.com/Zanark/CompilerOnTheGo/issues/2
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/2
 Status: DONE
 Milestone: Verified TODO to issue to private Project mapping
 Dependencies: cotg-01
