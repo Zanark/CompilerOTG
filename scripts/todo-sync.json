@@ -92,6 +92,10 @@
     "cotg-17": {
       "file": "17_OTG_LOGO_GEOMETRY.todo",
       "public_safe": true
+    },
+    "cotg-18": {
+      "file": "18_THEME_WALLPAPERS.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

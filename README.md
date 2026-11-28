@@ -35,6 +35,13 @@ variables use a separate **synchronous ES5-compatible** interpreter lane, not th
 normal Run engines. Icon-only actions, independent editor themes,
 language-aware Format, full formatted Copy, separate editor/console fullscreen
 and source-bound run-error highlights are included.
+The navbar hamburger opens wallpaper controls: seven self-hosted **4K**
+backgrounds, image-only brightness, and your own image file or HTTPS link.
+Your supplied ocean/harbor photos follow the website theme; Plum uses your
+selected soft-focus lilac photograph, with its natural colors preserved.
+**Dark Academia** adds walnut, antique gold and sage editor colors;
+**Light Academia** pairs parchment, sepia and burgundy, each with a matching
+library/book wallpaper.
 See [workspace and debugging](docs/workspace.md).
 
 **Project Kanban:** https://github.com/users/Zanark/projects/16/views/1

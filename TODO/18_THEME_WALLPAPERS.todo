@@ -1,0 +1,69 @@
+Theme-matched wallpapers and discreet appearance settings
+Workstream-ID: cotg-18
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/17
+Status: DONE
+Milestone: Locally configurable 4K workspace backgrounds
+Dependencies: cotg-08, cotg-11
+Purpose: Add the owner's supplied coastal photographs, quiet matching presets,
+  isolated image brightness and custom local-file/HTTPS-link backgrounds.
+
+Tasks:
+  [x] Qualify seven real 4K sources and retain public-safe license/credit receipts.
+  [x] Use supplied ocean/default and Harbor Daylight photos without changing originals.
+  [x] Replace the initial Plum landscape with the owner's selected lilac photograph.
+  [x] Add independent Dark/Light Academia editor palettes and matching 4K photographs.
+  [x] Add square frosted hamburger settings with per-image brightness.
+  [x] Keep editor palettes, website colors, code saves and wallpaper choices independent.
+  [x] Validate custom images and retain one local file separately from project JSON.
+  [x] Verify keyboard, mobile, persistence, async races and explicit failure behavior.
+  [x] Update affected documentation and original Project tracking.
+
+Acceptance criteria:
+  Seven bundled WebP backgrounds are genuinely 3840x2160 without source upscaling.
+  Default follows website DeepSeaFoam/Harbor Daylight; other presets are explicit.
+  Plum uses the owner's supplied Julia Filirovska photograph, preserving its natural
+  colors/soft focus. The initial landscape and intermediate sky are superseded.
+  Dark/Light Academia have distinct readable editor tokens, proper Monaco light/
+  dark widgets, persisted project selections and opt-in matching backgrounds.
+  Wallpaper controls live behind an icon-only three-line navbar button.
+  Brightness defaults to 45% and never changes foreground UI or code contrast.
+  Custom raster files stay in browser storage; HTTPS links make explicit host requests.
+  Failed or stale requests cannot replace the last usable image or saved code project.
+  Custom files are not embedded into localStorage, project exports or Git.
+  Existing mobile controls and protected preview instances remain usable and untouched.
+
+Completion evidence:
+  Strict production build, 364 runtime hashes, 19 unit cases, 24 foundation
+  checks and 18 focused actual Edge browser cases pass. Eight new browser
+  cases cover both Academia palettes, coastal/editor independence, uploaded-file
+  persistence/reset, HTTPS/referrer behavior, invalid inputs, stale requests,
+  blocked IndexedDB/localStorage, malformed preferences, forced colors and mobile.
+  Existing branding/project import/export, JS Run, JS/TS debugging, sunrise/
+  sunset continuity, editor controls and pane fullscreen regressions pass.
+  Actual desktop Academia/Plum and 320px menu renders inspected.
+  Seven exact 3840x2160 WebP hashes and all three untouched supplied originals
+  match their source/transform/author/license receipts in public/wallpapers/credits.json.
+  Academia modeled reading contrast over the worst-case 84%-opaque glass is
+  at least 4.60:1; this is not whole-site accessibility certification.
+  All three protected preview indexes remain byte-identical and responsive.
+  The owned candidate 4177 was stopped. No new deployment or owner approval
+  is inferred from implementation, fixtures or technical/visual checks.
+  Original Project16 receives only issue17 and its single card for this workstream.
+
+Completion log:
+  2026-11-28 - Owner supplied ocean and harbor Pexels photographs, requested matching
+  4K presets, adjustable dimming and custom file/link choices in a navbar hamburger.
+  Qualified source pages/license and actual originals; rejected a sub-4K portrait
+  sand candidate instead of upscaling it. Selected a genuinely large dune photograph.
+  2026-11-28 - Owner requested a more muted, less distracting Plum background.
+  Replaced the initial mountain sunset with a minimal lilac sky, reducing saturation
+  and contrast and softening tiny details. Coastal/editor palette separation retained.
+  2026-11-28 - Owner supplied the exact Julia Filirovska lilac photo for Plum,
+  superseding both agent proposals. Preserve its natural colors and soft focus.
+  Owner also requested Dark/Light Academia and matching wallpapers; these extend
+  independent code palettes while keeping the website's coastal themes separate.
+  2026-11-28 - Final production build and all18selected browser cases pass,
+  including palette-colored brackets instead of neon defaults, square slider
+  track, real light/dark Monaco bases and unchanged saved code. Local wallpaper
+  failures remain explicit; file bytes never enter project JSON or localStorage.
+  Existing nine executable languages are unchanged, not requalified by a UI test.

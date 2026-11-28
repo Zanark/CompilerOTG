@@ -23,12 +23,20 @@ Tasks:
   cotg-15 | DONE | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
   cotg-16 | DONE | 16_MORE_LANGUAGES.todo | Depends on cotg-05, cotg-12, cotg-13
   cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
+  cotg-18 | DONE | 18_THEME_WALLPAPERS.todo | Depends on cotg-08, cotg-11
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest appearance: seven real 4K self-hosted wallpapers, supplied ocean/harbor/
+  lilac photographs, square frosted hamburger, image-only brightness and custom
+  file/HTTPS sources. Dark/Light Academia add independent editor palettes and
+  opt-in matching library/book backgrounds. Strict build/364runtime hashes,
+  19unit/24foundation and18focused browser cases pass; actual desktop/mobile
+  renders reviewed. Separate cosmetic storage preserves code projects and all
+  three protected previews. cotg18/issue17 tracks this local-only milestone.
   Latest artwork correction: parallel-sided metallic cuboid, recessed socket,
   contrasting rose-copper collar and centered 2.5x CompilerOTG etching,
   without the now-rejected white outline; full banner and compact dark/light renders
@@ -100,6 +108,9 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-28 - Completed wallpaper controls, seven licensed/source-receipted 4K
+  assets and both Academia palettes. Owner's exact lilac photo supersedes the
+  initial Plum landscape and intermediate sky. No new publication claimed.
   2026-11-28 - Nine-language applicationb0bf809published and actual live61case
   suite passes; original issue15Done, all15mappings converge without creates.
   2026-11-28 - cotg16adds qualified PHP/Lua/SQLite; all61local browser cases pass,

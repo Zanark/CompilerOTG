@@ -1,0 +1,139 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "use": "In-application coding-workspace backgrounds, not a wallpaper redistribution service or brand mark.",
+  "photos": [
+    {
+      "theme": "deepseafoam",
+      "file": "deepseafoam.webp",
+      "photographer": "Shreyaan Vashishtha",
+      "photo": "https://www.pexels.com/photo/water-foam-on-coast-17512580/",
+      "source": "https://images.pexels.com/photos/17512580/pexels-photo-17512580.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        5184,
+        3456
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "a4aeb1dbc9718f6148e26c60579f892554a8b33f09621ee7dd59dc67b676ac60",
+      "sha256": "ce2f150b70d67c379232de099652f92c6a6f9713ce2330dff45c478456b05068"
+    },
+    {
+      "theme": "harbor-daylight",
+      "file": "harbor-daylight.webp",
+      "photographer": "aboodi vesakaran",
+      "photo": "https://www.pexels.com/photo/close-up-of-a-rope-19664323/",
+      "source": "https://images.pexels.com/photos/19664323/pexels-photo-19664323.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        9504,
+        6336
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "63ea02b695b52226b868eb9dde74b04099330bc631754e0c08098f3c03979437",
+      "sha256": "e775ff7debc7b078d5d17c68f52a689579098ccf9b17800169ed8eaf9f65c8a1"
+    },
+    {
+      "theme": "midnight",
+      "file": "midnight.webp",
+      "photographer": "Ivan Mudruk",
+      "photo": "https://www.pexels.com/photo/stars-at-night-11566000/",
+      "source": "https://images.pexels.com/photos/11566000/pexels-photo-11566000.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        6240,
+        4160
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "1c87a378f9e66914a7f92df3b00c3f8707281551e2dd70a50cdf0ecc02607789",
+      "sha256": "59e197e2e0672f9fb932cc560cdb9843b164dfc8470f4f340e64cce5ae2373d0"
+    },
+    {
+      "theme": "plum",
+      "file": "plum.webp",
+      "photographer": "Julia Filirovska",
+      "photo": "https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/",
+      "source": "https://images.pexels.com/photos/7138374/pexels-photo-7138374.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        5616,
+        3744
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "fcb6c942638e8ae079c375517d4692ab907107538f4bf533f9c6741416137c8f",
+      "sha256": "18f1196f4c2fb12e3bf3c341da9ce67091925712bffbfa35d05c177db86e3df7"
+    },
+    {
+      "theme": "paper",
+      "file": "paper.webp",
+      "photographer": "Sahir Sujahudeen",
+      "photo": "https://www.pexels.com/photo/aerial-viewof-sand-2563810/",
+      "source": "https://images.pexels.com/photos/2563810/pexels-photo-2563810.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        4985,
+        3852
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "5a239fbc7971ad8c6866b5104fcbb9a75483e2fbc4db188ef013be189bf59f11",
+      "sha256": "ef88c3ca78c9945c661fd1d7d0014c227eb11f29c08fd85875574c513805a24d"
+    },
+    {
+      "theme": "dark-academia",
+      "file": "dark-academia.webp",
+      "photographer": "Pixabay",
+      "photo": "https://www.pexels.com/photo/spiral-staircase-in-between-bookshelves-256477/",
+      "source": "https://images.pexels.com/photos/256477/pexels-photo-256477.jpeg",
+      "license": "https://www.pexels.com/creative-commons-images/",
+      "originalDimensions": [
+        4000,
+        6000
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "e32ed6b16a7ec2c0f507962cdbf894664b13c693d74e5ba0f7955a335f98ea22",
+      "sha256": "84aab692775ed6fc87aa703ca8e71b06625a808591e723d87eedf2a1e27e53ae"
+    },
+    {
+      "theme": "light-academia",
+      "file": "light-academia.webp",
+      "photographer": "Katia Miasoed",
+      "photo": "https://www.pexels.com/photo/piles-of-books-19027156/",
+      "source": "https://images.pexels.com/photos/19027156/pexels-photo-19027156.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [
+        4672,
+        7008
+      ],
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "dded1cc5309206349cbe3656f3594e16bd9b4c75d1a3e6d462776f4b87b9fc0d",
+      "sha256": "56af3157272b33e847c63f1408b6892c7c3b9b9a9881edae30191ad4ac4a78fb"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+import { test, expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const KEY = 'cotg.wallpaper.v1';
+const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0uUAAAAASUVORK5CYII=', 'base64');
+const customImage = readFileSync(new URL('../../public/brand/compilerotg-device.png', import.meta.url));
+
+async function openSettings(page: Page) {
+  await page.getByRole('button', { name: 'Wallpaper settings', exact: true }).click();
+  await expect(page.locator('#appearance-menu')).toBeVisible();
+}
+async function wallpaper(page: Page, id: string) {
+  await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', id);
+  if (id !== 'none') await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+}
+async function setBrightness(page: Page, value: number) {
+  await page.getByLabel('Brightness', { exact: true }).evaluate((input: HTMLInputElement, level) => {
+    input.value = String(level);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
+
+test('coastal defaults, isolated brightness and keyboard/mobile hamburger controls persist', async ({ page }, info) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([3840, 2160]);
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await expect(page.locator('#appearance-menu')).toBeHidden();
+  await openSettings(page);
+  await expect(page.locator('#appearance')).toHaveAttribute('aria-expanded', 'true');
+  const ink = await page.locator('#editor').evaluate(element => getComputedStyle(element).color);
+  await setBrightness(page, 18);
+  await expect(page.locator('#wallpaper-level')).toHaveText('18%');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.18)');
+  expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).color)).toBe(ink);
+  await expect(page.locator('#app')).toHaveCSS('filter', 'none');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#appearance-menu')).toBeHidden();
+  await page.reload();
+  await wallpaper(page, 'deepseafoam');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.18)');
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await wallpaper(page, 'harbor-daylight');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum');
+  await wallpaper(page, 'harbor-daylight');
+  await openSettings(page);
+  await page.getByLabel('Background', { exact: true }).selectOption('editor');
+  await wallpaper(page, 'plum');
+  await expect(page.locator('#wallpaper-credit')).toHaveText('Julia Filirovska / Pexels');
+  await setBrightness(page, 45);
+  await page.screenshot({ path: info.outputPath('muted-plum-settings.png'), fullPage: true });
+  await page.setViewportSize({ width: 320, height: 844 });
+  expect(await page.locator('#appearance-menu').evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
+  })).toBe(true);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('wallpaper-mobile.png'), fullPage: true });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#appearance')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('custom raster file survives reload separately from code and reset removes the stored file', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  const workspace = await page.evaluate(() => localStorage.getItem('cotg.workspace.v1'));
+  await openSettings(page);
+  await page.locator('#wallpaper-file').setInputFiles({ name: 'my-background.png', mimeType: 'image/png', buffer: customImage });
+  await wallpaper(page, 'custom');
+  await expect(page.locator('#wallpaper-file-name')).toHaveText('my-background.png');
+  expect(await page.locator('#wallpaper img').getAttribute('src')).toMatch(/^blob:/);
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), KEY);
+  expect(saved.custom).toEqual({ type: 'file' });
+  expect(JSON.stringify(saved).length).toBeLessThan(200);
+  expect(await page.evaluate(() => localStorage.getItem('cotg.workspace.v1'))).toBe(workspace);
+  await page.reload();
+  await wallpaper(page, 'custom');
+  await openSettings(page);
+  await expect(page.locator('#wallpaper-file-name')).toHaveText('my-background.png');
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await wallpaper(page, 'deepseafoam');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  expect(await page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open('cotg.wallpapers.v1', 1);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const database = open.result;
+      const transaction = database.transaction('images');
+      const record = transaction.objectStore('images').get('custom');
+      transaction.oncomplete = () => { database.close(); resolve(record.result === undefined); };
+      transaction.onabort = () => { database.close(); reject(transaction.error); };
+    };
+  }))).toBe(true);
+});
+
+test('Academia editor palettes have matching native 4K wallpapers and remain independent of website colors', async ({ page }, info) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await page.getByLabel('Background', { exact: true }).selectOption('editor');
+  await page.keyboard.press('Escape');
+  const consoleColor = await page.locator('#console').evaluate(element => getComputedStyle(element).color);
+  for (const [id, scheme] of [
+    ['dark-academia', 'dark'],
+    ['light-academia', 'light'],
+  ]) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(id);
+    await wallpaper(page, id);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('#editor')).toHaveCSS('color-scheme', scheme);
+    await expect.poll(() => page.locator('.view-line span').evaluateAll(elements => {
+      const leaf = (text: string) => elements.find(element => !element.childElementCount && element.textContent === text);
+      const keyword = leaf('const');
+      const bracket = leaf('{');
+      return !!keyword && !!bracket && getComputedStyle(keyword).color === getComputedStyle(bracket).color;
+    })).toBe(true);
+    expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([3840, 2160]);
+    expect(await page.locator('#console').evaluate(element => getComputedStyle(element).color)).toBe(consoleColor);
+    await page.screenshot({ path: info.outputPath(`${id}.png`), fullPage: true });
+    await page.reload();
+    await wallpaper(page, id);
+    await expect(page.getByLabel('Code editor theme', { exact: true })).toHaveValue(id);
+  }
+});
+
+test('HTTPS images need no CORS, suppress referrers and retain the prior source on bad input', async ({ page }) => {
+  const url = 'https://wallpaper.example/photo.png';
+  await page.route('https://wallpaper.example/**', route => route.fulfill(
+    route.request().url() === url ? { contentType: 'image/png', body: pixel } : { status: 404 },
+  ));
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill(url);
+  const request = page.waitForRequest(url);
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  expect((await request).headers().referer).toBeUndefined();
+  await wallpaper(page, 'custom');
+  await expect(page.locator('#wallpaper img')).toHaveAttribute('src', url);
+  await page.reload();
+  await wallpaper(page, 'custom');
+  await openSettings(page);
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill('https://wallpaper.example/missing.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await expect(page.locator('#notice')).toContainText('could not be loaded');
+  await expect(page.locator('#wallpaper img')).toHaveAttribute('src', url);
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill('http://wallpaper.example/photo.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await expect(page.locator('#notice')).toContainText('HTTPS image link');
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).custom.url, KEY)).toBe(url);
+  await page.locator('#wallpaper-file').setInputFiles({ name: 'not-an-image.png', mimeType: 'image/png', buffer: Buffer.from('not an image') });
+  await expect(page.locator('#notice')).toContainText('could not be loaded');
+  await expect(page.locator('#wallpaper img')).toHaveAttribute('src', url);
+});
+
+test('a late image request cannot overwrite a newer preset, brightness or website-theme choice', async ({ page }) => {
+  let release!: () => void;
+  const blocked = new Promise<void>(resolve => { release = resolve; });
+  const url = 'https://wallpaper.example/slow.png';
+  await page.route(url, async route => { await blocked; await route.fulfill({ contentType: 'image/png', body: pixel }); });
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill(url);
+  const requested = page.waitForRequest(url);
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await requested;
+  await setBrightness(page, 27);
+  await page.getByLabel('Background', { exact: true }).selectOption('paper');
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await wallpaper(page, 'paper');
+  const response = page.waitForResponse(url);
+  release();
+  await (await response).finished();
+  await page.waitForLoadState('networkidle');
+  await wallpaper(page, 'paper');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.27)');
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), KEY);
+  expect(saved.choice).toBe('paper');
+  expect(saved.brightness).toBe(27);
+});
+
+test('unavailable file storage is explicitly session-only and never persists a broken file reference', async ({ page }) => {
+  await page.addInitScript(() => {
+    indexedDB.open = () => { throw new DOMException('Storage blocked for test', 'SecurityError'); };
+  });
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await page.locator('#wallpaper-file').setInputFiles({ name: 'session.png', mimeType: 'image/png', buffer: customImage });
+  await wallpaper(page, 'custom');
+  await expect(page.locator('#notice')).toContainText('available only on this page');
+  await expect(page.locator('#wallpaper-status')).toContainText('Session only');
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).choice, KEY)).toBe('website');
+  await page.reload();
+  await wallpaper(page, 'deepseafoam');
+});
+
+test('blocked preference writes report session-only changes without affecting project saves', async ({ page }) => {
+  await page.addInitScript(key => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (name, value) {
+      if (name === key) throw new DOMException('Preference storage full for test', 'QuotaExceededError');
+      set.call(this, name, value);
+    };
+  }, KEY);
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await expect(page.locator('#notice')).toContainText('Changes apply only to this page');
+  await openSettings(page);
+  await page.getByLabel('Background', { exact: true }).selectOption('midnight');
+  await wallpaper(page, 'midnight');
+  await expect(page.locator('#wallpaper-status')).toContainText('Session only');
+  expect(await page.evaluate(key => localStorage.getItem(key), KEY)).toBeNull();
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await expect(page.locator('#save-state')).toHaveText('Saved on this device');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).theme)).toBe('light');
+  await page.reload();
+  await wallpaper(page, 'harbor-daylight');
+});
+
+test('malformed preferences remain untouched until reset; no-wallpaper and zero brightness are usable', async ({ page }) => {
+  await page.addInitScript(key => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, '{"version":99}');
+  }, KEY);
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await expect(page.locator('#notice')).toContainText('have not been overwritten');
+  await openSettings(page);
+  await page.getByLabel('Background', { exact: true }).selectOption('none');
+  await wallpaper(page, 'none');
+  await expect(page.locator('#wallpaper img')).toHaveCount(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), KEY)).toBe('{"version":99}');
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await wallpaper(page, 'deepseafoam');
+  await setBrightness(page, 0);
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0)');
+  await page.reload();
+  await wallpaper(page, 'deepseafoam');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0)');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.locator('#wallpaper')).toBeHidden();
+});

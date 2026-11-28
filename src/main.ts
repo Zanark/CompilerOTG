@@ -9,6 +9,7 @@ import { applyEditorTheme, createAppearance, themeControlMarkup } from './appear
 import { editorThemes } from './editor-themes.ts';
 import { action, icon } from './icons.ts';
 import { formatDocument } from './formatting.ts';
+import { createWallpapers, wallpaperMarkup } from './wallpapers.ts';
 import './style.css';
 
 self.MonacoEnvironment = {
@@ -17,6 +18,7 @@ self.MonacoEnvironment = {
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
+  ${wallpaperMarkup()}
   <header class="topbar">
     <a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
     <nav aria-label="Workspace actions">
@@ -24,6 +26,7 @@ app.innerHTML = `
       ${action('export', 'Export project', 'export')}
       ${action('help', 'Help', 'help')}
       <button id="theme" class="theme-toggle" aria-label="Switch to light theme">${themeControlMarkup()}</button>
+      ${action('appearance', 'Wallpaper settings', 'menu')}
     </nav>
   </header>
   <main>
@@ -64,6 +67,7 @@ app.innerHTML = `
     <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Code theme affects only the editor; Follow website links it to the coastal theme.</p>
     <p>PHP 8.2 is a console-style CGI build, not a web server or CLI; read the input panel as a request body with fopen("php://input", "r") and fgets(), not STDIN or php://stdin. Lua 5.4 supports native io.read/write. SQL uses SQLite with a fresh in-memory database per Run and no standard input. SQL shell errors without an exact source line remain in the console.</p>
     <p>Each pane has its own fullscreen control; Escape returns to the workspace. Reported run errors highlight their source lines. Unlocated runtime or infrastructure failures remain in the console; source edits clear stale highlights.</p>
+    <p>The navbar hamburger opens wallpaper settings. Brightness affects only the image. Built-in 4K photos are self-hosted; custom files stay on this device, while HTTPS image links contact their host. Wallpaper settings/files are separate from project exports. Follow editor palette is opt-in; the website keeps its two coastal themes.</p>
     <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
     <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>
     <p>DeepSeaFoam / Harbor Daylight palettes. <a href="https://github.com/Zanark/CompilerOTG" target="_blank" rel="noopener noreferrer">Source and runtime notices</a>.</p>
@@ -233,10 +237,12 @@ function scheduleSave() {
   saveTimer = setTimeout(save, 250);
 }
 const appearance = createAppearance(element<HTMLButtonElement>('theme'));
+const wallpapers = createWallpapers(warn);
 function applyTheme(animate = false) {
   appearance.apply(workspace.theme, animate);
   element<HTMLSelectElement>('editor-theme').value = workspace.editorTheme ?? 'auto';
   applyEditorTheme(element('editor'), workspace.editorTheme ?? 'auto');
+  wallpapers.setTheme(workspace.theme, workspace.editorTheme ?? 'auto');
 }
 element<HTMLSelectElement>('editor-theme').onchange = () => {
   const selected = editorThemes.find(([id]) => id === element<HTMLSelectElement>('editor-theme').value);

@@ -5,9 +5,10 @@
 The owner renamed the product and GitHub repository **CompilerOTG**.
 The logo interprets their supplied USB OTG adapter as a compiler connector:
 gold housing, seafoam code brackets and a Run symbol. The README retains the
-original reference separately with a caption. Navbar/favicon use a compact
-hand-authored SVG mark; the larger original generated lockup is not loaded into
-the editor toolbar. Neither reference imagery nor the rebrand adds marketing
+original reference separately with a caption. Navbar/favicon share a proportionally
+downsampled crop of the canonical textured device, embedded in a self-contained
+SVG; the larger lockup is not loaded into the editor toolbar.
+Neither reference imagery nor the rebrand adds marketing
 sections to the website.
 
 The checkout directory, `cotg.workspace.v1` storage key, v1 export schema,
@@ -20,8 +21,8 @@ New language edits and inputs round-trip independently in the same schema.
 
 ## Minimal interface
 
-The editor is the main view. The header contains project import/export, Help and
-the theme button. There is no hero, slogan, marketing section or descriptive
+The editor is the main view. The header contains project import/export, Help,
+the theme button and an icon-only wallpaper hamburger. There is no hero, slogan, marketing section or descriptive
 footer. Help holds secondary runtime/privacy guidance; actual failures remain
 visible beside the workspace.
 
@@ -42,8 +43,8 @@ ivory roles. `src/appearance.ts` gives Monaco the same semantic roles, not its
 stock black/white theme. Monaco's ESM imports supply its CSS; importing the
 precompiled default-theme stylesheet too would overwrite the custom token colors.
 
-Glass uses static coastal gradients, separated floating panes, blur, fine grain
-and a solid fallback. Monaco's background is transparent over the tinted editor
+Glass uses dimmed photography over coastal gradient fallbacks, separated
+floating panes, blur and fine grain. Monaco's background is transparent over the tinted editor
 surface; suggestions and hover widgets keep solid reading backgrounds.
 Reduced-transparency and forced-color
 preferences keep controls readable. These mechanisms do not claim universal
@@ -56,12 +57,87 @@ back to an old endpoint. Reduced motion snaps directly to the new final state,
 including when the preference changes mid-animation. Theme persists with the
 existing workspace; no CareerOS preference key or user data is imported.
 
+## Wallpapers
+
+The three-line navbar button opens a square, frosted native popover. Escape,
+outside click or its close icon dismisses it. The controls remain inside the
+viewport at 320px; the compact brand switches to its accessible icon there.
+
+**Follow website** is the default: the owner's ocean photo for DeepSeaFoam/default,
+and their rope-and-dock photo for Harbor Daylight. Midnight, Plum Glass, Paper,
+Dark Academia and Light Academia have additional matching presets. Selecting an editor palette alone still changes
+only the code area. **Follow editor palette** explicitly opts the wallpaper into
+those changes; manual wallpaper presets remain independent of both themes.
+
+All seven bundled images are true **3840x2160** WebP, cropped/downsampled from a larger
+original, never upscaled. Plum uses the owner's selected Julia Filirovska lilac
+photograph, retaining its natural color and soft focus without extra recoloring
+or synthetic blur. This supersedes both the initial mountain scene and the
+intermediate muted-sky proposal. Built-ins are self-hosted:
+selecting one does not contact Pexels.
+
+<img src="../public/wallpapers/plum.webp" width="960" alt="Owner-selected soft-focus lilac blossoms used for the Plum Glass wallpaper" />
+
+*The owner's exact selected lilac photo, cropped/downsampled for a 4K wallpaper.
+Its natural color is retained; brightness is independently adjustable in the IDE.*
+
+The brightness slider starts at **45%**, including in Harbor Daylight. Its filter
+belongs only to the fixed background image layer, never the editor, console,
+controls or text. Zero makes the image black; **No wallpaper** restores gradients.
+Forced-color mode hides photography and retains the interface.
+
+Upload JPEG, PNG, WebP or AVIF files up to **20 MB**. The browser decodes the real
+image, keeps its aspect ratio, caps its longest edge at 3840px without upscaling,
+and stores one processed raster in IndexedDB. Nothing is uploaded. An HTTPS
+image link instead displays directly from that host, without a referrer or a CORS
+requirement; that host still sees the request and must permit image hotlinking.
+Links must be credential-free and actually decode as images; they time out after
+15 seconds. They are never evaluated as HTML or injected into CSS.
+
+Wallpaper preferences use `cotg.wallpaper.v1`, separate from `cotg.workspace.v1`.
+Project exports contain no wallpaper preferences, local files or image bytes.
+Custom links save as URLs; local file bytes live only in `cotg.wallpapers.v1`
+IndexedDB. Failed writes show session-only warnings, not a false saved state.
+Malformed preferences remain untouched until an explicit reset. Failed loads
+retain the previous displayed image, and stale asynchronous results cannot replace
+a newer choice or undo a brightness change. **Reset wallpaper settings** restores
+Follow website/45% and removes the stored custom file; a blocked removal is reported.
+These settings are browser/profile/site-local, not a cloud backup.
+
+Photo credits and [Pexels License](https://www.pexels.com/license/):
+
+| Preset | Photographer | Original photograph |
+|---|---|---|
+| DeepSeaFoam/default | Shreyaan Vashishtha | [Water foam on coast](https://www.pexels.com/photo/water-foam-on-coast-17512580/) |
+| Harbor Daylight | aboodi vesakaran | [Close-up of a rope](https://www.pexels.com/photo/close-up-of-a-rope-19664323/) |
+| Midnight | Ivan Mudruk | [Stars at night](https://www.pexels.com/photo/stars-at-night-11566000/) |
+| Plum Glass | Julia Filirovska | [Blooming lilac sprigs and flowers](https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/) |
+| Paper | Sahir Sujahudeen | [Aerial view of sand](https://www.pexels.com/photo/aerial-viewof-sand-2563810/) |
+| Dark Academia | Pixabay | [Spiral staircase between bookshelves](https://www.pexels.com/photo/spiral-staircase-in-between-bookshelves-256477/) |
+| Light Academia | Katia Miasoed | [Piles of books](https://www.pexels.com/photo/piles-of-books-19027156/) |
+
+The Dark Academia photograph links to Pexels' [Creative Commons license
+notice](https://www.pexels.com/creative-commons-images/); its exact notice URL
+is retained separately in its receipt.
+
+These are application backgrounds, not brand marks or a stock-photo distribution
+service. [Exact image receipts](../public/wallpapers/credits.json) retain source
+dimensions, transformations and original/derived SHA256 values.
+
 ## Editor tools
 
 Actions use original SVG icons with accessible names, titles and keyboard focus,
 not text buttons. The code-theme selector is independent of the website's two
 coastal themes: Follow website, DeepSeaFoam, Harbor Daylight, Midnight, Plum Glass
-and Paper. Its optional exported setting preserves compatibility with old projects.
+and Paper, plus Dark Academia and Light Academia. Dark Academia uses warm walnut,
+parchment text, antique-gold keywords and sage strings; Light Academia uses a
+parchment surface, sepia ink, burgundy keywords and olive strings. Light Academia
+also uses Monaco's actual light widget base, not dark widgets over light colors.
+Bracket-pair colors stay within each Academia palette rather than using the stock
+neon yellow/blue sequence.
+These are editor palettes, not new global website themes; select Follow editor
+palette in the hamburger to opt into their matching backgrounds.
+The optional exported setting preserves compatibility with old projects.
 
 **Format** (Shift + Alt + F) uses real Prettier for JS/TS/PHP, Ruff for Python,
 StyLua for Lua, SQL Formatter's SQLite dialect and ClangFormat for C/C++/C#/Java.

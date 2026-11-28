@@ -42,6 +42,10 @@ test('code themes persist independently; old projects follow the website and inv
   const restored = parseWorkspace(JSON.stringify(project));
   assert.equal(restored.editorTheme, 'plum');
   assert.equal(restored.theme, 'light');
+  for (const editorTheme of ['dark-academia', 'light-academia'] as const) {
+    project.editorTheme = editorTheme;
+    assert.equal(parseWorkspace(JSON.stringify(project)).editorTheme, editorTheme);
+  }
   delete project.editorTheme;
   assert.equal(parseWorkspace(JSON.stringify(project)).editorTheme, 'auto');
   assert.throws(() => parseWorkspace(JSON.stringify({ ...project, editorTheme: 'untrusted' })));

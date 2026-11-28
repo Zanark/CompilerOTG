@@ -17,6 +17,40 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Final appearance gate: strict build/364runtime hashes,19unit,
+    24foundation and18focused Edge cases pass, including the eight new wallpaper/
+    Academia cases plus existing branding, debugging, theme motion, editor and
+    fullscreen behavior. Actual desktop Academia/Plum and320pxmenu renders
+    reviewed. New Academia bracket pairs use their warm token roles rather than
+    stock neon colors; slider track remains square. Verified all7true4Kderived
+    hashes and all3untouched supplied originals. All three protected preview
+    index hashes match before/after; only the owned4177candidate was stopped.
+    Original cotg18/issue17/card reused for the additions; no new deployment
+    or human acceptance is inferred from these local checks.
+  2026-11-28 - Owner selected their exact Julia Filirovska lilac photograph for
+    Plum, superseding both agent-selected backgrounds. Derived true 4K WebP from
+    the supplied 5616x3744 original, preserving natural color/soft focus and
+    keeping source bytes untouched. Added requested Dark/Light Academia code
+    palettes with walnut/gold/sage and parchment/sepia/burgundy token roles,
+    actual Monaco dark/light widgets, portable palette selections and matching
+    self-hosted 4K library/book photographs. Website remains coastal by the
+    earlier explicit editor-only contract; wallpaper follows the editor only
+    when selected. Seven native-size-qualified assets retain separate source/
+    credit/license/hash receipts, including the library's linked CC notice.
+    Prior intermediate sky and mountain descriptions below are superseded.
+  2026-11-28 - Added the owner's supplied ocean/harbor photographs and qualified
+    actual larger originals for five 3840x2160 WebP backgrounds with author/license/
+    transform/hash receipts. Rejected a sub-4K portrait sand candidate rather than
+    upscaling it. Owner requested a quieter Plum: replaced the initial mountain
+    sunset with a minimal lilac sky, reducing saturation/contrast and softening
+    small details. This is a scoped visual correction, not universal wallpaper approval.
+    Added a square frosted hamburger popover, image-only 45% default brightness,
+    independent presets/explicit editor-following, local file and HTTPS-link
+    choices. Kept project schema/storage/export unchanged; one processed file
+    lives in separate IndexedDB, metadata in its own localStorage key.
+    Unit19/strict build/364runtime hashes pass. First browser attempt found no
+    tests because CLI filename selectors interpreted Windows separators as regex
+    escapes; corrected selectors before actual browser qualification.
   2026-11-28 - Fixed compact-icon proportions by deriving the shared favicon/
     navbar SVG directly from the canonical device PNG, proportionally downsampled
     to 256x182 with transparency and embedded data. Removed the independent

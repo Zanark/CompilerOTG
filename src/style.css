@@ -66,12 +66,48 @@ body::before {
   opacity: .035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2393a1a1' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
+#wallpaper { position: fixed; inset: 0; pointer-events: none; background: #000; }
+#wallpaper:empty { background: transparent; }
+#wallpaper img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.appearance-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 16px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 40px var(--shadow);
+  font-size: 12px;
+}
+.appearance-menu .dialog-heading { margin-bottom: 14px; }
+#wallpaper-controls { min-width: 0; border: 0; margin: 0; padding: 0; }
+.appearance-menu h2 { font-size: 14px; margin: 0; color: var(--heading); }
+.appearance-menu label { color: var(--heading); }
+.appearance-menu select { display: block; width: 100%; margin-top: 8px; }
+.brightness-label { display: flex; justify-content: space-between; margin-top: 20px; }
+#wallpaper-brightness { appearance: none; width: 100%; height: 20px; margin: 8px 0; background: transparent; accent-color: var(--accent); cursor: pointer; }
+#wallpaper-brightness::-webkit-slider-runnable-track { height: 4px; border-radius: 0; background: var(--line); }
+#wallpaper-brightness::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+#wallpaper-brightness::-moz-range-track { height: 4px; border-radius: 0; background: var(--line); }
+#wallpaper-brightness::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+.wallpaper-file-row, .wallpaper-credit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#wallpaper-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wallpaper-link-form { display: flex; gap: 6px; margin: 8px 0; }
+#wallpaper-url { min-width: 0; width: 100%; padding: 8px; background: var(--input); color: var(--heading); border: 1px solid var(--line); font-size: 12px; }
+.wallpaper-hint, #wallpaper-status { margin: 8px 0; line-height: 1.6; color: var(--muted); font-size: 11px; }
+#wallpaper-status:empty { display: none; }
+#wallpaper-credit { font-size: 10px; text-underline-offset: 3px; }
+#reset-wallpaper { margin-left: auto; }
 button, input, textarea, select { font: inherit; }
 button, a, select, summary { touch-action: manipulation; }
 button { cursor: pointer; border: 0; color: var(--ink); }
 button:disabled { cursor: default; opacity: .4; }
 a { color: inherit; }
-:is(button, a, select, summary, textarea):focus-visible {
+:is(button, a, input, select, summary, textarea):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -106,7 +142,7 @@ main { max-width: 1920px; margin: auto; padding: 14px 28px 0; position: relative
   background: transparent;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .topbar, dialog {
+  .topbar, dialog, .appearance-menu {
     background: var(--glass);
     backdrop-filter: blur(20px) saturate(115%);
     -webkit-backdrop-filter: blur(20px) saturate(115%);
@@ -192,6 +228,18 @@ select { background: var(--input); color: var(--heading); border: 1px solid var(
   --code-background: #faf8f3; --code-surface: #eeeae2; --code-ink: #343c48;
   --code-muted: #66717e; --code-heading: #1e2732; --code-accent: #6341a2;
   --code-string: #236349; --code-number: #88550f; --code-error: #ad3045;
+}
+#editor[data-code-theme="dark-academia"] {
+  color-scheme: dark;
+  --code-background: #191611; --code-surface: #29231b; --code-ink: #dfd0b1;
+  --code-muted: #b3a58f; --code-heading: #f2e5cb; --code-accent: #d4ad72;
+  --code-string: #a7b68b; --code-number: #d8a47a; --code-error: #e69b8a;
+}
+#editor[data-code-theme="light-academia"] {
+  color-scheme: light;
+  --code-background: #f3ead7; --code-surface: #e9dcc2; --code-ink: #483a2d;
+  --code-muted: #594b3b; --code-heading: #3f2f25; --code-accent: #793e3e;
+  --code-string: #405332; --code-number: #6e491d; --code-error: #8f2933;
 }
 .editor-footer { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 14px; font-size: 10px; color: var(--muted); border-top: 1px solid var(--line); }
 .io-column { min-width: 0; display: flex; flex-direction: column; background: var(--surface); }
@@ -290,19 +338,25 @@ dialog a { color: var(--accent); text-underline-offset: 3px; }
 }
 @media (max-width: 370px) {
   .brand { font-size: 12px; }
+  .brand > span { display: none; }
+  .brand-icon { display: block; }
   nav .quiet { padding-inline: 5px; }
   .theme-toggle { min-width: 52px; width: 52px; }
   .theme-scene { width: 48px; }
   .run-actions { margin-left: auto; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .topbar, .io-column, .toolbar, .filebar, .editor-footer, dialog { background: var(--surface); }
-  .topbar, .workspace, dialog { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topbar, .io-column, .toolbar, .filebar, .editor-footer, dialog, .appearance-menu { background: var(--surface); }
+  .topbar, .workspace, dialog, .appearance-menu { backdrop-filter: none; -webkit-backdrop-filter: none; }
   #editor { background: var(--code-background); }
   body::before { display: none; }
 }
 @media (forced-colors: active) {
-  body::before { display: none; }
+  body::before, #wallpaper { display: none; }
+  #wallpaper-brightness::-webkit-slider-runnable-track { background: CanvasText; }
+  #wallpaper-brightness::-moz-range-track { background: CanvasText; }
+  #wallpaper-brightness::-webkit-slider-thumb { background: Highlight; border-color: CanvasText; }
+  #wallpaper-brightness::-moz-range-thumb { background: Highlight; border-color: CanvasText; }
   .breakpoint-glyph::after { background: CanvasText; }
   .debug-current-line { outline: 1px solid Highlight; }
   .run-error-line { outline: 1px solid Mark; }

@@ -242,6 +242,21 @@
       "number": 16,
       "url": "https://github.com/Zanark/CompilerOTG/issues/16",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMmlI8"
+    },
+    "cotg-18": {
+      "baseline": {
+        "title": "[cotg-18] Theme-matched wallpapers and discreet appearance settings",
+        "managed": "9e733cc921c994ad7258749af609173a5bd9ec7631f22f8e91f5262cab79f2f4",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjTOVzA",
+      "number": 17,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/17",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMm38k"
     }
   }
 }

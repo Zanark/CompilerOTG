@@ -9,7 +9,8 @@ export function applyEditorTheme(host: HTMLElement, selection: EditorTheme) {
   const css = getComputedStyle(host);
   const color = (name: string) => css.getPropertyValue(`--code-${name}`).trim();
   const light = selection === 'auto' ? document.documentElement.dataset.theme === 'light'
-    : selection === 'harbor-daylight' || selection === 'paper';
+    : selection === 'harbor-daylight' || selection === 'paper' || selection === 'light-academia';
+  const academia = selection === 'dark-academia' || selection === 'light-academia';
   monaco.editor.defineTheme('code-area', {
     base: light ? 'vs' : 'vs-dark', inherit: false,
     rules: [
@@ -36,6 +37,14 @@ export function applyEditorTheme(host: HTMLElement, selection: EditorTheme) {
       'editorHoverWidget.border': color('muted'), 'editorError.foreground': color('error'),
       'editorWarning.foreground': color('number'), 'focusBorder': color('accent'),
       'scrollbarSlider.background': `${color('muted')}44`,
+      ...(academia ? {
+        'editorBracketHighlight.foreground1': color('accent'),
+        'editorBracketHighlight.foreground2': color('number'),
+        'editorBracketHighlight.foreground3': color('string'),
+        'editorBracketHighlight.foreground4': color('heading'),
+        'editorBracketHighlight.foreground5': color('accent'),
+        'editorBracketHighlight.foreground6': color('muted'),
+      } : {}),
     },
   });
   monaco.editor.setTheme('code-area');
