@@ -25,7 +25,7 @@ Tasks:
   cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
   cotg-18 | DONE | 18_THEME_WALLPAPERS.todo | Depends on cotg-08, cotg-11
   cotg-19 | DONE | 19_GLASS_LANGUAGE_RELEASE.todo | Depends on cotg-17, cotg-18
-  cotg-20 | IN_PROGRESS | 20_NATIVE_DEBUGGERS.todo | Depends on cotg-09, cotg-16
+  cotg-20 | DONE | 20_NATIVE_DEBUGGERS.todo | Depends on cotg-09, cotg-16
   cotg-21 | DONE | 21_PAIRED_THEME_VARIANTS.todo | Depends on cotg-18
   cotg-22 | DONE | 22_FLOATING_LANGUAGE_LOGOS.todo | Depends on cotg-19
   cotg-23 | DONE | 23_DEFAULT_THEME_LABEL.todo | Depends on cotg-11
@@ -39,7 +39,7 @@ Tasks:
   cotg-31 | DONE | 31_EQUAL_TOPBAR_PADDING.todo | Depends on cotg-22, cotg-25
   cotg-32 | DONE | 32_RESIZABLE_WORKSPACE.todo | Depends on cotg-09, cotg-31
   cotg-33 | DONE | 33_NAVBAR_THEME_CONTROLS.todo | Depends on cotg-24, cotg-31
-  cotg-34 | IN_PROGRESS | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
+  cotg-34 | DONE | 34_NATIVE_APPEARANCE_RELEASE.todo | Depends on cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
   cotg-35 | DONE | 35_LIGHT_GLASS_PASTELS.todo | Depends on cotg-24, cotg-31
   cotg-36 | DONE | 36_MIDNIGHT_CAMPFIRE_PAIR.todo | Depends on cotg-21, cotg-26, cotg-27
   cotg-37 | DONE | 37_CRISP_LANGUAGE_TOOLBAR.todo | Depends on cotg-22, cotg-31
@@ -50,6 +50,15 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest applicationcf6f119is published: exact workflow46165747245and
+  Pages deployment8132422254match source.30unit/24foundation/370runtime
+  hashes/strict build/104hosted cases pass; all104also pass on actual HTTPS.
+  47public site/README/media files match committed blobs, including every
+  refreshed README GIF. Native20and release34are complete; Java remains deferred.
+  Full37mapping repeat verifies37no-ops/zero creates or blockers, persistent
+  original backlinks,36Closed/completed/Done and Java Open/Backlog. Receipts:
+  .todo-sync/native-tabs-delivery-apply.json and native-tabs-delivery-noop.json.
+  Earlier local and prior-release checkpoints below remain historical.
   Latest35-38are locally complete. Strict build/370runtime hashes,30unit and
   24foundation checks pass. Full104run passed103; sole failure was a QuickJS
   fixture with no source coordinate, corrected to an existing located pattern.

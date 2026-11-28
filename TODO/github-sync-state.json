@@ -276,12 +276,12 @@
     "cotg-20": {
       "baseline": {
         "title": "[cotg-20] C#, C and C++ browser-local debuggers",
-        "managed": "5d40316191bfae7d1100b3e8f8d4083b553e108a69ac82ea3596dd9c2e0f4d43",
+        "managed": "e47269b8e765b9f415e0207d28e3dd5409c98fd430e5bdb4d25d0de193af5594",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjUV8rg",
       "number": 19,
@@ -486,12 +486,12 @@
     "cotg-34": {
       "baseline": {
         "title": "[cotg-34] Native debugging, appearance and resizable-workspace release",
-        "managed": "58b0907d3cdf1f258de5b384568780c0c725993f37c4f69a49857f5575166047",
+        "managed": "318bc9247c740141b7ba305c43d667961f834d0052e9e8c1f7ba717e7b8ce889",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjW2ZMg",
       "number": 33,

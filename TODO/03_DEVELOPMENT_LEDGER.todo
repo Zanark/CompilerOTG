@@ -17,6 +17,17 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Applicationcf6f119pushed with verified Zanark author/committer
+    and authenticated transport. Exact workflow46165747245passes clean public
+    restore,30unit/24foundation,370runtime hashes, strict build and104browser
+    cases. Pages deployment8132422254independently matches source and canonical
+    HTTPS. All104also pass against actual live site in disposable Edge contexts
+    (7.8minutes).47published site/README/media files match exact committed blobs;
+    both embedded GIFs changed. Native20and release34now record actual completion.
+    No Java runtime, custom watches or human aesthetic approval inferred.
+    All37original issue/Project/backlink mappings read back; full repeat37no-ops,
+    zero creates/blockers,36Closed/completed/Done and Java Open/Backlog. Receipts:
+    .todo-sync/native-tabs-delivery-apply.json and native-tabs-delivery-noop.json.
   2026-11-28 - Completed35-38locally and promoted immutable665dafba to the
     refresh-only4177preview without reload/restart. Full104browser run passed
     103; failing late-error fixture produced QuickJS stack /main.js with no

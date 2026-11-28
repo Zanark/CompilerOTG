@@ -20,10 +20,11 @@ make its repository issues private.
   Current adoption also includes `cotg-16` through `cotg-38`: language expansion,
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
-  The owner explicitly resumed publication through `cotg-34`; native/release
-  delivery remains In progress until exact hosted and live-site checks complete.
-  Locally qualified appearance and independent-tab workstreams can be Done
-  without claiming publication or owner visual acceptance. There are 37 mappings.
+  The owner explicitly resumed publication through `cotg-34`. Native debugging,
+  appearance and independent tabs are now published from `cf6f119`, with all
+  104 hosted and live browser cases passing. All 37 original mappings have been
+  read back: 36 Closed/completed/Done and Java Open/Backlog. Technical completion
+  does not imply owner visual acceptance.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
@@ -152,6 +153,17 @@ payload guards, pagination, timeout handling, redaction and writer exclusion.
 They do not establish that every simulated failure occurred live.
 
 ## Adoption evidence
+
+### Native debugging, tabs and appearance delivery
+
+The November 28 application `cf6f119` passes all 104 hosted and live cases with
+an independently matched successful Pages deployment. Native `cotg-20` and
+release `cotg-34` completed their original issues/cards after those checks.
+Full readback retains all 37 original mappings and persistent backlinks:
+36 Closed/completed/Done, deferred Java Open/Backlog. A full explicit repeat
+verifies **37 no-ops**, zero creates/blockers. Local receipts are
+`.todo-sync/native-tabs-delivery-apply.json` and
+`.todo-sync/native-tabs-delivery-noop.json`.
 
 ### CompilerOTG rename qualification
 

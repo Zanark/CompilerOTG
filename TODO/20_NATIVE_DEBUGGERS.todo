@@ -2,7 +2,7 @@ C#, C and C++ browser-local debuggers
 Workstream-ID: cotg-20
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/19
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Real source breakpoints, stepping and live variables for three more languages
 Dependencies: cotg-09, cotg-16
 Purpose: Fulfil the owner's explicit need for C#, C and C++ debugging without
@@ -26,8 +26,14 @@ Acceptance criteria:
   or dependency on custom Pages isolation headers is introduced.
 
 Completion evidence:
-  Implemented and locally qualified; owner has now resumed hosted/live delivery
-  through cotg34. Publication qualification is in progress, not yet complete.
+  Published applicationcf6f11990db4647d6d62a10570296b4be624aa55passes exact
+  hosted workflow46165747245and matching Pages deployment8132422254.
+  30unit/24foundation checks,370runtime hashes, strict build and104hosted
+  browser cases pass. All104also pass on actual HTTPS in disposable Edge
+  contexts, including retained-state native debugger cases and all9Run providers.
+  47published runtime/artwork/README/media files match committed blobs.
+  No custom watches, full-Clang debugger, Java runtime or human approval claimed.
+  Historical local qualification below predates the authorized public release:
   Latest broad98case local run passes97, including all14native-debugger cases
   and all9Run providers. The sole obsolete navbar assertion is corrected;
   final48affected appearance/editor/debug cases pass after the CSS follow-up.
@@ -49,6 +55,8 @@ Completion evidence:
   local until further instruction. No hosted or live debugger support claimed.
 
 Completion log:
+  2026-11-28: Completed exact hosted/deployment/live qualification through cotg34;
+  original native-debugger issue/card now records actual public completion.
   2026-11-28: Owner resumed push/deploy/monitor after refreshing all README GIFs.
   Keep this issue In progress until exact hosted/live qualification succeeds.
   2026-11-28: Preserved qualified local native debugging through the final

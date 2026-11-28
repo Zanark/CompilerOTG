@@ -4,13 +4,14 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Native debugging and unified appearance: release in progress
+## Native debugging, independent tabs and unified appearance
 
 The owner explicitly resumed push, deployment and monitoring on November 28.
 The release includes real C# source checkpoints, educational C/C++ debugging,
 coordinated whole-site themes, Sakura, snowy Campfire, reliable bundled-image
 reuse, safe Paper migration, compact filled language marks, equal header padding,
-draggable panes and workspace-width navbar appearance controls.
+draggable panes, independent code tabs, lighter pastel light glass, the corrected
+Midnight/Campfire pair and workspace-width navbar appearance controls.
 
 Both GIFs embedded by the README were freshly captured in disposable browser
 contexts against the current immutable build. `appearance.gif` has eleven
@@ -20,9 +21,29 @@ frames / 11.2 seconds: real JS/TS output and C# paused locals changing from
 representative encoded frames were visually inspected. Custom watches and
 expression evaluation remain unsupported, as the README explicitly states.
 
-Exact hosted/deployment/live evidence is pending, not inferred from these local
-captures. [Release workstream](../TODO/34_NATIVE_APPEARANCE_RELEASE.todo).
-Earlier releases below remain historical.
+Application **`cf6f11990db4647d6d62a10570296b4be624aa55`** is published.
+[Exact workflow 46165747245](https://github.com/Zanark/CompilerOTG/actions/runs/46165747245)
+passed clean restore, **30 unit tests, 24 foundation checks, 370 runtime hashes,
+strict build and all 104 browser cases**. Successful Pages deployment
+**8132422254** independently matches that SHA and the canonical HTTPS URL.
+
+All **104 cases also pass on the actual live HTTPS site** in disposable Edge
+contexts: nine executable languages, supported debuggers, tabs and persistence,
+same-language completion/diagnostic isolation, themes, wallpaper races, glass
+pixels, responsive geometry and editor controls. The owner's browser was not
+driven. Independently verified **47 published files** against exact Git blobs:
+42 changed site assets, README and all four README media files. Both embedded
+GIFs differ from the preceding published release. The live entry module is
+`app-D1pZliqH.js`.
+
+The initial local 104-case invocation passed 103; a one-line QuickJS exception
+provided no source coordinate. Reusing an existing two-line native fixture
+qualified the actual originating-tab marker; all four tab cases then passed
+without changing production code or inventing a line. Hosted and live full
+suites subsequently passed. This is technical/agent visual qualification, not
+owner aesthetic acceptance. [Release workstream](../TODO/34_NATIVE_APPEARANCE_RELEASE.todo).
+Later documentation/tracking-only commits preserve this qualified application
+tree. Earlier releases below remain historical.
 
 ## Translucent glass, language identities and visual README
 

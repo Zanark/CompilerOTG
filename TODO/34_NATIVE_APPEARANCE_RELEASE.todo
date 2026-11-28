@@ -2,7 +2,7 @@ Native debugging, appearance and resizable-workspace release
 Workstream-ID: cotg-34
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/33
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Fresh README media and verified publication of the latest IDE
 Dependencies: cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
 Purpose: Fulfil the owner's explicit request to refresh the README and every
@@ -27,16 +27,22 @@ Acceptance criteria:
   No custom-watch capability, human acceptance or unobserved delivery is claimed.
 
 Completion evidence:
-  Owner explicitly resumed push, deployment and monitoring after the preceding
-  local-only phase. Local baseline438a5bfcontains the implemented features;
-  both README GIFs have now been freshly captured and encoded. Appearance has
- 11frames/15.4sincluding actual editor/debugger drags; execution has7frames/
- 11.2swith actual JS/TS output and C#pause6,step42,continue/output42. Every
-  encoded frame decodes; representative encoded frames reviewed. README now
-  explicitly distinguishes locals/parameters from unsupported custom watches.
-  Complete new local/hosted/live delivery qualification is in progress.
+  Applicationcf6f11990db4647d6d62a10570296b4be624aa55pushed as verified
+  Zanark. Exact workflow46165747245passes30unit/24foundation checks,
+  370runtime hashes, strict build and104browser cases. Matching Pages
+  deployment8132422254is successful at https://zanark.github.io/CompilerOTG/ .
+  All104cases also pass against actual HTTPS in disposable Edge contexts.
+  47public site/README/media files match exact committed blobs, including both
+  freshly updated GIFs. Appearance11frames/15.4s; execution7frames/11.2s:
+  actual tabs, themes, pane drags, JS/TS output and C#pause6/step42/output42.
+  Every encoded frame decodes; representative source/encoded contacts reviewed.
+  Owner4177preview remains available without reload/restart; old assets retained.
+  No custom watches, unverified Java provider or human aesthetic acceptance claimed.
 
 Completion log:
+  2026-11-28 - Completed authorized push, exact hosted/deployment monitoring,
+  full104live cases and47published-file byte comparisons. Original native20
+  and release34retain their issue/Project identities; no replacement cards.
   2026-11-28 - Recaptured both GIFs again after final lighter glass, corrected
   Midnight/Campfire pair, crisp selector and independent tabs; same11/7frames
   and15.4/11.2sdurations. All frames decode, source and encoded contacts reviewed.
