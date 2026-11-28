@@ -14,6 +14,8 @@ test('every theme variant switches to its own light/dark counterpart and back', 
   }
   assert.equal(pairedTheme('deepseafoam', 'light'), 'harbor-daylight');
   assert.equal(pairedTheme('harbor-daylight', 'dark'), 'deepseafoam');
+  assert.equal(pairedTheme('midnight', 'light'), 'campfire-light');
+  assert.equal(pairedTheme('campfire-light', 'dark'), 'midnight');
   assert.equal(pairedTheme('auto', 'light'), 'auto');
   assert.equal(resolveTheme('auto', 'light'), 'harbor-daylight');
   assert.equal(resolveTheme('auto', 'dark'), 'deepseafoam');

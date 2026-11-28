@@ -1,0 +1,48 @@
+Native debugging, appearance and resizable-workspace release
+Workstream-ID: cotg-34
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/33
+
+Status: IN_PROGRESS
+Milestone: Fresh README media and verified publication of the latest IDE
+Dependencies: cotg-20, cotg-28, cotg-29, cotg-30, cotg-31, cotg-32, cotg-33, cotg-35, cotg-36, cotg-37, cotg-38
+Purpose: Fulfil the owner's explicit request to refresh the README and every
+  embedded GIF, then push, deploy and monitor the latest completed changes.
+
+Tasks:
+  Refresh every README GIF from actual isolated current-build interactions.
+  Show current theme/navbar/pane behavior and genuine execution/debugger output.
+  Preserve explicit educational C/C++ and C# source-debugging boundaries;
+  custom watches and expression evaluation remain unsupported.
+  Run full local application/foundation qualification without driving the owner.
+  Push reviewed commits as Zanark and monitor the exact Pages workflow/deployment.
+  Qualify the actual live site and committed public/media/runtime asset bytes.
+  Update release/native workstreams, ledger, tracking and private continuity.
+
+Acceptance criteria:
+  Every README GIF reflects the current implementation and decodes completely.
+  Production build, runtime hashes, unit/foundation and full browser suites pass.
+  Exact authorized source SHA has a successful hosted gate and Pages deployment.
+  All executable providers and supported debuggers work on actual HTTPS.
+  Issues, Project statuses and persistent backlinks reflect actual completion.
+  No custom-watch capability, human acceptance or unobserved delivery is claimed.
+
+Completion evidence:
+  Owner explicitly resumed push, deployment and monitoring after the preceding
+  local-only phase. Local baseline438a5bfcontains the implemented features;
+  both README GIFs have now been freshly captured and encoded. Appearance has
+ 11frames/15.4sincluding actual editor/debugger drags; execution has7frames/
+ 11.2swith actual JS/TS output and C#pause6,step42,continue/output42. Every
+  encoded frame decodes; representative encoded frames reviewed. README now
+  explicitly distinguishes locals/parameters from unsupported custom watches.
+  Complete new local/hosted/live delivery qualification is in progress.
+
+Completion log:
+  2026-11-28 - Recaptured both GIFs again after final lighter glass, corrected
+  Midnight/Campfire pair, crisp selector and independent tabs; same11/7frames
+  and15.4/11.2sdurations. All frames decode, source and encoded contacts reviewed.
+  Local104run passed103; fixed the sole unlocated QuickJS test fixture and all
+  four tab cases pass on the unchanged candidate. Hosted full104remains pending.
+  2026-11-28 - Refreshed every embedded GIF from actual isolated interactions;
+  no simulated output or owner's active browser used. Both GIF bytes changed.
+  2026-11-28 - Owner requested updated README, EVERY SINGLE embedded GIF, then
+  push, deployment and monitoring. This supersedes the earlier publication pause.

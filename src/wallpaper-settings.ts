@@ -54,7 +54,6 @@ export function parseWallpaper(json: string): WallpaperSettings {
 export function resolveWallpaper(choice: WallpaperChoice, theme: 'dark' | 'light', editor: EditorTheme): WallpaperPreset | 'custom' | 'none' {
   if (choice === 'website' || choice === 'editor') {
     const variant = resolveTheme(editor, theme);
-    if (variant === 'midnight-light') return 'midnight';
     if (variant === 'plum-light') return 'sakura';
     if (variant === 'campfire-light') return 'campfire';
     return variant;

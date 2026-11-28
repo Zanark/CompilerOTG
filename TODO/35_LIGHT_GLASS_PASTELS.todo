@@ -1,0 +1,30 @@
+Lighter transparent glass and pastel light-theme accents
+Workstream-ID: cotg-35
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/34
+
+Status: DONE
+Milestone: Less milky light panes with soft accents and readable content
+Dependencies: cotg-24, cotg-31
+Purpose: Address the owner's bright Sakura screenshot across every light theme.
+
+Tasks:
+  Reduce pale pane/chrome tint while retaining actual frosted wallpaper transmission.
+  Use coordinated pastel decorative/button accents with darker readable labels.
+  Preserve dark themes, source syntax colors and opaque accessibility fallbacks.
+  Check real composited pixels across all light variants and refresh preview/media.
+
+Acceptance criteria:
+  Light panes are visibly less white/opaque than the previous treatment.
+  All light variants have soft pastel accents without fading text or language marks.
+  Reduced transparency still restores opaque reading surfaces.
+
+Completion evidence:
+  Four light palettes pass actual composited-pixel comparisons against the old
+  tint, pastel-fill/readable-label checks and reduced-transparency fallbacks.
+  Final desktop/mobile captures and encoded media reviewed independently.
+  Qualified immutable preview665dafba promoted without reloading the owner.
+  This is local technical/agent visual evidence, not human acceptance or deployment.
+
+Completion log:
+  2026-11-28 - Completed lighter42%chrome/46%editor glass and pastel light accents.
+  2026-11-28 - Added before release; refresh every README GIF after qualification.

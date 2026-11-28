@@ -84,6 +84,33 @@ blocked storage in disposable contexts.
 
 ### Execution
 
+Code tabs retain the original v1 workspace as the primary tab and add optional
+validated tab states. Each state owns independent language buffers, not shared
+references to the primary documents. Monaco models are created lazily with
+unique tab/language URIs; decorations, diagnostics and session-only view states
+are keyed by those models. TypeScript's forced-module detection keeps standalone
+same-language programs out of each other's semantic global scope.
+
+```mermaid
+flowchart TD
+    A[Validated v1 workspace] --> B[Primary language buffers]
+    A --> C[Optional additional tab states]
+    C --> D[Independent language buffers]
+    B --> E[Selected tab and language]
+    D --> E
+    E --> F[Unique lazy Monaco model]
+    F --> G[One execution request]
+    G --> H[Shared console and originating-model diagnostics]
+```
+
+Changing tabs saves/restores the model's view state without recreating its undo
+stack. Debugging/formatting lock selection, and a running model cannot be closed.
+Import disposes old models before recreating the selected one; close disposes
+only that tab's models and decorations. Model-bound runtime snapshots prevent
+late diagnostics leaking to another same-language tab. `tabs.spec.ts` covers
+real same/mixed-language execution, reload/import, formatting undo, debugger
+locks, late failures, independent completions and narrow keyboard navigation.
+
 ```mermaid
 flowchart TD
     A[Monaco and per-language documents] --> B[Validated execution request]

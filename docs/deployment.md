@@ -4,6 +4,26 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Native debugging and unified appearance: release in progress
+
+The owner explicitly resumed push, deployment and monitoring on November 28.
+The release includes real C# source checkpoints, educational C/C++ debugging,
+coordinated whole-site themes, Sakura, snowy Campfire, reliable bundled-image
+reuse, safe Paper migration, compact filled language marks, equal header padding,
+draggable panes and workspace-width navbar appearance controls.
+
+Both GIFs embedded by the README were freshly captured in disposable browser
+contexts against the current immutable build. `appearance.gif` has eleven
+frames / 15.4 seconds, including actual pane dragging. `run-code.gif` has seven
+frames / 11.2 seconds: real JS/TS output and C# paused locals changing from
+`count = 6` to `42`, followed by successful output. Every encoded frame decodes;
+representative encoded frames were visually inspected. Custom watches and
+expression evaluation remain unsupported, as the README explicitly states.
+
+Exact hosted/deployment/live evidence is pending, not inferred from these local
+captures. [Release workstream](../TODO/34_NATIVE_APPEARANCE_RELEASE.todo).
+Earlier releases below remain historical.
+
 ## Translucent glass, language identities and visual README
 
 Application source **`28393f559031bb5dbb9b442c956146a4656579ac`** is published.

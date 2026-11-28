@@ -3,13 +3,11 @@ export const editorThemes = [
   ['deepseafoam', 'DeepSeaFoam'],
   ['harbor-daylight', 'Harbor Daylight'],
   ['midnight', 'Midnight'],
-  ['midnight-light', 'Midnight · Light'],
+  ['campfire-light', 'Campfire'],
   ['plum', 'Plum'],
   ['plum-light', 'Sakura'],
   ['dark-academia', 'Dark Academia'],
   ['light-academia', 'Light Academia'],
-  ['campfire', 'Campfire'],
-  ['campfire-light', 'Campfire · Light'],
 ] as const;
 export type EditorTheme = typeof editorThemes[number][0];
 export function isEditorTheme(value: unknown): value is EditorTheme {
@@ -19,10 +17,9 @@ export type ThemeMode = 'dark' | 'light';
 export type ThemeVariant = Exclude<EditorTheme, 'auto'>;
 const themePairs = [
   ['deepseafoam', 'harbor-daylight'],
-  ['midnight', 'midnight-light'],
+  ['midnight', 'campfire-light'],
   ['plum', 'plum-light'],
   ['dark-academia', 'light-academia'],
-  ['campfire', 'campfire-light'],
 ] as const satisfies readonly (readonly [ThemeVariant, ThemeVariant])[];
 
 export function themeMode(selection: ThemeVariant): ThemeMode {

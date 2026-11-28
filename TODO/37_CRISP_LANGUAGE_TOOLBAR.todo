@@ -1,0 +1,31 @@
+Crisp language marks and aligned selector labels
+Workstream-ID: cotg-37
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/36
+
+Status: DONE
+Milestone: Clear compact artwork and single-line language names
+Dependencies: cotg-22, cotg-31
+Purpose: Address the owner's soft PHP mark and wrapped SQLite selector screenshots.
+
+Tasks:
+  Remove the extra pale halo while retaining original filled vector artwork.
+  Fit all complete language labels beside their marks and picker arrow.
+  Keep 32px marks/controls and the compact toolbar at narrow widths.
+  Check real text geometry and representative standard/high-density renders.
+
+Acceptance criteria:
+  Language names do not wrap or clip inside the selector.
+  No raster replacement, stretched artwork or enlarged toolbar is introduced.
+  All ten choices remain readable and keyboard accessible.
+
+Completion evidence:
+  PHP remains the exact original vector, with the pale halo removed. All ten
+  language labels pass real text-width/nowrap measurement in the128x32selector.
+  Before/after PHP/SQLite toolbar clips at device densities1and2were inspected:
+  SQLite is single-line and centered; the PHP halo is gone. Standard-density
+  screenshots still reflect finite display pixels, not a fabricated resolution.
+  Toolbar height and vendor fills remain unchanged. Local preview is updated.
+
+Completion log:
+  2026-11-28 - Completed compact selector spacing and restrained icon shadow.
+  2026-11-28 - Recorded both supplied language-toolbar screenshots before release.

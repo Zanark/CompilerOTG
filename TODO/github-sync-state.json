@@ -276,7 +276,7 @@
     "cotg-20": {
       "baseline": {
         "title": "[cotg-20] C#, C and C++ browser-local debuggers",
-        "managed": "96bb3c217e30f5f4786d9cb296b5f4b0da5aa3ebb485835f54d06d4553362e7e",
+        "managed": "5d40316191bfae7d1100b3e8f8d4083b553e108a69ac82ea3596dd9c2e0f4d43",
         "lifecycle": [
           "OPEN",
           null
@@ -482,6 +482,81 @@
       "number": 32,
       "url": "https://github.com/Zanark/CompilerOTG/issues/32",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQ8E"
+    },
+    "cotg-34": {
+      "baseline": {
+        "title": "[cotg-34] Native debugging, appearance and resizable-workspace release",
+        "managed": "58b0907d3cdf1f258de5b384568780c0c725993f37c4f69a49857f5575166047",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjW2ZMg",
+      "number": 33,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/33",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpkoI"
+    },
+    "cotg-35": {
+      "baseline": {
+        "title": "[cotg-35] Lighter transparent glass and pastel light-theme accents",
+        "managed": "4a53144eeaf5495023d4e800ee4b5137f79f7995e98b7642f8b5ed4583975634",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjXKiMQ",
+      "number": 34,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/34",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpypc"
+    },
+    "cotg-36": {
+      "baseline": {
+        "title": "[cotg-36] Midnight dark and Campfire light pairing",
+        "managed": "78faafbe4984ea6f7454505d19e0c0028dc9f7390ca2186f67c6d87c4de44936",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjXKoDg",
+      "number": 35,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/35",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpyuQ"
+    },
+    "cotg-37": {
+      "baseline": {
+        "title": "[cotg-37] Crisp language marks and aligned selector labels",
+        "managed": "963e3859dd0f0adac66361e7b5f8be66cf4a802d3300f1f440ad7ee1d0e62717",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjXKt3A",
+      "number": 36,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/36",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpyy0"
+    },
+    "cotg-38": {
+      "baseline": {
+        "title": "[cotg-38] Independent code tabs with per-tab language selection",
+        "managed": "cf31c7f527cf8814c6f3ee26d62fd7b80cc3885bc56bb829d16dc1310890d8d5",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjXKzig",
+      "number": 37,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/37",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpy2k"
     }
   }
 }

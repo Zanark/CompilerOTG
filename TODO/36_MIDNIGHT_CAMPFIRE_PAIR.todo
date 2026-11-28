@@ -1,0 +1,31 @@
+Midnight dark and Campfire light pairing
+Workstream-ID: cotg-36
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/35
+
+Status: DONE
+Milestone: One night/fire family rather than duplicate independent variants
+Dependencies: cotg-21, cotg-26, cotg-27
+Purpose: Fulfil the owner's explicit Midnight-dark/Campfire-light correction.
+
+Tasks:
+  Pair Midnight with Campfire through the shared dark/light toggle.
+  Remove separate Midnight Light and dark Campfire picker variants/palettes.
+  Preserve the stable campfire-light ID and migrate retired saved selections.
+  Keep both supplied photographs and independent background overrides.
+  Qualify both directions, reload/import, saved programs and regenerated media.
+
+Acceptance criteria:
+  Midnight switches to Campfire and back, with their distinct matching images.
+  Picker has no duplicate Midnight Light or dark Campfire options.
+  Legacy saves retain programs, inputs, breakpoints and cosmetic metadata.
+
+Completion evidence:
+  Midnight/Campfire now form one of four families. Stable campfire-light is
+  retained; retired selections migrate without discarding programs. All six
+  unified-theme browser cases pass, including native light picker and reload.
+  Both distinct supplied photographs remain; fresh gallery/GIF visually reviewed.
+  No new public deployment or human aesthetic acceptance is inferred.
+
+Completion log:
+  2026-11-28 - Completed corrected pair, safe legacy migration and current media.
+  2026-11-28 - Recorded explicit pairing correction before release.

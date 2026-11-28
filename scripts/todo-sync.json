@@ -156,6 +156,26 @@
     "cotg-33": {
       "file": "33_NAVBAR_THEME_CONTROLS.todo",
       "public_safe": true
+    },
+    "cotg-34": {
+      "file": "34_NATIVE_APPEARANCE_RELEASE.todo",
+      "public_safe": true
+    },
+    "cotg-35": {
+      "file": "35_LIGHT_GLASS_PASTELS.todo",
+      "public_safe": true
+    },
+    "cotg-36": {
+      "file": "36_MIDNIGHT_CAMPFIRE_PAIR.todo",
+      "public_safe": true
+    },
+    "cotg-37": {
+      "file": "37_CRISP_LANGUAGE_TOOLBAR.todo",
+      "public_safe": true
+    },
+    "cotg-38": {
+      "file": "38_INDEPENDENT_CODE_TABS.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

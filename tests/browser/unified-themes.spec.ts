@@ -14,25 +14,25 @@ test('all families coordinate the entire website, switch both variants and survi
   const original = await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents);
   const pairs = [
     ['deepseafoam', 'harbor-daylight', 'deepseafoam', 'harbor-daylight'],
-    ['midnight', 'midnight-light', 'midnight', 'midnight'],
+    ['midnight', 'campfire-light', 'midnight', 'campfire'],
     ['plum', 'plum-light', 'plum', 'sakura'],
     ['dark-academia', 'light-academia', 'dark-academia', 'light-academia'],
-    ['campfire', 'campfire-light', 'campfire', 'campfire'],
   ];
   for (const [dark, light, darkPhoto, lightPhoto] of pairs) {
     await selector.selectOption(dark);
     await expect(page.locator('html')).toHaveAttribute('data-palette', dark);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await selectedWallpaper(page, darkPhoto);
-    if (dark === 'campfire') {
-      await expect(page.locator('#wallpaper-credit')).toHaveText(/Mikhail Nilov/);
-      await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /6623922/);
-    }
     await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
     await expect(selector).toHaveValue(light);
     await expect(page.locator('html')).toHaveAttribute('data-palette', light);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await selectedWallpaper(page, lightPhoto);
+    if (light === 'campfire-light') {
+      await expect(selector.locator('option:checked')).toHaveText('Campfire');
+      await expect(page.locator('#wallpaper-credit')).toHaveText(/Mikhail Nilov/);
+      await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /6623922/);
+    }
     if (light === 'plum-light') {
       await expect(selector.locator('option:checked')).toHaveText('Sakura');
       await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /9207849/);
@@ -140,10 +140,10 @@ test('restyled dropdowns support pointer, keyboard, mobile and opaque accessibil
   if (await page.evaluate(() => CSS.supports('appearance', 'base-select'))) {
     await expect(themes).toHaveCSS('appearance', 'base-select');
     await themes.getByRole('option', { name: 'Campfire', exact: true }).click();
-    await expect(themes).toHaveValue('campfire');
+    await expect(themes).toHaveValue('campfire-light');
   } else {
     await page.keyboard.press('Escape');
-    await themes.selectOption('campfire');
+    await themes.selectOption('campfire-light');
   }
   await selectedWallpaper(page, 'campfire');
   await themes.click();
@@ -162,5 +162,28 @@ test('restyled dropdowns support pointer, keyboard, mobile and opaque accessibil
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
   await expect(page.locator('.io-column')).toHaveCSS('backdrop-filter', 'none');
-  await expect(themes).toHaveCSS('background-color', 'rgb(23, 46, 64)');
+  await expect(themes).toHaveCSS('background-color', 'rgb(215, 229, 239)');
+});
+
+test('retired Midnight Light and dark Campfire saves restore the single light counterpart', async ({ browser }) => {
+  for (const retired of ['midnight-light', 'campfire']) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const project = newWorkspace();
+    project.documents.csharp = { source: 'int count = 6;', stdin: 'keep\n', breakpoints: [1] };
+    await page.addInitScript(({ project, retired }) => {
+      if (!localStorage.getItem('cotg.workspace.v1')) localStorage.setItem('cotg.workspace.v1', JSON.stringify({ ...project, editorTheme: retired }));
+    }, { project, retired });
+    await page.goto('./');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    const themes = page.getByLabel('Code editor theme', { exact: true });
+    await expect(themes).toHaveValue('campfire-light');
+    await expect(themes.locator('option[value="campfire"], option[value="midnight-light"]')).toHaveCount(0);
+    await selectedWallpaper(page, 'campfire');
+    await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+    await expect(themes).toHaveValue('midnight');
+    await selectedWallpaper(page, 'midnight');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents)).toEqual(project.documents);
+    await context.close();
+  }
 });

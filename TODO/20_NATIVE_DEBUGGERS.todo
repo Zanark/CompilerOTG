@@ -26,7 +26,8 @@ Acceptance criteria:
   or dependency on custom Pages isolation headers is introduced.
 
 Completion evidence:
-  Implemented and locally qualified; hosted/live delivery remains paused.
+  Implemented and locally qualified; owner has now resumed hosted/live delivery
+  through cotg34. Publication qualification is in progress, not yet complete.
   Latest broad98case local run passes97, including all14native-debugger cases
   and all9Run providers. The sole obsolete navbar assertion is corrected;
   final48affected appearance/editor/debug cases pass after the CSS follow-up.
@@ -48,6 +49,8 @@ Completion evidence:
   local until further instruction. No hosted or live debugger support claimed.
 
 Completion log:
+  2026-11-28: Owner resumed push/deploy/monitor after refreshing all README GIFs.
+  Keep this issue In progress until exact hosted/live qualification succeeds.
   2026-11-28: Preserved qualified local native debugging through the final
   resizable-workspace/theme corrections. Public delivery and issue completion
   remain paused; this is not a claim of hosted or live debugger qualification.

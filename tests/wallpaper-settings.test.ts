@@ -12,7 +12,7 @@ test('default wallpapers follow the unified palette while explicit backgrounds s
   assert.equal(resolveWallpaper('editor', 'light', 'auto'), 'harbor-daylight');
   assert.equal(resolveWallpaper('midnight', 'light', 'harbor-daylight'), 'midnight');
   assert.equal(resolveWallpaper('none', 'dark', 'auto'), 'none');
-  assert.equal(resolveWallpaper('website', 'light', 'midnight-light'), 'midnight');
+  assert.equal(resolveWallpaper('website', 'dark', 'midnight'), 'midnight');
   assert.equal(resolveWallpaper('website', 'light', 'plum-light'), 'sakura');
   assert.equal(resolveWallpaper('website', 'light', 'campfire-light'), 'campfire');
 });

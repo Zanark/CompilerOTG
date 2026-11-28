@@ -6,12 +6,19 @@ export const MAX_SOURCE = 128_000;
 export const MAX_INPUT = 64_000;
 export const MAX_IMPORT = 2_000_000;
 export interface Document { source: string; stdin: string; breakpoints?: number[] }
+export interface CodeTab {
+  id: string;
+  active: LanguageId;
+  documents: Record<LanguageId, Document>;
+}
 export interface Workspace {
   version: 1;
   active: LanguageId;
   theme: 'dark' | 'light';
   editorTheme?: EditorTheme;
   documents: Record<LanguageId, Document>;
+  tabs?: CodeTab[];
+  activeTab?: string;
 }
 export function newWorkspace(): Workspace {
   return {
@@ -24,13 +31,42 @@ export function newWorkspace(): Workspace {
     ])) as Record<LanguageId, Document>,
   };
 }
+export function serializeWorkspace(workspace: Workspace) {
+  const text = JSON.stringify(workspace, null, 2);
+  if (new TextEncoder().encode(text).byteLength > MAX_IMPORT) {
+    throw new Error('Project exceeds the 2 MB import limit. Reduce code/input or close unneeded tabs.');
+  }
+  return text;
+}
+function parseDocuments(documents: Workspace['documents'], active: LanguageId) {
+  const result = newWorkspace().documents;
+  for (const language of languages) {
+    const document = Object.hasOwn(documents, language.id) ? documents[language.id] : undefined;
+    if (document === undefined && 'addedDocument' in language && active !== language.id) continue;
+    if (!document || typeof document.source !== 'string' || typeof document.stdin !== 'string'
+      || document.source.length > MAX_SOURCE || document.stdin.length > MAX_INPUT) {
+      throw new Error(`Invalid or oversized ${language.name} document.`);
+    }
+    result[language.id] = { source: document.source, stdin: document.stdin };
+    if (document.breakpoints !== undefined) {
+      const points = document.breakpoints;
+      const lines = document.source.split('\n').length;
+      if (!Array.isArray(points) || points.length > 1000
+        || points.some(line => !Number.isInteger(line) || line < 1 || line > lines)
+        || new Set(points).size !== points.length) throw new Error(`Invalid ${language.name} breakpoints.`);
+      result[language.id].breakpoints = [...points].sort((a, b) => a - b);
+    }
+  }
+  return result;
+}
 export function parseWorkspace(text: string): Workspace {
   if (text.length > MAX_IMPORT) throw new Error('Project exceeds the 2 MB import limit.');
   const value: unknown = JSON.parse(text);
   if (!value || typeof value !== 'object') throw new Error('Not a CompilerOTG project.');
   const candidate = value as Partial<Workspace>;
   const savedTheme: unknown = candidate.editorTheme;
-  const editorTheme = savedTheme === 'paper' || savedTheme === 'paper-dark' ? 'auto' : savedTheme;
+  const editorTheme = savedTheme === 'paper' || savedTheme === 'paper-dark' ? 'auto'
+    : savedTheme === 'campfire' || savedTheme === 'midnight-light' ? 'campfire-light' : savedTheme;
   if (candidate.version !== 1 || !isLanguage(candidate.active)
     || !['dark', 'light'].includes(candidate.theme ?? '')
     || (editorTheme !== undefined && !isEditorTheme(editorTheme))
@@ -38,23 +74,24 @@ export function parseWorkspace(text: string): Workspace {
     throw new Error('Invalid project format or unsupported version.');
   }
   const result = newWorkspace();
-  for (const language of languages) {
-    const document = candidate.documents[language.id];
-    if (document === undefined && 'addedDocument' in language && candidate.active !== language.id) continue;
-    if (!document || typeof document.source !== 'string' || typeof document.stdin !== 'string'
-      || document.source.length > MAX_SOURCE || document.stdin.length > MAX_INPUT) {
-      throw new Error(`Invalid or oversized ${language.name} document.`);
+  result.documents = parseDocuments(candidate.documents, candidate.active);
+  if (candidate.tabs !== undefined) {
+    if (!Array.isArray(candidate.tabs)) throw new Error('Invalid code tabs.');
+    const ids = new Set<string>();
+    result.tabs = candidate.tabs.map((tab: unknown) => {
+      if (!tab || typeof tab !== 'object') throw new Error('Invalid code tab.');
+      const entry = tab as Partial<CodeTab>;
+      if (typeof entry.id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(entry.id)
+        || entry.id === 'primary' || ids.has(entry.id) || !isLanguage(entry.active)
+        || !entry.documents || typeof entry.documents !== 'object') throw new Error('Invalid or duplicate code tab.');
+      ids.add(entry.id);
+      return { id: entry.id, active: entry.active, documents: parseDocuments(entry.documents, entry.active) };
+    });
+    if (candidate.activeTab !== undefined) {
+      if (typeof candidate.activeTab !== 'string' || !ids.has(candidate.activeTab)) throw new Error('Invalid active code tab.');
+      result.activeTab = candidate.activeTab;
     }
-    result.documents[language.id] = { source: document.source, stdin: document.stdin };
-    if (document.breakpoints !== undefined) {
-      const points = document.breakpoints;
-      const lines = document.source.split('\n').length;
-      if (!Array.isArray(points) || points.length > 1000
-        || points.some(line => !Number.isInteger(line) || line < 1 || line > lines)
-        || new Set(points).size !== points.length) throw new Error(`Invalid ${language.name} breakpoints.`);
-      result.documents[language.id].breakpoints = [...points].sort((a, b) => a - b);
-    }
-  }
+  } else if (candidate.activeTab !== undefined) throw new Error('Active code tab is missing.');
   result.active = candidate.active;
   result.theme = candidate.theme as Workspace['theme'];
   result.editorTheme = editorTheme ?? 'auto';

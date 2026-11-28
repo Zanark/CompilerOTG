@@ -17,11 +17,13 @@ make its repository issues private.
   `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
   `cotg-15` publishes and qualifies the latest application after explicit
   owner authorization.
-  Current adoption also includes `cotg-16` through `cotg-33`: language expansion,
+  Current adoption also includes `cotg-16` through `cotg-38`: language expansion,
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
-  Native debugger public delivery remains In progress while publication is paused;
-  completed local-only appearance workstreams can independently be Done.
+  The owner explicitly resumed publication through `cotg-34`; native/release
+  delivery remains In progress until exact hosted and live-site checks complete.
+  Locally qualified appearance and independent-tab workstreams can be Done
+  without claiming publication or owner visual acceptance. There are 37 mappings.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

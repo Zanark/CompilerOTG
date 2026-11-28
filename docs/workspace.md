@@ -2,8 +2,10 @@
 
 The language selector displays a 32px self-hosted Devicon logo before the name;
 the native keyboard-accessible selector and Java's editor-only status remain.
-The mark floats on the toolbar with a silhouette-following drop shadow, not a
-gray tile or enclosing border. C's original silhouette is recolored saturated
+The mark floats on the toolbar with a restrained dark drop shadow, not a pale
+halo, raster replacement,
+gray tile or enclosing border. Labels fit on one line beside the picker arrow.
+C's original silhouette is recolored saturated
 blue for visibility; the original and modified hashes are both recorded.
 The language toolbar is 45.6px tall, 40% shorter than the original 76px bar;
 its logo and controls scale to fit. Equal header insets make the desktop navbar
@@ -15,8 +17,9 @@ Pinned SVG sources/hashes and the retained MIT notice are in
 endorsements or a grant of trademark rights.
 
 The editor and output windows blur independently, with 60% editor tint and
-50% chrome tint in dark variants. Light variants use 68% editor and 65% chrome
-tint and omit text shadows, keeping dark lettering clearer over dim photographs.
+50% chrome tint in dark variants. Light variants use 46% editor and 42% chrome
+tint with pastel UI accents and dark labels, reducing the previous milky veil.
+Syntax colors remain separate from pastel decorative/button fills.
 Wallpaper remains visibly transmitted through code, console and input; text and
 controls are not faded. Square edges remain. Reduced-transparency preferences
 restore opaque panes without blur; unsupported backdrop filtering also retains
@@ -94,16 +97,16 @@ the stored `auto` value. Dark/light switching stays within the selected family:
 | Dark | Light | Default photographs |
 |---|---|---|
 | DeepSeaFoam | Harbor Daylight | Owner-selected ocean / dock |
-| Midnight | Midnight · Light | Owner-selected starry sky |
+| Midnight | Campfire | Owner-selected starry sky / campfire in snow |
 | Plum | Sakura | Owner-selected lilacs / sakura petals against blue sky |
 | Dark Academia | Light Academia | Library / books |
-| Campfire | Campfire · Light | Owner-selected campfire in snow |
 
 Light Academia uses warm parchment and brown/rose roles throughout, not teal
-console chrome. Campfire uses icy blue/steel surfaces and snow-blue light mode,
-with restrained ember-orange accents: an early morning fire in a cold world. Light
-and dark variants can share a photograph without recoloring it; mode switching
-does not force a new brightness level.
+console chrome. Campfire is Midnight's light variant, with icy blue surfaces and
+pastel peach accents: an early morning fire in a cold world. It retains the
+`campfire-light` storage ID. The former independent dark Campfire and Midnight
+Light selections migrate to this single light variant without losing programs.
+Switching back selects Midnight's night photograph; brightness is unchanged.
 
 Selecting a theme or pressing the sun/moon button restores its default
 wallpaper while retaining image brightness and the saved custom image for
@@ -131,6 +134,37 @@ Their controls align at 32px; the language bar remains 45.6px high at normal wid
 The navbar spans the combined editor/console workspace, with room between the
 brand and the actions. Theme selection, the sun/moon switch and wallpapers are
 all there; appearance settings no longer occupy the editor's file bar.
+
+## Independent code tabs
+
+Press **+ New code tab** beside the file strip to open a fresh starter in the
+current language. Each tab has its own language selector state, source buffers,
+standard input and breakpoints. Two tabs may both use C#, Python or any other
+supported language without overwriting each other. Changing a tab's language
+retains its previous language buffer, just as the original workspace did.
+
+Click a tab to switch; with a tab focused, Left/Right cycles and Home/End selects
+the first/last tab. The strip scrolls within the editor on narrow screens.
+Cursor/scroll positions and undo histories survive switching during the session;
+local saves and portable exports preserve code, language choices, input,
+breakpoints and the selected tab, not Monaco's undo/view history.
+
+Run, Debug, Format, Copy and Reset act on the selected tab. There is still one
+shared console and one execution at a time; tabs are independent programs, not
+linked files, modules or a multi-file project. Normal Run may continue while
+another tab is viewed; its diagnostics remain attached to its original model.
+Debugging and formatting lock tab/language changes. Close removes an additional
+tab after confirmation if any of its buffers/input/breakpoints were changed.
+The original tab remains available; an actively running tab cannot be closed.
+
+Existing v1 projects need no new fields. New tabs use validated optional
+`tabs` / `activeTab` metadata in the same project and storage key. Total portable
+project size remains 2 MB; oversized saves/exports and new-tab creation report
+an explicit error rather than writing an unimportable or truncated project.
+Export important work; browser-local storage is not a cloud backup.
+Older builds do not understand additional tabs and can overwrite their metadata
+on the same origin. Export before reverting, and avoid editing old and new builds
+concurrently. Restoring an older application does not roll back stored projects.
 
 ## Resizing the workspace
 

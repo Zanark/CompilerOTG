@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newWorkspace, parseWorkspace, MAX_SOURCE } from '../src/workspace.ts';
+import { newWorkspace, parseWorkspace, serializeWorkspace, MAX_SOURCE } from '../src/workspace.ts';
 
 test('portable project preserves independent source/input/theme and active language', () => {
   const project = newWorkspace();
@@ -80,4 +80,43 @@ test('new language documents retain source and input across export/import', () =
   project.documents.php.source = '<?php echo "saved";';
   project.documents.sql.source = 'SELECT 42;';
   assert.deepEqual(parseWorkspace(JSON.stringify(project)), project);
+});
+test('retired night/fire variants migrate to light Campfire without changing saved programs', () => {
+  const project = newWorkspace();
+  project.documents.csharp = { source: 'int count = 6;', stdin: 'saved\n', breakpoints: [1] };
+  for (const editorTheme of ['campfire', 'midnight-light']) {
+    const restored = parseWorkspace(JSON.stringify({ ...project, editorTheme }));
+    assert.deepEqual(restored.documents, project.documents);
+    assert.equal(restored.editorTheme, 'campfire-light');
+    assert.equal(restored.theme, project.theme);
+  }
+});
+test('independent tabs round-trip same-language programs, selection, input and breakpoints', () => {
+  const project = newWorkspace();
+  project.tabs = [
+    { id: 'tab-2', active: 'javascript', documents: newWorkspace().documents },
+    { id: 'tab-3', active: 'python', documents: newWorkspace().documents },
+  ];
+  project.documents.javascript.source = 'console.log("first");';
+  project.tabs[0].documents.javascript = { source: 'console.log("second");', stdin: 'second\n', breakpoints: [1] };
+  project.tabs[1].documents.python = { source: 'print(input())', stdin: 'third\n' };
+  project.activeTab = 'tab-3';
+  assert.deepEqual(parseWorkspace(serializeWorkspace(project)), project);
+  assert.equal(newWorkspace().tabs, undefined);
+});
+test('malformed tabs and oversized multi-tab exports fail rather than losing existing documents', () => {
+  const project = newWorkspace();
+  const tab = { id: 'second', active: 'javascript', documents: newWorkspace().documents };
+  for (const extra of [
+    { tabs: {} }, { tabs: [null] }, { tabs: [{ ...tab, id: 'primary' }] },
+    { tabs: [tab, tab] }, { tabs: [{ ...tab, active: 'untrusted' }] },
+    { tabs: [{ ...tab, documents: {} }] }, { tabs: [tab], activeTab: 'missing' },
+    { activeTab: 'second' }, { tabs: [{ ...tab, documents: { ...tab.documents, javascript: { source: '', stdin: '', breakpoints: [1, 1] } } }] },
+  ]) assert.throws(() => parseWorkspace(JSON.stringify({ ...project, ...extra })));
+  project.tabs = Array.from({ length: 20 }, (_, index) => {
+    const documents = newWorkspace().documents;
+    documents.python.source = '\u00e9'.repeat(MAX_SOURCE);
+    return { id: `tab-${index}`, active: 'python', documents } as const;
+  });
+  assert.throws(() => serializeWorkspace(project), /2 MB/);
 });

@@ -12,9 +12,9 @@
 
 Nine languages. Browser-local execution. No execution server.
 
-![Real JavaScript and TypeScript execution](docs/assets/run-code.gif)
+![Real JavaScript and TypeScript execution and C# breakpoint inspection](docs/assets/run-code.gif)
 
-*Select a language, edit, Run. Compact floating logos, real output, local saves.*
+*Real JS/TS output and C# breakpoints: step from `count = 6` to `42`, then continue.*
 
 ![DeepSeaFoam frosted-glass coding workspace](docs/assets/deepseafoam-workspace.webp)
 
@@ -22,16 +22,17 @@ Nine languages. Browser-local execution. No execution server.
 
 ![Captured dark and light whole-site themes](docs/assets/appearance.gif)
 
-*Paired dark/light themes, matching windows and wallpaper, independent background controls.*
+*Four theme pairs, lighter pastel glass, independent code tabs and draggable pane boundaries.*
 
 ![Academia, Campfire, Midnight, Plum and Sakura workspace gallery](docs/assets/theme-gallery.webp)
 
-*Academia, snowy Campfire, Midnight and Plum/Sakura, with navbar theme controls.*
+*DeepSeaFoam/Harbor Daylight, Midnight/Campfire, Plum/Sakura and Academia.*
 
 **Run:** JavaScript · TypeScript · Python · C · C++ · C# · PHP · Lua · SQLite.
 **Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).
+Paused locals/parameters are supported; custom watches and expression evaluation are not.
 
-IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Import/export · Custom wallpapers.
+Independent code tabs · Per-tab language selection · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Import/export · Custom wallpapers.
 
 ## Local
 

@@ -34,6 +34,17 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
     });
 
     expect(geometry).toEqual({ width: 32, height: 32, before: true });
+    expect(await selector.evaluate(select => {
+      const css = getComputedStyle(select);
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d')!;
+      context.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      const text = (select as HTMLSelectElement).selectedOptions[0].text;
+      const width = context.measureText(text).width + parseFloat(css.letterSpacing) * (text.length - 1);
+      const picker = CSS.supports('appearance', 'base-select')
+        ? parseFloat(getComputedStyle(select, '::picker-icon').width) + parseFloat(css.columnGap) : 0;
+      return width <= select.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - picker;
+    })).toBe(true);
     await expect(logo).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(logo).toHaveCSS('border-width', '0px');
     await expect(logo).toHaveCSS('filter', /drop-shadow/);
@@ -52,6 +63,35 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
       const bar = document.querySelector('.toolbar')!.getBoundingClientRect();
       return box.top >= bar.top && box.bottom <= bar.bottom;
     })).toBe(true);
+  }
+});
+
+test('all light palettes use less milky actual glass and pastel buttons with dark readable labels', async ({ page }) => {
+  await page.goto('./');
+  await page.addStyleTag({ content: '#wallpaper { background: black !important; } #wallpaper img { visibility: hidden !important; }' });
+  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+    await expect(page.locator('html')).toHaveAttribute('data-palette', theme);
+    const current = [await pixel(page, '#editor'), await pixel(page, '#console')];
+    const old = await page.addStyleTag({ content: ':root[data-theme="light"][data-palette] { --glass: color-mix(in srgb, var(--code-surface) 65%, transparent); --editor-tint: 68%; }' });
+    const baseline = [await pixel(page, '#editor'), await pixel(page, '#console')];
+    await old.evaluate(style => style.remove());
+    for (let index = 0; index < current.length; index++) {
+      expect(baseline[index].slice(0, 3).reduce((a, b) => a + b) - current[index].slice(0, 3).reduce((a, b) => a + b)).toBeGreaterThan(70);
+    }
+    const colors = await page.locator('#run').evaluate(button => {
+      const css = getComputedStyle(button);
+      const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+      const background = channels(css.backgroundColor);
+      const foreground = channels(css.color);
+      const luminance = (rgb: number[]) => rgb.map(value => {
+        const channel = value / 255;
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+      return { minimum: Math.min(...background), contrast: (luminance(background) + .05) / (luminance(foreground) + .05) };
+    });
+    expect(colors.minimum).toBeGreaterThan(150);
+    expect(colors.contrast).toBeGreaterThan(4.5);
   }
 });
 

@@ -1,0 +1,38 @@
+Independent code tabs with per-tab language selection
+Workstream-ID: cotg-38
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/37
+
+Status: DONE
+Milestone: Multiple independently editable programs in one IDE workspace
+Dependencies: cotg-04, cotg-09, cotg-32, cotg-37
+Purpose: Let the owner open a new code view and choose its language independently.
+
+Tasks:
+  Add an accessible New tab action and keyboard/pointer tab switching.
+  Keep independent language buffers, input, breakpoints, cursor and undo history.
+  Preserve legacy projects and include new tabs in local saves and export/import.
+  Bind runtime diagnostics to their originating document, not another same-language tab.
+  Prevent tab changes during debugging/formatting and confirm closing edited tabs.
+  Qualify same-language and mixed-language programs, reload, import and narrow layout.
+
+Acceptance criteria:
+  Two tabs can select the same or different languages without overwriting edits.
+  Active-tab Run/Debug/Format/Copy use that tab's actual program and input.
+  Reload/import preserve tab choices, source, input and breakpoints.
+  Original single-workspace projects remain valid without mandatory new metadata.
+  Overflowing tabs scroll inside their strip, not the page.
+
+Completion evidence:
+  Four real-browser tab cases pass: same/mixed languages, JS/Python execution,
+  independent input/breakpoints, reload/export/import, undo/cursor, actual debug
+  locks, originating-model late errors, close protection/consent, TypeScript
+  completion isolation and320pxoverflow/keyboard navigation.30unit checks pass.
+  Initial full104run passed103: the single-line QuickJS exception supplied no
+  source coordinate. Reused the demonstrated two-line native fixture; all four
+  tab cases then pass unchanged production build665dafba. No marker is fabricated.
+  Preview promoted and actual code-tab scene included in refreshed README GIF.
+  Shared console and one run remain; this is not multi-file compilation.
+
+Completion log:
+  2026-11-28 - Completed independent portable tabs and session-only model history.
+  2026-11-28 - Added before implementation; shared console retains one active run.
