@@ -2,7 +2,7 @@
   <img src="./public/brand/compilerotg-logo.png" width="800" alt="CompilerOTG metallic USB OTG logo" />
 </p>
 
-*Brushed-metal OTG artwork with a rose-copper collar.*
+*Brushed-metal OTG artwork with a rose-copper collar and transparent background.*
 
 # CompilerOTG
 

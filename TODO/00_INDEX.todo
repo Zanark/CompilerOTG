@@ -55,6 +55,9 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Owner's subsequent README-logo correction reuses17: real transparent RGBA
+  background, unchanged canvas/canonical adapter/opaque lettering, three actual
+  contrasting-background composites reviewed. Local only; no new publication.
   Local-only43is ready for owner review at http://127.0.0.1:4177/: five features,
   Aurora/Glacier, updated README/guides and actual captured images. Full136-case
   isolated suite passes; final scoped themed-button polish passes38affected

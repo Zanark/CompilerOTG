@@ -17,6 +17,18 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - Owner requests removal of the README logo's visible background.
+    Original17is refined, not replaced with a new issue. Full banner changes
+    RGBtoRGBAwith1,432,399transparent pixels on the same1774x887canvas.
+    Reuse exact canonical adapter alpha/visible RGB and preserve51,092opaque
+    wordmark pixels; unmatte only its edges. Review real PNG on dark/white/
+    checkerboard backgrounds. Initial equality check incorrectly included
+    invisible RGB under alpha zero; compare full alpha and visible RGB instead.
+    README caption updated; compact icons and protected4177remain unchanged.
+    Foundation24passes. Scoped sync verifies original issue16Closed/completed,
+    its existing ProjectDoneand backlink; immediate repeat is one no-op,
+    zero creation/blockers. Receipts logo-alpha-{preview,apply,noop}.
+    No push/deployment or actual GitHub README update is claimed.
   2026-11-29 - Explicit completion sync as verified Zanark updates only original
     cotg-43/issue42and its existing Project item. Readback verifies Closed/
     completed/Doneand persistent backlink; immediate repeat is one no-op,

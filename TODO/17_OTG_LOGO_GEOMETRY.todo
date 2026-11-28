@@ -16,6 +16,8 @@ Tasks:
   [x] Replace the background-blending collar with distinct satin rose-copper.
   [x] Center CompilerOTG metal etching and enlarge its font exactly 2.5x.
   [x] Derive favicon/navbar artwork from the actual logo, not a separate redraw.
+  [x] Remove the README banner background using real alpha, retaining the
+      canonical adapter, wordmark, canvas size and existing sharp geometry.
 
 Acceptance criteria:
   The enclosure has uniform dimensions and parallel opposite edges in its projection.
@@ -28,8 +30,18 @@ Acceptance criteria:
   Existing code/play branding remains identifiable.
   Protected preview instances and saved programs are not modified.
   Technical/render review is distinct from owner acceptance and publication.
+  README logo has transparent outer background and letter counters, not a
+  replacement solid color; adapter alpha and opaque lettering are preserved.
 
 Completion evidence:
+  November29README-only correction: compilerotg-logo.png is now real RGBA,
+  unchanged1774x887canvas, alpha0-255and1,432,399fully transparent pixels.
+  Canonical adapter alpha/visible RGB match exactly;51,092opaque wordmark
+  pixels retain exact RGB. Canonical device/navbar/favicon sources unchanged.
+  Outer background and letter counters are transparent. Actual PNG composites
+  on dark, white and checkerboard backgrounds reviewed; no added outline.
+  README caption updated. This correction is local, not pushed or deployed.
+  Earlier geometry/material qualification below used the preceding opaque banner:
   Seven texture planes share exact projection axes: width (330,155), length
   (575,-330), height (0,235); all opposite-edge equality/parallel checks pass.
   Rendered transparent device, full banner and 34/96px compact mark inspected.
@@ -47,6 +59,13 @@ Completion evidence:
   Original Project16 receives only the new issue16/card for this workstream.
 
 Completion log:
+  2026-11-29 - Owner requests a transparent README logo without its background
+  rectangle. Reuse canonical device alpha rather than key away its dark socket;
+  unmatte only the flattened wordmark edges and retain opaque lettering.
+  First equality assertion included hidden RGB at zero alpha; corrected it to
+  require the whole alpha mask and every visible device pixel to match.
+  Final RGBA and three contrasting-background renders pass the actual image
+  review. Existing logo dimensions, device geometry, lettering and icons retained.
   2026-11-28 - Owner identified inconsistent enclosure proportions and requested
   actual-looking 3D depth, metallic texture and a thin white silhouette outline.
   2026-11-28 - Generated material reference still tapered, so rectified its
