@@ -37,7 +37,7 @@ Completion evidence:
   Six actual desktop/mobile layouts and representative encoded GIF frames
   inspected. Both GIFs derive from actual browser frames (real JS/TS output);
   every encoded frame decodes and total timing matches6.84s/9.51s.
-  AllREADME media/links exist; no source or personal data used in captures.
+  AllREADME media/links exist; no private source or personal data used in captures.
   Publication and hosted/live verification still pending; no owner approval inferred.
 
 Completion log:
@@ -45,3 +45,7 @@ Completion log:
   windows, minimal-text illustrated README, push/deploy and monitoring.
   2026-11-28: Local visual/functional gates complete; qualified candidate awaits
   authorized main push and exact workflow/Pages/live verification.
+  2026-11-28: Pushed79edb08 passed70hosted cases, but two immediate post-resize
+  bounds checks failed; workflow46142313576 correctly skipped deployment.
+  Changed both to await the exact existing bounds predicates, consistent with
+  the existing mobile tests. No fit requirement, timeout or product logic relaxed.

@@ -17,6 +17,13 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Hosted79edb08 workflow46142313576 passed clean restore,19unit,
+    24foundation,364runtime hashes/build and70browser cases; two immediate
+    bounds assertions after viewport resize failed before observing settled
+    responsive layout. Deployment skipped. Existing mobile tests already await
+    actual geometry; made the two new checks poll the same original fit predicates
+    rather than assume a viewport protocol acknowledgement completes layout.
+    No production CSS/source, timeout, isolation or expected fit was weakened.
   2026-11-28 - Owner's major feedback: panels must actually transmit wallpaper,
     not merely use a frosted label. Replaced near-opaque85%chrome/84%editor and
     workspace-wide blur with separate14px window blur,50%chrome/60%editor tint

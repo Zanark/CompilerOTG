@@ -50,7 +50,7 @@ test('coastal defaults, isolated brightness and keyboard/mobile hamburger contro
   await setBrightness(page, 45);
   await page.screenshot({ path: info.outputPath('muted-plum-settings.png'), fullPage: true });
   await page.setViewportSize({ width: 320, height: 844 });
-  expect(await page.locator('#appearance-menu').evaluate(element => {
+  await expect.poll(() => page.locator('#appearance-menu').evaluate(element => {
     const box = element.getBoundingClientRect();
     return box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight;
   })).toBe(true);

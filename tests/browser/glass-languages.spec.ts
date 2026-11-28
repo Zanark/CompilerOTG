@@ -38,7 +38,7 @@ test('large self-hosted language logos follow all selections, reload and mobile 
   await expect(logo).toHaveAttribute('src', './languages/java.svg');
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(logo).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('both glass windows actually transmit wallpaper colors in dark and light mode', async ({ page }) => {
