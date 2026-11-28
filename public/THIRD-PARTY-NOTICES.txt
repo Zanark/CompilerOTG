@@ -42,3 +42,48 @@ https://github.com/astral-sh/ruff/tree/0.15.20
 See licenses/wasm-fmt-ruff-MIT.txt and licenses/ruff-0.15.20-MIT.txt.
 
 Formatting workers are bundled local dependencies, not an external service.
+
+Additional browser-local languages
+
+PHP 8.2.0 CGI: PHP License 3.01 and retained component notices.
+This product includes PHP software, freely available from
+<http://www.php.net/software/>.
+https://github.com/php/php-src/tree/php-8.2.0
+The binary is acquired from Runno's distribution; its upstream WASI family is
+VMware WebAssembly Language Runtimes. Original PHP/Zend/component notices are
+under licenses/additional/php-source. The complete PHP 8.2.0 source and the
+upstream WASI build/patch recipes are available, without an installation step:
+runtimes/licenses/PHP-8.2.0-source.tar.bin
+runtimes/licenses/PHP-WASI-build-source.tar.bin
+These are gzip-compressed tar archives, not executable downloads.
+This includes source for PHP's LGPL-2.1 libmbfl component. Modifying/rebuilding
+the runtime is permitted under the respective notices; the application does
+not prohibit reverse engineering for debugging such modifications. Replace
+runtimes/wasi/php-cgi-8.2.0.wasm to use a rebuilt runtime. No locally reproduced
+binary or byte-identical upstream build is claimed.
+Other upstream PHP build dependencies retain notices under licenses/additional:
+zlib, libpng, libjpeg-turbo (including IJG/TurboJPEG), libxml2 and Oniguruma.
+
+SQLite WASI CLI: SQLite is public domain.
+https://sqlite.org/copyright.html
+Runno attributes the build to WAPM sqlite/sqlite; original WASI adapter source
+notices and the upstream dedication are in licenses/additional/SQLite-*.
+The SQLite CLI database is fresh and in-memory for every Run.
+
+Wasmoon 1.16.0: MIT; actual Lua 5.4 engine and Emscripten-generated bindings.
+https://github.com/ceifa/wasmoon
+Lua: Copyright (C) 1994-2022 Lua.org, PUC-Rio; MIT.
+Original Lua notice is retained in licenses/additional/Lua-5.4.5-lua.h.
+Wrapper and Emscripten notices are in licenses/additional.
+
+Additional browser-local formatters
+
+@prettier/plugin-php 0.26.0: MIT.
+@johnnymorganz/stylua 2.6.0: MPL-2.0.
+https://github.com/JohnnyMorganz/StyLua/tree/v2.6.0
+StyLua covered source is available at runtimes/licenses/StyLua-2.6.0-source.tar.bin
+and at that upstream URL. The formatter WASM is unmodified.
+sql-formatter 15.10.0: MIT.
+Original package/component notices, including php-parser, linguist-languages,
+nearley, moo and railroad-diagrams, are retained under licenses/additional.
+licenses/additional/PROVENANCE.json records exact sources, sizes and hashes.

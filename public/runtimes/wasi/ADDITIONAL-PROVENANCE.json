@@ -1,0 +1,23 @@
+{
+  "retrievedAt": "2026-11-28T00:40:33.451Z",
+  "entries": [
+    {
+      "file": "php-cgi-8.2.0.wasm",
+      "url": "https://runno.dev/langs/php-cgi-8.2.0.wasm",
+      "bytes": 13128903,
+      "sha256": "68c96239a9b8095f21dd80af1714e5f270e4e08ef516821d90290da72d829a0e"
+    },
+    {
+      "file": "sqlite.wasm",
+      "url": "https://runno.dev/langs/sqlite.wasm",
+      "bytes": 3573220,
+      "sha256": "992205b67977f9c7a0d1ea7568d745e055fa3015d1ab70428feed6d8da60d060"
+    },
+    {
+      "file": "../lua/glue.wasm",
+      "url": "npm:wasmoon@1.16.0/dist/glue.wasm",
+      "bytes": 271581,
+      "sha256": "95f3f19ddb740125883bc41d5ec670cd0828e7b58c8bdad385323cbff497b55c"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../public/runtimes/wasi/', import.meta.url);
 await mkdir(root, { recursive: true });
-const files = [
+const additional = process.argv.includes('--additional');
+const files = additional ? ['php-cgi-8.2.0.wasm', 'sqlite.wasm'] : [
   'wasmedge_quickjs.wasm', 'python-3.11.3.wasm', 'python-3.11.3.tar.gz',
   'clang.wasm', 'clang-fs.tar.gz', 'wasm-ld.wasm',
 ];
@@ -20,4 +21,13 @@ for (const file of files) {
   entries.push({ file: stored, url, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
   console.log(`${file}: ${bytes.length} bytes`);
 }
-await writeFile(new URL('PROVENANCE.json', root), JSON.stringify({ retrievedAt: new Date().toISOString(), entries }, null, 2) + '\n');
+if (additional) {
+  const bytes = await readFile(new URL('../node_modules/wasmoon/dist/glue.wasm', import.meta.url));
+  const destination = new URL('../lua/', root);
+  await mkdir(destination, { recursive: true });
+  await writeFile(new URL('glue.wasm', destination), bytes);
+  entries.push({ file: '../lua/glue.wasm', url: 'npm:wasmoon@1.16.0/dist/glue.wasm',
+    bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
+}
+await writeFile(new URL(additional ? 'ADDITIONAL-PROVENANCE.json' : 'PROVENANCE.json', root),
+  JSON.stringify({ retrievedAt: new Date().toISOString(), entries }, null, 2) + '\n');

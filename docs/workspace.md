@@ -13,6 +13,10 @@ sections to the website.
 The checkout directory, `cotg.workspace.v1` storage key, v1 export schema,
 repository node ID and workstream identities are intentionally unchanged.
 Existing projects remain importable; new downloads are named `compilerotg.json`.
+Old v1 saves/exports gain sample PHP/Lua/SQL documents only when those new
+documents are absent. Existing source, stdin, active language, breakpoints and
+editor palette are preserved. Explicitly malformed new documents still reject.
+New language edits and inputs round-trip independently in the same schema.
 
 ## Minimal interface
 
@@ -59,8 +63,10 @@ not text buttons. The code-theme selector is independent of the website's two
 coastal themes: Follow website, DeepSeaFoam, Harbor Daylight, Midnight, Plum Glass
 and Paper. Its optional exported setting preserves compatibility with old projects.
 
-**Format** (Shift + Alt + F) uses real Prettier for JS/TS, Ruff for Python and
-ClangFormat for C/C++/C#/Java. A dedicated worker loads only the required tools;
+**Format** (Shift + Alt + F) uses real Prettier for JS/TS/PHP, Ruff for Python,
+StyLua for Lua, SQL Formatter's SQLite dialect and ClangFormat for C/C++/C#/Java.
+The PHP plugin targets PHP 8.2; StyLua parses Lua 5.4 with full AST verification.
+A dedicated worker loads only the required tools;
 formatting never executes the source or uploads it. Four-space/100-column styles
 and LF output are requested, with a final newline for nonempty documents.
 ClangFormat's C#/Java support is formatting, not Roslyn/JDT semantic refactoring.
@@ -101,6 +107,11 @@ exceptions, the host uses the actual user frame's IL offset and emitted portable
 PDB sequence points when available: assembly loading alone did not add filenames
 to this browser runtime's stack strings. These are debug-symbol locations, not
 guesses based on searching for `throw` in the source.
+PHP fatal/parse errors and Lua file errors use actual `/main.php`/`main.lua`
+coordinates; SQLite uses its native reported statement line. Successful stderr
+and PHP warnings do not create error markers. Process exits preserve real
+status codes. At the output cap, the final failure message replaces only enough
+trailing program output to remain visible within the same 64,000-character cap.
 
 Infrastructure/linker errors, WASI traps, or exceptions without usable source
 coordinates remain explicit console failures without an invented highlighted
@@ -110,7 +121,7 @@ line. This is not a universal runtime debugger. Java remains editor-only.
 
 **Qualified scope: JavaScript and TypeScript, synchronous ES5-compatible
 programs, through a separate interpreter.** Normal Run still uses the existing
-six language providers. Python, C, C++, C# and Java do not gain debugging by
+nine language providers. Python, C, C++, C#, PHP, Lua, SQL and Java do not gain debugging by
 displaying markers; their Debug control is disabled.
 
 1. Click the glyph gutter or use F9 / the breakpoint button at the cursor.

@@ -1,6 +1,7 @@
 import wasiWorkerUrl from './wasi-worker.ts?worker&url';
 import csharpWorkerUrl from './csharp-worker.ts?worker&url';
 import debugWorkerUrl from './debug-worker.ts?worker&url';
+import luaWorkerUrl from './lua-worker.ts?worker&url';
 import { isLanguage } from './languages.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
 
@@ -31,7 +32,8 @@ addEventListener('message', async event => {
     if (request.debug && !['javascript', 'typescript'].includes(request.language)) {
       throw new Error('Debugging is available only for JavaScript and TypeScript.');
     }
-    const url = new URL(request.debug ? debugWorkerUrl : request.language === 'csharp' ? csharpWorkerUrl : wasiWorkerUrl, location.href);
+    const url = new URL(request.debug ? debugWorkerUrl : request.language === 'csharp' ? csharpWorkerUrl
+      : request.language === 'lua' ? luaWorkerUrl : wasiWorkerUrl, location.href);
     const bootstrap = URL.createObjectURL(new Blob([
       `onmessage = async event => {
         const pending = [event];

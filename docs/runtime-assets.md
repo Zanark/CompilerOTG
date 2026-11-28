@@ -29,6 +29,51 @@ Our own worker orchestration uses the MIT-licensed `@runno/wasi` package and
 MIT-licensed tar tooling. Compile/link arguments follow the published Runno
 command configuration, without running its SharedArrayBuffer-dependent host.
 
+## PHP, Lua and SQLite expansion
+
+`public/runtimes/wasi/ADDITIONAL-PROVENANCE.json` records the newly acquired
+PHP **8.2.0 CGI** and SQLite WASI binaries from Runno, plus the vendored Lua
+WASM copied from exact `wasmoon` **1.16.0**. Acquisition is explicit:
+`node scripts/fetch-wasi.mjs --additional`; existing compiler acquisitions and
+their original provenance are unchanged. Wasmoon always loads this self-hosted
+asset, never the package's default unpkg URL.
+
+The PHP build is not CLI PHP: WASI `dup` cannot open `php://stdin` or duplicate
+stderr. Native CGI input uses a byte-counted POST body read as `php://input`.
+The console extracts the CGI response body with a bounded header parser; native
+errors go through a virtual PHP error log, not fabricated diagnostics. Lua uses
+the actual Lua 5.4 VM with native byte-oriented `io.read/write`/stderr/EOF and
+real exit statuses. SQLite executes the editor file against a fresh in-memory
+database with batch/bail flags; nonempty stdin rejects explicitly.
+
+New exact formatters are `@prettier/plugin-php` **0.26.0** (browser standalone,
+PHP 8.2 target), `@johnnymorganz/stylua` **2.6.0** (official web WASM, Lua 5.4
+and full AST verification), and `sql-formatter` **15.10.0** (SQLite dialect).
+These run through the existing bounded formatting worker, not a remote service.
+Ruby was not selected: its Prettier plugin alone needs an external Ruby process,
+which would not satisfy this static browser-local formatting contract.
+
+`node scripts/fetch-runtime-licenses.mjs --additional` retains original
+package/component notices and their source/hash receipt under
+`public/licenses/additional`. The complete PHP 8.2.0 source, upstream WASI
+build/patch recipe snapshot and StyLua 2.6.0 covered source are downloadable as
+gzip-compressed `.tar.bin` archives under `public/runtimes/licenses`; these are
+not loaded during normal execution. PHP's bundled libmbfl source and LGPL
+notice are retained, alongside PHP/Zend and other component notices.
+The recipe snapshot is upstream WLR revision
+`6e7674cf52edb8299bf34d4f7cb0a385c6ff728d`; this is source availability, not a
+claim that the acquired binary was locally reproduced from that revision.
+Lua's upstream copyright, SQLite's dedication/WASI adapter notices, StyLua's
+MPL-2.0 and the required PHP acknowledgement are indexed in
+`public/THIRD-PARTY-NOTICES.txt`.
+
+All fifteen new lockfile tarball URLs use public npm with original versions and
+integrities unchanged; installs used `--ignore-scripts`. Hosted clean restore
+for these additions must pass the new release gate before publication. The
+previous release's restore does not qualify new packages. Vite's optional Node
+`module`/`fs`/`path` externalization warnings are not hidden by shims: real
+browser execution/formatting qualifies the selected web paths.
+
 ## RoslynWeb
 
 Source: <https://github.com/wieslawsoltes/RoslynWeb>.
@@ -63,11 +108,10 @@ resolves `minimist` **1.2.8**. Exact versions and integrity values remain in
 under `public/licenses`; `public/THIRD-PARTY-NOTICES.txt` indexes provenance.
 No dependency install scripts were run.
 
-Five new developer-feed tarball URLs were normalized to the corresponding
-public npm URLs without changing their versions or integrity values. Local
-public-registry requests failed at TLS/transport, so an independent public
-metadata comparison and a new hosted clean restore are **not verified**.
-The earlier release's hosted restore does not qualify these new dependencies.
+Five developer-feed tarball URLs were normalized to public npm without changing
+versions or integrities. Their initially blocked local public-registry checks
+were superseded by the successful clean hosted restore in release `414c3ad`.
+That result does not qualify subsequent new dependencies.
 
 Vite reports `vm` externalized from the interpreter's optional Node regex
 fallback. The browser worker path was exercised in actual browser qualification;
@@ -95,11 +139,10 @@ and indexed by `public/THIRD-PARTY-NOTICES.txt`. The upstream license Git blobs
 are LLVM `fa6ac540007032cbd0ec772a1c72e6cb5527a4fe` and Ruff
 `655a0c76fc5539b2f8e63b673741a5fd0e0c5799`.
 
-The three new formatter lockfile tarball URLs were normalized to public npm
-URLs with versions/integrities unchanged. Independent public-registry metadata
-comparison and a new hosted clean restore remain **not verified** because of
-the local TLS/transport limitation. The existing public release's restore is
-not evidence for these additions.
+The three formatter lockfile tarball URLs were normalized to public npm with
+versions/integrities unchanged. The clean hosted restore in release `414c3ad`
+subsequently qualified these packages; the earlier local TLS/transport failure
+is historical, not a current blocker for those already published versions.
 
 ## Deferred Java / CheerpJ investigation
 

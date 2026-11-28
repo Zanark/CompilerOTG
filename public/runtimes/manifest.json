@@ -18,6 +18,16 @@
       "sha256": "24b67da19b1422a819395738cb83ea34eee3fdce52870b0d1758524ba1615069"
     },
     {
+      "path": "licenses/PHP-8.2.0-source.tar.bin",
+      "bytes": 18259364,
+      "sha256": "e6e9d2dd5b7981ecaefcebda330dde40b884f05d1431c7c86ea1a7ee5aaad649"
+    },
+    {
+      "path": "licenses/PHP-WASI-build-source.tar.bin",
+      "bytes": 618628,
+      "sha256": "17c79b7b8192ba4042ef02cb663d1a500c91cb6bdb9470eb789c190fd71abe73"
+    },
+    {
       "path": "licenses/Python-3.11.3.txt",
       "bytes": 13936,
       "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
@@ -33,6 +43,11 @@
       "sha256": "c5aba0773357ffdc0304bc3aa048ee3d30d39b044d05e73c6f44f95e719a5ac7"
     },
     {
+      "path": "licenses/StyLua-2.6.0-source.tar.bin",
+      "bytes": 467885,
+      "sha256": "d58083b5d453df38b5c78c6839e80b256b434eb7d4aca3f529a1972b6c9115ac"
+    },
+    {
       "path": "licenses/wasm-clang.txt",
       "bytes": 11358,
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
@@ -41,6 +56,11 @@
       "path": "licenses/WasmEdge-QuickJS-Apache-2.txt",
       "bytes": 11357,
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "lua/glue.wasm",
+      "bytes": 271581,
+      "sha256": "95f3f19ddb740125883bc41d5ec670cd0828e7b58c8bdad385323cbff497b55c"
     },
     {
       "path": "roslyn/dist/_framework/blazor.webassembly.js",
@@ -1753,6 +1773,11 @@
       "sha256": "18cf3b43a2380a33b39b811387e0183fd4af403ed4354c38ff103a5164488b06"
     },
     {
+      "path": "wasi/ADDITIONAL-PROVENANCE.json",
+      "bytes": 687,
+      "sha256": "e466e9483ba365b008fb0ba67255a48808027f0199defaa6a68d238e398b0d48"
+    },
+    {
       "path": "wasi/clang-fs.tar.bin",
       "bytes": 1790862,
       "sha256": "7ed12063619882e4dfa710ab371fc91848b256f85a4075747e8bd5c167902b50"
@@ -1761,6 +1786,11 @@
       "path": "wasi/clang.wasm",
       "bytes": 31214472,
       "sha256": "2a466f0e990329d3230b869d04fc20803eae96a7feb3a3f6c93e25a77b8aed1d"
+    },
+    {
+      "path": "wasi/php-cgi-8.2.0.wasm",
+      "bytes": 13128903,
+      "sha256": "68c96239a9b8095f21dd80af1714e5f270e4e08ef516821d90290da72d829a0e"
     },
     {
       "path": "wasi/PROVENANCE.json",
@@ -1776,6 +1806,11 @@
       "path": "wasi/python-3.11.3.wasm",
       "bytes": 20538911,
       "sha256": "658cb6add2bbf8dfe84d67fb85430956d5a8b2b1d694d33432d654cdf048f813"
+    },
+    {
+      "path": "wasi/sqlite.wasm",
+      "bytes": 3573220,
+      "sha256": "992205b67977f9c7a0d1ea7568d745e055fa3015d1ab70428feed6d8da60d060"
     },
     {
       "path": "wasi/wasm-ld.wasm",

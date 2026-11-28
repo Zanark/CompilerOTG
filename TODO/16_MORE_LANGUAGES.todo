@@ -1,0 +1,47 @@
+Complete browser-local language expansion
+Workstream-ID: cotg-16
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/15
+Status: DONE
+Milestone: Add real PHP, Lua and SQLite execution without an execution server
+Dependencies: cotg-05, cotg-12, cotg-13
+Purpose: Expand the IDE only with complete, qualified browser language workflows.
+
+Tasks:
+  [x] Qualify pinned real PHP, Lua and SQLite engines in the isolated worker lane.
+  [x] Add samples, syntax, snippets, real formatting/copy and source diagnostics.
+  [x] Preserve old projects while adding independently saved language documents.
+  [x] Verify input/EOF, Unicode, errors, Stop, limits, fresh runs and recovery.
+  [x] Update runtime provenance/notices and synchronize original Kanban identities.
+
+Acceptance criteria:
+  New options execute actual programs or SQL, not generated sample output.
+  PHP accepts the supplied input as a native CGI request body via php://input;
+  Lua accepts native standard input; SQL runs a fresh in-memory database.
+  Formatting parses the actual language and retains undo/copy behavior.
+  Failures remain failures and source locations are never fabricated.
+  Original saved projects load unchanged and gain only missing new documents.
+  Existing runtimes, debugger, website design and protected previews still work.
+  Technical verification is distinct from publication and user acceptance.
+
+Completion evidence:
+  Strict production build, 364 runtime hashes, 15 unit cases, 24 foundation
+  cases and all 61 actual browser cases pass on the isolated candidate.
+  Nineteen new cases cover real engines/input/EOF/Unicode/fresh runs, native
+  syntax/runtime errors, real exit statuses, stderr, output/timeout/Stop bounds,
+  failure recovery, format/undo/full copy/snippets and missing assets.
+  Old v1 projects retain original edits and receive only missing new samples.
+  Forty-four original notices/source archives have acquisition hashes, including
+  complete PHP/libmbfl and StyLua source availability. New public npm lockfile
+  URLs preserve all versions and integrities. Hosted restore/publication is
+  a separate follow-through, not inferred from these local checks.
+  Original workstream issue: https://github.com/Zanark/CompilerOTG/issues/15
+
+Completion log:
+  2026-11-28 - Owner requested more complete languages and implementation without
+  questions. Selected PHP, Lua and SQLite for real static browser execution;
+  Java remains deferred rather than weakening workspace isolation.
+  2026-11-28 - Completed real PHP/Lua/SQLite workflows and full local regression.
+  CGI needs native request-body input and virtual error logging; Lua's native
+  ExitStatus preserves os.exit codes. Initial full regression exposed hidden
+  failure messages at the output cap; bounded tail trimming fixes the reason
+  without increasing limits. No owner aesthetic acceptance is inferred.

@@ -61,7 +61,8 @@ app.innerHTML = `
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
     <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into and variables for JavaScript/TypeScript through a separate synchronous ES5 interpreter; modern syntax is transpiled with source maps. Async/await, modules and newer runtime APIs are not supported in Debug. Normal Run uses separate language VMs. Other languages do not have a qualified debugger.</p>
     <p>JS/TS have semantic IntelliSense. Other languages have snippets and document-word completion. Java is editor-only.</p>
-    <p>Format (Shift + Alt + F) uses Prettier for JS/TS, Ruff for Python and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Code theme affects only the editor; Follow website links it to the coastal theme.</p>
+    <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Code theme affects only the editor; Follow website links it to the coastal theme.</p>
+    <p>PHP 8.2 is a console-style CGI build, not a web server or CLI; read the input panel as a request body with fopen("php://input", "r") and fgets(), not STDIN or php://stdin. Lua 5.4 supports native io.read/write. SQL uses SQLite with a fresh in-memory database per Run and no standard input. SQL shell errors without an exact source line remain in the console.</p>
     <p>Each pane has its own fullscreen control; Escape returns to the workspace. Reported run errors highlight their source lines. Unlocated runtime or infrastructure failures remain in the console; source edits clear stale highlights.</p>
     <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
     <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>
@@ -139,6 +140,9 @@ const snippets: Partial<Record<LanguageId, [string, string][]>> = {
   cpp: [['cout', 'std::cout << ${1:value} << std::endl;'], ['cin', 'std::cin >> ${1:value};'], ['for', 'for (const auto& ${1:item} : ${2:items}) {\n    $0\n}']],
   csharp: [['Console.WriteLine', 'Console.WriteLine(${1:value});'], ['Console.ReadLine', 'Console.ReadLine()'], ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++)\n{\n    $0\n}']],
   java: [['System.out.println', 'System.out.println(${1:value});'], ['main', 'public static void main(String[] args) {\n    $0\n}'], ['for', 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n    $0\n}']],
+  php: [['echo', 'echo ${1:"Hello"} . "\\\\n";'], ['foreach', 'foreach (${1:items} as \\$${2:item}) {\n    $0\n}'], ['fgets', 'fgets(${1:fopen("php://input", "r")})']],
+  lua: [['print', 'print(${1:value})'], ['for', 'for ${1:i} = 1, ${2:count} do\n    $0\nend'], ['function', 'local function ${1:name}(${2:args})\n    $0\nend'], ['io.read', 'io.read("${1:*l}")']],
+  sql: [['select', 'SELECT ${1:*}\nFROM ${2:table_name}\nWHERE ${3:condition};'], ['create', 'CREATE TABLE ${1:table_name} (\n    ${2:id} INTEGER PRIMARY KEY,\n    ${3:name} TEXT\n);'], ['insert', 'INSERT INTO ${1:table_name} (${2:columns})\nVALUES (${3:values});']],
 };
 for (const language of languages) {
   const entries = snippets[language.id];
@@ -374,7 +378,19 @@ function receive(event: RunEvent) {
     finish(`Exited with code ${event.exitCode}`, event.exitCode !== 0);
   }
   if (event.type === 'error') {
-    appendOutput(`\n${event.text}\n`, 'stderr');
+    const message = `\n${event.text.slice(0, OUTPUT_LIMIT - 2)}\n`;
+    let excess = Math.max(0, (consolePanel.textContent?.length ?? 0) + message.length - OUTPUT_LIMIT);
+    // Keep the failure visible even when the program has filled its output allowance.
+    while (excess > 0 && consolePanel.lastElementChild) {
+      const last = consolePanel.lastElementChild;
+      const text = last.textContent ?? '';
+      const removed = Math.min(excess, text.length);
+      if (removed === text.length) last.remove();
+      else last.textContent = text.slice(0, text.length - removed);
+      excess -= removed;
+    }
+    outputSize = consolePanel.textContent?.length ?? 0;
+    appendOutput(message, 'stderr');
     finish('Run failed', true);
   }
 }

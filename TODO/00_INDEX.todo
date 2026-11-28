@@ -21,12 +21,18 @@ Tasks:
   cotg-13 | DONE | 13_RUN_DIAGNOSTICS.todo | Depends on cotg-05, cotg-09
   cotg-14 | DONE | 14_COMPILEROTG_BRAND.todo | Depends on cotg-11, cotg-12, cotg-13
   cotg-15 | DONE | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
+  cotg-16 | DONE | 16_MORE_LANGUAGES.todo | Depends on cotg-05, cotg-12, cotg-13
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest language expansion: nine executable languages; PHP8.2 CGI, Lua5.4 and
+  SQLite add real native execution, formatting, copy, snippets and diagnostics.
+  Strict build/364runtime hashes,15unit/24foundation and61browser cases pass
+  locally. Original issue15 belongs to the existing Project16. Publication
+  evidence is separate; preceding release results below remain historical.
   Latest published application414c3ad: exact hosted workflow46086501958and
   Pages deployment8121786976pass clean public install,12unit/24foundation
   cases, strict build/357runtime hashes and42browser cases. All42also pass
@@ -79,6 +85,8 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-28 - cotg16adds qualified PHP/Lua/SQLite; all61local browser cases pass,
+  preserving original saved projects, debugger, visual design and protected lanes.
   2026-11-28 - CompilerOTG branding, OTG artwork/reference README, actual repository
   rename and legacy-data compatibility completed locally; no source publication.
   2026-11-28 - Editor icons/themes/glass/fullscreen, real formatting/copy and

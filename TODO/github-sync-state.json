@@ -212,6 +212,21 @@
       "number": 14,
       "url": "https://github.com/Zanark/CompilerOTG/issues/14",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMh0pU"
+    },
+    "cotg-16": {
+      "baseline": {
+        "title": "[cotg-16] Complete browser-local language expansion",
+        "managed": "ef291921b3c494ba39caca3f7f16d07801d633637c1fbe9271846e1049b40d10",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjMYKPg",
+      "number": 15,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/15",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMiIpo"
     }
   }
 }

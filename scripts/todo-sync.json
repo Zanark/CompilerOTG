@@ -84,6 +84,10 @@
     "cotg-15": {
       "file": "15_COMPILEROTG_RELEASE.todo",
       "public_safe": true
+    },
+    "cotg-16": {
+      "file": "16_MORE_LANGUAGES.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

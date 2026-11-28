@@ -11,15 +11,19 @@
     "test:unit": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {
+    "@johnnymorganz/stylua": "2.6.0",
     "@jridgewell/trace-mapping": "0.3.31",
     "@obsidize/tar-browserify": "3.0.0",
+    "@prettier/plugin-php": "0.26.0",
     "@runno/wasi": "0.10.3",
     "@wasm-fmt/clang-format": "23.1.1",
     "@wasm-fmt/ruff_fmt": "0.15.20",
     "js-interpreter": "6.0.2",
     "monaco-editor": "0.55.1",
     "prettier": "3.10.1",
-    "typescript": "5.9.3"
+    "sql-formatter": "15.10.0",
+    "typescript": "5.9.3",
+    "wasmoon": "1.16.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",

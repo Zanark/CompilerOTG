@@ -38,6 +38,7 @@ export function parseWorkspace(text: string): Workspace {
   const result = newWorkspace();
   for (const language of languages) {
     const document = candidate.documents[language.id];
+    if (document === undefined && 'addedDocument' in language && candidate.active !== language.id) continue;
     if (!document || typeof document.source !== 'string' || typeof document.stdin !== 'string'
       || document.source.length > MAX_SOURCE || document.stdin.length > MAX_INPUT) {
       throw new Error(`Invalid or oversized ${language.name} document.`);

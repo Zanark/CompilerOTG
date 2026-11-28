@@ -17,6 +17,30 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Added complete browser-local PHP8.2 CGI, Lua5.4 and SQLite.
+    Owner asked for more complete languages without questions. Selected actual
+    self-hosted engines with real browser formatters; rejected Ruby's Prettier
+    plugin alone because it requires a Ruby process, not browser-only formatting.
+    Native PHP CGI cannot dup stdin/stderr. Byte-counted POST/php://input,
+    SCRIPT_FILENAME, bounded native header extraction and a private error log
+    preserve real input/EOF, output and native source errors without rewriting
+    user code or pretending this is PHP CLI. Lua FS exports differ from their
+    declarations; public native read/write interception preserves io APIs and
+    split UTF8. Native ExitStatus retains actual os.exit status rather than
+    misclassifying successful process termination as an ordinary JS error.
+    SQL batch/bail runs the actual source file in a fresh memory database and
+    explicitly rejects unused stdin. Old v1 saves gain only absent new documents.
+    Eleven initial new browser cases passed; expanded full61case gate passed58
+    but three output-cap cases found the UI hid the final error once full.
+    Fixed bounded tail trimming so the reason stays visible within64000chars.
+    Final strict build/364runtime hashes,15unit/24foundation and all61browser
+    cases pass in a disposable Edge profile on the separate4177candidate.
+    Retained44original notices/source archives and exact acquisition hashes,
+    including PHP/libmbfl, upstream WASI recipes and MPL StyLua covered source.
+    Public npm URL normalization preserves15new versions/integrities. Hosted
+    restore/publication not inferred. Original cotg16/issue15 in Project16;
+    no Java activation, new execution server, user-profile automation or
+    protected5173/4173/4175snapshot replacement.
   2026-11-28 - Owner authorized latest README, push and tested Pages release.
     Updated README to current functionality and explicit test-gated publication.
     Created only cotg15/issue14in the existing Project. Verified Zanark login and

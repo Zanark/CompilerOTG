@@ -15,6 +15,7 @@ test('only actual file locations are parsed; Python uses the final user frame', 
   for (const language of ['javascript', 'python', 'c', 'csharp'] as const) {
     assert.deepEqual(diagnosticsFromStderr(language, 'Runtime download failed: HTTP 404. line 12'), []);
   }
+  assert.deepEqual(diagnosticsFromStderr('php', 'PHP Warning: native warning in /main.php on line 1'), []);
 });
 test('QuickJS wrapper and generated TypeScript locations map to the original source', () => {
   assert.equal(diagnosticsFromStderr('javascript', 'Error: broken\n at /main.js:7', 4)[0].line, 3);
@@ -31,5 +32,16 @@ test('diagnostic messages and wire coordinates are validated', () => {
   assert.equal(isRunEvent(valid), true);
   for (const invalid of [{ line: 0 }, { column: 0 }, { line: 2.5 }, { message: 'x'.repeat(4097) }]) {
     assert.equal(isRunEvent({ ...valid, ...invalid }), false);
+  }
+});
+test('new runtime diagnostics require their native user-source locations', () => {
+  for (const [language, error] of [
+    ['php', 'PHP Fatal error: Uncaught Exception: failure in /main.php:2\nStack trace:\n#0 {main}'],
+    ['php', 'PHP Parse error: unexpected token in /main.php on line 2'],
+    ['lua', '/main.lua:2: lua failure'],
+    ['sql', 'Error: near line 2: no such table: missing_table'],
+  ] as const) {
+    assert.equal(diagnosticsFromStderr(language, error)[0].line, 2);
+    assert.deepEqual(diagnosticsFromStderr(language, 'Runtime download failed: HTTP 404. line 12'), []);
   }
 });

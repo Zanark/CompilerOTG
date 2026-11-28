@@ -9,6 +9,8 @@ execute submitted programs. No code-execution server, account or API key is used
 The owner initially selected JavaScript, TypeScript, Python, C, C++, C# and Java.
 After actual browser qualification, the owner approved a six-executable-language
 release with Java clearly editor-only until its isolation issue is solved.
+The subsequent language expansion adds PHP, Lua and SQLite to the executable
+set without changing that Java boundary.
 The first release includes real Monaco editing, suggestions, source diagnostics where
 available, input/output, Run/Stop, per-language local autosave, project
 import/export and a responsive light/dark interface.
@@ -42,19 +44,32 @@ different capabilities as identical IntelliSense.
 | Python | CPython 3.11.3 through Runno WASI | Standard library available in the bundled filesystem; no pip |
 | C / C++ | Clang 8.0.1, wasm-ld and WASI libc/libc++ | C17/C++17 console programs; not a native OS |
 | C# | RoslynWeb, Roslyn 5 and .NET 10 WebAssembly | Browser-compatible managed console programs; not arbitrary .NET/NuGet |
+| PHP | PHP 8.2.0 CGI through Runno WASI | Request-body input via `php://input`; not PHP CLI, a server or Composer |
+| Lua | Official Lua 5.4 VM through Wasmoon 1.16.0 | Native `io.read/write`, supplied stdin and virtual files; no host OS or luarocks |
+| SQL | SQLite WASI CLI | Fresh in-memory database per Run; bundled SQLite dialect, not a database server |
 | Java | No active runtime | Editing/export only; Run is disabled |
 
-The six executable providers passed actual browser execution/input checks.
+The nine executable providers have actual browser execution coverage.
 The delivery ledger records qualification and publication separately.
 
 Input is supplied before Run and ends at EOF. Use normal language input APIs;
 JavaScript/TypeScript expose `prompt()` and `readLine()` with one supplied line
 per call. This is not a live interactive terminal.
+PHP receives the supplied bytes as a CGI POST body; use
+`$in = fopen("php://input", "r"); fgets($in);` or
+`file_get_contents("php://input")`, not `STDIN`/`php://stdin`. CGI response
+headers are removed before displaying the body, which remains plain text even
+when the program prints HTML. Native PHP errors are retained through a private
+virtual error log because this WASI build cannot duplicate stderr.
+SQLite reads the editor's actual `/main.sql` with batch/bail behavior, supports
+ordinary DDL/DML/queries and discards all database changes after Run. Nonempty
+stdin is an explicit error, never silently ignored. There is no persistent SQL
+database, remote connection or SQL breakpoint debugger.
 
 ## Limits, privacy and failures
 
 Each execution uses a disposable sandboxed iframe with **only** `allow-scripts`,
-not `allow-same-origin`. C#/WASI execution happens in terminable dedicated
+not `allow-same-origin`. C#/WASI/Lua execution happens in terminable dedicated
 workers created inside that opaque-origin frame. A private MessageChannel carries input and bounded
 text output; the main editor never evaluates submitted JavaScript.
 

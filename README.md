@@ -18,10 +18,7 @@ checks, a production build and real browser tests before publishing its Pages
 artifact. Exact revision and live-site evidence are recorded in
 [deployment and verification](docs/deployment.md).
 
-The latest application passed **42 browser tests in CI and again on the live
-site**, plus 12 unit tests, 24 foundation checks and all 357 runtime asset hashes.
-
-**Run JavaScript, TypeScript, Python, C, C++ and C# on your device.**
+**Run JavaScript, TypeScript, Python, C, C++, C#, PHP, Lua and SQL on your device.**
 Monaco provides syntax highlighting, JS/TS semantic IntelliSense and labelled
 snippet/word suggestions for the other languages. Includes supplied stdin,
 console output, Stop, automatic execution limits, local autosave, portable
@@ -34,7 +31,7 @@ An editor-first, square-edged frosted workspace in DeepSeaFoam/Harbor Daylight,
 a compact navbar and interrupted-motion
 safe sunrise/sunset switching. Real JS/TS breakpoints, pause, step and live
 variables use a separate **synchronous ES5-compatible** interpreter lane, not the
-normal six-language Run engine. Icon-only actions, independent editor themes,
+normal nine-language Run engine. Icon-only actions, independent editor themes,
 language-aware Format, full formatted Copy, separate editor/console fullscreen
 and source-bound run-error highlights are included.
 See [workspace and debugging](docs/workspace.md).
@@ -77,7 +74,16 @@ source-upload API or API key is needed.
 
 Console programs only: no DOM, Node.js, arbitrary native libraries or package
 installation. Python uses CPython 3.11; C/C++ use Clang 8 with C17/C++17;
-C# uses Roslyn/.NET WebAssembly. Runtime downloads are substantial, particularly
+C# uses Roslyn/.NET WebAssembly; Lua uses the real Lua 5.4 VM. PHP 8.2 uses a
+CGI build: the input panel is a request body read with `php://input`, not CLI
+`STDIN`. SQL uses SQLite with a fresh in-memory database each Run, supports
+tables/inserts/queries and does not consume stdin. These are actual local
+engines, not server calls or sample-output simulations.
+
+PHP, Lua and SQL include syntax/snippets, genuine language-aware formatting,
+full formatted copy and native source-error locations where reported. They do
+not add semantic language servers or breakpoint debugging.
+Runtime downloads are substantial, particularly
 on first use. Execution stops after 15 seconds, startup after four minutes;
 combined displayed output is capped at 64,000 characters.
 

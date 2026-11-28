@@ -2,6 +2,7 @@ import { WASI, type WASIFS } from '@runno/wasi';
 import { Tarball } from '@obsidize/tar-browserify';
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
 import { diagnosticsFromStderr } from './run-diagnostics.ts';
+import { languageFor } from './languages.ts';
 
 const send = (event: RunEvent) => postMessage(event);
 let outputSize = 0;
@@ -76,18 +77,32 @@ async function execute(request: RunRequest) {
       catch (error) { report(String(error) + (error && error.stack ? "\\n" + String(error.stack) : "") + "\\n"); stop(1); }
     })(runtime.loadScript, text => { runtime.err.puts(text); runtime.err.flush(); }, runtime.exit);`;
   }
-  const path = js ? '/main.js' : request.language === 'python' ? '/main.py' : request.language === 'cpp' ? '/main.cpp' : '/main.c';
+  const path = js ? '/main.js' : '/' + languageFor(request.language).file;
   let fs: WASIFS = {};
   let stdinOffset = 0;
   const stdinBytes = new TextEncoder().encode(request.stdin);
-  async function command(binary: string | Uint8Array, args: string[], running = false) {
+  async function command(binary: string | Uint8Array, args: string[], running = false, env: Record<string, string> = {}) {
     const response = typeof binary === 'string'
       ? await fetchChecked(root + binary)
       : new Response(new Uint8Array(binary), { headers: { 'Content-Type': 'application/wasm' } });
     // Instantiate before starting the execution timer: compilation/download is not user runtime.
+    let cgiHeaders: string | undefined = request.language === 'php' ? '' : undefined;
     const wasi = new WASI({
-      args, fs, env: {},
-      stdout: text => output('stdout', text),
+      args, fs, env,
+      stdout: text => {
+        if (cgiHeaders !== undefined) {
+          cgiHeaders += text;
+          const end = cgiHeaders.indexOf('\r\n\r\n');
+          if (end < 0) {
+            if (cgiHeaders.length > 16_384) throw new Error('PHP response headers exceed 16,384 characters.');
+            return;
+          }
+          if (end > 16_384) throw new Error('PHP response headers exceed 16,384 characters.');
+          text = cgiHeaders.slice(end + 4);
+          cgiHeaders = undefined;
+        }
+        output('stdout', text);
+      },
       stderr: text => output('stderr', text),
     });
     const imports = wasi.getImportObject();
@@ -113,6 +128,12 @@ async function execute(request: RunRequest) {
     if (running) send({ type: 'running' });
     const result = wasi.start(module);
     fs = result.fs;
+    if (request.language === 'php') {
+      // This CGI build cannot dup stderr; retain native errors through its virtual log.
+      const log = fs['/php-errors.log'];
+      if (log) output('stderr', log.mode === 'string' ? log.content : new TextDecoder().decode(log.content));
+      if (cgiHeaders !== undefined) throw new Error('PHP produced no complete CGI response.');
+    }
     if (result.exitCode !== 0) {
       for (const diagnostic of diagnosticsFromStderr(request.language, stderr, lineOffset, sourceMap)) {
         send({ type: 'diagnostic', ...diagnostic });
@@ -131,6 +152,18 @@ async function execute(request: RunRequest) {
   if (js || request.language === 'python') {
     return command(js ? 'wasmedge_quickjs.wasm' : 'python-3.11.3.wasm', [js ? 'quickjs' : 'python', js ? '/host.js' : path], true);
   }
+  if (request.language === 'php') {
+    return command('php-cgi-8.2.0.wasm', [
+      'php', '-d', 'display_errors=0', '-d', 'html_errors=0',
+      '-d', 'log_errors=1', '-d', 'error_log=/php-errors.log', path,
+    ], true, { REQUEST_METHOD: 'POST', CONTENT_TYPE: 'text/plain',
+      CONTENT_LENGTH: String(stdinBytes.length), REDIRECT_STATUS: '200', SCRIPT_FILENAME: path });
+  }
+  if (request.language === 'sql') {
+    if (request.stdin) throw new Error('SQL does not consume standard input. Clear that panel and put SQL statements in the editor.');
+    return command('sqlite.wasm', ['sqlite3', '-batch', '-bail', ':memory:', `.read ${path}`], true);
+  }
+  if (request.language !== 'c' && request.language !== 'cpp') throw new Error('No WASI provider for this language.');
   send({ type: 'status', text: 'Compiling with Clang in WebAssembly…' });
   const cpp = request.language === 'cpp';
   const compile = await command('clang.wasm', [

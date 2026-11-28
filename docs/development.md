@@ -22,8 +22,8 @@ using that test command. No tests run submitted programs on the host.
 There is no separate linter configured; strict TypeScript is part of the build.
 
 The runner's CSP explicitly permits the deployed Pages origin and loopback
-ports 5173/4173/4175. The third exact loopback origin is the rebrand candidate
-lane while the two older snapshots are protected; no wildcard local origins
+ports 5173/4173/4175/4177. The latest exact loopback origin is the language-expansion
+candidate lane while the three older snapshots are protected; no wildcard local origins
 or sandbox permissions were added. A custom host requires a deliberate CSP update. Vite serves
 development/preview assets with CORS for the opaque-origin runner. Production
 hosting must also return CORS headers on JS/WASM assets.
@@ -34,12 +34,14 @@ hosting must also return CORS headers on JS/WASM assets.
 flowchart TD
     A[Monaco and per-language documents] --> B[Validated execution request]
     B --> C[Disposable opaque-origin iframe]
-    C --> D[WASI worker: JS / TS / Python / C / C++]
+    C --> D[WASI worker: JS / TS / Python / C / C++ / PHP / SQL]
     C --> E[Roslyn and .NET worker: C#]
     C --> F[Separate JS/TS ES5 debugger worker]
+    C --> I[Lua 5.4 worker with native stdio]
     D --> G[Private channel: bounded output and status]
     E --> G
     F --> G
+    I --> G
     G --> H[Console; context removed on completion or Stop]
 ```
 
@@ -56,6 +58,15 @@ with pre-supplied stdin. Unlike Runno's `WASIWorkerHost`, this does not require
 SharedArrayBuffer or COOP/COEP headers. Do not add a service worker merely to
 copy an upstream quickstart: GitHub Pages does not supply custom response
 headers, and this execution mode does not need them.
+PHP is an actual CGI build: its environment names `/main.php` and supplies a
+byte-counted POST body. The console strips only the native CGI header block;
+the bounded virtual log carries real plain-text errors to stderr. Do not
+rewrite user PHP or pretend this binary supports CLI `STDIN`. SQLite opens a
+fresh `:memory:` database and reads `/main.sql`, bailing on actual SQL errors.
+Wasmoon always receives the vendored Lua WASM URL, never its default unpkg
+fallback. Its native FS byte reads/writes bind stdin/stdout/stderr, preserving
+split UTF-8 and EOF. Native `ExitStatus` objects retain `os.exit` statuses;
+ordinary Lua exceptions remain nonzero failures with native file locations.
 
 The .NET host explicitly sets `dotnetSidecar`: the retained .NET loader otherwise
 mistakes a worker with an existing message handler for an internal pthread and
@@ -77,6 +88,11 @@ WASI and Roslyn browser assets are vendored under `public/runtimes`, not fetched
 by an installation lifecycle script. Production builds copy this explicit
 public-only tree; private context and developer receipts never enter it.
 See [runtime provenance](runtime-assets.md) before upgrading.
+`node scripts/fetch-wasi.mjs --additional` explicitly acquires PHP/SQLite and
+copies the pinned installed Lua WASM. `node scripts/fetch-runtime-licenses.mjs
+--additional` retains package notices and PHP/StyLua source/build archives.
+Neither runs at install/build time. Re-record the manifest only after reviewing
+the exact new bytes: `node scripts/check-runtime-assets.mjs --record`.
 
 ## Bounded work and ownership
 

@@ -12,6 +12,8 @@ deferred. CheerpJ Community with attribution is approved for this project's
 personal/educational use, but its integration failed isolation qualification.
 The owner approved a six-executable-language release with Java editor-only;
 do not enable an unverified Java provider. See docs/product.md for boundaries.
+The owner's later language expansion adds PHP 8.2 CGI, Lua 5.4 and SQLite;
+all nine executable options must retain real end-to-end browser coverage.
 
 Keep implemented behavior, proposals, technical verification, human acceptance
 and publication separate. Never claim a build, runtime, browser review or

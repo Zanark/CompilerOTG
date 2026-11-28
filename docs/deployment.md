@@ -4,6 +4,15 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Nine-language expansion
+
+The PHP/Lua/SQLite expansion passes the complete local release gate: strict
+production build, 364 runtime hashes, 15 unit tests, 24 foundation checks and
+61 actual browser cases, including all 19 new language cases. Java remains
+editor-only. This result is not a new hosted clean restore or deployment;
+the following exact published evidence remains distinct until the new gate.
+See [the language workstream](../TODO/16_MORE_LANGUAGES.todo).
+
 ## Verified CompilerOTG application
 
 The owner authorized publishing the latest CompilerOTG branding, coastal UI,

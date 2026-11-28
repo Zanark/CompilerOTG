@@ -46,3 +46,24 @@ test('code themes persist independently; old projects follow the website and inv
   assert.equal(parseWorkspace(JSON.stringify(project)).editorTheme, 'auto');
   assert.throws(() => parseWorkspace(JSON.stringify({ ...project, editorTheme: 'untrusted' })));
 });
+test('pre-expansion projects gain only missing new language samples without losing edits', () => {
+  const project = newWorkspace();
+  project.active = 'python';
+  project.documents.python = { source: 'print("keep me")', stdin: 'saved\n' };
+  const legacy = JSON.parse(JSON.stringify(project));
+  for (const language of ['php', 'lua', 'sql']) delete legacy.documents[language];
+  assert.deepEqual(parseWorkspace(JSON.stringify(legacy)), project);
+  legacy.documents.lua = null;
+  assert.throws(() => parseWorkspace(JSON.stringify(legacy)), /Lua document/);
+  delete legacy.documents.lua;
+  legacy.active = 'lua';
+  assert.throws(() => parseWorkspace(JSON.stringify(legacy)), /Lua document/);
+});
+test('new language documents retain source and input across export/import', () => {
+  const project = newWorkspace();
+  project.active = 'lua';
+  project.documents.lua = { source: 'print(io.read("*l"))', stdin: 'caf\u00e9\n' };
+  project.documents.php.source = '<?php echo "saved";';
+  project.documents.sql.source = 'SELECT 42;';
+  assert.deepEqual(parseWorkspace(JSON.stringify(project)), project);
+});

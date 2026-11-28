@@ -16,6 +16,15 @@ export function diagnosticsFromStderr(language: LanguageId, stderr: string, line
     for (const match of text.matchAll(/\bin (?:[^\n]*[\\/])?Program\.cs:line (\d+)/g)) {
       diagnostics.push({ line: Number(match[1]), column: 1, message: text.trim().split('\n')[0] });
     }
+  } else if (language === 'php') {
+    const frame = /\b(?:Fatal|Parse) error:[^\n]*\bin \/?main\.php(?::| on line )(\d+)/.exec(text);
+    if (frame) diagnostics.push({ line: Number(frame[1]), column: 1, message: text.trim().split('\n')[0] });
+  } else if (language === 'lua') {
+    const frame = /(?:^|[\s:])\/?main\.lua:(\d+):/.exec(text);
+    if (frame) diagnostics.push({ line: Number(frame[1]), column: 1, message: text.trim().split('\n')[0] });
+  } else if (language === 'sql') {
+    const frame = /(?:Error: near line |(?:Parse error|Runtime error) near line )(\d+):/.exec(text);
+    if (frame) diagnostics.push({ line: Number(frame[1]), column: 1, message: text.trim().split('\n')[0] });
   } else if (language === 'javascript' || language === 'typescript') {
     const frame = /(?:\/?main\.js|<eval>|<input>):(\d+)(?::(\d+))?/.exec(text);
     if (frame) {
