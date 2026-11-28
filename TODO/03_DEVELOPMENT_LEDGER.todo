@@ -17,6 +17,14 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - Published application12dc380614376d86789e46247ff88ff7efac9650
+    with exact workflow46180475679and matching Pages deployment8134494421.
+    All109hosted browser cases,33unit/24foundation checks,370runtime hashes
+    and strict build pass. All20targeted actual HTTPS tab/glass/theme cases
+    pass in disposable Edge contexts, including7tab lifecycle/download cases;
+    no full109-case live run claimed. Nine changed public site/README/media
+    blobs independently match source. Owner browser untouched; human aesthetic
+    acceptance remains separate. Earlier pending entries below are historical.
   2026-11-29 - cotg40implements owner-selected empty state after final close
     and separate named source downloads, retaining all-tab JSON backups. Optional
     names never replace stable model identity; primaryClosed avoids reviving the

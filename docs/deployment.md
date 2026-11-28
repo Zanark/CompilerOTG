@@ -4,7 +4,17 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Native debugging, independent tabs and unified appearance
+## Closable named tabs and readable floating appearance
+
+Application **`12dc380614376d86789e46247ff88ff7efac9650`** is published.
+[Exact workflow 46180475679](https://github.com/Zanark/CompilerOTG/actions/runs/46180475679)
+passed **109 browser cases, 33 unit tests, 24 foundation checks, 370 runtime
+hashes and strict build**. Successful Pages deployment **8134494421** matches
+that source SHA. All **20 targeted cases also pass on actual HTTPS** in
+disposable Edge contexts: tab closure/rename/download, light-text contrast,
+glass, padding and unified themes. This is not a full 109-case live-site run.
+Nine changed public site/README/media files independently match committed
+blobs; the live entry module is `app-B-66HRHs.js`.
 
 The subsequent named-tab follow-up permits closing the original/final tab,
 persists an empty workspace, supports rename/F2/double-click and downloads
@@ -12,7 +22,7 @@ exact source bytes under the selected name/current language extension.
 All7tab cases,33unit cases,24foundation checks and strict build pass.
 New named-tab/empty-state renders and both refreshed README GIFs were reviewed;
 immutable preview1f962ac7 is promoted with actual served-root verification.
-Full-project JSON backup remains separate. Public delivery is pending below.
+Full-project JSON backup remains separate. Public delivery is verified above.
 
 November29appearance follow-up: actual light-text contrast replaces the earlier
 transmission/button-only proxy, Campfire is ember-red, frames float, bars have
@@ -21,8 +31,12 @@ Fifty affected cases passed together; two intentionally changed palette
 expectations were corrected and both passed separately. Strict build,30unit
 and24foundation checks pass. All eight themes, mobile/dropdown and freshly
 encoded README media were agent-reviewed; previewa1e96a2a is promoted without
-reloading the owner's browser. This follow-up's public delivery is pending;
-the exact published-release evidence below remains historical.
+reloading the owner's browser. Both follow-ups are published as verified above.
+Technical/agent visual qualification is not owner aesthetic acceptance.
+
+## Earlier native debugging, independent tabs and unified appearance
+
+The following release evidence is historical and superseded above.
 
 The owner explicitly resumed push, deployment and monitoring on November 28.
 The release includes real C# source checkpoints, educational C/C++ debugging,

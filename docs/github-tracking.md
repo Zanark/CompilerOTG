@@ -37,6 +37,10 @@ make its repository issues private.
   Complete apply verifies39mappings,38Closed/completed/Done and Java
   Open/Backlog, without replacing existing identities. Receipt:
   `.todo-sync/tab-lifecycle-complete-apply.json`.
+  Published application `12dc380` subsequently passes the exact 109-case hosted
+  gate and 20 targeted actual HTTPS cases. Final evidence sync verifies all39
+  mappings again; the immediate full preview reports39no-ops with no creation
+  or blockers. Receipts: `.todo-sync/named-tabs-delivery-{apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.
