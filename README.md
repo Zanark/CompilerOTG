@@ -2,7 +2,8 @@
   <img src="./public/brand/compilerotg-logo.png" width="960" alt="CompilerOTG: a gold OTG adapter with code brackets and a play symbol in its USB socket" />
 </p>
 
-*Original CompilerOTG logo: an OTG connector reimagined as a portable compiler.*
+*CompilerOTG logo: a brushed-metal OTG cuboid with a rose-copper collar,
+small centered case etching and a recessed code/Run socket.*
 
 # CompilerOTG
 
@@ -43,8 +44,12 @@ See [workspace and debugging](docs/workspace.md).
 
 OTG means **On-The-Go**. The brand takes its shape from the compact USB adapter
 below: a small connector that makes two things work together. The original logo
-turns its socket into code brackets and a Run symbol, with champagne-gold facets,
-seafoam accents and a deep-ocean background. The website keeps its minimal
+turns its socket into code brackets and a Run symbol, with parallel-sided
+champagne-gold faces, brushed-metal reflections and a silver connector.
+A satin rose-copper collar separates the gold and silver and remains visible
+against the dark background without a white outline. Centered `CompilerOTG`
+lettering is etched into the gold case, enlarged 2.5x from the first etch.
+The existing wordmark is preserved. The website keeps its minimal
 DeepSeaFoam / Harbor Daylight design.
 
 <p align="center">
@@ -54,9 +59,12 @@ DeepSeaFoam / Harbor Daylight design.
 *Owner-supplied OTG reference, preserved unchanged. It is the design inspiration,
 not the brand logo; the logo is newly generated artwork, not a crop of this photo.*
 
-The compact navbar/favicon uses a hand-authored SVG adapter mark from the same
-visual direction. [Logo artwork](public/brand/compilerotg-logo.png) ·
-[Vector mark](public/favicon.svg) · [Reference photograph](docs/assets/otg-usb-reference.png).
+The navbar and favicon share a compact image derived directly from the logo's
+device artwork, preserving its proportions and materials rather than using a
+separate redraw. [Logo artwork](public/brand/compilerotg-logo.png) ·
+[Transparent device](public/brand/compilerotg-device.png) ·
+[Textured device SVG](public/brand/compilerotg-device.svg) ·
+[Shared compact mark](public/favicon.svg) · [Reference photograph](docs/assets/otg-usb-reference.png).
 
 ## Runnable languages
 

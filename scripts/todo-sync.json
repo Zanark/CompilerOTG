@@ -88,6 +88,10 @@
     "cotg-16": {
       "file": "16_MORE_LANGUAGES.todo",
       "public_safe": true
+    },
+    "cotg-17": {
+      "file": "17_OTG_LOGO_GEOMETRY.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

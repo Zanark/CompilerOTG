@@ -227,6 +227,21 @@
       "number": 15,
       "url": "https://github.com/Zanark/CompilerOTG/issues/15",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMiIpo"
+    },
+    "cotg-17": {
+      "baseline": {
+        "title": "[cotg-17] Correct OTG logo geometry and material depth",
+        "managed": "198aab98b5b5febeb9b9bfe6cc4e2e64513e8d0620dd20ffdbc7d2f80c4a472b",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjSzzgQ",
+      "number": 16,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/16",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMmlI8"
     }
   }
 }

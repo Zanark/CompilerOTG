@@ -17,6 +17,41 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Fixed compact-icon proportions by deriving the shared favicon/
+    navbar SVG directly from the canonical device PNG, proportionally downsampled
+    to 256x182 with transparency and embedded data. Removed the independent
+    simplified redraw. Enlarged centered CompilerOTG etching exactly 2.5x in
+    font size (38 -> 95) at owner's request. Reviewed actual final banner and
+    both 34/96px dark/light icons together; collar is rose-copper, not rejected
+    blue, and the white silhouette remains removed.
+  2026-11-28 - Owner rejected the proposed blue band. Replaced it with muted
+    satin rose-copper, distinct from champagne gold, silver and ocean background,
+    retaining centered etching and no white outline. Blue is superseded history,
+    not an accepted palette choice.
+  2026-11-28 - Owner clarified the original visibility problem was the dark
+    collar and requested contrast against the metal case as well as background.
+    Chose satin cobalt blue rather than the initial copper proposal, preserving
+    surface detail and updating the compact mark. Added literal CopilerOTG
+    etching dead center on the top face, with inset edge light/shadow and retained
+    grain. Corrected the face mapping's handedness after actual render inspection
+    exposed mirrored glyphs. Final device/banner/compact dark-light renders
+    inspected; no white border, wordmark/photo changes or protected-preview edits.
+    Reused cotg17/issue16/card rather than creating duplicate refinement issues.
+  2026-11-28 - Owner rejected the added white silhouette after seeing it.
+    Removed the filter from full and compact SVGs and regenerated both PNGs.
+    Preserved actual metallic material highlights, cuboid geometry and wordmark.
+    This supersedes the earlier outline request, not the metal/depth correction.
+  2026-11-28 - Corrected OTG artwork after owner identified warped proportions.
+    A fresh metallic reference still tapered, so inverse-projectively rectified
+    seven texture planes and mapped them onto shared cuboid axes. Exact opposing
+    edges remain equal/parallel. Added an exterior-only white silhouette ring,
+    matching compact SVG and transparent PNG/SVG assets; preserved wordmark
+    pixels and original photo bytes. Inspected full-size and 34/96px dark/light
+    renders. Strict build/364 runtime hashes and existing branding browser case
+    pass; all three protected preview hashes match. First readiness probe missed
+    ANSI-decorated port text, corrected before browser execution. Stopped the
+    owned candidate. cotg17/issue16 is new artwork tracking, not another release;
+    no new deployment or owner acceptance claimed.
   2026-11-28 - Owner requested README refresh and latest-source push after release.
     Added a nine-language engine/input matrix, direct browser quickstart and
     observed CI/live qualification totals. Clarified separate Run/Debug lanes

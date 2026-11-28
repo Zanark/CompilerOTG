@@ -1,0 +1,73 @@
+Correct OTG logo geometry and material depth
+Workstream-ID: cotg-17
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/16
+Status: DONE
+Milestone: Consistent metallic cuboid brand artwork
+Dependencies: cotg-14
+Purpose: Correct the owner's observed warped enclosure without changing the brand identity.
+
+Tasks:
+  [x] Replace the tapered-looking body with consistent straight parallel cuboid faces.
+  [x] Retain real-looking metallic grain, reflections and recessed socket depth.
+  [x] Remove the white silhouette outline after the owner's visual correction.
+  [x] Preserve the existing wordmark and supplied reference photograph.
+  [x] Update matching compact mark, documentation and original project tracking.
+  [x] Inspect actual rendered artwork before completion.
+  [x] Replace the background-blending collar with distinct satin rose-copper.
+  [x] Center CompilerOTG metal etching and enlarge its font exactly 2.5x.
+  [x] Derive favicon/navbar artwork from the actual logo, not a separate redraw.
+
+Acceptance criteria:
+  The enclosure has uniform dimensions and parallel opposite edges in its projection.
+  Gold and silver surfaces read as metal, not flat fills or plastic.
+  No added white silhouette outline remains in the full or compact artwork.
+  Collar remains distinct against the ocean background without a white border.
+  CompilerOTG etching is centered on the gold case top plane with 95px lettering
+  replacing the initial 38px font, an exact 2.5x font-size change.
+  Favicon/navbar share the canonical cropped device, downsampled proportionally.
+  Existing code/play branding remains identifiable.
+  Protected preview instances and saved programs are not modified.
+  Technical/render review is distinct from owner acceptance and publication.
+
+Completion evidence:
+  Seven texture planes share exact projection axes: width (330,155), length
+  (575,-330), height (0,235); all opposite-edge equality/parallel checks pass.
+  Rendered transparent device, full banner and 34/96px compact mark inspected.
+  Gold/silver grain and recessed socket are visible; no exterior white ring.
+  Satin rose-copper separates the collar from gold, silver and ocean
+  background in the rendered device/banner and compact dark/light review.
+  CompilerOTG etching is centered on the gold top-plane texture and follows the
+  long axis. Inset dark/light edges preserve metallic grain; projection handedness
+  is corrected so the small lettering is readable, not mirrored.
+  All original banner pixels at x >= 595 remain exactly identical; unchanged
+  reference photograph SHA256 begins A165DE80E3493CFC.
+  Strict production build, 364 runtime integrity hashes and the existing
+  branding browser case pass. All three protected preview index hashes match.
+  Candidate 4177 stopped. Technical review is not owner approval or deployment.
+  Original Project16 receives only the new issue16/card for this workstream.
+
+Completion log:
+  2026-11-28 - Owner identified inconsistent enclosure proportions and requested
+  actual-looking 3D depth, metallic texture and a thin white silhouette outline.
+  2026-11-28 - Generated material reference still tapered, so rectified its
+  textures onto analytically parallel faces instead of accepting visual similarity.
+  Applied union-alpha dilation/subtraction for the exterior white ring; retained
+  the original wordmark, photograph and protected previews. Readiness probe first
+  missed ANSI-formatted port text; stripped terminal escapes and then ran the
+  existing browser case successfully. Local artwork complete; not newly deployed.
+  2026-11-28 - Owner rejected the outline after seeing it. Removed the silhouette
+  filter from both SVG sources and regenerated transparent/full-banner PNGs;
+  retained metallic depth, natural material highlights and corrected geometry.
+  2026-11-28 - Owner explained that the collar, not the whole silhouette, blended
+  into the background and required contrast against the metal too. Replaced
+  the initial copper proposal with satin cobalt blue; added small centered
+  literal CopilerOTG etching. Reviewed final full device/banner and compact
+  dark/light mark. Existing issue16/card reused for this refinement.
+  2026-11-28 - Owner explicitly rejected blue. Replaced that proposal with warm,
+  muted rose-copper in both full artwork and compact mark; etching retained.
+  2026-11-28 - Owner identified compact-icon proportion mismatch. Removed the
+  separately drawn mark and generated a 256x182 transparent canonical thumbnail,
+  embedded into the shared self-contained SVG. Both icon callers remain unchanged.
+  Owner requested 2.5x etching: font 38 -> 95, centered at texture (250,450), using
+  current CompilerOTG spelling. Final combined banner/dark-light icon review
+  confirms rose-copper collar, larger readable etching and identical proportions.

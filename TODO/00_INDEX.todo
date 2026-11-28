@@ -22,12 +22,20 @@ Tasks:
   cotg-14 | DONE | 14_COMPILEROTG_BRAND.todo | Depends on cotg-11, cotg-12, cotg-13
   cotg-15 | DONE | 15_COMPILEROTG_RELEASE.todo | Depends on cotg-14
   cotg-16 | DONE | 16_MORE_LANGUAGES.todo | Depends on cotg-05, cotg-12, cotg-13
+  cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest artwork correction: parallel-sided metallic cuboid, recessed socket,
+  contrasting rose-copper collar and centered 2.5x CompilerOTG etching,
+  without the now-rejected white outline; full banner and compact dark/light renders
+  inspected. Original wordmark/photo preserved. Build, 364 runtime hashes and
+  focused branding browser case pass; three protected previews unchanged.
+  cotg17/backlink issue16 tracks this local-only correction, not a new deployment.
+  Navbar/favicon now derive from the same actual device artwork, not a redraw.
   Latest language expansion: nine executable languages; PHP8.2 CGI, Lua5.4 and
   SQLite add real native execution, formatting, copy, snippets and diagnostics.
   Strict build/364runtime hashes,15unit/24foundation and61browser cases pass
