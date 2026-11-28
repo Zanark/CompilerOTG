@@ -4,6 +4,45 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Translucent glass, language identities and visual README
+
+Application source **`28393f559031bb5dbb9b442c956146a4656579ac`** is published.
+[Exact workflow 46142945969](https://github.com/Zanark/CompilerOTG/actions/runs/46142945969)
+passed clean restore, **19 unit tests, 24 foundation checks, 364 runtime hashes,
+strict build and all 72 Chromium browser cases**. Successful Pages deployment
+**8129143007** independently matches that SHA and the canonical HTTPS URL.
+
+All **72 cases also passed on the actual live HTTPS site** in a disposable Edge
+profile: nine real executable languages, source diagnostics, formatting/clipboard,
+debugging, project persistence/import/export, all ten large language logos,
+wallpaper storage/failure/race behavior, Academia, pixel-measured glass transmission
+and reduced-transparency/mobile fallbacks. Fixtures qualify their explicit failure
+paths, not every external image host or possible photograph's text contrast.
+
+Independently verified **26 public files** against exact committed bytes:
+ten logos, seven wallpapers, source/credit manifests, shared favicon, corrected
+metallic brand artwork, README and four new README media files. The live index
+references the new application module. Committed Git blobs, not working-tree
+line endings, are the byte-comparison baseline.
+
+The README GIFs contain actual browser interactions and sample-program output,
+not simulated terminal text. Every encoded frame decodes; duration totals
+6.84s/9.51s match capture timing. Current desktop/mobile renders and representative
+encoded frames were separately inspected. Original supplied photographs remain
+unchanged locally; licensed derivatives and notices are retained.
+
+Initial `79edb08` passed 70 hosted cases but failed two immediate post-resize
+bounds checks, so deployment correctly skipped. The correction waits for the
+same actual fit predicates rather than treating a viewport protocol acknowledgement
+as completed responsive layout. No production CSS, expected fit, timeout or
+isolation boundary was weakened. Both cases passed five local repetitions before
+the successful full hosted/live gates.
+
+Original [release issue 18](https://github.com/Zanark/CompilerOTG/issues/18) and
+its existing Project card track completion. Later documentation/tracking-only
+commits do not change this qualified application tree. User aesthetic approval
+is not inferred from automated or agent visual checks.
+
 ## Nine-language expansion
 
 The PHP/Lua/SQLite expansion is published from application

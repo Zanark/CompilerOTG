@@ -2,7 +2,7 @@ Glass language identities and visual release
 Workstream-ID: cotg-19
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/18
 
-Status: IN_REVIEW
+Status: DONE
 Milestone: Visibly translucent workspace, large language logos and visual-first README on Pages
 Dependencies: cotg-17, cotg-18
 Purpose: Address the owner's glass-opacity feedback and prominent language branding,
@@ -38,7 +38,15 @@ Completion evidence:
   inspected. Both GIFs derive from actual browser frames (real JS/TS output);
   every encoded frame decodes and total timing matches6.84s/9.51s.
   AllREADME media/links exist; no private source or personal data used in captures.
-  Publication and hosted/live verification still pending; no owner approval inferred.
+  Published source28393f559031bb5dbb9b442c956146a4656579ac:
+  exact workflow46142945969 passes19unit/24foundation/364runtime hashes,
+  strict build and all72hosted Chromium cases. Successful Pages deployment
+  8129143007independently matches source and canonical HTTPS URL.
+  All72also pass against actual public HTTPS in a disposable Edge profile.
+ 26public files match exact committed bytes, including10logos/7wallpapers/
+  metadata/favicon/brand/README and all4new media files. No user browser driven.
+  All three protected preview indexes remain unchanged and no owned server remains.
+  Deployment qualification is not owner aesthetic approval.
 
 Completion log:
   2026-11-28: Owner requested large language logos, genuinely see-through frosted
@@ -49,3 +57,6 @@ Completion log:
   bounds checks failed; workflow46142313576 correctly skipped deployment.
   Changed both to await the exact existing bounds predicates, consistent with
   the existing mobile tests. No fit requirement, timeout or product logic relaxed.
+  2026-11-28: Both resize cases pass five repeated local runs. Follow-up28393f5
+  passes exact hosted72case gate, successful Pages deployment and all72live cases.
+  Updated public delivery evidence; original issue/card completion synchronized.

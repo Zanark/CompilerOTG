@@ -17,6 +17,18 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-28 - Resize synchronization correction28393f5 passed both affected
+    cases five times locally, then exact hosted workflow46142945969passed
+    clean public restore,19unit/24foundation/364runtime hashes, strict build
+    and all72Chromium browser cases. Successful Pages deployment8129143007
+    independently matches source28393f559031bb5dbb9b442c956146a4656579ac
+    and canonical HTTPS URL. All72also pass on the actual live site in a new
+    disposable Edge profile (4.7min); no user browser or protected server driven.
+    Verified26public files against exact Git-committed bytes, not Windows
+    working-tree line endings. Includes10logos/7photos/manifests/favicon/
+    corrected metallic logo/README and4new media files. Actual live index
+    references new application. Original cotg19/issue18/card reused.
+    Later delivery-record commits do not change the qualified app tree.
   2026-11-28 - Hosted79edb08 workflow46142313576 passed clean restore,19unit,
     24foundation,364runtime hashes/build and70browser cases; two immediate
     bounds assertions after viewport resize failed before observing settled

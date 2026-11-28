@@ -1,6 +1,6 @@
 CompilerOTG workstream index
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -24,13 +24,18 @@ Tasks:
   cotg-16 | DONE | 16_MORE_LANGUAGES.todo | Depends on cotg-05, cotg-12, cotg-13
   cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
   cotg-18 | DONE | 18_THEME_WALLPAPERS.todo | Depends on cotg-08, cotg-11
-  cotg-19 | IN_REVIEW | 19_GLASS_LANGUAGE_RELEASE.todo | Depends on cotg-17, cotg-18
+  cotg-19 | DONE | 19_GLASS_LANGUAGE_RELEASE.todo | Depends on cotg-17, cotg-18
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest published glass/language/visual-README release28393f5: workflow
+ 46142945969and successful Pages deployment8129143007match exact source.
+ 19unit/24foundation/364runtime hashes/72hosted cases pass; all72also pass
+  against actual HTTPS.26public assets match committed bytes. Original cotg19/
+  issue18card records completion. Following appearance/art entries are historical.
   Latest appearance: seven real 4K self-hosted wallpapers, supplied ocean/harbor/
   lilac photographs, square frosted hamburger, image-only brightness and custom
   file/HTTPS sources. Dark/Light Academia add independent editor palettes and
