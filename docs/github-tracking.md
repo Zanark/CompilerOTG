@@ -17,7 +17,7 @@ make its repository issues private.
   `cotg-13` source diagnostics and `cotg-14` CompilerOTG branding/rename.
   `cotg-15` publishes and qualifies the latest application after explicit
   owner authorization.
-  Current adoption also includes `cotg-16` through `cotg-41`: language expansion,
+  Current adoption also includes `cotg-16` through `cotg-42`: language expansion,
   artwork, wallpaper/glass, native debugging and the bounded appearance/layout
   workstreams. The [index](../TODO/00_INDEX.todo) lists exact dependencies.
   The owner explicitly resumed publication through `cotg-34`. Native debugging,
@@ -56,6 +56,12 @@ make its repository issues private.
   and deferred Java Open/Backlog. Immediate apply repeats 40 no-ops, with no
   creation or blockers. All local backlinks persist. Receipts:
   `.todo-sync/glass-control-complete-{preview,apply,noop}.json`.
+  The independent text-only brightness request adds original `cotg-42`.
+  Its native default is +0%, independent of image and glass sliders.
+  Complete readback verifies 41 mappings, 40 Closed/completed/Done and Java
+  Open/Backlog; immediate repeat verifies 41 no-ops, no creation or blockers,
+  with persistent backlinks. Receipts:
+  `.todo-sync/text-brightness-complete-{preview,apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

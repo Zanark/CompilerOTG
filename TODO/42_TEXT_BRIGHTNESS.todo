@@ -1,0 +1,39 @@
+Text-only brightness control
+Workstream-ID: cotg-42
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/41
+
+Status: DONE
+Milestone: Persistent +0% to +100% text brightness
+Dependencies: cotg-41
+Purpose: Brighten reading colors without changing wallpaper, glass or layout.
+
+Tasks:
+  Add Text brightness below glass transparency, defaulting to +0%.
+  Apply up to 2x RGB gain to text while preserving color roles and alpha.
+  Persist across reloads/themes and preserve live changes during image loads.
+  Reset to unchanged text; explicitly disable unsupported browsers.
+  Verify actual paint, color endpoints, keyboard, isolation and persistence.
+
+Acceptance criteria:
+  Default +0% leaves existing theme typography unchanged.
+  +100% doubles text RGB channels, clipped at white, without parent filters.
+  Editor syntax, line numbers and interface text participate independently.
+  Wallpaper/glass colors and brightness remain unchanged.
+  Invalid settings reject; pending images cannot restore stale brightness.
+
+Completion evidence:
+  Final immutable 67567416 passes 35 unit/24 foundation/370 runtime hashes and
+  strict build. Browser checks verify exact 2x glyph RGB, actual changed text
+  pixels, unchanged surfaces/filter/opacity, keyboard, theme switch, held-image
+  completion, reload, reset and explicit unsupported handling.
+  The broad 62-case gate passed 61 and exposed real narrow-screen popup overflow.
+  Size the scrolling menu from its actual anchored top; all 24 final wallpaper/
+  glass/reading cases now pass, including the original failing mobile case.
+  Actual default/+100% control renders and new encoded README frames reviewed;
+  appearance GIF 13 frames/18.2s, execution 7/11.2s. Final hosted/public pending.
+
+Completion log:
+  2026-11-29 - Completed independent text-only gain and fixed coupled mobile
+    popup sizing without weakening the viewport regression.
+  2026-11-29 - Owner requests an independent text exposure/brightness slider,
+    default +0% and adjustable through +100%.

@@ -48,6 +48,16 @@ test('glass transparency preserves legacy defaults, validates percentages and ro
     assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), glassTransparency })), /glass transparency/);
   }
 });
+test('text brightness keeps unchanged legacy defaults and validates its independent gain', () => {
+  assert.deepEqual(parseWallpaper(JSON.stringify(defaultWallpaper())), defaultWallpaper());
+  for (const textBrightness of [0, 25, 100]) {
+    const saved = { ...defaultWallpaper(), glassTransparency: 65, textBrightness };
+    assert.deepEqual(parseWallpaper(JSON.stringify(saved)), saved);
+  }
+  for (const textBrightness of [-1, 101, 1.5, '25', null]) {
+    assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), textBrightness })), /text brightness/);
+  }
+});
 test('custom image links require HTTPS and reject credentials, executable schemes and oversized input', () => {
   assert.equal(wallpaperUrl('  https://example.com/my photo.webp  '), 'https://example.com/my%20photo.webp');
   for (const url of [

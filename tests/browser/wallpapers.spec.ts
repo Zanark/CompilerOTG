@@ -164,6 +164,98 @@ test('global glass slider controls surfaces without fading text and survives pen
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('');
 });
 
+test('text brightness defaults unchanged, brightens glyphs only and preserves live gain through images and reload', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await page.locator('.monaco-editor textarea').first().focus();
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.insertText('// Brightness probe\nconst value = 42;');
+  await expect(page.locator('.view-lines .mtki').first()).toContainText('Brightness probe');
+  await openSettings(page);
+  const slider = page.getByLabel('Text brightness', { exact: true });
+  await expect(slider).toBeEnabled();
+  await expect(slider).toHaveValue('0');
+  await expect(page.locator('#text-brightness-level')).toHaveText('+0%');
+  expect((await slider.boundingBox())!.y).toBeGreaterThan((await page.getByLabel('Glass transparency', { exact: true }).boundingBox())!.y);
+  expect(await page.locator('html').getAttribute('data-text-brightness')).toBeNull();
+  const colors = () => page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext('2d')!;
+    return [...document.querySelectorAll('.view-lines .mtki, .line-numbers, .panel-heading h2, #run-state')].map(element => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = getComputedStyle(element).webkitTextFillColor;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    });
+  });
+  const surfaces = () => page.evaluate(() => ({
+    backgrounds: ['.topbar', '#editor', '.io-column', '.appearance-menu'].map(selector =>
+      getComputedStyle(document.querySelector(selector)!).backgroundColor),
+    wallpaper: getComputedStyle(document.querySelector('#wallpaper')!).filter,
+    editorFilter: getComputedStyle(document.querySelector('#editor')!).filter,
+    opacity: getComputedStyle(document.querySelector('#editor')!).opacity,
+  }));
+  const baseColors = await colors();
+  expect(baseColors.length).toBeGreaterThan(4);
+  const baseSurfaces = await surfaces();
+  const before = await page.locator('#run-state').screenshot();
+  const setGain = async (value: number) => {
+    await slider.evaluate((input: HTMLInputElement, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, value);
+    await expect(page.locator('#text-brightness-level')).toHaveText(`+${value}%`);
+  };
+  await setGain(100);
+  expect(await colors()).toEqual(baseColors.map(rgb => rgb.map(channel => Math.min(255, channel * 2))));
+  expect(await surfaces()).toEqual(baseSurfaces);
+  expect(Buffer.compare(before, await page.locator('#run-state').screenshot())).not.toBe(0);
+  await slider.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(slider).toHaveValue('99');
+  await setGain(0);
+  expect(await colors()).toEqual(baseColors);
+  expect(await page.locator('html').getAttribute('data-text-brightness')).toBeNull();
+  await setGain(50);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await wallpaper(page, 'sakura');
+  await openSettings(page);
+  await expect(slider).toHaveValue('50');
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('https://text-brightness.example/held.png', async route => {
+    await gate;
+    await route.fulfill({ contentType: 'image/png', body: pixel });
+  });
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill('https://text-brightness.example/held.png');
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  try {
+    await expect(page.locator('#wallpaper-status')).toHaveText('Loading wallpaper...');
+    await setGain(30);
+  } finally { release(); }
+  await wallpaper(page, 'custom');
+  await page.reload();
+  await wallpaper(page, 'custom');
+  await openSettings(page);
+  await expect(slider).toHaveValue('30');
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).textBrightness, KEY)).toBe(30);
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await wallpaper(page, 'sakura');
+  await expect(slider).toHaveValue('0');
+  expect(await page.locator('html').getAttribute('data-text-brightness')).toBeNull();
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (property, value?) => property === '-webkit-text-fill-color'
+      ? false : value === undefined ? supports(property) : supports(property, value);
+  });
+  await page.reload();
+  await openSettings(page);
+  await expect(slider).toBeDisabled();
+  await expect(page.locator('#text-brightness-hint')).toContainText('unavailable in this browser');
+});
+
 test('Academia palettes have matching native 4K wallpapers and coordinated website colors', async ({ page }, info) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');

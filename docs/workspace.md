@@ -56,6 +56,14 @@ custom photographs can reduce contrast. Reduced-transparency/unsupported-blur
 fallbacks and fullscreen retain opaque reading backgrounds; Monaco suggestions
 and hover widgets also retain their solid reading surfaces.
 
+**Text brightness**, immediately below glass transparency, defaults to **+0%**
+(unchanged theme text) and reaches **+100%** (2x RGB color gain, clipped at white).
+It brightens editor syntax, line numbers and interface glyphs without changing
+wallpaper brightness, glass colors, text opacity or layout. Semantic color roles
+remain independent. The preference persists across themes/reloads; Reset returns
+to +0%. Brighter text may reduce contrast on light backgrounds. Browsers without
+relative text-color support show an explicit unavailable message and disable it.
+
 ## Brand
 
 The owner renamed the product and GitHub repository **CompilerOTG**.

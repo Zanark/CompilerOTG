@@ -101,6 +101,16 @@ and fullscreen keep opaque reading fallbacks. Query Monaco token nodes and read
 their colors within one browser evaluation: a locator snapshot can detach while
 the editor asynchronously recolors.
 
+Optional `textBrightness` uses the same validated 0-100 metadata range but a
+different rendering path: a positive value sets `--text-gain` to 1-2 and enables
+relative `-webkit-text-fill-color` on each text element/pseudo-element. Resolve
+from each element's `currentColor`, not a root-inherited computed fill, so Monaco
+syntax and secondary UI keep their own colors. No parent `filter`, opacity,
+theme-palette mutation or background recoloring is involved. At zero, remove
+the activation attribute entirely to retain original typography. Preserve the
+live value when asynchronous image work commits; Reset clears it. Unsupported
+relative-color browsers retain normal text with an explicit disabled control.
+
 For appearance-only verification, use `unified-themes.spec.ts`,
 `wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor
 cases in a disposable local browser lane. Actual image pixels, whole-site palette

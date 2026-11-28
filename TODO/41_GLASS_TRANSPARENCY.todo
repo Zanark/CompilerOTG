@@ -30,7 +30,9 @@ Completion evidence:
   Fixed a later dialog background rule that initially prevented its alpha change.
   Final actual blue Sakura/settings/default and customized glass renders reviewed
   on 324902d4; fresh README appearance GIF includes the controls. 34 unit,
-  24 foundation and strict build pass. Final exact hosted/public gate pending.
+  24 foundation and strict build pass. Source 44be21b passes exact workflow
+  46190986039 with all 114 hosted cases and matching successful Pages8135912621.
+  Subsequent text brightness is separate workstream42.
 
 Completion log:
   2026-11-29 - Completed persistent global slider and real endpoint/race checks.

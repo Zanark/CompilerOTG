@@ -19,6 +19,7 @@ export interface WallpaperSettings {
   choice: WallpaperChoice;
   brightness: number;
   glassTransparency?: number;
+  textBrightness?: number;
   custom?: CustomWallpaper;
 }
 export function defaultWallpaper(): WallpaperSettings {
@@ -47,6 +48,10 @@ export function parseWallpaper(json: string): WallpaperSettings {
     || value.glassTransparency < 0 || value.glassTransparency > 100)) {
     throw new Error('Invalid glass transparency.');
   }
+  if (value.textBrightness !== undefined && (!Number.isInteger(value.textBrightness)
+    || value.textBrightness < 0 || value.textBrightness > 100)) {
+    throw new Error('Invalid text brightness.');
+  }
   let custom: CustomWallpaper | undefined;
   if (value.custom !== undefined) {
     if (value.custom?.type === 'file') custom = { type: 'file' };
@@ -57,6 +62,7 @@ export function parseWallpaper(json: string): WallpaperSettings {
   return {
     version: 1, choice: choice as WallpaperChoice, brightness: value.brightness!,
     ...(value.glassTransparency !== undefined ? { glassTransparency: value.glassTransparency } : {}),
+    ...(value.textBrightness !== undefined ? { textBrightness: value.textBrightness } : {}),
     ...(custom ? { custom } : {}),
   };
 }

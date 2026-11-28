@@ -4,7 +4,26 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Independent text brightness
+
+The subsequent owner-requested **Text brightness** control defaults to +0%
+and reaches +100% (2x RGB gain, clipped at white). It changes glyph fills,
+not backgrounds or parent filters, while retaining each element's color role.
+Immutable candidate `67567416` passes 35 unit/24 foundation checks, strict
+build/370 runtime hashes and all 24 final wallpaper/glass/reading browser cases.
+The broad 62-case gate exposed mobile popup overflow; dynamic anchored maximum
+height corrects it, retaining the original viewport regression. Actual default/
++100% renders and fresh encoded README media are reviewed (appearance
+13 frames/18.2s, execution 7/11.2s). Exact final 115-case hosted/public
+qualification remains pending.
+
 ## Sky-blue Sakura and global glass transparency
+
+Source **`44be21b1790aa6d3f33aeb4341033fa94a35cbe5`** passes exact workflow
+**46190986039** with 114 hosted browser cases, 34 unit/24 foundation checks,
+370 exact runtime hashes and strict build. Matching Pages **8135912621**
+succeeds. The owner's subsequent text-brightness request is a separate change;
+the following pre-publication local history does not qualify that new control.
 
 Local candidate **`324902d4`** adds readable sky-blue Sakura glass and a
 persistent global transparency slider directly below wallpaper brightness.

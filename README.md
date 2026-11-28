@@ -22,7 +22,7 @@ Nine languages. Browser-local execution. No execution server.
 
 ![Captured dark and light whole-site themes](docs/assets/appearance.gif)
 
-*Four theme pairs, adjustable frosted glass, pastel accents, independent tabs and draggable panes.*
+*Four theme pairs, adjustable frosted glass and text brightness, pastel accents, independent tabs and draggable panes.*
 
 ![Academia, Campfire, Midnight, Plum and Sakura workspace gallery](docs/assets/theme-gallery.webp)
 

@@ -268,6 +268,7 @@ test('Sakura has sky-blue frosted panes with readable text on its actual wallpap
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', 'sakura');
   await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
   const white = await page.addStyleTag({ content: '#wallpaper { background: white !important; } #wallpaper img { visibility: hidden !important; }' });
   for (const [pane, minimumBlue] of [['#editor', 18], ['#console', 28]] as const) {

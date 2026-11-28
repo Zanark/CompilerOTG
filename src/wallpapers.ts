@@ -27,6 +27,9 @@ export function wallpaperMarkup() {
       <div class="brightness-label"><label for="glass-transparency">Glass transparency</label><output id="glass-level" for="glass-transparency">50%</output></div>
       <input id="glass-transparency" type="range" min="0" max="100" step="1" value="50" aria-describedby="glass-hint" />
       <p id="glass-hint" class="wallpaper-hint">Changes glass surfaces, not text. High transparency may reduce contrast. Reduced-transparency mode stays opaque; Reset restores theme defaults.</p>
+      <div class="brightness-label"><label for="text-brightness">Text brightness</label><output id="text-brightness-level" for="text-brightness">+0%</output></div>
+      <input id="text-brightness" type="range" min="0" max="100" step="1" value="0" aria-describedby="text-brightness-hint" />
+      <p id="text-brightness-hint" class="wallpaper-hint">Brightens text only. +0% keeps theme colors; +100% doubles their RGB brightness, capped at white. Brighter text may reduce contrast on light backgrounds.</p>
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>
@@ -110,6 +113,12 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   const preset = element<HTMLSelectElement>('wallpaper-preset');
   const brightness = element<HTMLInputElement>('wallpaper-brightness');
   const glass = element<HTMLInputElement>('glass-transparency');
+  const textBrightness = element<HTMLInputElement>('text-brightness');
+  const textBrightnessSupported = CSS.supports('-webkit-text-fill-color', 'rgb(from currentColor calc(r * 2) g b)');
+  if (!textBrightnessSupported) {
+    textBrightness.disabled = true;
+    element('text-brightness-hint').textContent = 'Text brightness is unavailable in this browser: relative text colors are not supported. Theme text is unchanged.';
+  }
   const link = element<HTMLInputElement>('wallpaper-url');
   const file = element<HTMLInputElement>('wallpaper-file');
   const status = element('wallpaper-status');
@@ -172,11 +181,21 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     element('wallpaper-level').textContent = `${settings.brightness}%`;
     background.style.filter = `brightness(${settings.brightness / 100})`;
     syncGlass();
+    syncTextBrightness();
     const savedLink = settings.custom?.type === 'url' ? settings.custom.url : '';
     // Image completion must not replace an unsubmitted link draft.
     if (link.value === syncedLink) link.value = savedLink;
     syncedLink = savedLink;
     preset.querySelector<HTMLOptionElement>('option[value="custom"]')!.disabled = !settings.custom;
+  }
+  function syncTextBrightness() {
+    const level = settings.textBrightness ?? 0;
+    const root = document.documentElement;
+    root.toggleAttribute('data-text-brightness', textBrightnessSupported && level > 0);
+    if (level && textBrightnessSupported) root.style.setProperty('--text-gain', String(1 + level / 100));
+    else root.style.removeProperty('--text-gain');
+    textBrightness.value = String(level);
+    element('text-brightness-level').textContent = `+${level}%`;
   }
   async function display(next: WallpaperSettings, prepared?: StoredImage, token = ++revision) {
     let objectUrl: string | undefined;
@@ -217,7 +236,10 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
         fileWritable = saveError === undefined;
       }
       // Appearance sliders can change while an image is decoding.
-      settings = { ...next, brightness: settings.brightness, glassTransparency: settings.glassTransparency };
+      settings = {
+        ...next, brightness: settings.brightness, glassTransparency: settings.glassTransparency,
+        textBrightness: settings.textBrightness,
+      };
       pending = undefined;
       if (selectedFile) cachedFile = selectedFile;
       if (image || !source) {
@@ -249,9 +271,11 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   function positionMenu() {
     const bounds = button.getBoundingClientRect();
     const width = Math.min(340, innerWidth - 24);
+    const top = Math.max(12, Math.min(bounds.bottom + 10, innerHeight - 80));
     menu.style.width = `${width}px`;
     menu.style.left = `${Math.max(12, Math.min(bounds.right - width, innerWidth - width - 12))}px`;
-    menu.style.top = `${Math.min(bounds.bottom + 10, innerHeight - 80)}px`;
+    menu.style.top = `${top}px`;
+    menu.style.maxHeight = `calc(100dvh - ${top + 12}px)`;
   }
   button.setAttribute('popovertarget', menu.id);
   button.setAttribute('aria-controls', menu.id);
@@ -270,6 +294,11 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   glass.oninput = () => {
     settings.glassTransparency = Number(glass.value);
     syncGlass();
+    persist();
+  };
+  textBrightness.oninput = () => {
+    settings.textBrightness = Number(textBrightness.value);
+    syncTextBrightness();
     persist();
   };
   element('upload-wallpaper').onclick = () => file.click();
@@ -298,7 +327,9 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     pending = defaultWallpaper();
     settings.brightness = defaultWallpaper().brightness;
     delete settings.glassTransparency;
+    delete settings.textBrightness;
     syncGlass();
+    syncTextBrightness();
     storageWritable = true;
     controls.disabled = true;
     try { await storedImage('delete'); }

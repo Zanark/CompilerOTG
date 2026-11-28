@@ -93,6 +93,13 @@ body::before {
 .appearance-menu .dialog-heading { margin-bottom: 14px; }
 #wallpaper-controls { min-width: 0; border: 0; margin: 0; padding: 0; }
 .appearance-menu h2 { font-size: 14px; margin: 0; color: var(--heading); }
+:root[data-text-brightness] *,
+:root[data-text-brightness] *::before,
+:root[data-text-brightness] *::after,
+:root[data-text-brightness] *::placeholder,
+:root[data-text-brightness] *::marker {
+  -webkit-text-fill-color: rgb(from currentColor calc(r * var(--text-gain)) calc(g * var(--text-gain)) calc(b * var(--text-gain)));
+}
 .appearance-menu label { color: var(--heading); }
 .appearance-menu select { display: block; width: 100%; margin-top: 8px; }
 .brightness-label { display: flex; justify-content: space-between; margin-top: 20px; }

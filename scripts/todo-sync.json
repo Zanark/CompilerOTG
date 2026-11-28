@@ -188,6 +188,10 @@
     "cotg-41": {
       "file": "41_GLASS_TRANSPARENCY.todo",
       "public_safe": true
+    },
+    "cotg-42": {
+      "file": "42_TEXT_BRIGHTNESS.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},
