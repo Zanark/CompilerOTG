@@ -3,11 +3,17 @@ Workstream-ID: cotg-27
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/26
 
 Status: DONE
-Milestone: Exact supplied starry-sky background for Midnight
+Milestone: Exact latest supplied moon photograph for Midnight
 Dependencies: cotg-18
 Purpose: Replace the previous agent-selected Midnight photograph.
 
 Tasks:
+  Latest selection: supplied pexels-shantumsingh-33825151.jpg moon photograph.
+  Keep the intervening Joshua image as midnight-joshua.webp with its receipt.
+  Intermediate owner selection:
+  Follow-up: replace Midnight with supplied pexels-joshuaworoniecki-20006676.jpg.
+  Keep the former supplied Masi image as midnight-masi.webp with its receipt.
+  Historical first replacement:
   Use the supplied pexels-masi-461420600-27195711.jpg image for Midnight.
   Retain the natural starry blue sky and surrounding tree silhouettes.
   Prepare a self-hosted optimized derivative with truthful dimensions and
@@ -19,6 +25,21 @@ Acceptance criteria:
   No unrelated theme, code, runtime or protected preview is changed.
 
 Completion evidence:
+  Follow-up: supplied Shantum Singh33825151moon is a native3840x2160WebP,
+  SHA2563f1bf7423d7363d5c817fe54add237f1db2ad6aa531162b22ff0ab65da25c725.
+  Browser verifies selected URL/photo identity, exact bytes and attribution.
+  Photo-specific URL prevents reuse of an already-fresh previous image cache.
+  Joshua/Masi derivatives remain credited; all11bundled image receipts checked.
+  Agent-reviewed real render; immutable previewa1e96a2a promoted without reload.
+  Supersedes earlier selections below, not evidence of human acceptance.
+  Latest5833x3889Shantum Singh source prepared as3840x2160WebP without
+  upscaling; the selected-image browser assertion requires derivative3f1bf742.
+  Qualification is pending; both earlier supplied photographs remain bundled.
+  Intermediate preparation, superseded before preview promotion:
+  New owner-supplied7952x5304Joshua Woroniecki source prepared as a native
+  3840x2160WebP, no upscaling. Previous supplied image retained. Current
+  source/derivative hashes and attribution are recorded; browser review pending.
+  Historical earlier selection:
   Exact supplied5472x3648starry-sky photo replaces the previous preset with a
   native3840x2160WebP, no upscaling. Updated truthful source/transformation/
   dimension/hash receipts in public/wallpapers/credits.json.
@@ -28,5 +49,8 @@ Completion evidence:
   Local only; push/deploy/live-site tests remain paused.
 
 Completion log:
+  2026-11-29 - Completed latest moon selection, cache identity and isolated review.
+  2026-11-29 - Owner superseded Joshua20006676with Shantum Singh33825151.
+  2026-11-29 - Owner selected Joshua Woroniecki20006676violet stars and pines.
   2026-11-28 - Replaced the preset with the exact owner-selected photograph.
   2026-11-28 - Recorded the exact replacement Midnight photograph.

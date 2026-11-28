@@ -1,0 +1,34 @@
+Floating glass windows and navbar
+Workstream-ID: cotg-39
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/38
+
+Status: DONE
+Milestone: Consistent visible elevation without rounded corners or faded text
+Dependencies: cotg-08, cotg-35
+Purpose: Make the owner's navbar, windows and floating menus feel raised above the wallpaper.
+
+Tasks:
+  Share layered near/far shadows and a fine inset highlight across window frames.
+  Strengthen light-theme elevation without applying opacity or filters to text.
+  Preserve square geometry, pane resizing, compact controls and opaque fullscreen.
+  Review actual desktop/mobile renders alongside the light-theme contrast fix.
+
+Acceptance criteria:
+  Navbar, editor, output window, appearance popover and dialogs share raised styling.
+  Wallpaper remains visible through glass; foreground content stays opaque.
+  Desktop and narrow layouts retain their existing sizes and controls.
+  Fullscreen does not retain an external window shadow.
+
+Completion evidence:
+  Shared layered near/far shadows and inset upper highlight now apply to navbar,
+  editor/output windows, appearance popover and dialogs, with stronger light
+  shadow color and no opacity/filter on foreground content. Fullscreen removes
+  external shadow. Square geometry, glass transmission, opaque fallback,
+  desktop/mobile bar bounds and real pane resizing pass browser qualification.
+  Actual eight-theme/mobile/dropdown and encoded README media reviewed.
+  Immutable600-file builda1e96a2a promoted atomically; old snapshots retained,
+  no owner browser reload. This is technical/agent review, not human acceptance.
+
+Completion log:
+  2026-11-29 - Completed raised square frames and isolated desktop/mobile review.
+  2026-11-29 - Recorded the owner's request for floating tiles/windows/navbar.

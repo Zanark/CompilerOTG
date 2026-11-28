@@ -4,7 +4,7 @@ export const WALLPAPER_KEY = 'cotg.wallpaper.v1';
 export const wallpaperPresets = [
   { id: 'deepseafoam', name: 'DeepSeaFoam', author: 'Shreyaan Vashishtha', photo: 'water-foam-on-coast-17512580' },
   { id: 'harbor-daylight', name: 'Harbor Daylight', author: 'aboodi vesakaran', photo: 'close-up-of-a-rope-19664323' },
-  { id: 'midnight', name: 'Midnight', author: 'Masi', photo: '27195711' },
+  { id: 'midnight', name: 'Midnight', author: 'Shantum Singh', photo: '33825151' },
   { id: 'plum', name: 'Plum', author: 'Julia Filirovska', photo: 'blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374' },
   { id: 'sakura', name: 'Sakura', author: 'Tina Tinka', photo: '9207849' },
   { id: 'dark-academia', name: 'Dark Academia', author: 'Pixabay', photo: 'spiral-staircase-in-between-bookshelves-256477' },

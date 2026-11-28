@@ -8,6 +8,7 @@ Dependencies: cotg-22, cotg-31
 Purpose: Address the owner's soft PHP mark and wrapped SQLite selector screenshots.
 
 Tasks:
+  Add a visible left inset to the language name without clipping long labels.
   Remove the extra pale halo while retaining original filled vector artwork.
   Fit all complete language labels beside their marks and picker arrow.
   Keep 32px marks/controls and the compact toolbar at narrow widths.
@@ -19,6 +20,15 @@ Acceptance criteria:
   All ten choices remain readable and keyboard accessible.
 
 Completion evidence:
+  Actual browser checks verify12pxinternal left inset and complete label bounds.
+  Selector136x32and4pxcompact inline gaps retain Java's editor-only annotation,
+  32pxfilled marks and45.6pxdesktop toolbar without clipping at narrow widths.
+  Earlier128pxcandidate failed Java label geometry and was corrected.
+  Agent-reviewed desktop/mobile captures; previewa1e96a2a promoted without reload.
+  Reopened after owner requested more left padding in the language selector.
+  Qualify the 136x32 control with 12px left inset and compact inline gaps;
+  preserve the compact toolbar and full-label geometry, including Java's limit.
+  Historical evidence:
   PHP remains the exact original vector, with the pale halo removed. All ten
   language labels pass real text-width/nowrap measurement in the128x32selector.
   Before/after PHP/SQLite toolbar clips at device densities1and2were inspected:
@@ -27,5 +37,7 @@ Completion evidence:
   Toolbar height and vendor fills remain unchanged. Local preview is updated.
 
 Completion log:
+  2026-11-29 - Completed padded selector with full-label geometry qualification.
+  2026-11-28 - Owner requested a larger left inset beside the language name.
   2026-11-28 - Completed compact selector spacing and restrained icon shadow.
   2026-11-28 - Recorded both supplied language-toolbar screenshots before release.

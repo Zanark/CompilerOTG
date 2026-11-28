@@ -22,11 +22,11 @@ Nine languages. Browser-local execution. No execution server.
 
 ![Captured dark and light whole-site themes](docs/assets/appearance.gif)
 
-*Four theme pairs, lighter pastel glass, independent code tabs and draggable pane boundaries.*
+*Four theme pairs, readable frosted glass, pastel accents, independent tabs and draggable panes.*
 
 ![Academia, Campfire, Midnight, Plum and Sakura workspace gallery](docs/assets/theme-gallery.webp)
 
-*DeepSeaFoam/Harbor Daylight, Midnight/Campfire, Plum/Sakura and Academia.*
+*DeepSeaFoam/Harbor Daylight, moonlit Midnight/ember-red Campfire, Plum/Sakura and Academia.*
 
 **Run:** JavaScript · TypeScript · Python · C · C++ · C# · PHP · Lua · SQLite.
 **Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).

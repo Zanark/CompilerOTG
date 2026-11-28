@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-async function pixel(page: Page, selector: string) {
+async function pixel(page: Page, selector: string, inset = false) {
   const box = await page.locator(selector).boundingBox();
   if (!box) throw new Error(`Missing visible ${selector}`);
   const screenshot = await page.screenshot();
@@ -13,7 +13,7 @@ async function pixel(page: Page, selector: string) {
     const rgba = [...context.getImageData(x, y, 1, 1).data];
     image.close();
     return rgba;
-  }, { bytes: [...screenshot], x: Math.floor(box.x + box.width - 45), y: Math.floor(box.y + box.height / 2) });
+  }, { bytes: [...screenshot], x: Math.floor(box.x + (inset ? 3 : box.width - 45)), y: Math.floor(box.y + (inset ? 3 : box.height / 2)) });
 }
 
 test('compact floating language logos preserve a 40% shorter toolbar, selections, reload and mobile layout', async ({ page }) => {
@@ -22,6 +22,7 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
   await expect.poll(async () => (await page.locator('.toolbar').boundingBox())!.height).toBeCloseTo(76 * .6, 1);
   await expect(page.locator('.topbar')).toHaveCSS('height', '46px');
   const selector = page.getByLabel('Programming language', { exact: true });
+  await expect(selector).toHaveCSS('padding-left', '12px');
   const ids = await selector.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
   for (const id of ids) {
     await selector.selectOption(id);
@@ -56,7 +57,7 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(logo).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await expect.poll(async () => (await page.locator('.toolbar').boundingBox())!.height).toBeCloseTo(76 * .6, 1);
+  expect((await page.locator('.toolbar').boundingBox())!.height).toBeGreaterThanOrEqual(76 * .6);
   for (const selector of ['#language-logo', '#language', '#run']) {
     expect(await page.locator(selector).evaluate(element => {
       const box = element.getBoundingClientRect();
@@ -66,19 +67,12 @@ test('compact floating language logos preserve a 40% shorter toolbar, selections
   }
 });
 
-test('all light palettes use less milky actual glass and pastel buttons with dark readable labels', async ({ page }) => {
+test('all light palettes keep pastel buttons with dark readable labels', async ({ page }) => {
   await page.goto('./');
   await page.addStyleTag({ content: '#wallpaper { background: black !important; } #wallpaper img { visibility: hidden !important; }' });
   for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
     await expect(page.locator('html')).toHaveAttribute('data-palette', theme);
-    const current = [await pixel(page, '#editor'), await pixel(page, '#console')];
-    const old = await page.addStyleTag({ content: ':root[data-theme="light"][data-palette] { --glass: color-mix(in srgb, var(--code-surface) 65%, transparent); --editor-tint: 68%; }' });
-    const baseline = [await pixel(page, '#editor'), await pixel(page, '#console')];
-    await old.evaluate(style => style.remove());
-    for (let index = 0; index < current.length; index++) {
-      expect(baseline[index].slice(0, 3).reduce((a, b) => a + b) - current[index].slice(0, 3).reduce((a, b) => a + b)).toBeGreaterThan(70);
-    }
     const colors = await page.locator('#run').evaluate(button => {
       const css = getComputedStyle(button);
       const channels = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
@@ -92,6 +86,77 @@ test('all light palettes use less milky actual glass and pastel buttons with dar
     });
     expect(colors.minimum).toBeGreaterThan(150);
     expect(colors.contrast).toBeGreaterThan(4.5);
+    if (theme === 'campfire-light') {
+      const rgb = await page.locator('#run').evaluate(button => getComputedStyle(button).backgroundColor.match(/[\d.]+/g)!.slice(0, 3).map(Number));
+      expect(rgb[0] - Math.max(rgb[1], rgb[2])).toBeGreaterThan(50);
+    }
+  }
+});
+
+test('light editor syntax and secondary UI text contrast with actual glass over black and white wallpapers', async ({ page }, info) => {
+  const programs = {
+    javascript: '// contrast probe\nconst value = 42; console.log("fire", value);',
+    typescript: '// contrast probe\nconst value: number = 42; console.log("fire", value);',
+    python: '# contrast probe\nvalue = 42\nprint("fire", value)',
+    c: '// contrast probe\n#include <stdio.h>\nint main(void) { printf("fire %d", 42); return 0; }',
+    cpp: '// contrast probe\n#include <iostream>\nint main() { std::cout << "fire " << 42; return 0; }',
+    csharp: '// contrast probe\nint value = 42; System.Console.WriteLine("fire " + value);',
+    php: '<?php\n// contrast probe\n$value = 42; echo "fire " . $value;',
+    lua: '-- contrast probe\nlocal value = 42\nprint("fire", value)',
+    sql: '-- contrast probe\nSELECT 42 AS value, \'fire\' AS message;',
+    java: '// contrast probe\nclass Main { public static void main(String[] args) { System.out.println("fire " + 42); } }',
+  };
+  const luminance = (rgb: number[]) => rgb.slice(0, 3).map(value => {
+    const channel = value / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  await page.goto('./');
+  for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light']) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+    await expect(page.locator('.view-lines .mtki').first()).toBeVisible();
+    const text = await page.evaluate(() => {
+      const read = (selector: string, surface: string) => [...document.querySelectorAll(selector)].map(element => ({
+        name: `${selector}: ${element.textContent?.trim().slice(0, 40)}`,
+        surface,
+        color: getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number),
+      }));
+      return [
+        ...read('.brand, .brand-accent, #editor-theme', '.topbar'),
+        ...read('.file-tab, .file-icon', '.filebar'),
+        ...read('.panel-heading h2, .console-empty, #run-state, .debugger-panel summary', '#console'),
+        ...read('#stdin', '#stdin'),
+        ...read('.workspace-meta', '.workspace-meta'),
+        { name: 'input placeholder', surface: '#stdin', color: getComputedStyle(document.querySelector('#stdin')!, '::placeholder').color.match(/[\d.]+/g)!.slice(0, 3).map(Number) },
+      ];
+    });
+    for (const [language, program] of Object.entries(programs)) {
+      await page.getByLabel('Programming language', { exact: true }).selectOption(language);
+      await page.getByRole('textbox', { name: 'Editor content', exact: true }).focus();
+      await page.keyboard.press('Control+KeyA');
+      await page.keyboard.insertText(program);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.view-lines .mtki').first()).toContainText('contrast probe');
+      text.push(...await page.locator('.view-lines span[class], .line-numbers').evaluateAll((elements, language) => elements.map(element => ({
+        name: `${language}: ${element.textContent?.trim().slice(0, 40)}`,
+        surface: '#editor',
+        color: getComputedStyle(element).color.match(/[\d.]+/g)!.slice(0, 3).map(Number),
+      })), language));
+    }
+    await page.getByLabel('Programming language', { exact: true }).selectOption('cpp');
+    for (const backdrop of ['black', 'white']) {
+      const style = await page.addStyleTag({ content: `#wallpaper { background: ${backdrop} !important; } #wallpaper img { visibility: hidden !important; }` });
+      const surfaces = new Map<string, number>();
+      for (const selector of new Set(text.map(item => item.surface))) surfaces.set(selector, luminance(await pixel(page, selector, true)));
+      for (const item of text) {
+        const foreground = luminance(item.color);
+        const background = surfaces.get(item.surface)!;
+        const contrast = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+        expect(contrast, `${theme}, ${backdrop}, ${item.name}`).toBeGreaterThanOrEqual(4.5);
+      }
+      await style.evaluate(style => style.remove());
+    }
+    await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await page.screenshot({ path: info.outputPath(`${theme}-readability.png`), fullPage: true });
   }
 });
 
@@ -135,7 +200,7 @@ test('reduced transparency restores opaque readable panes without blur', async (
   await session.detach();
 });
 
-test('every workspace top bar keeps equal padding and aligned controls on desktop and narrow screens', async ({ page }) => {
+test('every workspace top bar keeps generous symmetric side padding and aligned controls on desktop and narrow screens', async ({ page }) => {
   await page.goto('./');
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -150,13 +215,17 @@ test('every workspace top bar keeps equal padding and aligned controls on deskto
         gap: css.gap,
         contained: children.every(child => {
           const item = child.getBoundingClientRect();
-          return item.left >= box.left + 6 && item.right <= box.right - 6
+          return item.left >= box.left + 12 && item.right <= box.right - 12
             && item.top >= box.top + 6 && item.bottom <= box.bottom - 6;
         }),
       };
     }));
     expect(bars).toHaveLength(5);
-    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '6px', '6px', '6px'], gap: bar.navbar ? '6px 24px' : '6px', contained: true });
+    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 24px' : '6px', contained: true });
+    for (const selector of ['.editor-footer', '.output-footer', '.workspace-meta']) {
+      await expect(page.locator(selector)).toHaveCSS('padding-left', '12px');
+      await expect(page.locator(selector)).toHaveCSS('padding-right', '12px');
+    }
   }
 });
 

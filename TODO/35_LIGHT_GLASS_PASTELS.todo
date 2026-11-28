@@ -3,22 +3,45 @@ Workstream-ID: cotg-35
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/34
 
 Status: DONE
-Milestone: Less milky light panes with soft accents and readable content
+Milestone: Readable light glass with pastel accents and ember-red Campfire
 Dependencies: cotg-24, cotg-31
 Purpose: Address the owner's bright Sakura screenshot across every light theme.
 
 Tasks:
+  Correct owner-reported low text contrast over the lighter glass treatment.
+  Qualify actual editor tokens, line numbers and UI text against composited panes.
+  Make Campfire explicitly ember-red with warm reading surfaces, not icy-blue UI.
   Reduce pale pane/chrome tint while retaining actual frosted wallpaper transmission.
   Use coordinated pastel decorative/button accents with darker readable labels.
-  Preserve dark themes, source syntax colors and opaque accessibility fallbacks.
+  Preserve dark themes and opaque accessibility fallbacks; deepen light syntax
+  roles separately from pastel decorative fills to address the owner's correction.
   Check real composited pixels across all light variants and refresh preview/media.
 
 Acceptance criteria:
-  Light panes are visibly less white/opaque than the previous treatment.
+  Actual sampled light-theme code and secondary UI contrast reaches4.5:1over
+  controlled black/white wallpaper extremes across all ten language fixtures.
+  Frosted panes continue to transmit wallpaper; foreground text stays opaque.
   All light variants have soft pastel accents without fading text or language marks.
   Reduced transparency still restores opaque reading surfaces.
 
 Completion evidence:
+  Corrected64%light reading tint, deep ink/syntax and tight white text halo.
+  Actual contrast regression passes four light themes, ten highlighter fixtures,
+  black/white backgrounds, comments, line numbers and sampled secondary UI.
+  Campfire uses warm surfaces/ember-red syntax/coral pastel fills; Run red
+  dominance is checked. Glass transmission and opaque fallbacks still pass.
+  Fifty affected cases passed together; two stale palette expectations were
+  updated to the intentionally deeper roles and both passed separately.
+  Before contrast2.5067and intermediate4.411failures are retained as evidence.
+  Fresh actual-theme/media captures reviewed; both README GIFs re-encoded.
+  Qualified previewa1e96a2a promoted without reloading the owner's browser.
+  Technical/agent visual qualification, not owner aesthetic acceptance.
+  Historical correction record:
+  Owner's Sakura screenshot demonstrates that the previous light treatment is
+  not readable enough. Reopened the original workstream; prior pixel-transmission
+  and button checks did not establish contrast for editor or secondary UI text.
+  The correction below supersedes that initial treatment.
+  Historical evidence:
   Four light palettes pass actual composited-pixel comparisons against the old
   tint, pastel-fill/readable-label checks and reduced-transparency fallbacks.
   Final desktop/mobile captures and encoded media reviewed independently.
@@ -26,5 +49,7 @@ Completion evidence:
   This is local technical/agent visual evidence, not human acceptance or deployment.
 
 Completion log:
+  2026-11-29 - Completed actual light-text contrast, red Campfire and fresh media.
+  2026-11-28 - Reopened after owner reported difficult-to-read light-theme text.
   2026-11-28 - Completed lighter42%chrome/46%editor glass and pastel light accents.
   2026-11-28 - Added before release; refresh every README GIF after qualification.

@@ -1,13 +1,17 @@
-Equal padding across every workspace top bar
+Consistent comfortable padding across every workspace bar
 Workstream-ID: cotg-31
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/30
 
 Status: DONE
-Milestone: Consistent six-pixel insets and item spacing across desktop and mobile
+Milestone: Twelve-pixel side insets without increasing vertical header padding
 Dependencies: cotg-22, cotg-25
-Purpose: Fulfil the owner's explicit equal-padding request for all top bars.
+Purpose: Fulfil the owner's latest horizontal-only padding choice for all bars.
 
 Tasks:
+  Follow-up: add12pxsymmetric left/right insets to all headers and footers.
+  Keep6pxvertical header padding; owner explicitly chose horizontal-only growth.
+  Allow narrow rows to wrap controls rather than clip labels or reduce font size.
+  Historical first treatment:
   Apply equal padding on all four sides of navbar, language bar, file/theme bar,
   console heading and standard-input heading.
   Keep icon controls aligned at32px with consistent six-pixel group/item gaps.
@@ -15,11 +19,20 @@ Tasks:
   Qualify desktop and narrow/mobile containment and update the local preview.
 
 Acceptance criteria:
-  All five bar instances have6pxpadding on every side, with no mobile override.
+  All five header instances have6pxvertical and12pxhorizontal padding.
+  Editor/output/status footers also have12pxleft/right padding.
   Controls stay inside their bars at1440px,390pxand320pxviewport widths.
   No return to the rejected oversized language toolbar or language marks.
 
 Completion evidence:
+  Owner explicitly chose more left/right padding without taller headers.
+  Actual browser checks verify12pxsymmetric header/footer side insets,
+  retained6pxvertical header padding and45.6pxdesktop language bar.
+  Narrow rows wrap without clipping; resize/keyboard/touch checks still pass.
+  Agent-reviewed desktop/mobile captures; previewa1e96a2a promoted without reload.
+  Owner explicitly selected "More left/right padding only; keep current height".
+  Shared header padding is now6px12px; actual desktop/mobile checks pending.
+  Earlier equal-four-sided implementation below is historical:
   All five bar instances have6pxfour-sided padding,6pxitem/group gaps and
   aligned32pxcontrols. Desktop navbar is46px; compact language bar45.6px.
   Real computed-style and child-containment assertions pass at1440/390/320px;
@@ -28,6 +41,8 @@ Completion evidence:
   README media reviewed; final504239e1build is in the refresh-only local preview.
 
 Completion log:
+  2026-11-29 - Completed owner-selected horizontal-only12pxside insets.
+  2026-11-29 - Owner selected larger side padding, retaining vertical padding.
   2026-11-28 - Completed shared header insets and narrow-screen qualification;
   six pixels is the implementation choice, not a user-specified measurement.
   2026-11-28 - Owner explicitly requested equal padding in all directions on

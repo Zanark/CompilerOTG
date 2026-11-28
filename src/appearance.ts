@@ -11,6 +11,7 @@ export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
   const color = (name: string) => css.getPropertyValue(`--code-${name}`).trim();
   const light = themeMode(selection) === 'light';
   const academia = selection === 'dark-academia' || selection === 'light-academia';
+  const highlight = light ? css.getPropertyValue('--pastel-accent').trim() : color('accent');
   monaco.editor.defineTheme('code-area', {
     base: light ? 'vs' : 'vs-dark', inherit: false,
     rules: [
@@ -26,8 +27,8 @@ export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
       'editor.background': '#00000000', 'editor.foreground': color('ink'),
       'editorLineNumber.foreground': color('muted'), 'editorLineNumber.activeForeground': color('heading'),
       'editorCursor.foreground': color('accent'), 'editorGutter.background': '#00000000',
-      'editor.selectionBackground': `${color('accent')}38`,
-      'editor.lineHighlightBackground': `${color('accent')}14`,
+      'editor.selectionBackground': `${highlight}38`,
+      'editor.lineHighlightBackground': `${highlight}14`,
       'editorWidget.background': color('surface'), 'editorWidget.foreground': color('ink'),
       'editorWidget.border': color('muted'), 'editorSuggestWidget.background': color('surface'),
       'editorSuggestWidget.foreground': color('ink'), 'editorSuggestWidget.border': color('muted'),
@@ -37,7 +38,8 @@ export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
       'editorHoverWidget.border': color('muted'), 'editorError.foreground': color('error'),
       'editorWarning.foreground': color('number'), 'focusBorder': color('accent'),
       'scrollbarSlider.background': `${color('muted')}44`,
-      ...(academia ? {
+      ...(light ? { 'editorBracketHighlight.unexpectedBracket.foreground': color('error') } : {}),
+      ...(academia || light ? {
         'editorBracketHighlight.foreground1': color('accent'),
         'editorBracketHighlight.foreground2': color('number'),
         'editorBracketHighlight.foreground3': color('string'),

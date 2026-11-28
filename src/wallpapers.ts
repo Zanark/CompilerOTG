@@ -172,6 +172,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       status.textContent = 'Loading wallpaper...';
       const resolved = resolveWallpaper(next.choice, theme, editorTheme);
       let source = '';
+      const photo = wallpaperPresets.find(item => item.id === resolved);
       let selectedFile: StoredImage | undefined;
       if (resolved === 'custom') {
         if (!next.custom) throw new Error('Upload an image or enter its HTTPS link first.');
@@ -184,8 +185,12 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
           objectUrl = URL.createObjectURL(selectedFile.blob);
           source = objectUrl;
         }
-      } else if (resolved !== 'none') source = new URL(`./wallpapers/${resolved}.webp`, document.baseURI).href;
-      const photo = wallpaperPresets.find(item => item.id === resolved);
+      } else if (resolved !== 'none') {
+        const url = new URL(`./wallpapers/${resolved}.webp`, document.baseURI);
+        // Replacing this photo must also invalidate already-fresh browser caches.
+        if (photo?.id === 'midnight') url.searchParams.set('photo', photo.photo);
+        source = url.href;
+      }
       const image = source && source !== loadedSource
         ? await (photo ? presetImage(photo.id, source) : imageFrom(source)) : undefined;
       if (token !== revision) return;

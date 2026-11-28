@@ -41,9 +41,12 @@ roles. `src/wallpaper-settings.ts` maps paired variants to their photographs;
 wallpaper-only controls never mutate workspace theme state.
 
 The theme dropdown, sun/moon control and wallpaper popover live in the
-workspace-width navbar. All five workspace header instances use a shared
-six-pixel four-sided inset; action groups use six-pixel spacing, with a larger
+workspace-width navbar. All five workspace header instances use shared
+6pxvertical/12pxhorizontal padding; most action groups use six-pixel spacing, with a larger
 brand/action gap. Preserve the compact45.6pxlanguage bar and32pxfilled logos.
+Its language label and Run actions use4pxinline gaps to fit the136pxselector
+with a12pxleft text inset, including Java's full editor-only label. At320px,
+the new larger side insets can wrap action groups rather than clip controls.
 Sakura retains `plum-light` storage identity; removed Paper selections migrate
 to Default without rejecting otherwise valid code projects.
 
@@ -59,6 +62,12 @@ than creating more full-resolution decoders during rapid reversals. Failed loads
 are removed from this cache so a later selection can retry; genuine failures
 still report an error. Custom links/files retain their existing validation,
 storage and object-URL lifetimes and are not accumulated in this cache.
+
+Light surfaces enforce a64%reading tint with dark syntax/text, a restrained white
+halo and explicit light bracket colors. Validate text against actual composited
+pixels, including comments, line numbers, all ten language highlighters and
+secondary UI text; a pastel button contrast check alone does not qualify code.
+Campfire now has an ember-red focus rather than icy-blue chrome.
 
 For appearance-only verification, use `unified-themes.spec.ts`,
 `wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor

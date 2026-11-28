@@ -381,7 +381,7 @@
     "cotg-27": {
       "baseline": {
         "title": "[cotg-27] Owner-selected Midnight wallpaper",
-        "managed": "31939fce526ad6d0679721b488334ccb232731ea180d961742598b2079bf4d00",
+        "managed": "83285645fed689fd4f1ba91acecddafbbfe111a0674116196e365005a21c621c",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -440,8 +440,8 @@
     },
     "cotg-31": {
       "baseline": {
-        "title": "[cotg-31] Equal padding across every workspace top bar",
-        "managed": "ccbf19585aa7268b93b7f5a22264b97818a33c55ac791813f6a415ad81ebee54",
+        "title": "[cotg-31] Consistent comfortable padding across every workspace bar",
+        "managed": "3bc811b9b8e99891d7304a1a901a12bc2b566f0c02d7d2b466d37c597e4c3283",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -501,7 +501,7 @@
     "cotg-35": {
       "baseline": {
         "title": "[cotg-35] Lighter transparent glass and pastel light-theme accents",
-        "managed": "4a53144eeaf5495023d4e800ee4b5137f79f7995e98b7642f8b5ed4583975634",
+        "managed": "f26bd96e5ce220e58330a932171dadd400d781a55abfdbf586eb78adf5d4f1ce",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -531,7 +531,7 @@
     "cotg-37": {
       "baseline": {
         "title": "[cotg-37] Crisp language marks and aligned selector labels",
-        "managed": "963e3859dd0f0adac66361e7b5f8be66cf4a802d3300f1f440ad7ee1d0e62717",
+        "managed": "ae198cd5d91549bb040f6ad02f528cf97ab92ac38a07981dfa8368ad38d643d9",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -557,6 +557,21 @@
       "number": 37,
       "url": "https://github.com/Zanark/CompilerOTG/issues/37",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpy2k"
+    },
+    "cotg-39": {
+      "baseline": {
+        "title": "[cotg-39] Floating glass windows and navbar",
+        "managed": "e60b572cb87acd1472fab20f3f0ccd254bc80eca0c36fb2e97a609e2bd723a1d",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjYtRIg",
+      "number": 38,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/38",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMrKE0"
     }
   }
 }

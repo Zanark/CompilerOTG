@@ -17,11 +17,15 @@ Pinned SVG sources/hashes and the retained MIT notice are in
 endorsements or a grant of trademark rights.
 
 The editor and output windows blur independently, with 60% editor tint and
-50% chrome tint in dark variants. Light variants use 46% editor and 42% chrome
-tint with pastel UI accents and dark labels, reducing the previous milky veil.
-Syntax colors remain separate from pastel decorative/button fills.
+50% chrome tint in dark variants. Light variants use a 64% reading tint, deep
+foreground colors and a tight white text halo. The previous 46% editor/42%
+chrome treatment transmitted the photograph but made code and secondary labels
+hard to read; it is superseded, not a contrast-qualified setting.
+Pastel UI fills remain separate from darker syntax, including bracket colors.
 Wallpaper remains visibly transmitted through code, console and input; text and
-controls are not faded. Square edges remain. Reduced-transparency preferences
+controls are not faded. Shared layered shadows and a fine upper highlight lift
+the navbar, editor/output windows, dialogs and wallpaper popover above the image.
+Square edges remain. Reduced-transparency preferences
 restore opaque panes without blur; unsupported backdrop filtering also retains
 opaque fallbacks. Fullscreen keeps its opaque reading surface.
 
@@ -56,6 +60,11 @@ the theme selector, sun/moon button and icon-only wallpaper hamburger. There is 
 footer. Help holds secondary runtime/privacy guidance; actual failures remain
 visible beside the workspace.
 
+The language selector has a 12px left text inset in a 136x32 control. Compact
+4px inline gaps preserve compact controls and the complete Java editor-only
+label. Headers have 12px left/right padding and retain 6px vertical padding;
+editor/output/status footers also have 12px side insets. At very narrow widths,
+controls wrap instead of clipping labels or reducing text size.
 The navbar spans the combined editor/output workspace, with space after the
 brand. Its controls wrap and remain directly available on narrow screens.
 
@@ -101,9 +110,18 @@ the stored `auto` value. Dark/light switching stays within the selected family:
 | Plum | Sakura | Owner-selected lilacs / sakura petals against blue sky |
 | Dark Academia | Light Academia | Library / books |
 
+Midnight uses the owner's latest Shantum Singh moon photograph (`33825151`).
+The earlier Joshua Woroniecki starfield and Masi photograph remain bundled as
+`midnight-joshua.webp` and `midnight-masi.webp`, with original receipts, but are
+not theme choices. These are self-hosted assets, not Pexels runtime requests.
+Midnight's URL includes its photo ID so an already-cached older image cannot
+remain current after a replacement.
+
 Light Academia uses warm parchment and brown/rose roles throughout, not teal
-console chrome. Campfire is Midnight's light variant, with icy blue surfaces and
-pastel peach accents: an early morning fire in a cold world. It retains the
+console chrome. Campfire is Midnight's light variant, with warm reading surfaces,
+deep ember-red syntax and coral-red pastel accents over the campfire-in-snow
+photograph. The owner's later red-focus request supersedes the earlier icy-blue
+UI and peach-only accent treatment. It retains the
 `campfire-light` storage ID. The former independent dark Campfire and Midnight
 Light selections migrate to this single light variant without losing programs.
 Switching back selects Midnight's night photograph; brightness is unchanged.

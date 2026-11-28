@@ -44,12 +44,25 @@ Tasks:
   cotg-36 | DONE | 36_MIDNIGHT_CAMPFIRE_PAIR.todo | Depends on cotg-21, cotg-26, cotg-27
   cotg-37 | DONE | 37_CRISP_LANGUAGE_TOOLBAR.todo | Depends on cotg-22, cotg-31
   cotg-38 | DONE | 38_INDEPENDENT_CODE_TABS.todo | Depends on cotg-04, cotg-09, cotg-32, cotg-37
+  cotg-39 | DONE | 39_FLOATING_GLASS_WINDOWS.todo | Depends on cotg-08, cotg-35
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Owner follow-up27/31/35/37/39completed locally: actual light reading contrast,
+  red Campfire, floating frames,12pxside/name insets and latest moon wallpaper.
+  Fifty affected browser cases passed together; two stale palette expectations
+  were updated and passed separately.30unit/24foundation checks and strict build
+  pass. Actual desktop/mobile and fresh README media reviewed; immutable
+  previewa1e96a2a promoted without owner reload. Publication evidence pending.
+  Owner's latest Midnight photograph is Shantum Singh33825151, superseding
+  the intervening Joshua20006676selection. Original27reopened; both earlier
+  supplied photos remain bundled and credited.
+  Original31completed owner-selected horizontal-only padding growth:
+  12pxleft/right, vertical header padding remains6px.
+  Earlier delivered-release evidence below is historical.
   Final corrected application35f0911passes exact workflow46169872288and
   matching deployment8132997281.30unit/24foundation/370hashes/strict build
   and all105local/hosted/live browser cases pass;47public blobs match commit.

@@ -6,6 +6,16 @@ Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
 ## Native debugging, independent tabs and unified appearance
 
+November29appearance follow-up: actual light-text contrast replaces the earlier
+transmission/button-only proxy, Campfire is ember-red, frames float, bars have
+12pxside insets and Midnight uses the latest supplied moon photograph.
+Fifty affected cases passed together; two intentionally changed palette
+expectations were corrected and both passed separately. Strict build,30unit
+and24foundation checks pass. All eight themes, mobile/dropdown and freshly
+encoded README media were agent-reviewed; previewa1e96a2a is promoted without
+reloading the owner's browser. This follow-up's public delivery is pending;
+the exact published-release evidence below remains historical.
+
 The owner explicitly resumed push, deployment and monitoring on November 28.
 The release includes real C# source checkpoints, educational C/C++ debugging,
 coordinated whole-site themes, Sakura, snowy Campfire, reliable bundled-image

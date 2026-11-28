@@ -21,7 +21,7 @@ test('minimal square glass workspace uses canonical palettes and accessible help
   expect(navbar!.width).toBeCloseTo(workspace!.width, 1);
   expect(navbar!.height).toBe(46);
   for (const [theme, background, surface, ink] of [
-    ['dark', '#000f13', '#001e26', '#93a1a1'], ['light', '#f3f2e9', '#e3ece7', '#355451'],
+    ['dark', '#000f13', '#001e26', '#93a1a1'], ['light', '#f3f2e9', '#e3ece7', '#142b27'],
   ]) {
     if (theme === 'light') await page.getByRole('button', { name: 'Switch to light theme' }).click();
     expect(await page.evaluate(() => {
@@ -39,7 +39,7 @@ test('minimal square glass workspace uses canonical palettes and accessible help
       const token = elements.find(element => !element.childElementCount && element.textContent === 'const');
       return token ? getComputedStyle(token).color : null;
     });
-    await expect.poll(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(0, 111, 99)');
+    await expect.poll(keyword).toBe(theme === 'dark' ? 'rgb(0, 165, 145)' : 'rgb(0, 48, 39)');
     await page.screenshot({ path: info.outputPath(`coastal-${theme}.png`), fullPage: true, animations: 'disabled' });
   }
   await page.getByRole('button', { name: 'Help', exact: true }).click();

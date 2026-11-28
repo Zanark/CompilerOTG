@@ -43,22 +43,22 @@
     {
       "theme": "midnight",
       "file": "midnight.webp",
-      "photographer": "Masi",
-      "photo": "https://www.pexels.com/photo/27195711/",
-      "source": "Owner-supplied Pexels download: pexels-masi-461420600-27195711.jpg",
-      "attributionBasis": "Account label and photo ID in the supplied download filename; live photo page returned HTTP 403.",
+      "photographer": "Shantum Singh",
+      "photo": "https://www.pexels.com/photo/33825151/",
+      "source": "Owner-supplied Pexels download: pexels-shantumsingh-33825151.jpg",
+      "attributionBasis": "Name and photo ID follow the supplied download filename; no live-page verification claimed.",
       "license": "https://www.pexels.com/license/",
       "originalDimensions": [
-        5472,
-        3648
+        5833,
+        3889
       ],
       "dimensions": [
         3840,
         2160
       ],
       "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
-      "originalSha256": "cab8c1110153d60abc31462021c6bf139e4515b37c302b5e7f562d8f59637475",
-      "sha256": "9348a25b9db3647ea678491136e7fc0d0eae6c4f9ae4bf0aa7ca716782486f46"
+      "originalSha256": "fa5e289ed91da6d5ff77b54a9ba55a103eb1064c50beafcf030637c5e246ea41",
+      "sha256": "3f1bf7423d7363d5c817fe54add237f1db2ad6aa531162b22ff0ab65da25c725"
     },
     {
       "theme": "plum",
@@ -153,6 +153,34 @@
     }
   ],
   "retainedSuppliedPhotos": [
+    {
+      "file": "midnight-joshua.webp",
+      "status": "Superseded by the owner's Shantum Singh moon selection; retained supplied asset, not a selectable theme.",
+      "photographer": "Joshua Woroniecki",
+      "photo": "https://www.pexels.com/photo/20006676/",
+      "source": "Owner-supplied Pexels download: pexels-joshuaworoniecki-20006676.jpg",
+      "attributionBasis": "Name and photo ID follow the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [7952, 5304],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "fdab1402ef17fb97de4d97a4bcdd767d9466b325fa8af47582427d0650a90584",
+      "sha256": "530a399dd417ce3d1eefa520d8fbd4e93fce99dda56be20ca4b426c05fe69eb7"
+    },
+    {
+      "file": "midnight-masi.webp",
+      "status": "Superseded by the owner's Joshua Woroniecki selection; retained supplied asset, not a selectable theme.",
+      "photographer": "Masi",
+      "photo": "https://www.pexels.com/photo/27195711/",
+      "source": "Owner-supplied Pexels download: pexels-masi-461420600-27195711.jpg",
+      "attributionBasis": "Account label and photo ID in the supplied download filename; live photo page returned HTTP 403.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [5472, 3648],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "cab8c1110153d60abc31462021c6bf139e4515b37c302b5e7f562d8f59637475",
+      "sha256": "9348a25b9db3647ea678491136e7fc0d0eae6c4f9ae4bf0aa7ca716782486f46"
+    },
     {
       "file": "campfire-kettle.webp",
       "status": "Superseded by snowy Campfire; retained supplied asset, not a selectable theme.",

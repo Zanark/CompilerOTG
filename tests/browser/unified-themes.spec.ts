@@ -54,6 +54,17 @@ test('all families coordinate the entire website, switch both variants and survi
     await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
     await expect(selector).toHaveValue(dark);
     await selectedWallpaper(page, darkPhoto);
+    if (dark === 'midnight') {
+      await expect(page.locator('#wallpaper-credit')).toHaveText('Shantum Singh / Pexels');
+      await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /33825151/);
+      await expect(page.locator('#wallpaper img')).toHaveAttribute('src', /midnight\.webp\?photo=33825151$/);
+      expect(await page.locator('#wallpaper img').evaluate(async (image: HTMLImageElement) => {
+        const response = await fetch(image.src);
+        if (!response.ok) throw new Error('Selected Midnight image is unavailable.');
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()))]
+          .map(byte => byte.toString(16).padStart(2, '0')).join('');
+      })).toBe('3f1bf7423d7363d5c817fe54add237f1db2ad6aa531162b22ff0ab65da25c725');
+    }
     if (['campfire', 'midnight'].includes(dark)) {
       await page.screenshot({ path: info.outputPath(`${dark}.png`), fullPage: true });
     }
@@ -162,7 +173,7 @@ test('restyled dropdowns support pointer, keyboard, mobile and opaque accessibil
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
   await expect(page.locator('.io-column')).toHaveCSS('backdrop-filter', 'none');
-  await expect(themes).toHaveCSS('background-color', 'rgb(215, 229, 239)');
+  await expect(themes).toHaveCSS('background-color', 'rgb(241, 223, 213)');
 });
 
 test('retired Midnight Light and dark Campfire saves restore the single light counterpart', async ({ browser }) => {
