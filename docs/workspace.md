@@ -1,14 +1,22 @@
 # Workspace appearance and debugging
 
-The language selector displays a large self-hosted Devicon logo before the name;
+The language selector displays a 32px self-hosted Devicon logo before the name;
 the native keyboard-accessible selector and Java's editor-only status remain.
+The mark floats on the toolbar with a silhouette-following drop shadow, not a
+gray tile or enclosing border. C's original silhouette is recolored saturated
+blue for visibility; the original and modified hashes are both recorded.
+The language toolbar is 45.6px tall, 40% shorter than the original 76px bar;
+its logo and controls scale to fit. Equal header insets make the desktop navbar
+46px tall; very narrow resized panes wrap controls rather than clip them.
+This supersedes both the rejected 100px toolbar and the subsequent 76px restore.
 Pinned SVG sources/hashes and the retained MIT notice are in
 [language-logo provenance](../public/languages/sources.json) and
 [license](../public/languages/LICENSE). These are language identities, not
 endorsements or a grant of trademark rights.
 
-The editor and output windows now blur independently, with 60% editor tint and
-approximately 50% coastal chrome tint instead of near-opaque stacked surfaces.
+The editor and output windows blur independently, with 60% editor tint and
+50% chrome tint in dark variants. Light variants use 68% editor and 65% chrome
+tint and omit text shadows, keeping dark lettering clearer over dim photographs.
 Wallpaper remains visibly transmitted through code, console and input; text and
 controls are not faded. Square edges remain. Reduced-transparency preferences
 restore opaque panes without blur; unsupported backdrop filtering also retains
@@ -41,12 +49,12 @@ New language edits and inputs round-trip independently in the same schema.
 ## Minimal interface
 
 The editor is the main view. The header contains project import/export, Help,
-the theme button and an icon-only wallpaper hamburger. There is no hero, slogan, marketing section or descriptive
+the theme selector, sun/moon button and icon-only wallpaper hamburger. There is no hero, slogan, marketing section or descriptive
 footer. Help holds secondary runtime/privacy guidance; actual failures remain
 visible beside the workspace.
 
-The centered header is a content-width, 52px strip rather than a full-width
-navbar. Its controls remain directly available on narrow screens.
+The navbar spans the combined editor/output workspace, with space after the
+brand. Its controls wrap and remain directly available on narrow screens.
 
 The owner selected **Material Design styling within the existing TypeScript
 application**, not a migration to React/MUI. Flat square geometry, clear action
@@ -76,24 +84,109 @@ back to an old endpoint. Reduced motion snaps directly to the new final state,
 including when the preference changes mid-animation. Theme persists with the
 existing workspace; no CareerOS preference key or user data is imported.
 
+## Unified themes
+
+The navbar theme selector styles the **entire IDE**: editor syntax, completion/hover
+widgets, navbar, windows, console, input, menus, controls and matching wallpaper.
+**Default (theme)** replaces the old "Follow website" label without changing
+the stored `auto` value. Dark/light switching stays within the selected family:
+
+| Dark | Light | Default photographs |
+|---|---|---|
+| DeepSeaFoam | Harbor Daylight | Owner-selected ocean / dock |
+| Midnight | Midnight · Light | Owner-selected starry sky |
+| Plum | Sakura | Owner-selected lilacs / sakura petals against blue sky |
+| Dark Academia | Light Academia | Library / books |
+| Campfire | Campfire · Light | Owner-selected campfire in snow |
+
+Light Academia uses warm parchment and brown/rose roles throughout, not teal
+console chrome. Campfire uses icy blue/steel surfaces and snow-blue light mode,
+with restrained ember-orange accents: an early morning fire in a cold world. Light
+and dark variants can share a photograph without recoloring it; mode switching
+does not force a new brightness level.
+
+Selecting a theme or pressing the sun/moon button restores its default
+wallpaper while retaining image brightness and the saved custom image for
+later reuse. Changing only a wallpaper, its brightness, or choosing **No
+wallpaper** never changes the palette. Those overrides survive reload.
+Legacy editor-only selections now determine the whole-site palette; original
+source, input and breakpoints remain intact. This deliberately supersedes the
+previous independent editor/website palette behavior.
+
+Sakura retains the stored `plum-light` ID for existing projects, with sky-blue
+surfaces and petal-pink accents. Paper and Paper Dark have been removed from both
+pickers and the bundled backgrounds. Legacy Paper projects use Default (theme)
+without losing their source, inputs, breakpoints or saved mode; a removed Paper
+wallpaper selection follows the active theme while retaining brightness.
+
+Language, theme and wallpaper dropdowns have larger spacing, square fine edges,
+accent underlines and theme-aware surfaces. Browsers with customizable native
+select support also show styled, scrollable option menus with selection marks
+and keyboard navigation. Other browsers retain an accessible native menu.
+Reduced transparency makes surfaces opaque, and reduced motion disables arrow
+animation.
+All workspace top bars use the same six-pixel padding on all four sides and
+six-pixel gaps: navbar, language bar, file bar, console and standard input.
+Their controls align at 32px; the language bar remains 45.6px high at normal widths.
+The navbar spans the combined editor/console workspace, with room between the
+brand and the actions. Theme selection, the sun/moon switch and wallpapers are
+all there; appearance settings no longer occupy the editor's file bar.
+
+## Resizing the workspace
+
+Drag the thin divider between editor and output to change their widths. Drag
+the bottom workspace edge to change their height. Inside output, drag above
+the open debugger or above standard input to redistribute those sections;
+console space adjusts while every pane keeps a usable minimum.
+
+On narrow screens the editor/output divider changes editor height, and the
+bottom divider changes output height independently. The editor follows its
+actual available size. The open debugger scrolls as one section rather than
+keeping variables trapped in an unrelated fixed-height box.
+
+Separators are keyboard-focusable: use the appropriate arrow keys, Shift for
+larger steps, Home/End for limits, and double-click to reset. Escape cancels a
+current drag. Touch dragging uses the same controls. Unsupported/closed
+debuggers have no active debugger-height divider.
+
+Layout preferences use `cotg.layout.v1`, separate from source, inputs,
+breakpoints and wallpaper state. Reload restores them; project exports do not
+include device-specific layout. Malformed preferences and blocked saves show
+explicit warnings; resizing never replaces a code project.
+
 ## Wallpapers
 
 The three-line navbar button opens a square, frosted native popover. Escape,
 outside click or its close icon dismisses it. The controls remain inside the
-viewport at 320px; the compact brand switches to its accessible icon there.
+viewport at 320px; the navbar wraps without horizontal page overflow.
 
-**Follow website** is the default: the owner's ocean photo for DeepSeaFoam/default,
-and their rope-and-dock photo for Harbor Daylight. Midnight, Plum Glass, Paper,
-Dark Academia and Light Academia have additional matching presets. Selecting an editor palette alone still changes
-only the code area. **Follow editor palette** explicitly opts the wallpaper into
-those changes; manual wallpaper presets remain independent of both themes.
+**Default (theme)** follows the selected whole-site theme. The old stored
+`website` and `editor` choices both resolve to that theme's default photograph;
+the latter remains selectable as **Follow theme (legacy)** for compatibility.
+Explicit built-in presets, custom images and No wallpaper are independent
+background overrides, not alternate palette selectors.
 
-All seven bundled images are true **3840x2160** WebP, cropped/downsampled from a larger
+All eight selectable images are true **3840x2160** WebP, cropped/downsampled from a larger
 original, never upscaled. Plum uses the owner's selected Julia Filirovska lilac
 photograph, retaining its natural color and soft focus without extra recoloring
 or synthetic blur. This supersedes both the initial mountain scene and the
 intermediate muted-sky proposal. Built-ins are self-hosted:
 selecting one does not contact Pexels.
+Campfire uses the supplied `pexels-mikhail-nilov-6623922.jpg` (6000x4000),
+superseding the earlier kettle photograph and brown/cream palette.
+Sakura uses the supplied `pexels-tina-tinka-94970482-9207849.jpg` (6000x4000),
+retaining its blue sky and blossom colors. The superseded supplied kettle image
+remains receipted as `campfire-kettle.webp`, not a selectable theme.
+All selected photographs are bundled under `public/wallpapers`, not downloaded
+from Pexels while switching themes. A page-local decoded-image cache reuses
+ready and in-flight built-in backgrounds during quick dark/light reversals.
+The first load still requires the local host or deployed site to be reachable;
+genuine missing/corrupt assets report errors rather than silently substitute.
+Midnight now uses the supplied `pexels-masi-461420600-27195711.jpg` (5472x3648),
+superseding the earlier agent-selected star field. Their account labels come
+from the supplied Pexels filenames; live photo-page access returned HTTP 403.
+Exact original/derivative dimensions, transforms and SHA-256 digests are retained
+in [wallpaper credits](../public/wallpapers/credits.json).
 
 <img src="../public/wallpapers/plum.webp" width="960" alt="Owner-selected soft-focus lilac blossoms used for the Plum Glass wallpaper" />
 
@@ -120,7 +213,7 @@ IndexedDB. Failed writes show session-only warnings, not a false saved state.
 Malformed preferences remain untouched until an explicit reset. Failed loads
 retain the previous displayed image, and stale asynchronous results cannot replace
 a newer choice or undo a brightness change. **Reset wallpaper settings** restores
-Follow website/45% and removes the stored custom file; a blocked removal is reported.
+the current theme's default/45% and removes the stored custom file; a blocked removal is reported.
 These settings are browser/profile/site-local, not a cloud backup.
 
 Photo credits and [Pexels License](https://www.pexels.com/license/):
@@ -129,11 +222,12 @@ Photo credits and [Pexels License](https://www.pexels.com/license/):
 |---|---|---|
 | DeepSeaFoam/default | Shreyaan Vashishtha | [Water foam on coast](https://www.pexels.com/photo/water-foam-on-coast-17512580/) |
 | Harbor Daylight | aboodi vesakaran | [Close-up of a rope](https://www.pexels.com/photo/close-up-of-a-rope-19664323/) |
-| Midnight | Ivan Mudruk | [Stars at night](https://www.pexels.com/photo/stars-at-night-11566000/) |
-| Plum Glass | Julia Filirovska | [Blooming lilac sprigs and flowers](https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/) |
-| Paper | Sahir Sujahudeen | [Aerial view of sand](https://www.pexels.com/photo/aerial-viewof-sand-2563810/) |
+| Midnight | Masi | [Supplied starry sky](https://www.pexels.com/photo/27195711/) |
+| Plum | Julia Filirovska | [Blooming lilac sprigs and flowers](https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/) |
+| Sakura | Tina Tinka | [Supplied blossoms and blue sky](https://www.pexels.com/photo/9207849/) |
 | Dark Academia | Pixabay | [Spiral staircase between bookshelves](https://www.pexels.com/photo/spiral-staircase-in-between-bookshelves-256477/) |
 | Light Academia | Katia Miasoed | [Piles of books](https://www.pexels.com/photo/piles-of-books-19027156/) |
+| Campfire | Mikhail Nilov | [Supplied campfire in snow](https://www.pexels.com/photo/6623922/) |
 
 The Dark Academia photograph links to Pexels' [Creative Commons license
 notice](https://www.pexels.com/creative-commons-images/); its exact notice URL
@@ -146,16 +240,14 @@ dimensions, transformations and original/derived SHA256 values.
 ## Editor tools
 
 Actions use original SVG icons with accessible names, titles and keyboard focus,
-not text buttons. The code-theme selector is independent of the website's two
-coastal themes: Follow website, DeepSeaFoam, Harbor Daylight, Midnight, Plum Glass
-and Paper, plus Dark Academia and Light Academia. Dark Academia uses warm walnut,
+not text buttons. The code-theme selector controls the whole-site families
+described above. Dark Academia uses warm walnut,
 parchment text, antique-gold keywords and sage strings; Light Academia uses a
 parchment surface, sepia ink, burgundy keywords and olive strings. Light Academia
 also uses Monaco's actual light widget base, not dark widgets over light colors.
 Bracket-pair colors stay within each Academia palette rather than using the stock
 neon yellow/blue sequence.
-These are editor palettes, not new global website themes; select Follow editor
-palette in the hamburger to opt into their matching backgrounds.
+These palettes also style the website's windows, controls and matching backgrounds.
 The optional exported setting preserves compatibility with old projects.
 
 **Format** (Shift + Alt + F) uses real Prettier for JS/TS/PHP, Ruff for Python,
@@ -214,16 +306,15 @@ line. This is not a universal runtime debugger. Java remains editor-only.
 
 ## Real debug sessions
 
-**Qualified scope: JavaScript and TypeScript, synchronous ES5-compatible
-programs, through a separate interpreter.** Normal Run still uses the existing
-nine language providers. Python, C, C++, C#, PHP, Lua, SQL and Java do not gain debugging by
-displaying markers; their Debug control is disabled.
+**Debug is available for JavaScript, TypeScript, C, C++ and C#.**
+Normal Run still uses the existing nine language providers. Python, PHP, Lua,
+SQL and Java have no debugger; their Debug control remains disabled.
 
 1. Click the glyph gutter or use F9 / the breakpoint button at the cursor.
 2. Select Debug. With breakpoints it runs to one; without them it pauses at the
    first executable statement.
 3. Use Continue, Step into or Pause. The highlighted source line is the next
-   statement; variables are read from the interpreter's actual current scopes.
+   statement; variables come from the retained program's actual current scope.
 4. Stop ends the session and removes its isolated context.
 
 JavaScript and TypeScript are transpiled to ES5 with TypeScript source maps.
@@ -239,6 +330,64 @@ outside Debug's qualified scope. Newer APIs such as Promise, Map and Set are not
 supplied. Transpilation does not create missing runtime APIs or native lexical
 scope semantics: inspection shows the ES5 interpreter state, not the normal
 QuickJS VM. Use normal Run for its supported modern programs.
+
+### C# on real .NET
+
+C# Debug compiles the original source first, then uses a self-hosted Roslyn
+syntax/semantic rewriter to insert asynchronous source checkpoints. The
+instrumented program still executes on the existing .NET WebAssembly runtime,
+with native C# arithmetic, strings, arrays, exceptions and console input/output.
+It is not translated into JavaScript or replayed to reconstruct state.
+Synchronous top-level statements, ordinary/local functions, recursion, branches
+and loops are supported. Calls between user methods are awaited so their actual
+stack and locals survive a pause.
+
+User async/await, delegates/lambdas, LINQ query syntax, custom constructors and
+accessors, virtual/interface methods, ref/out/in/params parameters, unsafe code,
+locks, goto and exception filters are outside this source-instrumentation mode.
+Unsupported programs fail visibly and can still use normal Run.
+The inspector captures definitely-assigned visible locals and parameters.
+Primitive/string/array previews are bounded; custom objects show their type
+without calling user getters or `ToString`. This is source-level step-into,
+not the browser's native managed debug adapter.
+
+### C and C++ educational interpreter
+
+C/C++ Debug uses the pinned **JSCPP educational interpreter**, not the Clang
+WebAssembly executable produced by normal Run. Functions, recursion, ordinary
+loops, primitive types, arrays, pointers and basic `stdio.h` / `iostream` are
+available. It does **not** implement full C17/C++17, STL containers such as
+`std::vector`, user classes or arbitrary headers. The default C++ Run example
+uses `vector` and therefore needs normal Run; use arrays for Debug. The debugger
+panel's **Load C++ debug example** offers an array-based starter, with confirmation
+before replacing code/breakpoints; it never silently rewrites your document.
+
+The adapter exposes the actual parsed AST for executable-breakpoint validation
+and inserts cooperative yields at the existing interpreter visitor boundary.
+Even an empty `for(;;) {}` remains interruptible. It keeps the same generator,
+memory cells, call frames and input cursor through Step/Continue. Locals exclude
+the caller's frame; uninitialized JSCPP cells may be displayed as `NaN`.
+Only the equivalent spellings `(void)` in zero-argument declarations and
+`std::cout` / `std::cin` / `std::endl` are normalized, outside comments/strings
+and without moving source coordinates. Unsupported syntax is an explicit error,
+never a silent normal-Run fallback. User macros and conditional preprocessor
+directives are rejected rather than presenting expanded coordinates as original
+source locations; ordinary supported `#include` headers remain available.
+
+For example, set a breakpoint on the `total +=` statement:
+
+```cpp
+#include <iostream>
+int main() {
+    int values[3] = {1, 2, 3};
+    int total = 0;
+    for (int i = 0; i < 3; i++) {
+        total += values[i];
+    }
+    std::cout << total << std::endl;
+    return 0;
+}
+```
 
 The inspector shows up to 80 source-declared bindings, inner scope first.
 Objects are shallow, bounded previews (two levels, twelve properties per object);

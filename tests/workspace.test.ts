@@ -63,6 +63,16 @@ test('pre-expansion projects gain only missing new language samples without losi
   legacy.active = 'lua';
   assert.throws(() => parseWorkspace(JSON.stringify(legacy)), /Lua document/);
 });
+test('removed Paper variants migrate to Default without losing saved documents or mode', () => {
+  const project = newWorkspace();
+  project.documents.python = { source: 'print("keep me")', stdin: 'saved\n', breakpoints: [1] };
+  for (const editorTheme of ['paper', 'paper-dark']) {
+    for (const theme of ['dark', 'light'] as const) {
+      const restored = parseWorkspace(JSON.stringify({ ...project, editorTheme, theme }));
+      assert.deepEqual(restored, { ...project, editorTheme: 'auto', theme });
+    }
+  }
+});
 test('new language documents retain source and input across export/import', () => {
   const project = newWorkspace();
   project.active = 'lua';

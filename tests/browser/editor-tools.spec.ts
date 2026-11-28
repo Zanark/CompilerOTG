@@ -13,7 +13,7 @@ async function exportedSource(page: Page, language: string) {
   for await (const chunk of stream!) chunks.push(Buffer.from(chunk));
   return JSON.parse(Buffer.concat(chunks).toString()).documents[language].source as string;
 }
-test('icons are named, code themes are independent and glass remains readable on mobile', async ({ page }, info) => {
+test('icons are named, themes switch as a family and glass remains readable on mobile', async ({ page }, info) => {
   await page.goto('./');
   for (const id of ['reset', 'clear', 'format', 'copy', 'run', 'debug', 'stop', 'import', 'export', 'help']) {
     const button = page.locator(`#${id}`);
@@ -27,15 +27,15 @@ test('icons are named, code themes are independent and glass remains readable on
   await expect(page.locator('#editor')).toHaveAttribute('data-code-theme', 'plum');
   await page.screenshot({ path: info.outputPath('glass-plum-dark.png'), fullPage: true });
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await expect(page.locator('#editor')).toHaveAttribute('data-code-theme', 'plum');
+  await expect(page.locator('#editor')).toHaveAttribute('data-code-theme', 'plum-light');
   const keyword = () => page.locator('.view-line').first().evaluate(element =>
     [...element.querySelectorAll('span')].filter(span => !span.children.length && span.textContent === 'const').map(span => getComputedStyle(span).color)[0]);
-  await expect.poll(keyword).toBe('rgb(200, 164, 255)');
+  await expect.poll(keyword).toBe('rgb(162, 63, 116)');
   await page.reload();
-  await expect(page.getByLabel('Code editor theme', { exact: true })).toHaveValue('plum');
+  await expect(page.getByLabel('Code editor theme', { exact: true })).toHaveValue('plum-light');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByLabel('Code editor theme', { exact: true }).selectOption('paper');
-  await page.screenshot({ path: info.outputPath('glass-paper-light.png'), fullPage: true });
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await page.screenshot({ path: info.outputPath('glass-sakura-light.png'), fullPage: true });
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

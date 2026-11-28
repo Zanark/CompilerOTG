@@ -23,7 +23,9 @@
     {
       "language": "c",
       "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/c/c-original.svg",
-      "sha256": "8cce48da91084256f15653e02bfd7046ccb34489d030cb1aa34dee766daad6b7"
+      "originalSha256": "8cce48da91084256f15653e02bfd7046ccb34489d030cb1aa34dee766daad6b7",
+      "modification": "Changed the original C silhouette fill from #a9bacd to saturated blue #268ee8; geometry and transparent background unchanged.",
+      "sha256": "c5c5b6d2b630a42c8eb91c9acaed3208b373be90a6c104706169550af4289952"
     },
     {
       "language": "cpp",

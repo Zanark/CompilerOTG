@@ -1,0 +1,213 @@
+{
+  "scope": "Bundled component-family notices. Only lodash 4.17.20 and core-js 2.6.11 versions are embedded in the pinned minified bundle; other exact bundled resolutions are not asserted.",
+  "notices": [
+    {
+      "component": "lodash",
+      "noticeSourceVersion": "4.17.20",
+      "url": "https://cdn.jsdelivr.net/npm/lodash@4.17.20/LICENSE",
+      "file": "lodash-LICENSE.txt",
+      "bytes": 1952,
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc"
+    },
+    {
+      "component": "core-js",
+      "noticeSourceVersion": "2.6.11",
+      "url": "https://cdn.jsdelivr.net/npm/core-js@2.6.11/LICENSE",
+      "file": "core-js-LICENSE.txt",
+      "bytes": 1064,
+      "sha256": "722e1193901ad1ed4460753dded483d68ca2ad0528c67f86f76abc46b9aa25f5"
+    },
+    {
+      "component": "printf",
+      "noticeSourceVersion": "0.6.0",
+      "url": "https://cdn.jsdelivr.net/npm/printf@0.6.0/LICENSE",
+      "file": "printf-LICENSE.txt",
+      "bytes": 1074,
+      "sha256": "8f345cebd8ca2b783f61e6c3aa90426de3c9f17c340171c551435bfcbaae0e83"
+    },
+    {
+      "component": "pegjs-util",
+      "noticeSourceVersion": "1.4.21",
+      "url": "https://cdn.jsdelivr.net/npm/pegjs-util@1.4.21/README.md",
+      "file": "pegjs-util-LICENSE.txt",
+      "bytes": 7436,
+      "sha256": "a1e131604d6a8153fcdf322e0966833d6dc13f6ee38c1dc7dfed8a9de2b00989"
+    },
+    {
+      "component": "pegjs",
+      "noticeSourceVersion": "0.10.0",
+      "url": "https://cdn.jsdelivr.net/npm/pegjs@0.10.0/LICENSE",
+      "file": "pegjs-LICENSE.txt",
+      "bytes": 1060,
+      "sha256": "e56890ff38a31e1adc0617f57c23056289dd27a9ff6263eaf6137dacd1253d9d"
+    },
+    {
+      "component": "babel-polyfill",
+      "noticeSourceVersion": "6.26.0",
+      "url": "https://raw.githubusercontent.com/babel/babel/v6.26.0/LICENSE",
+      "file": "babel-polyfill-LICENSE.txt",
+      "bytes": 1099,
+      "sha256": "f533455c5981c9213689ee68bcc54fb717d8396739781b7e30c344e94323d752"
+    },
+    {
+      "component": "@babel/runtime",
+      "noticeSourceVersion": "7.12.13",
+      "url": "https://cdn.jsdelivr.net/npm/@babel/runtime@7.12.13/LICENSE",
+      "file": "@babel-runtime-LICENSE.txt",
+      "bytes": 1106,
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "component": "regenerator-runtime",
+      "noticeSourceVersion": "0.13.7",
+      "url": "https://cdn.jsdelivr.net/npm/regenerator-runtime@0.13.7/LICENSE",
+      "file": "regenerator-runtime-LICENSE.txt",
+      "bytes": 1080,
+      "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+    },
+    {
+      "component": "buffer",
+      "noticeSourceVersion": "5.2.1",
+      "url": "https://cdn.jsdelivr.net/npm/buffer@5.2.1/LICENSE",
+      "file": "buffer-LICENSE.txt",
+      "bytes": 1106,
+      "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+    },
+    {
+      "component": "base64-js",
+      "noticeSourceVersion": "1.3.1",
+      "url": "https://cdn.jsdelivr.net/npm/base64-js@1.3.1/LICENSE",
+      "file": "base64-js-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "component": "ieee754",
+      "noticeSourceVersion": "1.1.13",
+      "url": "https://cdn.jsdelivr.net/npm/ieee754@1.1.13/LICENSE",
+      "file": "ieee754-LICENSE.txt",
+      "bytes": 1465,
+      "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+    },
+    {
+      "component": "process",
+      "noticeSourceVersion": "0.11.10",
+      "url": "https://cdn.jsdelivr.net/npm/process@0.11.10/LICENSE",
+      "file": "process-LICENSE.txt",
+      "bytes": 1098,
+      "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b"
+    },
+    {
+      "component": "process-nextick-args",
+      "noticeSourceVersion": "2.0.1",
+      "url": "https://cdn.jsdelivr.net/npm/process-nextick-args@2.0.1/license.md",
+      "file": "process-nextick-args-LICENSE.txt",
+      "bytes": 1064,
+      "sha256": "ecdccbcf39024f624ded480c01c0b25458e1eca8f26ecf040933865ce56d9a4f"
+    },
+    {
+      "component": "core-util-is",
+      "noticeSourceVersion": "1.0.2",
+      "url": "https://cdn.jsdelivr.net/npm/core-util-is@1.0.2/LICENSE",
+      "file": "core-util-is-LICENSE.txt",
+      "bytes": 1077,
+      "sha256": "33b734d60042d0fe0c92dd1fc1e874193a1c899ec3e276a2eb935d2d0bf5b710"
+    },
+    {
+      "component": "inherits",
+      "noticeSourceVersion": "2.0.4",
+      "url": "https://cdn.jsdelivr.net/npm/inherits@2.0.4/LICENSE",
+      "file": "inherits-LICENSE.txt",
+      "bytes": 749,
+      "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+    },
+    {
+      "component": "isarray",
+      "noticeSourceVersion": "1.0.0",
+      "url": "https://cdn.jsdelivr.net/npm/isarray@1.0.0/README.md",
+      "file": "isarray-LICENSE.txt",
+      "bytes": 1890,
+      "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+    },
+    {
+      "component": "readable-stream",
+      "noticeSourceVersion": "2.3.7",
+      "url": "https://cdn.jsdelivr.net/npm/readable-stream@2.3.7/LICENSE",
+      "file": "readable-stream-LICENSE.txt",
+      "bytes": 2337,
+      "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+    },
+    {
+      "component": "safe-buffer",
+      "noticeSourceVersion": "5.1.2",
+      "url": "https://cdn.jsdelivr.net/npm/safe-buffer@5.1.2/LICENSE",
+      "file": "safe-buffer-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    },
+    {
+      "component": "string_decoder",
+      "noticeSourceVersion": "1.1.1",
+      "url": "https://cdn.jsdelivr.net/npm/string_decoder@1.1.1/LICENSE",
+      "file": "string_decoder-LICENSE.txt",
+      "bytes": 2338,
+      "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+    },
+    {
+      "component": "util",
+      "noticeSourceVersion": "0.10.4",
+      "url": "https://cdn.jsdelivr.net/npm/util@0.10.4/LICENSE",
+      "file": "util-LICENSE.txt",
+      "bytes": 1096,
+      "sha256": "6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43"
+    },
+    {
+      "component": "util-deprecate",
+      "noticeSourceVersion": "1.0.2",
+      "url": "https://cdn.jsdelivr.net/npm/util-deprecate@1.0.2/LICENSE",
+      "file": "util-deprecate-LICENSE.txt",
+      "bytes": 1102,
+      "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+    },
+    {
+      "component": "events",
+      "noticeSourceVersion": "1.1.1",
+      "url": "https://cdn.jsdelivr.net/npm/events@1.1.1/LICENSE",
+      "file": "events-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599"
+    },
+    {
+      "component": "stream-browserify",
+      "noticeSourceVersion": "2.0.2",
+      "url": "https://cdn.jsdelivr.net/npm/stream-browserify@2.0.2/LICENSE",
+      "file": "stream-browserify-LICENSE.txt",
+      "bytes": 1103,
+      "sha256": "ff151c00207c908581639851dd8504ce4255be0650b2b236edec2aa90342b0cd"
+    },
+    {
+      "component": "timers-browserify",
+      "noticeSourceVersion": "2.0.12",
+      "url": "https://cdn.jsdelivr.net/npm/timers-browserify@2.0.12/LICENSE.md",
+      "file": "timers-browserify-LICENSE.txt",
+      "bytes": 2505,
+      "sha256": "d5f14c3258420dfe5a3b641a143d6e6dd90eabb5962244d937e25699c3a45ec9"
+    },
+    {
+      "component": "is-buffer",
+      "noticeSourceVersion": "1.1.6",
+      "url": "https://cdn.jsdelivr.net/npm/is-buffer@1.1.6/LICENSE",
+      "file": "is-buffer-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+    },
+    {
+      "component": "browser-pack",
+      "noticeSourceVersion": "6.1.0",
+      "url": "https://cdn.jsdelivr.net/npm/browser-pack@6.1.0/LICENSE",
+      "file": "browser-pack-LICENSE.txt",
+      "bytes": 1073,
+      "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+    }
+  ]
+}

@@ -2,16 +2,23 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperUrl } from '../src/wallpaper-settings.ts';
 
-test('wallpapers follow website colors by default without coupling editor-only palettes', () => {
+test('default wallpapers follow the unified palette while explicit backgrounds stay independent', () => {
   const settings = defaultWallpaper();
-  assert.equal(resolveWallpaper(settings.choice, 'dark', 'paper'), 'deepseafoam');
-  assert.equal(resolveWallpaper(settings.choice, 'light', 'plum'), 'harbor-daylight');
+  assert.equal(resolveWallpaper(settings.choice, 'dark', 'deepseafoam'), 'deepseafoam');
+  assert.equal(resolveWallpaper(settings.choice, 'light', 'plum'), 'plum');
   assert.equal(resolveWallpaper('editor', 'light', 'plum'), 'plum');
   assert.equal(resolveWallpaper('editor', 'light', 'dark-academia'), 'dark-academia');
   assert.equal(resolveWallpaper('editor', 'dark', 'light-academia'), 'light-academia');
   assert.equal(resolveWallpaper('editor', 'light', 'auto'), 'harbor-daylight');
-  assert.equal(resolveWallpaper('midnight', 'light', 'paper'), 'midnight');
+  assert.equal(resolveWallpaper('midnight', 'light', 'harbor-daylight'), 'midnight');
   assert.equal(resolveWallpaper('none', 'dark', 'auto'), 'none');
+  assert.equal(resolveWallpaper('website', 'light', 'midnight-light'), 'midnight');
+  assert.equal(resolveWallpaper('website', 'light', 'plum-light'), 'sakura');
+  assert.equal(resolveWallpaper('website', 'light', 'campfire-light'), 'campfire');
+});
+test('removed Paper wallpaper follows the active theme without discarding brightness or custom metadata', () => {
+  const saved = { version: 1, choice: 'paper', brightness: 23, custom: { type: 'file' } };
+  assert.deepEqual(parseWallpaper(JSON.stringify(saved)), { ...saved, choice: 'website' });
 });
 test('wallpaper preferences preserve brightness endpoints and custom sources, not unknown fields', () => {
   for (const brightness of [0, 100]) {

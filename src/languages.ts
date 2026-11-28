@@ -12,6 +12,15 @@ export const languages = [
 ] as const;
 
 export type LanguageId = typeof languages[number]['id'];
+export const cppDebugSample = '#include <iostream>\n\nint main() {\n    int values[3] = {1, 2, 3};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += values[i];\n    }\n    std::cout << total << std::endl;\n    return 0;\n}\n';
+export function supportsDebug(language: LanguageId) {
+  return ['javascript', 'typescript', 'c', 'cpp', 'csharp'].includes(language);
+}
+export function debugDescription(language: LanguageId) {
+  return language === 'csharp' ? 'C# · .NET source checkpoints · synchronous console programs'
+    : language === 'c' || language === 'cpp' ? 'C/C++ · JSCPP educational subset · no STL/classes · Run uses Clang'
+    : 'JS/TS · synchronous ES5-compatible debugging';
+}
 export function isLanguage(value: unknown): value is LanguageId {
   return languages.some(language => language.id === value);
 }

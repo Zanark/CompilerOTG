@@ -1,14 +1,15 @@
-import type { EditorTheme } from './editor-themes.ts';
+import { resolveTheme, type EditorTheme } from './editor-themes.ts';
 
 export const WALLPAPER_KEY = 'cotg.wallpaper.v1';
 export const wallpaperPresets = [
   { id: 'deepseafoam', name: 'DeepSeaFoam', author: 'Shreyaan Vashishtha', photo: 'water-foam-on-coast-17512580' },
   { id: 'harbor-daylight', name: 'Harbor Daylight', author: 'aboodi vesakaran', photo: 'close-up-of-a-rope-19664323' },
-  { id: 'midnight', name: 'Midnight', author: 'Ivan Mudruk', photo: 'stars-at-night-11566000' },
-  { id: 'plum', name: 'Plum Glass', author: 'Julia Filirovska', photo: 'blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374' },
-  { id: 'paper', name: 'Paper', author: 'Sahir Sujahudeen', photo: 'aerial-viewof-sand-2563810' },
+  { id: 'midnight', name: 'Midnight', author: 'Masi', photo: '27195711' },
+  { id: 'plum', name: 'Plum', author: 'Julia Filirovska', photo: 'blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374' },
+  { id: 'sakura', name: 'Sakura', author: 'Tina Tinka', photo: '9207849' },
   { id: 'dark-academia', name: 'Dark Academia', author: 'Pixabay', photo: 'spiral-staircase-in-between-bookshelves-256477' },
   { id: 'light-academia', name: 'Light Academia', author: 'Katia Miasoed', photo: 'piles-of-books-19027156' },
+  { id: 'campfire', name: 'Campfire', author: 'Mikhail Nilov', photo: '6623922' },
 ] as const;
 export type WallpaperPreset = typeof wallpaperPresets[number]['id'];
 export type WallpaperChoice = WallpaperPreset | 'website' | 'editor' | 'custom' | 'none';
@@ -34,7 +35,10 @@ export function wallpaperUrl(input: string): string {
 }
 export function parseWallpaper(json: string): WallpaperSettings {
   const value = JSON.parse(json) as Partial<WallpaperSettings> | null;
-  if (!value || value.version !== 1 || !['website', 'editor', 'custom', 'none', ...wallpaperPresets.map(preset => preset.id)].includes(value.choice ?? '')
+  const savedChoice: unknown = value?.choice;
+  const choice = savedChoice === 'paper' ? 'website' : savedChoice;
+  if (!value || value.version !== 1 || typeof choice !== 'string'
+    || !['website', 'editor', 'custom', 'none', ...wallpaperPresets.map(preset => preset.id)].includes(choice)
     || !Number.isInteger(value.brightness) || value.brightness! < 0 || value.brightness! > 100) {
     throw new Error('Invalid wallpaper settings.');
   }
@@ -44,12 +48,16 @@ export function parseWallpaper(json: string): WallpaperSettings {
     else if (value.custom?.type === 'url' && typeof value.custom.url === 'string') custom = { type: 'url', url: wallpaperUrl(value.custom.url) };
     else throw new Error('Invalid custom wallpaper.');
   }
-  if (value.choice === 'custom' && !custom) throw new Error('Custom wallpaper is missing.');
-  return { version: 1, choice: value.choice!, brightness: value.brightness!, ...(custom ? { custom } : {}) };
+  if (choice === 'custom' && !custom) throw new Error('Custom wallpaper is missing.');
+  return { version: 1, choice: choice as WallpaperChoice, brightness: value.brightness!, ...(custom ? { custom } : {}) };
 }
 export function resolveWallpaper(choice: WallpaperChoice, theme: 'dark' | 'light', editor: EditorTheme): WallpaperPreset | 'custom' | 'none' {
-  const coastal = theme === 'dark' ? 'deepseafoam' : 'harbor-daylight';
-  if (choice === 'website') return coastal;
-  if (choice === 'editor') return editor === 'auto' ? coastal : editor;
+  if (choice === 'website' || choice === 'editor') {
+    const variant = resolveTheme(editor, theme);
+    if (variant === 'midnight-light') return 'midnight';
+    if (variant === 'plum-light') return 'sakura';
+    if (variant === 'campfire-light') return 'campfire';
+    return variant;
+  }
   return choice;
 }

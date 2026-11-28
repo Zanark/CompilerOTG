@@ -3,6 +3,36 @@
   "roslynRevision": "c19ad8ee486e59061514697f8b63755cb6f1d300",
   "files": [
     {
+      "path": "debug/CompilerOTG.Instrumentation.dll",
+      "bytes": 26112,
+      "sha256": "bb09af09699f89a5850dc48ce1faa930412ad9e51658baa3d1f211275ac57703"
+    },
+    {
+      "path": "debug/provenance.json",
+      "bytes": 626,
+      "sha256": "42d9672f77d76691579dc3e39934017975ab644cbcfe46f3179b74ab67e5e752"
+    },
+    {
+      "path": "jscpp/JSCPP.debug.js",
+      "bytes": 619567,
+      "sha256": "4f8e229feac0fd73403bb6bb804677c0e73298d49bd67f184feaff70b57e1a4a"
+    },
+    {
+      "path": "jscpp/JSCPP.es5.min.js",
+      "bytes": 619555,
+      "sha256": "e73047b962bd8fa92faf493873b38990b63df876e67dc0a7dfc7c0fc046e7fdd"
+    },
+    {
+      "path": "jscpp/LICENSE",
+      "bytes": 1076,
+      "sha256": "f9a2ae099c6f3435598d2a7dbffb77c7a236b4a2ab39d255ef391787d2bb1a81"
+    },
+    {
+      "path": "jscpp/provenance.json",
+      "bytes": 879,
+      "sha256": "2fb7cf47c85e0ece7825d0b8763be89aa6bc14c59a15c1d987e58e7e07fd6067"
+    },
+    {
       "path": "licenses/libcxx-8.0.1.txt",
       "bytes": 3493,
       "sha256": "c3b21ee90de785b9e45590253fd08fb22b269abccaadb175c4d96d7f420340cd"

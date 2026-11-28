@@ -1,0 +1,12 @@
+{
+  "component": "CompilerOTG.Instrumentation.dll",
+  "author": "CompilerOTG project",
+  "source": "tools/csharp-debugger/Rewriter.cs",
+  "buildProject": "tools/csharp-debugger/CompilerOTG.Instrumentation.csproj",
+  "sdk": "10.0.115",
+  "roslynAssemblyVersion": "5.0.0.0",
+  "targetFramework": "net10.0",
+  "sha256": "bb09af09699f89a5850dc48ce1faa930412ad9e51658baa3d1f211275ac57703",
+  "purpose": "Own semantic source instrumenter; uses existing browser Roslyn/.NET references, not a native debug adapter",
+  "reproduction": "See docs/development.md. Ordinary website builds use this checked-in generated DLL."
+}

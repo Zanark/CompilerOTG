@@ -272,6 +272,216 @@
       "number": 18,
       "url": "https://github.com/Zanark/CompilerOTG/issues/18",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMnLVY"
+    },
+    "cotg-20": {
+      "baseline": {
+        "title": "[cotg-20] C#, C and C++ browser-local debuggers",
+        "managed": "96bb3c217e30f5f4786d9cb296b5f4b0da5aa3ebb485835f54d06d4553362e7e",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjUV8rg",
+      "number": 19,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/19",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMnoMA"
+    },
+    "cotg-21": {
+      "baseline": {
+        "title": "[cotg-21] Paired dark and light theme variants",
+        "managed": "8d5566324356400ddcb0ebd80e3e691fcd5dcaa5be62f8d176499b4a5e8bbe22",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwC8g",
+      "number": 20,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/20",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo0cM"
+    },
+    "cotg-22": {
+      "baseline": {
+        "title": "[cotg-22] Transparent floating language logos",
+        "managed": "48b4154fca5389e996e903303534536194dc89b94b898cd879e97b9c0b19e95c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwKYQ",
+      "number": 21,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/21",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo0hU"
+    },
+    "cotg-23": {
+      "baseline": {
+        "title": "[cotg-23] Default theme option label",
+        "managed": "7f247a586a85574c79977f5c1411bfe25af72c8e3bc468b9df9076bd4fbe2bf4",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwSCA",
+      "number": 22,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/22",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo0mI"
+    },
+    "cotg-24": {
+      "baseline": {
+        "title": "[cotg-24] Unified website, editor and wallpaper themes",
+        "managed": "3dcd7bbd7b0a58d8f484a613c36e4f9049c977de3aacebd22a431f9136b13cff",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwZHQ",
+      "number": 23,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/23",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo0so"
+    },
+    "cotg-25": {
+      "baseline": {
+        "title": "[cotg-25] Polished square glass dropdowns",
+        "managed": "994d721fb15b4ad268f3cba21d22069fb3bb7523c242e9a347a07c5ff777e866",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwgow",
+      "number": 24,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/24",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo0yQ"
+    },
+    "cotg-26": {
+      "baseline": {
+        "title": "[cotg-26] Campfire theme and supplied wallpaper",
+        "managed": "8e6f1acd79ceb1db7227244b9059b221e7c5c35acccd333ca42a7b6654d5d59c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwnRw",
+      "number": 25,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/25",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo028"
+    },
+    "cotg-27": {
+      "baseline": {
+        "title": "[cotg-27] Owner-selected Midnight wallpaper",
+        "managed": "31939fce526ad6d0679721b488334ccb232731ea180d961742598b2079bf4d00",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjVwt4g",
+      "number": 26,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/26",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMo08o"
+    },
+    "cotg-28": {
+      "baseline": {
+        "title": "[cotg-28] Reliable rapid theme and wallpaper switching",
+        "managed": "5505bdadf110edcbc8f1ea8a6fd106debd891bf8b0fa38176174b362ea795b0c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWY7dg",
+      "number": 27,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/27",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQno"
+    },
+    "cotg-29": {
+      "baseline": {
+        "title": "[cotg-29] Plum dark mode and Sakura light counterpart",
+        "managed": "7538f28f31ea5cfa266644ebe183f01de68a865aed460f4c7fc81ee30ab40329",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWZBeQ",
+      "number": 28,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/28",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQsA"
+    },
+    "cotg-30": {
+      "baseline": {
+        "title": "[cotg-30] Remove the Paper theme family",
+        "managed": "e02ec58348e9b31c426b384438b2e792cb4ed1d7ea22015763c18b55cbaf3256",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWZHKg",
+      "number": 29,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/29",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQwc"
+    },
+    "cotg-31": {
+      "baseline": {
+        "title": "[cotg-31] Equal padding across every workspace top bar",
+        "managed": "ccbf19585aa7268b93b7f5a22264b97818a33c55ac791813f6a415ad81ebee54",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWZMLQ",
+      "number": 30,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/30",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQ00"
+    },
+    "cotg-32": {
+      "baseline": {
+        "title": "[cotg-32] Drag-resizable workspace panes",
+        "managed": "4444c2962df32ef6ffb04788c7c866458aefe73fa82996697531271ee04b127a",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWZQ5g",
+      "number": 31,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/31",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQ4c"
+    },
+    "cotg-33": {
+      "baseline": {
+        "title": "[cotg-33] Workspace-width navbar and consolidated theme controls",
+        "managed": "9b1acd90b00c4d5bfba554e83b19ff6cfd4376c06d1bebdf52ff1144bede9f9d",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjWZWQw",
+      "number": 32,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/32",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMpQ8E"
     }
   }
 }

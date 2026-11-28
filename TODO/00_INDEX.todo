@@ -1,6 +1,6 @@
 CompilerOTG workstream index
 
-Status: DONE
+Status: IN_PROGRESS
 Milestone: Browser-local multi-language IDE on GitHub Pages
 Dependencies: None
 Purpose: Navigate bounded workstreams without duplicating their task details.
@@ -25,12 +25,59 @@ Tasks:
   cotg-17 | DONE | 17_OTG_LOGO_GEOMETRY.todo | Depends on cotg-14
   cotg-18 | DONE | 18_THEME_WALLPAPERS.todo | Depends on cotg-08, cotg-11
   cotg-19 | DONE | 19_GLASS_LANGUAGE_RELEASE.todo | Depends on cotg-17, cotg-18
+  cotg-20 | IN_PROGRESS | 20_NATIVE_DEBUGGERS.todo | Depends on cotg-09, cotg-16
+  cotg-21 | DONE | 21_PAIRED_THEME_VARIANTS.todo | Depends on cotg-18
+  cotg-22 | DONE | 22_FLOATING_LANGUAGE_LOGOS.todo | Depends on cotg-19
+  cotg-23 | DONE | 23_DEFAULT_THEME_LABEL.todo | Depends on cotg-11
+  cotg-24 | DONE | 24_UNIFIED_WEBSITE_THEMES.todo | Depends on cotg-21
+  cotg-25 | DONE | 25_GLASS_DROPDOWNS.todo | Depends on cotg-11
+  cotg-26 | DONE | 26_CAMPFIRE_THEME.todo | Depends on cotg-21, cotg-24
+  cotg-27 | DONE | 27_MIDNIGHT_WALLPAPER.todo | Depends on cotg-18
+  cotg-28 | DONE | 28_RELIABLE_WALLPAPER_SWITCHING.todo | Depends on cotg-24
+  cotg-29 | DONE | 29_PLUM_SAKURA_PAIR.todo | Depends on cotg-21, cotg-24, cotg-28
+  cotg-30 | DONE | 30_REMOVE_PAPER_THEME.todo | Depends on cotg-21, cotg-24
+  cotg-31 | DONE | 31_EQUAL_TOPBAR_PADDING.todo | Depends on cotg-22, cotg-25
+  cotg-32 | DONE | 32_RESIZABLE_WORKSPACE.todo | Depends on cotg-09, cotg-31
+  cotg-33 | DONE | 33_NAVBAR_THEME_CONTROLS.todo | Depends on cotg-24, cotg-31
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest local appearance28-33complete: reliable bundled image reuse, snow-blue
+  Campfire6623922, Plum/Sakura9207849, removed Paper with safe saved-code
+  migration, equal6pxheader insets, draggable panes and full-width navbar with
+  all appearance controls. Five theme families remain; language bar45.6px,
+  filled marks32px, desktop navbar46px. No Java runtime or debugger-limit change.
+  Final strict build/370runtime hashes,27unit/24foundation pass. Broad98-case
+  run passed97; its sole failure was a superseded narrow-navbar assertion.
+  Updated that assertion and added260pxresized-toolbar containment; final48
+  affected real-browser cases pass. Distinct candidates/results are not conflated.
+  Final immutable local build504239e1served at http://127.0.0.1:4177/ .
+  Root response matches exact injected index6345a26dddafc666651f6b535b16176e6d2ab31d9e1b0dd839af8b466156ea01.
+  Actual desktop/mobile/picker captures and regenerated README media reviewed;
+  appearance9frames/12.6sand real JS/TS execution4frames/6.4sdecode correctly.
+  All9retained photo receipts match actual4Kfiles; Paper asset absent.
+  Refresh-only promotion retains old versioned assets and never reloads the
+  owner's browser. Push/deployment/live-site checks remain paused.
+  Latest32issue/Project mappings verified with persistent original backlinks:
+ 30closed/COMPLETED/Done, Java Backlog, native delivery In progress.
+  Full32mapping repeat32no-ops/zero creates or blockers. Receipts:
+  .todo-sync/layout-appearance-final-apply.json and
+  .todo-sync/layout-appearance-final-noop.json.
+  Earlier local appearance21-27complete: six paired whole-site theme families,
+  independent wallpaper overrides, Default label, square glass native pickers,
+  exact supplied Campfire/Midnight images and compact transparent floating logos.
+  Latest owner correction:32pxlogo/45.6pxlanguage toolbar/52pxnavbar, reducing
+  the original language bar height by40%. Strict build/
+  370runtime hashes,25unit/24foundation pass. Full90browser cases pass before
+  the last size-only change; final40affected cases pass afterward. Current
+  desktop/mobile renders and regenerated README media reviewed separately.
+  Push/deploy/live-site tests remain paused; this is not a new public release.
+  All26issue/Project mappings verified:24closed/COMPLETED/Done, Java Backlog
+  and native debugger delivery In progress. Seven appearance issues20-26Done.
+  Full26mapping no-op receipt: .todo-sync/appearance-final-noop.json.
   Latest published glass/language/visual-README release28393f5: workflow
  46142945969and successful Pages deployment8129143007match exact source.
  19unit/24foundation/364runtime hashes/72hosted cases pass; all72also pass
@@ -114,6 +161,16 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-28 - Completed latest theme fixes, equal headers, resizable panes and
+  consolidated full-width navbar. Final48affected cases pass after obsolete
+  geometry assertion correction; latest local preview and real media updated.
+  2026-11-28 - Owner additionally requested40%shorter language bar and a local
+  review server; final geometry qualified, filled logo artwork preserved.
+  2026-11-28 - Completed all seven requested local appearance workstreams and
+  restored compact toolbar geometry after the owner's latest correction.
+  2026-11-28 - Recorded all seven new appearance requests as separate numbered
+  workstreams before implementation. Remote issue/Project synchronization is
+  pending, not claimed complete. Push/deploy/live-site checks remain paused.
   2026-11-28 - Completed wallpaper controls, seven licensed/source-receipted 4K
   assets and both Academia palettes. Owner's exact lilac photo supersedes the
   initial Plum landscape and intermediate sky. No new publication claimed.

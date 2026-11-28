@@ -1,15 +1,16 @@
 import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
 import TypeScriptWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
-import { languages, languageFor, type LanguageId } from './languages.ts';
+import { languages, languageFor, supportsDebug as languageSupportsDebug, debugDescription, cppDebugSample, type LanguageId } from './languages.ts';
 import { newWorkspace, parseWorkspace, STORAGE_KEY, MAX_SOURCE, MAX_INPUT, MAX_IMPORT } from './workspace.ts';
 import { Execution } from './execution.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent } from './protocol.ts';
 import { applyEditorTheme, createAppearance, themeControlMarkup } from './appearance.ts';
-import { editorThemes } from './editor-themes.ts';
+import { editorThemes, pairedTheme, resolveTheme, themeMode } from './editor-themes.ts';
 import { action, icon } from './icons.ts';
 import { formatDocument } from './formatting.ts';
 import { createWallpapers, wallpaperMarkup } from './wallpapers.ts';
+import { createPaneLayout } from './layout.ts';
 import './style.css';
 
 self.MonacoEnvironment = {
@@ -22,6 +23,7 @@ app.innerHTML = `
   <header class="topbar">
     <a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
     <nav aria-label="Workspace actions">
+      <select id="editor-theme" aria-label="Code editor theme" title="Theme · editor, windows and wallpaper">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
       ${action('import', 'Import project', 'import')}
       ${action('export', 'Export project', 'export')}
       ${action('help', 'Help', 'help')}
@@ -34,11 +36,10 @@ app.innerHTML = `
     <section class="workspace" aria-label="Coding workspace">
       <div id="editor-pane" class="editor-column">
         <div class="toolbar">
-          <label class="language-label"><span class="sr-only">Language</span><img id="language-logo" src="./languages/javascript.svg" width="52" height="52" alt="" /><select id="language" aria-label="Programming language">${languages.map(language => `<option value="${language.id}">${language.name}</option>`).join('')}</select></label>
+          <label class="language-label"><span class="sr-only">Language</span><img id="language-logo" src="./languages/javascript.svg" width="32" height="32" alt="" /><select id="language" aria-label="Programming language">${languages.map(language => `<option value="${language.id}">${language.name}</option>`).join('')}</select></label>
           <div class="run-actions">${action('stop', 'Stop', 'stop', 'stop-button', true)}${action('debug', 'Debug', 'debug', 'debug-button')}${action('run', 'Run code', 'play', 'run-button')}</div>
         </div>
         <div class="filebar"><span class="file-tab"><span id="file-icon">JS</span><span id="filename">main.js</span></span><div class="file-actions">
-          <select id="editor-theme" aria-label="Code editor theme" title="Code editor theme only">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
           ${action('toggle-breakpoint', 'Toggle breakpoint at cursor', 'breakpoint')}
           ${action('format', 'Format code', 'format')}
           ${action('copy', 'Copy formatted code', 'copy')}
@@ -48,26 +49,31 @@ app.innerHTML = `
         <div id="editor" aria-label="Source code editor"></div>
         <div class="editor-footer"><span id="completion"></span><span id="code-status" role="status"></span><span id="cursor">Ln 1, Col 1</span></div>
       </div>
+      <div id="column-resizer" class="pane-resizer column-resizer" role="separator" aria-label="Resize editor and output columns" aria-orientation="vertical" aria-controls="editor-pane console-pane" tabindex="0"></div>
       <aside class="io-column" aria-label="Program input and output">
         <section id="console-pane" class="output-panel"><div class="panel-heading"><h2>Console</h2><div class="panel-actions">${action('clear', 'Clear console', 'clear')}${action('console-fullscreen', 'Enter console fullscreen', 'expand')}</div></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><span class="console-empty">Output</span></div><div class="output-footer"><span id="run-state" role="status">Ready</span><span id="elapsed"></span></div></section>
+        <div id="debug-resizer" class="pane-resizer row-resizer" role="separator" aria-label="Resize console and debugger" aria-orientation="horizontal" aria-controls="console-pane debugger-panel" tabindex="0" hidden></div>
         <details id="debugger-panel" class="debugger-panel"><summary>Debugger</summary>
           <div class="debug-controls">${action('continue', 'Continue', 'continue', '', true)}${action('step', 'Step into', 'step', '', true)}${action('pause', 'Pause', 'pause', '', true)}</div>
           <p id="debug-location" role="status">JS/TS · synchronous ES5-compatible debugging</p>
+          <button id="debug-example" hidden>Load C++ debug example</button>
           <div id="breakpoint-list" aria-label="Breakpoints"></div>
           <dl id="variables" aria-label="Variables"></dl>
         </details>
-        <section class="input-panel"><div class="panel-heading"><h2>Standard input</h2></div><label class="sr-only" for="stdin">Standard input supplied before execution</label><textarea id="stdin" spellcheck="false" maxlength="${MAX_INPUT}" placeholder="Input before execution"></textarea></section>
+        <div id="input-resizer" class="pane-resizer row-resizer" role="separator" aria-label="Resize debugger and input" aria-orientation="horizontal" aria-controls="debugger-panel input-pane" tabindex="0"></div>
+        <section id="input-pane" class="input-panel"><div class="panel-heading"><h2>Standard input</h2></div><label class="sr-only" for="stdin">Standard input supplied before execution</label><textarea id="stdin" spellcheck="false" maxlength="${MAX_INPUT}" placeholder="Input before execution"></textarea></section>
       </aside>
+      <div id="height-resizer" class="pane-resizer row-resizer workspace-height-resizer" role="separator" aria-label="Resize workspace height" aria-orientation="horizontal" aria-controls="editor-pane console-pane" tabindex="0"></div>
     </section>
     <div class="workspace-meta"><span id="save-state" role="status">Saved on this device</span><span id="runtime"></span></div>
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
-    <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into and variables for JavaScript/TypeScript through a separate synchronous ES5 interpreter; modern syntax is transpiled with source maps. Async/await, modules and newer runtime APIs are not supported in Debug. Normal Run uses separate language VMs. Other languages do not have a qualified debugger.</p>
+    <p>Ctrl/Cmd + Enter runs your program. Set breakpoints in the left gutter or with F9. Debug offers pause, step into, continue and live variables. JS/TS uses a synchronous ES5 interpreter with source maps; async/await, modules and newer runtime APIs are unsupported. C# uses real .NET with source checkpoints for synchronous console programs; user async, delegates, custom constructors/accessors and virtual/interface methods are unsupported. C/C++ uses the JSCPP educational interpreter for functions, loops, arrays, pointers and basic stdio/iostream; it is not a Clang debugger and does not support STL containers, classes or full C17/C++17. Normal Run is unchanged. Other languages have no qualified debugger.</p>
     <p>JS/TS have semantic IntelliSense. Other languages have snippets and document-word completion. Java is editor-only.</p>
-    <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Code theme affects only the editor; Follow website links it to the coastal theme.</p>
+    <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Theme selection updates the editor, all windows and the matching wallpaper. Default (theme) uses DeepSeaFoam / Harbor Daylight. The sun/moon button switches the selected family's dark and light variants.</p>
     <p>PHP 8.2 is a console-style CGI build, not a web server or CLI; read the input panel as a request body with fopen("php://input", "r") and fgets(), not STDIN or php://stdin. Lua 5.4 supports native io.read/write. SQL uses SQLite with a fresh in-memory database per Run and no standard input. SQL shell errors without an exact source line remain in the console.</p>
     <p>Each pane has its own fullscreen control; Escape returns to the workspace. Reported run errors highlight their source lines. Unlocated runtime or infrastructure failures remain in the console; source edits clear stale highlights.</p>
-    <p>The navbar hamburger opens wallpaper settings. Brightness affects only the image. Built-in 4K photos are self-hosted; custom files stay on this device, while HTTPS image links contact their host. Wallpaper settings/files are separate from project exports. Follow editor palette is opt-in; the website keeps its two coastal themes.</p>
+    <p>The navbar hamburger opens wallpaper settings. Brightness affects only the image. Built-in photos are self-hosted; custom files stay on this device, while HTTPS image links contact their host. Wallpaper-only changes never change the theme. Selecting a theme or switching its mode restores its matching background; your custom image remains available in settings. Wallpaper settings/files are separate from project exports.</p>
     <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
     <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>
     <p>DeepSeaFoam / Harbor Daylight palettes. <a href="https://github.com/Zanark/CompilerOTG" target="_blank" rel="noopener noreferrer">Source and runtime notices</a>.</p>
@@ -165,7 +171,7 @@ for (const language of languages) {
 }
 const selector = element<HTMLSelectElement>('language');
 const stdin = element<HTMLTextAreaElement>('stdin');
-const supportsDebug = () => workspace.active === 'javascript' || workspace.active === 'typescript';
+const supportsDebug = () => languageSupportsDebug(workspace.active);
 function decorateBreakpoints(language: LanguageId) {
   const model = models.get(language)!;
   const ids = model.deltaDecorations(breakpointDecorations.get(language) ?? [],
@@ -237,18 +243,25 @@ function scheduleSave() {
   saveTimer = setTimeout(save, 250);
 }
 const appearance = createAppearance(element<HTMLButtonElement>('theme'));
-const wallpapers = createWallpapers(warn);
-function applyTheme(animate = false) {
+const paneLayout = createPaneLayout(warn);
+const wallpapers = createWallpapers(warn, () => {
+  if (!notice.textContent?.startsWith('Wallpaper not changed: ')) return;
+  notice.textContent = '';
+  notice.hidden = true;
+});
+function applyTheme(animate = false, resetWallpaper = false) {
+  const variant = resolveTheme(workspace.editorTheme ?? 'auto', workspace.theme);
+  workspace.theme = themeMode(variant);
   appearance.apply(workspace.theme, animate);
   element<HTMLSelectElement>('editor-theme').value = workspace.editorTheme ?? 'auto';
-  applyEditorTheme(element('editor'), workspace.editorTheme ?? 'auto');
-  wallpapers.setTheme(workspace.theme, workspace.editorTheme ?? 'auto');
+  applyEditorTheme(element('editor'), variant);
+  wallpapers.setTheme(workspace.theme, workspace.editorTheme ?? 'auto', resetWallpaper);
 }
 element<HTMLSelectElement>('editor-theme').onchange = () => {
   const selected = editorThemes.find(([id]) => id === element<HTMLSelectElement>('editor-theme').value);
   if (!selected) return;
   workspace.editorTheme = selected[0];
-  applyTheme();
+  applyTheme(false, true);
   save();
 };
 const help = element<HTMLDialogElement>('help-dialog');
@@ -271,9 +284,12 @@ function selectLanguage() {
   element<HTMLButtonElement>('run').disabled = unavailable || formattingActive || !element<HTMLButtonElement>('stop').disabled;
   element('run').title = unavailable ? 'Java execution is unavailable; editing and export still work.' : 'Run code on your device';
   element<HTMLButtonElement>('debug').disabled = !supportsDebug() || running || formattingActive;
-  element('debug').title = supportsDebug() ? 'Debug synchronous ES5-compatible JS/TS with breakpoints' : 'No qualified debugger for this language';
+  element('debug').title = supportsDebug() ? debugDescription(workspace.active) : 'No qualified debugger for this language';
+  if (!debugging) element('debug-location').textContent = debugDescription(workspace.active);
+  element('debug-example').hidden = workspace.active !== 'cpp';
   element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
   element('debugger-panel').hidden = !supportsDebug();
+  paneLayout.refresh();
   renderBreakpoints();
   if (element<HTMLButtonElement>('stop').disabled) {
     element('run-state').textContent = unavailable ? 'Java execution unavailable · editor only' : 'Ready';
@@ -281,7 +297,12 @@ function selectLanguage() {
 }
 selector.onchange = () => { workspace.active = selector.value as LanguageId; selectLanguage(); save(); };
 stdin.oninput = () => { workspace.documents[workspace.active].stdin = stdin.value; scheduleSave(); };
-element('theme').onclick = () => { workspace.theme = workspace.theme === 'dark' ? 'light' : 'dark'; applyTheme(true); save(); };
+element('theme').onclick = () => {
+  workspace.theme = workspace.theme === 'dark' ? 'light' : 'dark';
+  workspace.editorTheme = pairedTheme(workspace.editorTheme ?? 'auto', workspace.theme);
+  applyTheme(true, true);
+  save();
+};
 editor.onDidChangeCursorPosition(({ position }) => { element('cursor').textContent = `Ln ${position.lineNumber}, Col ${position.column}`; });
 applyTheme();
 selectLanguage();
@@ -303,6 +324,7 @@ function debugControls() {
   element<HTMLButtonElement>('copy').disabled = formattingActive;
   element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
   element<HTMLButtonElement>('reset').disabled = debugging;
+  element<HTMLButtonElement>('debug-example').disabled = running || formattingActive;
   selector.disabled = debugging || formattingActive;
   stdin.readOnly = debugging;
   editor.updateOptions({ readOnly: debugging });
@@ -403,7 +425,7 @@ function receive(event: RunEvent) {
 }
 function run(debug = false) {
   if (running || formattingActive) return;
-  if (debug && !supportsDebug()) { warn('Debugging is available only for JavaScript and TypeScript.'); return; }
+  if (debug && !supportsDebug()) { warn('No qualified debugger is available for this language.'); return; }
   if (workspace.active === 'java') { warn('Java execution is unavailable. You can edit and export Java documents.'); return; }
   const document = workspace.documents[workspace.active];
   if (document.source.length > MAX_SOURCE) { warn('Source exceeds the 128,000-character limit. Reduce it before running.'); return; }
@@ -417,7 +439,7 @@ function run(debug = false) {
   debugControls();
   if (debug) {
     element<HTMLDetailsElement>('debugger-panel').open = true;
-    element('debug-location').textContent = 'Starting JS/TS debugger…';
+    element('debug-location').textContent = `Starting ${languageFor(workspace.active).name} debugger…`;
     element('variables').replaceChildren();
   }
   outputSize = 0;
@@ -538,6 +560,14 @@ addEventListener('pagehide', () => { clearTimeout(saveTimer); save(); execution.
 element('reset').onclick = () => {
   if (confirm(`Replace your ${languageFor(workspace.active).name} code with its starter example?`)) {
     models.get(workspace.active)!.setValue(languageFor(workspace.active).sample);
+  }
+};
+element('debug-example').onclick = () => {
+  if (running || formattingActive || workspace.active !== 'cpp') return;
+  if (confirm('Replace your C++ code and breakpoints with an educational debugger example? Export important work first.')) {
+    workspace.documents.cpp.breakpoints = [];
+    decorateBreakpoints('cpp');
+    models.get('cpp')!.setValue(cppDebugSample);
   }
 };
 element('export').onclick = () => {

@@ -1,0 +1,40 @@
+Unified website, editor and wallpaper themes
+Workstream-ID: cotg-24
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/23
+
+Status: DONE
+Milestone: One coherent palette across the complete IDE
+Dependencies: cotg-21
+Purpose: Eliminate mismatched editor, coastal chrome and theme wallpapers.
+
+Tasks:
+  Make theme selection update the editor, syntax/widgets, navbar, all windows,
+  console, input, menus, controls and matching wallpaper together.
+  Apply appropriate warm Light Academia surfaces instead of dark teal windows.
+  Keep the wallpaper controls independent in the opposite direction:
+  changing a background image or its brightness must not change the palette.
+  Preserve custom file/link choices, No wallpaper, storage/error handling and
+  saved code; document when selecting a theme restores its matching background.
+  Supersede the old editor-only palette contract explicitly in affected docs.
+
+Acceptance criteria:
+  Harbor Daylight and Light Academia do not leave DeepSeaFoam-colored windows.
+  All families and both modes remain square, genuinely translucent and readable.
+  Wallpaper-only changes leave palette, mode, editor and source unchanged.
+  Reload/import restore coherent appearance without overwriting user programs.
+
+Completion evidence:
+  Root semantic palettes now style all windows, controls, Monaco and console.
+  Explicit theme/mode changes restore their matching image, preserving brightness
+  and custom-file metadata. Wallpaper-only changes and No wallpaper never alter
+  the palette. Reload/import preserve explicit background overrides and code.
+  All90local cases pass before the final size-only correction; all40affected
+  cases pass on the final compact candidate, including legacy mismatches,
+  async image races, storage failures and actual glass-pixel transmission.
+  Current light/dark desktop/mobile renders inspected; README media refreshed.
+  Local-only implementation; push/deployment/live-site checks remain paused.
+
+Completion log:
+  2026-11-28 - Completed one-way appearance coordination and documented the
+  explicit default-reset behavior, superseding editor-only themes.
+  2026-11-28 - Owner explicitly superseded independent editor/site palettes.

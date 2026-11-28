@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\.local\native-debugger\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\.local\native-debugger\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

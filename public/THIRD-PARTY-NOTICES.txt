@@ -1,5 +1,17 @@
 CompilerOTG browser dependencies
 
+C/C++ educational debugging: JSCPP, Copyright 2015 Felix Hao, MIT.
+Immutable bundle source revision 76e3534f04abf9c2547aa73ddca275e8935bed38.
+https://github.com/felixhao28/JSCPP
+Original license: runtimes/jscpp/LICENSE.
+The debug copy exposes its existing AST; our visitor adapter adds cooperative
+checkpoints without changing the parser or replaying program execution.
+Bundled lodash/core-js/Babel/regenerator/PEG.js/pegjs-util/printf and Browserify
+component notices (MIT/BSD/ISC) are retained under licenses/cpp-debugger.
+That directory's PROVENANCE.json records exact original notice URLs and hashes,
+not an invented lockfile for resolutions absent from the old minified bundle.
+C# source instrumentation is our own code; existing Roslyn/.NET notices apply.
+
 js-interpreter 6.0.2 (npm packaging by Amin Marashi)
 https://github.com/aminmarashi/JS-Interpreter
 Interpreter implementation: Copyright 2013 Neil Fraser, Apache-2.0.

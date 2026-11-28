@@ -16,9 +16,11 @@ async function pixel(page: Page, selector: string) {
   }, { bytes: [...screenshot], x: Math.floor(box.x + box.width - 45), y: Math.floor(box.y + box.height / 2) });
 }
 
-test('large self-hosted language logos follow all selections, reload and mobile layout', async ({ page }) => {
+test('compact floating language logos preserve a 40% shorter toolbar, selections, reload and mobile layout', async ({ page }) => {
   await page.goto('./');
   const logo = page.locator('#language-logo');
+  await expect.poll(async () => (await page.locator('.toolbar').boundingBox())!.height).toBeCloseTo(76 * .6, 1);
+  await expect(page.locator('.topbar')).toHaveCSS('height', '46px');
   const selector = page.getByLabel('Programming language', { exact: true });
   const ids = await selector.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
   for (const id of ids) {
@@ -30,7 +32,11 @@ test('large self-hosted language logos follow all selections, reload and mobile 
       const select = document.querySelector('#language')!.getBoundingClientRect();
       return { width: box.width, height: box.height, before: box.right <= select.left };
     });
-    expect(geometry).toEqual({ width: 52, height: 52, before: true });
+
+    expect(geometry).toEqual({ width: 32, height: 32, before: true });
+    await expect(logo).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(logo).toHaveCSS('border-width', '0px');
+    await expect(logo).toHaveCSS('filter', /drop-shadow/);
   }
   await expect(page.getByRole('button', { name: 'Run code', exact: true })).toBeDisabled();
   await page.reload();
@@ -39,6 +45,14 @@ test('large self-hosted language logos follow all selections, reload and mobile 
   await page.setViewportSize({ width: 320, height: 844 });
   await expect(logo).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect.poll(async () => (await page.locator('.toolbar').boundingBox())!.height).toBeCloseTo(76 * .6, 1);
+  for (const selector of ['#language-logo', '#language', '#run']) {
+    expect(await page.locator(selector).evaluate(element => {
+      const box = element.getBoundingClientRect();
+      const bar = document.querySelector('.toolbar')!.getBoundingClientRect();
+      return box.top >= bar.top && box.bottom <= bar.bottom;
+    })).toBe(true);
+  }
 });
 
 test('both glass windows actually transmit wallpaper colors in dark and light mode', async ({ page }) => {
@@ -79,4 +93,46 @@ test('reduced transparency restores opaque readable panes without blur', async (
   for (const pane of ['#editor-pane', '.io-column', '.topbar']) await expect(page.locator(pane)).toHaveCSS('backdrop-filter', 'none');
   expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).backgroundColor)).toMatch(/^rgb\(/);
   await session.detach();
+});
+
+test('every workspace top bar keeps equal padding and aligned controls on desktop and narrow screens', async ({ page }) => {
+  await page.goto('./');
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const bars = await page.locator('.topbar, .toolbar, .filebar, .panel-heading').evaluateAll(elements => elements.map(element => {
+      const css = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      const children = [...element.children].filter(child => child.getBoundingClientRect().width > 0);
+      return {
+        navbar: element.classList.contains('topbar'),
+        padding: [css.paddingTop, css.paddingRight, css.paddingBottom, css.paddingLeft],
+        gap: css.gap,
+        contained: children.every(child => {
+          const item = child.getBoundingClientRect();
+          return item.left >= box.left + 6 && item.right <= box.right - 6
+            && item.top >= box.top + 6 && item.bottom <= box.bottom - 6;
+        }),
+      };
+    }));
+    expect(bars).toHaveLength(5);
+    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '6px', '6px', '6px'], gap: bar.navbar ? '6px 24px' : '6px', contained: true });
+  }
+});
+
+test('all theme controls live in a full workspace-width navbar with space after the brand', async ({ page }) => {
+  await page.goto('./');
+  for (const width of [1440, 1000, 701, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect(page.locator('.topbar #editor-theme')).toHaveCount(1);
+    await expect(page.locator('.filebar #editor-theme')).toHaveCount(0);
+    const bounds = await page.evaluate(() => {
+      const nav = document.querySelector('.topbar')!.getBoundingClientRect();
+      const workspace = document.querySelector('.workspace')!.getBoundingClientRect();
+      return { left: nav.left - workspace.left, width: nav.width - workspace.width };
+    });
+    expect(bounds.left).toBeCloseTo(0, 1);
+    expect(bounds.width).toBeCloseTo(0, 1);
+  }
 });

@@ -1,0 +1,37 @@
+Plum dark mode and Sakura light counterpart
+Workstream-ID: cotg-29
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/28
+
+Status: DONE
+Milestone: Pink Sakura petals and blue sky across the light-mode IDE
+Dependencies: cotg-21, cotg-24, cotg-28
+Purpose: Fulfil the owner's explicit Plum/Sakura naming and supplied photograph.
+
+Tasks:
+  Keep Plum as dark mode and name its light counterpart Sakura.
+  Use the supplied pexels-tina-tinka-94970482-9207849.jpg photograph.
+  Coordinate pale sky-blue surfaces, petal-pink accents and readable editor/UI.
+  Preserve saved project compatibility and paired navbar behavior.
+  Record accurate self-hosted asset receipts, qualify switching and update preview.
+
+Acceptance criteria:
+  Plum switches to Sakura and back with their distinct matching backgrounds.
+  Sakura displays the supplied blossom/blue-sky photo, not Plum's lilac image.
+  Selecting wallpaper alone does not change palette or source documents.
+  Existing saved light-Plum projects retain their stable stored identity.
+  Compact bar, filled logos, square glass and genuine error reporting remain.
+
+Completion evidence:
+  Plum remains dark; its light counterpart is labelled Sakura, with the stable
+  plum-lightstored identity retained. Pale sky-blue surfaces/petal-pink accents
+  coordinate Monaco, windows and controls. Exact supplied6000x4000source9207849
+  yields native3840x2160WebP with source/transform/credit/hash receipts.
+  Real browser pairing, both images, reload, wallpaper-only independence,
+  stored-ID compatibility and all48final affected cases pass. Actual Sakura
+  render and regenerated README media reviewed. Final504239e1build promoted
+  to the existing local preview; no public delivery or aesthetic approval claimed.
+
+Completion log:
+  2026-11-28 - Completed whole-site Sakura, supplied wallpaper and persistent
+  Plum/Sakura pairing; qualified and included in refresh-only local preview.
+  2026-11-28 - Owner names Plum's light counterpart Sakura, with supplied9207849.

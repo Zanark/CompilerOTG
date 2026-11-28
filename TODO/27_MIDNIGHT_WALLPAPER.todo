@@ -1,0 +1,32 @@
+Owner-selected Midnight wallpaper
+Workstream-ID: cotg-27
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/26
+
+Status: DONE
+Milestone: Exact supplied starry-sky background for Midnight
+Dependencies: cotg-18
+Purpose: Replace the previous agent-selected Midnight photograph.
+
+Tasks:
+  Use the supplied pexels-masi-461420600-27195711.jpg image for Midnight.
+  Retain the natural starry blue sky and surrounding tree silhouettes.
+  Prepare a self-hosted optimized derivative with truthful dimensions and
+  updated photographer/source/license/hash receipts.
+  Verify Midnight's background selection, image-only brightness and reload.
+
+Acceptance criteria:
+  Midnight uses the supplied photograph, not the previous stars-at-night image.
+  No unrelated theme, code, runtime or protected preview is changed.
+
+Completion evidence:
+  Exact supplied5472x3648starry-sky photo replaces the previous preset with a
+  native3840x2160WebP, no upscaling. Updated truthful source/transformation/
+  dimension/hash receipts in public/wallpapers/credits.json.
+  Both Midnight modes use the new photo; selection/reload/brightness pass
+  browser coverage. Final40affected cases pass; current screenshot inspected.
+  All protected preview disk hashes and initial stopped-server states unchanged.
+  Local only; push/deploy/live-site tests remain paused.
+
+Completion log:
+  2026-11-28 - Replaced the preset with the exact owner-selected photograph.
+  2026-11-28 - Recorded the exact replacement Midnight photograph.

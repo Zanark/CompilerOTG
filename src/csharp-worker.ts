@@ -1,5 +1,6 @@
-import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
+import { errorText, OUTPUT_LIMIT, type DebugCommand, type RunEvent, type RunRequest } from './protocol.ts';
 import { diagnosticsFromStderr } from './run-diagnostics.ts';
+import { createCSharpDebug } from './csharp-debug.ts';
 
 interface Compilation {
   success: boolean;
@@ -8,18 +9,25 @@ interface Compilation {
   diagnostics?: { severity: string; startLine: number; startColumn: number; message: string; id: string }[];
   error?: { message: string };
 }
-interface Compiler {
-  compile(source: string, options?: { assemblyName?: string; emitPdb?: boolean }): Promise<Compilation>;
+export interface Compiler {
+  compile(source: string | { path: string; text: string }[], options?: { assemblyName?: string; emitPdb?: boolean }): Promise<Compilation>;
+  addDll(name: string, bytes: Uint8Array): Promise<unknown>;
+  invoke(image: string, type: string, method: string, args: string[]): Promise<{
+    success: boolean; result?: unknown; error?: { message: string };
+  }>;
   run(assembly: Compilation, options: { backend: 'wasm' }): Promise<{
     success: boolean; stdout: string; stderr: string; exitCode: number; error?: { message: string };
   }>;
   dispose(): void;
 }
 const send = (event: RunEvent) => postMessage(event);
-onmessage = async ({ data }: MessageEvent<RunRequest>) => {
+let debug: ReturnType<typeof createCSharpDebug> | undefined;
+onmessage = async ({ data }: MessageEvent<RunRequest | DebugCommand>) => {
+  if ('type' in data) { debug?.command(data); return; }
   let compiler: Compiler | undefined;
   let stderr = '';
   try {
+    if (data.debug) debug = createCSharpDebug(data, send);
     send({ type: 'status', text: 'Loading Roslyn and .NET WebAssembly… First use may take a minute.' });
     const url = new URL('runtimes/roslyn/src/browser.js', data.base).href;
     const { createRoslyn } = await import(/* @vite-ignore */ url) as {
@@ -38,7 +46,7 @@ onmessage = async ({ data }: MessageEvent<RunRequest>) => {
       },
     });
     send({ type: 'status', text: 'Compiling C# with Roslyn…' });
-    const assembly = await compiler.compile(data.source, { assemblyName: 'UserProgram', emitPdb: true });
+    let assembly = await compiler.compile(data.source, { assemblyName: 'UserProgram', emitPdb: true });
     for (const diagnostic of assembly.diagnostics ?? []) {
       if (diagnostic.severity.toLowerCase() === 'error') {
         send({ type: 'diagnostic', line: diagnostic.startLine, column: diagnostic.startColumn,
@@ -48,6 +56,14 @@ onmessage = async ({ data }: MessageEvent<RunRequest>) => {
     }
     if (!assembly.success || !assembly.peBase64) {
       throw new Error(assembly.error?.message ?? 'C# compilation failed. See diagnostics above.');
+    }
+    if (debug) {
+      const sources = await debug.instrument(compiler);
+      assembly = await compiler.compile(sources, { assemblyName: 'DebugProgram', emitPdb: true });
+      if (!assembly.success || !assembly.peBase64) {
+        const errors = assembly.diagnostics?.filter(item => item.severity.toLowerCase() === 'error') ?? [];
+        throw new Error(`C# Debug cannot instrument this program. Use normal Run.\n${errors.map(item => `Line ${item.startLine}: ${item.message}`).join('\n')}`);
+      }
     }
     const stdinBase64 = btoa(Array.from(new TextEncoder().encode(data.stdin), byte => String.fromCharCode(byte)).join(''));
     const harness = await compiler.compile(`

@@ -1,0 +1,67 @@
+C#, C and C++ browser-local debuggers
+Workstream-ID: cotg-20
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/19
+
+Status: IN_PROGRESS
+Milestone: Real source breakpoints, stepping and live variables for three more languages
+Dependencies: cotg-09, cotg-16
+Purpose: Fulfil the owner's explicit need for C#, C and C++ debugging without
+  adding an execution server, replaying programs or weakening runner isolation.
+
+Tasks:
+  Qualify retained-state browser-local engines and explicit compatibility limits.
+  Reuse gutter/F9 breakpoints, Step, Continue, Pause, Stop and variable inspection.
+  Preserve normal language VMs, project schema, execution/output caps and previews.
+  Exercise real input, functions, loops, mutable locals, failures and recovery.
+  Update guides, stable issue/Project tracking and exact delivery evidence.
+
+Acceptance criteria:
+  C#, C and C++ each stop before executable source statements and resume the
+  same program state; stepping and live variables match actual execution.
+  Unsupported Debug syntax/APIs fail explicitly, never silently fall back,
+  while normal Run remains available with its existing compatibility.
+  Pause/Stop, cumulative active-time limits and paused-time exclusion remain.
+  Breakpoints survive switching, edits, reload and portable project import/export.
+  No execution backend, user-browser automation, same-origin sandbox permission
+  or dependency on custom Pages isolation headers is introduced.
+
+Completion evidence:
+  Implemented and locally qualified; hosted/live delivery remains paused.
+  Latest broad98case local run passes97, including all14native-debugger cases
+  and all9Run providers. The sole obsolete navbar assertion is corrected;
+  final48affected appearance/editor/debug cases pass after the CSS follow-up.
+  No debugger engine changed in that final layout-only follow-up.
+  Subsequent full90case local browser suite passes with the final C#correction,
+  all14native-debugger cases and all9Run providers. Appearance-only compact
+  sizing then passes all40affected cases on its rebuilt candidate.
+  Strict build/370runtime hashes,24unit/24foundation pass.
+  Full85case local browser regression passes. Final expression-bodied C#
+  call/throw correction then passes all6affected C#cases on actual .NET.
+  All19initial focused browser cases pass:12new native-debugger cases and7existing
+  JS/TS/coastal cases. Real C/C++/C# input, function stops, locals, stepping,
+  exit7, busy Pause/Stop, repeated pauses preserving15sactive limit; C#typed
+  Main/recursion/arrays,16sinspection exclusion, loop locals and exact PDB
+  exception line3. C++vector Debug rejection preserves normal compiled Run.
+  Compatible C++ starter confirmation/cancellation also qualified. Retained26
+  original MIT/BSD/ISC component notices with exact source/hash receipts.
+  Owner explicitly paused push/deployment/live-site testing; keep all changes
+  local until further instruction. No hosted or live debugger support claimed.
+
+Completion log:
+  2026-11-28: Preserved qualified local native debugging through the final
+  resizable-workspace/theme corrections. Public delivery and issue completion
+  remain paused; this is not a claim of hosted or live debugger qualification.
+  2026-11-28: Owner explicitly requested C#, C and C++ debuggers without questions.
+  Existing Debug is JS/TS-only; production release1413242is the protected public
+  baseline. Three existing local preview snapshots remain protected.
+  2026-11-28: Kept C# on real .NET using Roslyn semantic async checkpoints;
+  qualified JSHost resume commands without queueing behind compiler.run.
+  Added a separate pinned JSCPP educational C/C++ mode, not a Clang debug claim.
+  Exact one-patch AST export and real visitor/generator checkpoints permit empty
+  loops to yield; active-frame locals exclude callers. Ordinary Run unchanged.
+  Keyboard insertion auto-completed braces in short browser fixtures; changed
+  new execution fixtures to actual project import. Hidden breakpoint chips in
+  closed details are asserted by attributes, not incorrectly required visible.
+  2026-11-28: Full85local cases pass; final6C#cases additionally qualify
+  expression-bodied user calls/throw expressions and original PDBline6.
+  Owner requests more local work before resuming deployment; no push/deploy.

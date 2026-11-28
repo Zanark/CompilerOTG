@@ -3,7 +3,7 @@ import { action, icon } from './icons.ts';
 import { errorText } from './protocol.ts';
 import {
   defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperPresets, wallpaperUrl, WALLPAPER_KEY,
-  type WallpaperChoice, type WallpaperSettings,
+  type WallpaperChoice, type WallpaperPreset, type WallpaperSettings,
 } from './wallpaper-settings.ts';
 
 const FILE_LIMIT = 20 * 1024 * 1024;
@@ -18,7 +18,7 @@ export function wallpaperMarkup() {
       <fieldset id="wallpaper-controls">
       <label for="wallpaper-preset">Background</label>
       <select id="wallpaper-preset">
-        <option value="website">Follow website</option><option value="editor">Follow editor palette</option>
+        <option value="website">Default (theme)</option><option value="editor">Follow theme (legacy)</option>
         ${wallpaperPresets.map(preset => `<option value="${preset.id}">${preset.name}</option>`).join('')}
         <option value="custom">Custom image</option><option value="none">No wallpaper</option>
       </select>
@@ -27,6 +27,7 @@ export function wallpaperMarkup() {
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>
+      <p class="wallpaper-hint">Background changes do not change your theme. Selecting a theme or its light/dark variant restores its matching wallpaper.</p>
       <div class="wallpaper-credit-row"><a id="wallpaper-credit" target="_blank" rel="noopener noreferrer"></a>${action('reset-wallpaper', 'Reset wallpaper settings', 'reset')}</div>
       </fieldset>
       <p id="wallpaper-status" role="status" aria-live="polite"></p>
@@ -98,7 +99,7 @@ async function prepareFile(file: File): Promise<StoredImage> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-export function createWallpapers(warn: (message: string) => void) {
+export function createWallpapers(warn: (message: string) => void, clearLoadWarning: () => void) {
   const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const background = element('wallpaper');
   const menu = element('appearance-menu');
@@ -121,6 +122,17 @@ export function createWallpapers(warn: (message: string) => void) {
   let activeObjectUrl: string | undefined;
   let cachedFile: StoredImage | undefined;
   let loadedSource = '';
+  const presetImages = new Map<WallpaperPreset, Promise<HTMLImageElement>>();
+  function presetImage(preset: WallpaperPreset, source: string): Promise<HTMLImageElement> {
+    const cached = presetImages.get(preset);
+    if (cached) return cached;
+    const loading = imageFrom(source).catch(error => {
+      presetImages.delete(preset);
+      throw error;
+    });
+    presetImages.set(preset, loading);
+    return loading;
+  }
   try {
     const saved = localStorage.getItem(WALLPAPER_KEY);
     if (saved) settings = parseWallpaper(saved);
@@ -169,7 +181,9 @@ export function createWallpapers(warn: (message: string) => void) {
           source = objectUrl;
         }
       } else if (resolved !== 'none') source = new URL(`./wallpapers/${resolved}.webp`, document.baseURI).href;
-      const image = source && source !== loadedSource ? await imageFrom(source) : undefined;
+      const photo = wallpaperPresets.find(item => item.id === resolved);
+      const image = source && source !== loadedSource
+        ? await (photo ? presetImage(photo.id, source) : imageFrom(source)) : undefined;
       if (token !== revision) return;
       let saveError: unknown;
       if (prepared) {
@@ -191,7 +205,6 @@ export function createWallpapers(warn: (message: string) => void) {
         objectUrl = undefined;
         loadedSource = source;
       }
-      const photo = wallpaperPresets.find(item => item.id === resolved);
       credit.hidden = !photo;
       credit.textContent = photo ? `${photo.author} / Pexels` : '';
       if (photo) credit.href = `https://www.pexels.com/photo/${photo.photo}/`;
@@ -200,6 +213,7 @@ export function createWallpapers(warn: (message: string) => void) {
       background.dataset.wallpaper = resolved;
       syncControls();
       status.textContent = '';
+      clearLoadWarning();
       if (saveError !== undefined) warn(`Custom wallpaper could not be saved: ${errorText(saveError)} It is available only on this page.`);
       persist();
     } catch (error) {
@@ -267,12 +281,12 @@ export function createWallpapers(warn: (message: string) => void) {
   };
   syncControls();
   return {
-    setTheme(next: 'dark' | 'light', editor: EditorTheme) {
+    setTheme(next: 'dark' | 'light', editor: EditorTheme, reset = false) {
       const changed = theme !== next || editorTheme !== editor;
       theme = next;
       editorTheme = editor;
-      const desired = pending ?? settings;
-      if (!initialized || (changed && (desired.choice === 'website' || desired.choice === 'editor'))) void display(desired);
+      const desired = reset ? { ...settings, choice: 'website' as const } : pending ?? settings;
+      if (reset || !initialized || (changed && (desired.choice === 'website' || desired.choice === 'editor'))) void display(desired);
       initialized = true;
     },
   };

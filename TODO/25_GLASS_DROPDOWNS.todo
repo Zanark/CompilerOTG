@@ -1,0 +1,34 @@
+Polished square glass dropdowns
+Workstream-ID: cotg-25
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/24
+
+Status: DONE
+Milestone: Attractive language and theme selection controls
+Dependencies: cotg-11
+Purpose: Replace the rejected small plain dropdown presentation.
+
+Tasks:
+  Improve language and theme dropdown sizing, spacing, typography, arrows,
+  hover/focus treatment and open-option readability.
+  Keep wallpaper selection visually consistent where applicable.
+  Match the active theme's frosted Material-style surfaces with square corners.
+  Preserve accessible labels, keyboard selection and native/browser fallbacks.
+
+Acceptance criteria:
+  Closed controls and open choices are readable in every theme/mode.
+  Dropdowns are not cramped, do not introduce rounded rectangles and remain
+  usable by keyboard and at narrow mobile widths.
+
+Completion evidence:
+  Square themed controls use improved spacing, accent underline and focus;
+  supporting browsers receive native base-select glass pickers, selected
+  checkmarks and scroll bounds. Unsupported browsers retain native selection.
+  Pointer/keyboard/mobile and reduced-transparency checks pass as part of the
+  final40affected browser cases. Actual Campfire picker/mobile renders inspected.
+  Fallback code is retained; not a claim of manual review in every browser.
+  Local only; no new publication or owner aesthetic acceptance claimed.
+
+Completion log:
+  2026-11-28 - Completed progressive native picker styling without a custom
+  keyboard/listbox implementation or rounded surfaces.
+  2026-11-28 - Recorded explicit dropdown styling feedback.

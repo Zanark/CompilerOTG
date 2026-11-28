@@ -121,6 +121,32 @@ Vite reports `vm` externalized from the interpreter's optional Node regex
 fallback. The browser worker path was exercised in actual browser qualification;
 no fake `vm` shim or weakened sandbox was introduced.
 
+### C/C++ and C# debugging
+
+The JSCPP bundle is pinned to upstream gh-pages revision
+`76e3534f04abf9c2547aa73ddca275e8935bed38`, not a claim that the npm
+package is byte-identical. `public/runtimes/jscpp/provenance.json` records its
+original URL and SHA256. The original bundle and MIT license are retained.
+`tools/build-cpp-debugger.mjs` creates `JSCPP.debug.js` by exposing the already
+parsed AST on the debug session, with exactly one hash-guarded replacement.
+Our TypeScript adapter adds statement/scheduling yields to the real visitor.
+Normal C/C++ Run continues to use the unchanged Clang/WASI provider.
+
+Bundled lodash identifies itself as 4.17.20 and core-js as 2.6.11. Original
+MIT/BSD/ISC component-family notices and exact notice URL/hash receipts are retained
+under `public/licenses/cpp-debugger`, including PEG.js, pegjs-util, printf,
+Babel/regenerator and Browserify support. Other old bundled resolutions cannot
+be reconstructed from the minified distribution and are not asserted as exact
+versions. `python scripts/fetch-debugger-notices.py` is an explicit acquisition
+tool, never an install/build hook.
+
+`public/runtimes/debug/CompilerOTG.Instrumentation.dll` is our own generated
+Roslyn source rewriter, built from `tools/csharp-debugger` with SDK 10.0.115
+and matching Roslyn 5.0 metadata. It references the existing browser framework;
+it does not redistribute another compiler/runtime or patch vendor Roslyn.
+The checkpoint helper remains ordinary bundled source in
+`src/csharp-debug-runtime.cs`. See [rebuild instructions](development.md).
+
 ## Browser formatter dependencies
 
 Exact direct packages are Prettier **3.10.1**, `@wasm-fmt/clang-format`

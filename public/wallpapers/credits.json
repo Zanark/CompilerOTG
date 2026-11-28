@@ -43,21 +43,22 @@
     {
       "theme": "midnight",
       "file": "midnight.webp",
-      "photographer": "Ivan Mudruk",
-      "photo": "https://www.pexels.com/photo/stars-at-night-11566000/",
-      "source": "https://images.pexels.com/photos/11566000/pexels-photo-11566000.jpeg",
+      "photographer": "Masi",
+      "photo": "https://www.pexels.com/photo/27195711/",
+      "source": "Owner-supplied Pexels download: pexels-masi-461420600-27195711.jpg",
+      "attributionBasis": "Account label and photo ID in the supplied download filename; live photo page returned HTTP 403.",
       "license": "https://www.pexels.com/license/",
       "originalDimensions": [
-        6240,
-        4160
+        5472,
+        3648
       ],
       "dimensions": [
         3840,
         2160
       ],
       "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
-      "originalSha256": "1c87a378f9e66914a7f92df3b00c3f8707281551e2dd70a50cdf0ecc02607789",
-      "sha256": "59e197e2e0672f9fb932cc560cdb9843b164dfc8470f4f340e64cce5ae2373d0"
+      "originalSha256": "cab8c1110153d60abc31462021c6bf139e4515b37c302b5e7f562d8f59637475",
+      "sha256": "9348a25b9db3647ea678491136e7fc0d0eae6c4f9ae4bf0aa7ca716782486f46"
     },
     {
       "theme": "plum",
@@ -79,23 +80,24 @@
       "sha256": "18f1196f4c2fb12e3bf3c341da9ce67091925712bffbfa35d05c177db86e3df7"
     },
     {
-      "theme": "paper",
-      "file": "paper.webp",
-      "photographer": "Sahir Sujahudeen",
-      "photo": "https://www.pexels.com/photo/aerial-viewof-sand-2563810/",
-      "source": "https://images.pexels.com/photos/2563810/pexels-photo-2563810.jpeg",
+      "theme": "sakura",
+      "file": "sakura.webp",
+      "photographer": "Tina Tinka",
+      "photo": "https://www.pexels.com/photo/9207849/",
+      "source": "Owner-supplied Pexels download: pexels-tina-tinka-94970482-9207849.jpg",
+      "attributionBasis": "Account label and photo ID in the supplied filename; no live-page verification claimed.",
       "license": "https://www.pexels.com/license/",
       "originalDimensions": [
-        4985,
-        3852
+        6000,
+        4000
       ],
       "dimensions": [
         3840,
         2160
       ],
       "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
-      "originalSha256": "5a239fbc7971ad8c6866b5104fcbb9a75483e2fbc4db188ef013be189bf59f11",
-      "sha256": "ef88c3ca78c9945c661fd1d7d0014c227eb11f29c08fd85875574c513805a24d"
+      "originalSha256": "3497f19c87cd7830d0558c759f1bc1821b7576644776ed101c5f401213ac18b9",
+      "sha256": "5fb2656d401e8965af21981af8dadea3b79c1943417462bbfa8b81d3a6e7a7a6"
     },
     {
       "theme": "dark-academia",
@@ -134,6 +136,36 @@
       "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
       "originalSha256": "dded1cc5309206349cbe3656f3594e16bd9b4c75d1a3e6d462776f4b87b9fc0d",
       "sha256": "56af3157272b33e847c63f1408b6892c7c3b9b9a9881edae30191ad4ac4a78fb"
+    },
+    {
+      "theme": "campfire",
+      "file": "campfire.webp",
+      "photographer": "Mikhail Nilov",
+      "photo": "https://www.pexels.com/photo/6623922/",
+      "source": "Owner-supplied Pexels download: pexels-mikhail-nilov-6623922.jpg",
+      "attributionBasis": "Photographer name and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [6000, 4000],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "1f1b59c58858a0173bc2d5d16a7eddd2f44addb306a66ac0e321674fa40c92df",
+      "sha256": "3cdc05391cf20eb6c94ec1f1d675e074ff638c98fb66585f37c0eb2cc952c0f0"
+    }
+  ],
+  "retainedSuppliedPhotos": [
+    {
+      "file": "campfire-kettle.webp",
+      "status": "Superseded by snowy Campfire; retained supplied asset, not a selectable theme.",
+      "photographer": "Esran Nuur",
+      "photo": "https://www.pexels.com/photo/19712128/",
+      "source": "Owner-supplied Pexels download: pexels-esrannuur-129682465-19712128.jpg",
+      "attributionBasis": "Account label and photo ID in supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [6720, 4480],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "4542146b881d4cb9426443e9f0f7da88df11b83540a231940fd454b799ef6bf6",
+      "sha256": "76ded9493bd7c32df0cc63ee9ef727fb2de1b45687dbcc9de8497191d1ef95e9"
     }
   ]
 }

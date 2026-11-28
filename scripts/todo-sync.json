@@ -100,6 +100,62 @@
     "cotg-19": {
       "file": "19_GLASS_LANGUAGE_RELEASE.todo",
       "public_safe": true
+    },
+    "cotg-20": {
+      "file": "20_NATIVE_DEBUGGERS.todo",
+      "public_safe": true
+    },
+    "cotg-21": {
+      "file": "21_PAIRED_THEME_VARIANTS.todo",
+      "public_safe": true
+    },
+    "cotg-22": {
+      "file": "22_FLOATING_LANGUAGE_LOGOS.todo",
+      "public_safe": true
+    },
+    "cotg-23": {
+      "file": "23_DEFAULT_THEME_LABEL.todo",
+      "public_safe": true
+    },
+    "cotg-24": {
+      "file": "24_UNIFIED_WEBSITE_THEMES.todo",
+      "public_safe": true
+    },
+    "cotg-25": {
+      "file": "25_GLASS_DROPDOWNS.todo",
+      "public_safe": true
+    },
+    "cotg-26": {
+      "file": "26_CAMPFIRE_THEME.todo",
+      "public_safe": true
+    },
+    "cotg-27": {
+      "file": "27_MIDNIGHT_WALLPAPER.todo",
+      "public_safe": true
+    },
+    "cotg-28": {
+      "file": "28_RELIABLE_WALLPAPER_SWITCHING.todo",
+      "public_safe": true
+    },
+    "cotg-29": {
+      "file": "29_PLUM_SAKURA_PAIR.todo",
+      "public_safe": true
+    },
+    "cotg-30": {
+      "file": "30_REMOVE_PAPER_THEME.todo",
+      "public_safe": true
+    },
+    "cotg-31": {
+      "file": "31_EQUAL_TOPBAR_PADDING.todo",
+      "public_safe": true
+    },
+    "cotg-32": {
+      "file": "32_RESIZABLE_WORKSPACE.todo",
+      "public_safe": true
+    },
+    "cotg-33": {
+      "file": "33_NAVBAR_THEME_CONTROLS.todo",
+      "public_safe": true
     }
   },
   "reviewed_statuses": {},

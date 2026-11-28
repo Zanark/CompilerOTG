@@ -22,13 +22,67 @@ using that test command. No tests run submitted programs on the host.
 There is no separate linter configured; strict TypeScript is part of the build.
 
 The runner's CSP explicitly permits the deployed Pages origin and loopback
-ports 5173/4173/4175/4177. The latest exact loopback origin is the language-expansion
-candidate lane while the three older snapshots are protected; no wildcard local origins
+ports 5173/4173/4175/4177. The owner selected4177for a refresh-only latest-build
+review lane; development/browser qualification uses4173with disposable profiles.
+Original snapshot files remain protected; no wildcard local origins
 or sandbox permissions were added. A custom host requires a deliberate CSP update. Vite serves
 development/preview assets with CORS for the opaque-origin runner. Production
 hosting must also return CORS headers on JS/WASM assets.
 
 ## Architecture
+
+### Appearance state
+
+`src/editor-themes.ts` defines paired variants and default resolution.
+`src/main.ts` coordinates selection/mode changes: resolve the variant, align the
+mode, apply root palette roles and Monaco, then select the matching wallpaper.
+The CSS palette lives on the root so all panes and widgets inherit the same
+roles. `src/wallpaper-settings.ts` maps paired variants to their photographs;
+wallpaper-only controls never mutate workspace theme state.
+
+The theme dropdown, sun/moon control and wallpaper popover live in the
+workspace-width navbar. All five workspace header instances use a shared
+six-pixel four-sided inset; action groups use six-pixel spacing, with a larger
+brand/action gap. Preserve the compact45.6pxlanguage bar and32pxfilled logos.
+Sakura retains `plum-light` storage identity; removed Paper selections migrate
+to Default without rejecting otherwise valid code projects.
+
+Theme selection explicitly resets the background override, but ordinary reload
+does not. Existing asynchronous revision guards prevent an older custom-image
+load from replacing a newly selected theme's image. Image brightness remains a
+separate cosmetic setting, not a filter on text or windows. New variants extend
+the existing v1 theme allowlist; project/source storage is not replaced.
+
+Bundled photographs have a page-local cache keyed by the finite preset IDs.
+Repeated and in-flight selections reuse the same image/decode promise rather
+than creating more full-resolution decoders during rapid reversals. Failed loads
+are removed from this cache so a later selection can retry; genuine failures
+still report an error. Custom links/files retain their existing validation,
+storage and object-URL lifetimes and are not accumulated in this cache.
+
+For appearance-only verification, use `unified-themes.spec.ts`,
+`wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor
+cases in a disposable local browser lane. Actual image pixels, whole-site palette
+roles, every family toggle, native dropdown pointer/keyboard behavior, reload,
+mobile layout and accessibility fallbacks matter; a build alone is insufficient.
+
+### Pane layout
+
+`src/layout.ts` owns pointer-captured, touch and keyboard resizing. Desktop
+columns use bounded ratios; editor/output height and the debugger/input split
+have usable minima. A ResizeObserver keeps output aligned with the actual
+editor pane and lets Monaco's existing automaticLayout follow its container.
+Narrow layouts resize stacked heights rather than nonexistent side-by-side
+columns. Fullscreen temporarily bypasses normal synchronization.
+
+Local `cotg.layout.v1` preferences are validated independently of project
+imports. Drag completion/keyboard adjustments save explicitly; Escape restores
+the pre-drag layout. Storage/parse failures warn without overwriting programs.
+`tests/browser/layout.spec.ts` exercises actual divider movement, local
+persistence, keyboard limits, pointer cancellation, actual touch events and
+blocked storage in disposable contexts.
+
+### Execution
 
 ```mermaid
 flowchart TD
@@ -37,11 +91,14 @@ flowchart TD
     C --> D[WASI worker: JS / TS / Python / C / C++ / PHP / SQL]
     C --> E[Roslyn and .NET worker: C#]
     C --> F[Separate JS/TS ES5 debugger worker]
+    C --> J[C/C++ JSCPP debugger worker]
+    E --> K[C# semantic source checkpoints]
     C --> I[Lua 5.4 worker with native stdio]
     D --> G[Private channel: bounded output and status]
     E --> G
     F --> G
     I --> G
+    J --> G
     G --> H[Console; context removed on completion or Stop]
 ```
 
@@ -51,7 +108,39 @@ lifetime/timeouts. Providers never access Monaco or persisted workspace state.
 `src/runner.ts` is the bridge; `src/protocol.ts` is the shared boundary.
 Future block editing should produce ordinary source rather than bypass it.
 See [workspace and debugging](workspace.md) for breakpoint/source-map behavior,
-the cumulative active-time budget and the separate ES5 debugging boundary.
+the cumulative active-time budget and each separate debugging boundary.
+
+C/C++ Debug wraps the pinned interpreter's generator visitor, not a series of
+replayed executions. `tools/build-cpp-debugger.mjs` verifies the immutable input
+hash and applies exactly one AST-export patch; it does not change the parser or
+execution semantics. The worker's short-lived UMD export object is removed as
+soon as initialization finishes. Scheduling yields keep empty loops stoppable.
+
+C# Debug compiles the original source for genuine diagnostics, loads our own
+`CompilerOTG.Instrumentation.dll`, and instruments using Roslyn semantic and
+definite-assignment analysis. Async checkpoints and awaited user calls retain
+real .NET state. Worker commands change private JSHost properties; they do not
+queue `compiler.invoke` behind the pending `compiler.run`. A separate helper
+source file preserves file-scoped namespace validity. `#line` directives preserve
+original source coordinates. No vendor .NET runtime patch is added.
+
+To rebuild our instrumenter, install the pinned .NET SDK, then:
+
+```powershell
+Push-Location tools\csharp-debugger
+dotnet build -c Release --nologo
+Pop-Location
+Copy-Item .local\native-debugger\bin\Release\net10.0\CompilerOTG.Instrumentation.dll public\runtimes\debug\
+node tools\build-cpp-debugger.mjs
+node scripts\check-runtime-assets.mjs --record
+```
+
+`global.json` selects SDK 10.0.115/Roslyn 5.0, matching the browser compiler.
+Ordinary website builds use the reviewed checked-in DLL and need no .NET SDK.
+After rebuilding the DLL, update its exact digest in
+`public/runtimes/debug/provenance.json` before recording the runtime manifest.
+Run `native-debuggers.spec.ts` against the production candidate after rebuilding;
+an instrumenter compile alone does not qualify execution.
 
 The WASI provider deliberately uses synchronous `WASI` inside our own worker,
 with pre-supplied stdin. Unlike Runno's `WASIWorkerHost`, this does not require

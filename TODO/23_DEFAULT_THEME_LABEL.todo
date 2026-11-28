@@ -1,0 +1,28 @@
+Default theme option label
+Workstream-ID: cotg-23
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/22
+
+Status: DONE
+Milestone: Clear Default (theme) selector option
+Dependencies: cotg-11
+Purpose: Apply the owner's requested replacement for Follow website.
+
+Tasks:
+  Rename the theme selector's Follow website option to Default (theme).
+  Retain the stored auto value and existing-project compatibility.
+  Reconcile directly affected descriptions and checks.
+
+Acceptance criteria:
+  The theme option displays Default (theme), not Follow website.
+  Previously saved auto selections load without a project migration or code loss.
+
+Completion evidence:
+  Theme and background default choices display Default (theme); stored auto
+  remains unchanged. No project key/schema migration.
+  Real-browser unified-theme coverage verifies the exact label and saved-state
+  compatibility. All40affected cases pass on the final compact candidate.
+  Local-only implementation; no new publication claimed.
+
+Completion log:
+  2026-11-28 - Renamed the displayed option while preserving its stored identity.
+  2026-11-28 - Created from the owner's explicit label correction.

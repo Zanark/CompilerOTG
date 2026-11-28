@@ -1,0 +1,51 @@
+Campfire theme and supplied wallpaper
+Workstream-ID: cotg-26
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/25
+
+Status: DONE
+Milestone: Snow-blue early-morning Campfire with restrained ember warmth
+Dependencies: cotg-21, cotg-24
+Purpose: Add the owner's requested Campfire theme using the supplied photograph.
+
+Tasks:
+  Add Campfire with dark and light variants, icy blue surfaces/ember accents and
+  coordinated editor, windows, controls and wallpaper.
+  Use the latest supplied pexels-mikhail-nilov-6623922.jpg snow/fire photograph.
+  Prepare an optimized self-hosted derivative without claiming an upscaled
+  image is native 4K; retain accurate source, dimensions, credit and hashes.
+  Integrate theme selection, navbar switching and wallpaper controls.
+
+Acceptance criteria:
+  Campfire is selectable and both variants style the entire IDE.
+  Its wallpaper is the exact supplied snowy campfire photograph.
+  Both modes feel cold and blue, with the fire and small ember accents supplying
+  warmth rather than brown/cream windows. Midnight remains a separate family.
+  Brightness, custom backgrounds and No wallpaper continue to work.
+
+Completion evidence:
+  Latest supplied6000x4000snow/fire photo6623922now supplies the native
+  3840x2160WebP; exact source/transform/hash receipts match actual bytes.
+  Both modes use cold blue surfaces with restrained ember accents. Earlier
+  supplied kettle photograph is retained as campfire-kettle.webp, not selected.
+  All48final affected browser cases pass, including paired colors, matching
+  image, overrides and rapid mode changes. Actual new desktop/mobile captures
+  and encoded README media reviewed. Refresh-only local preview updated without
+  reloading the owner's browser; public deployment remains paused.
+  Historical evidence:
+  Owner's later snow/fire request supersedes the earlier kettle photograph and
+  brown/cream palette; completed evidence below describes the preceding version.
+  Campfire/Campfire Light coordinate the complete website and matching image.
+  Exact supplied6720x4480photo is an orientation-corrected3840x2160WebP,
+  never upscaled. Source/transformation/derived hashes and credits are recorded
+  in public/wallpapers/credits.json; all8photo receipts match actual files.
+  Both modes, reload, wallpaper-only overrides and No wallpaper pass real
+  browser cases. Desktop/mobile/picker renders inspected and README refreshed.
+  Final40affected cases pass. No deployment or owner aesthetic acceptance claimed.
+
+Completion log:
+  2026-11-28 - Completed snow-blue redesign and real-browser qualification;
+  exact final504239e1build promoted to the existing refresh-only local preview.
+  2026-11-28 - Owner selected supplied6623922and explicit early-morning snowy
+  cold-blue atmosphere, with the campfire as the source of warmth.
+  2026-11-28 - Added warm whole-site variants and the exact supplied photograph.
+  2026-11-28 - Recorded the Campfire request and exact supplied photograph.

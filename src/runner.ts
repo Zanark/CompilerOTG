@@ -1,8 +1,9 @@
 import wasiWorkerUrl from './wasi-worker.ts?worker&url';
 import csharpWorkerUrl from './csharp-worker.ts?worker&url';
 import debugWorkerUrl from './debug-worker.ts?worker&url';
+import cppDebugWorkerUrl from './cpp-debug-worker.ts?worker&url';
 import luaWorkerUrl from './lua-worker.ts?worker&url';
-import { isLanguage } from './languages.ts';
+import { isLanguage, supportsDebug } from './languages.ts';
 import { errorText, OUTPUT_LIMIT, type RunEvent, type RunRequest } from './protocol.ts';
 
 let accepted = false;
@@ -29,10 +30,11 @@ addEventListener('message', async event => {
     if (request.language === 'java') {
       throw new Error('Java execution is unavailable until an isolated runtime is verified.');
     }
-    if (request.debug && !['javascript', 'typescript'].includes(request.language)) {
-      throw new Error('Debugging is available only for JavaScript and TypeScript.');
+    if (request.debug && !supportsDebug(request.language)) {
+      throw new Error('No qualified debugger is available for this language.');
     }
-    const url = new URL(request.debug ? debugWorkerUrl : request.language === 'csharp' ? csharpWorkerUrl
+    const url = new URL(request.language === 'csharp' ? csharpWorkerUrl
+      : request.debug ? (request.language === 'c' || request.language === 'cpp' ? cppDebugWorkerUrl : debugWorkerUrl)
       : request.language === 'lua' ? luaWorkerUrl : wasiWorkerUrl, location.href);
     const bootstrap = URL.createObjectURL(new Blob([
       `onmessage = async event => {

@@ -14,24 +14,24 @@ Nine languages. Browser-local execution. No execution server.
 
 ![Real JavaScript and TypeScript execution](docs/assets/run-code.gif)
 
-*Select a language, edit, Run. Large language logos, real output, local saves.*
+*Select a language, edit, Run. Compact floating logos, real output, local saves.*
 
 ![DeepSeaFoam frosted-glass coding workspace](docs/assets/deepseafoam-workspace.webp)
 
 *DeepSeaFoam: square, translucent windows over the supplied ocean photograph.*
 
-![Coastal transitions, Academia wallpapers and wallpaper controls](docs/assets/appearance.gif)
+![Captured dark and light whole-site themes](docs/assets/appearance.gif)
 
-*Sunrise/sunset, independent editor palettes, adjustable brightness and No wallpaper.*
+*Paired dark/light themes, matching windows and wallpaper, independent background controls.*
 
-![Academia, Plum and mobile workspace gallery](docs/assets/theme-gallery.webp)
+![Academia, Campfire, Midnight, Plum and Sakura workspace gallery](docs/assets/theme-gallery.webp)
 
-*Dark Academia, Light Academia, the supplied Plum lilacs, and mobile wallpaper controls.*
+*Academia, snowy Campfire, Midnight and Plum/Sakura, with navbar theme controls.*
 
 **Run:** JavaScript · TypeScript · Python · C · C++ · C# · PHP · Lua · SQLite.
-**Edit only:** Java. **Debug:** synchronous ES5-compatible JS/TS.
+**Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).
 
-IntelliSense · Format/Copy · Breakpoints · Fullscreen · Import/export · Custom wallpapers.
+IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Import/export · Custom wallpapers.
 
 ## Local
 

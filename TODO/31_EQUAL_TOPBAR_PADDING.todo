@@ -1,0 +1,34 @@
+Equal padding across every workspace top bar
+Workstream-ID: cotg-31
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/30
+
+Status: DONE
+Milestone: Consistent six-pixel insets and item spacing across desktop and mobile
+Dependencies: cotg-22, cotg-25
+Purpose: Fulfil the owner's explicit equal-padding request for all top bars.
+
+Tasks:
+  Apply equal padding on all four sides of navbar, language bar, file/theme bar,
+  console heading and standard-input heading.
+  Keep icon controls aligned at32px with consistent six-pixel group/item gaps.
+  Preserve the45.6pxcompact language bar, square glass, filled logos and toggles.
+  Qualify desktop and narrow/mobile containment and update the local preview.
+
+Acceptance criteria:
+  All five bar instances have6pxpadding on every side, with no mobile override.
+  Controls stay inside their bars at1440px,390pxand320pxviewport widths.
+  No return to the rejected oversized language toolbar or language marks.
+
+Completion evidence:
+  All five bar instances have6pxfour-sided padding,6pxitem/group gaps and
+  aligned32pxcontrols. Desktop navbar is46px; compact language bar45.6px.
+  Real computed-style and child-containment assertions pass at1440/390/320px;
+  no mobile padding override remains. All48final affected browser cases pass,
+  including a260pxresized editor. Final desktop/mobile renders and regenerated
+  README media reviewed; final504239e1build is in the refresh-only local preview.
+
+Completion log:
+  2026-11-28 - Completed shared header insets and narrow-screen qualification;
+  six pixels is the implementation choice, not a user-specified measurement.
+  2026-11-28 - Owner explicitly requested equal padding in all directions on
+  every top bar, including navbar, code editor and console.

@@ -1,0 +1,33 @@
+Remove the Paper theme family
+Workstream-ID: cotg-30
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/29
+
+Status: DONE
+Milestone: Remove both light and dark Paper without losing saved programs
+Dependencies: cotg-21, cotg-24
+Purpose: Fulfil the owner's explicit removal of Paper in both modes.
+
+Tasks:
+  Remove both selectable variants, their palettes and the Paper wallpaper.
+  Migrate legacy Paper selections to Default while preserving saved programs.
+  Preserve mode, inputs, breakpoints, brightness and custom wallpaper metadata.
+  Update affected tests, current documentation, tracking and local preview.
+
+Acceptance criteria:
+  Neither picker offers Paper; no Paper palette or bundled photo remains.
+  Legacy projects and cosmetic settings load safely with Default appearance.
+  All remaining pairs, including Plum/Sakura, switch coherently.
+
+Completion evidence:
+  Both Paper variants, pairing, CSS palettes and bundled wallpaper are removed.
+  Legacy project paper/paper-darkvalues migrate to auto; cosmetic paperimage
+  migrates to website. Source, inputs, breakpoints, mode, brightness and custom
+  wallpaper metadata are preserved. Focused unit/real-browser migration cases
+  and all48final affected browser cases pass; current picker contains no Paper.
+  Updated guides, README media and final504239e1local preview reflect removal.
+  Historical decisions/failures are retained as history, not selectable options.
+
+Completion log:
+  2026-11-28 - Completed removal and safe old-save migration; no user's saved
+  code is discarded merely because its former theme was retired.
+  2026-11-28 - Owner explicitly requested removing Paper, both light and dark.

@@ -29,9 +29,11 @@ export function parseWorkspace(text: string): Workspace {
   const value: unknown = JSON.parse(text);
   if (!value || typeof value !== 'object') throw new Error('Not a CompilerOTG project.');
   const candidate = value as Partial<Workspace>;
+  const savedTheme: unknown = candidate.editorTheme;
+  const editorTheme = savedTheme === 'paper' || savedTheme === 'paper-dark' ? 'auto' : savedTheme;
   if (candidate.version !== 1 || !isLanguage(candidate.active)
     || !['dark', 'light'].includes(candidate.theme ?? '')
-    || (candidate.editorTheme !== undefined && !isEditorTheme(candidate.editorTheme))
+    || (editorTheme !== undefined && !isEditorTheme(editorTheme))
     || !candidate.documents || typeof candidate.documents !== 'object') {
     throw new Error('Invalid project format or unsupported version.');
   }
@@ -55,6 +57,6 @@ export function parseWorkspace(text: string): Workspace {
   }
   result.active = candidate.active;
   result.theme = candidate.theme as Workspace['theme'];
-  result.editorTheme = candidate.editorTheme ?? 'auto';
+  result.editorTheme = editorTheme ?? 'auto';
   return result;
 }

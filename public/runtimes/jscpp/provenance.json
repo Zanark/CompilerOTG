@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/felixhao28/JSCPP",
+  "revision": "76e3534f04abf9c2547aa73ddca275e8935bed38",
+  "bundleSource": "https://raw.githubusercontent.com/felixhao28/JSCPP/76e3534f04abf9c2547aa73ddca275e8935bed38/dist/JSCPP.es5.min.js",
+  "bundleSha256": "e73047b962bd8fa92faf493873b38990b63df876e67dc0a7dfc7c0fc046e7fdd",
+  "licenseSource": "https://github.com/felixhao28/JSCPP/blob/master/LICENSE",
+  "licenseBlob": "cd93ea0a106f6f0be659cf050fd832db5a3d919a",
+  "purpose": "Separate educational C/C++ interpreter debugger, not Clang binary debugging",
+  "adapter": "JSCPP.debug.js",
+  "adapterBuild": "node tools/build-cpp-debugger.mjs",
+  "adapterPatch": "Expose the existing parsed AST as debugSession.ast; exactly one hash-guarded replacement. Parser and execution unchanged.",
+  "componentNotices": "../../licenses/cpp-debugger/PROVENANCE.json"
+}

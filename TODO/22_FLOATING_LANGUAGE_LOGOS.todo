@@ -1,0 +1,50 @@
+Transparent floating language logos
+Workstream-ID: cotg-22
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/21
+
+Status: DONE
+Milestone: Compact saturated language marks without enclosing tiles
+Dependencies: cotg-19
+Purpose: Replace the rejected gray logo boxes with clear floating language marks.
+
+Tasks:
+  Remove the language logo's gray background, enclosing border and inset padding.
+  Keep the actual transparent language mark before the language name, with
+  32px dimensions and no inset padding. Reduce the original 76px toolbar by40%.
+  Add a silhouette-following shadow rather than a rectangular card shadow.
+  Keep the original colored artwork solid-filled, never outline-only or faded.
+  Make C clearly visible and keep all language colors saturated.
+  Preserve self-hosting, attribution, source receipts and mobile usability.
+
+Acceptance criteria:
+  Python, C, C++ and the other marks have no added background rectangles.
+  Logos remain legible on dark/light surfaces without enlarging the toolbar.
+  Every language selection and narrow-screen layout remains usable.
+
+Completion evidence:
+  All10self-hosted marks are transparent, borderless, unpadded and shadowed.
+  C retains its original silhouette with a receipted saturated blue recolor.
+  Previous compact candidate passed40affected cases at52pxlogos/76pxtoolbar.
+  Owner subsequently requested another40%height reduction: current source uses
+  45.6pxtoolbar and32pxlogos/controls. The subsequent equal-padding request
+  supersedes the52pxnavbar; current desktop navbar is46px.
+  Rebuilt final candidate passes all40affected browser cases, including45.6px
+  toolbar geometry on desktop/320pxmobile and all10language selections.
+  Artwork fills are unchanged by this resize; all10served SVGs match local bytes.
+  Actual desktop/mobile captures inspected; README media uses this candidate.
+  No push/deployment or owner aesthetic acceptance claimed.
+
+Completion log:
+  2026-11-28 - cotg31/33retain compact filled marks while giving all bars equal
+  insets and moving theme controls into a workspace-width navbar. Final48
+  affected cases pass, including260pxresized-editor containment.
+  2026-11-28 - Qualified40%-shorter bar and solid-filled logos. Started a
+  separate frozen local review snapshot at the existing CSP-approved4177origin.
+  2026-11-28 - New explicit request supersedes the original-height restore:
+  language-selection bar must be40%shorter than76px, not the navbar.
+  2026-11-28 - Restored original toolbar geometry after explicit owner feedback;
+  final compact candidate built and locally qualified.
+  2026-11-28 - Owner rejected the interim 76px logo/100px toolbar as too large.
+  Latest direction supersedes the earlier extra-space permission: restore
+  original toolbar height and reduce logos proportionately. Keep no gray tile.
+  2026-11-28 - Recorded the owner's rejection of the gray 52px icon treatment.

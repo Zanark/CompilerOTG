@@ -1,0 +1,32 @@
+Paired dark and light theme variants
+Workstream-ID: cotg-21
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/20
+
+Status: DONE
+Milestone: Consistent dark/light switching for every theme family
+Dependencies: cotg-18
+Purpose: Keep the selected theme family when the navbar mode toggle is used.
+
+Tasks:
+  Give every existing and newly added theme a dark and a light variant.
+  Pair DeepSeaFoam with Harbor Daylight, not two unrelated theme families.
+  Make the existing sun/moon navbar control switch to the selected family's
+  counterpart; preserve animation, reduced motion and saved selection.
+
+Acceptance criteria:
+  Every available family can switch both ways without falling back to coastal.
+  DeepSeaFoam switches to Harbor Daylight and back.
+  Reload/import preserve a coherent selected variant without losing code.
+
+Completion evidence:
+  Six families have explicit typed pairs, including DeepSeaFoam/Harbor Daylight.
+  Default retains stored auto identity; family toggles preserve documents.
+  25unit/24foundation checks and strict build/370runtime hashes pass.
+  Full90browser cases pass before the final size-only correction; all40affected
+  cases pass on the final compact candidate, including every pair both ways,
+  reload and legacy-state normalization. Local implementation, not publication
+  or owner aesthetic acceptance. Tracking uses the persistent backlink below.
+
+Completion log:
+  2026-11-28 - Completed paired theme resolution and real-browser qualification.
+  2026-11-28 - Created from the owner's explicit per-theme variant request.

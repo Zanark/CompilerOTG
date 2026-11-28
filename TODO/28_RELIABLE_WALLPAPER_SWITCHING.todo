@@ -1,0 +1,42 @@
+Reliable rapid theme and wallpaper switching
+Workstream-ID: cotg-28
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/27
+
+Status: DONE
+Milestone: Reuse bundled image loads and decoded artwork during rapid switching
+Dependencies: cotg-24
+Purpose: Fix the owner's observed wallpaper-load warning when rapidly toggling
+  dark/light variants, without hiding genuine failures or depending on photo hosts.
+
+Tasks:
+  Reproduce redundant image loading/decoding under interrupted theme switches.
+  Keep all selected photographs as self-hosted repository assets with receipts.
+  Reuse successful and in-flight bundled image loads, retaining latest-intent
+  revision guards and retryable explicit failures.
+  Verify rapid reversals, final selection, saved brightness and warm-cache reuse.
+  Promote the completed build to the refresh-only local preview without reload.
+
+Acceptance criteria:
+  Rapid changes preserve the last requested theme and its actual decoded image.
+  Repeated requests for a bundled image share one load/decode in a page session.
+  Already loaded bundled images remain usable without another network request.
+  Invalid custom images and genuine asset failures still report explicit errors.
+  No remote photo host or execution-isolation relaxation is introduced.
+
+Completion evidence:
+  Reproduced11redundant bundled decodes during21rapid reversals. Finite
+  preset-keyed ready/in-flight sharing now decodes once per image per page;
+  latest-intent guards retain newer theme and brightness. Failed entries are
+  evicted for explicit retry; recovery clears only the owned load warning.
+  Real browser regressions pass for rapid reversals, warm reuse without another
+  network request, genuine failure/recovery and custom-image failures. All48
+  final affected browser cases pass. All8selectable photos and retained kettle
+  asset have matching4Kreceipts and served bytes; no remote photo dependency.
+  Final504239e1build is available on the refresh-only local preview, without
+  changing the owner's open document or automatically reloading their browser.
+
+Completion log:
+  2026-11-28 - Completed shared image readiness, honest retry/recovery and
+  version-pinned preview promotion. Genuine external/server failures remain
+  explicit; this is not a promise that an unreachable service can always load.
+  2026-11-28 - Created for the owner's rapid dark/light switching failure.

@@ -17,7 +17,9 @@ import/export and a responsive light/dark interface.
 
 The current checkout adds a minimal square-edged, frosted Material Design
 workspace using DeepSeaFoam / Harbor Daylight, a sunrise/sunset theme control
-and real JS/TS debugging. Marketing/introductory sections are removed. Runtime
+and real JS/TS, C#, C and C++ debugging. C# uses real .NET source checkpoints;
+C/C++ uses a separate educational interpreter, not full Clang binary debugging.
+Marketing/introductory sections are removed. Runtime
 guidance belongs behind Help, not in an always-visible information wall.
 See [workspace and debugging](workspace.md) for the exact supported subset;
 local implementation is separate from the published release.

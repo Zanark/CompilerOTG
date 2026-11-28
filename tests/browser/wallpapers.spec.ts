@@ -42,7 +42,7 @@ test('coastal defaults, isolated brightness and keyboard/mobile hamburger contro
   await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
   await wallpaper(page, 'harbor-daylight');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum');
-  await wallpaper(page, 'harbor-daylight');
+  await wallpaper(page, 'plum');
   await openSettings(page);
   await page.getByLabel('Background', { exact: true }).selectOption('editor');
   await wallpaper(page, 'plum');
@@ -93,7 +93,7 @@ test('custom raster file survives reload separately from code and reset removes 
   }))).toBe(true);
 });
 
-test('Academia editor palettes have matching native 4K wallpapers and remain independent of website colors', async ({ page }, info) => {
+test('Academia palettes have matching native 4K wallpapers and coordinated website colors', async ({ page }, info) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   await openSettings(page);
@@ -106,7 +106,7 @@ test('Academia editor palettes have matching native 4K wallpapers and remain ind
   ]) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(id);
     await wallpaper(page, id);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', scheme);
     await expect(page.locator('#editor')).toHaveCSS('color-scheme', scheme);
     await expect.poll(() => page.locator('.view-line span').evaluateAll(elements => {
       const leaf = (text: string) => elements.find(element => !element.childElementCount && element.textContent === text);
@@ -115,7 +115,7 @@ test('Academia editor palettes have matching native 4K wallpapers and remain ind
       return !!keyword && !!bracket && getComputedStyle(keyword).color === getComputedStyle(bracket).color;
     })).toBe(true);
     expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([3840, 2160]);
-    expect(await page.locator('#console').evaluate(element => getComputedStyle(element).color)).toBe(consoleColor);
+    expect(await page.locator('#console').evaluate(element => getComputedStyle(element).color)).not.toBe(consoleColor);
     await page.screenshot({ path: info.outputPath(`${id}.png`), fullPage: true });
     await page.reload();
     await wallpaper(page, id);
@@ -166,18 +166,72 @@ test('a late image request cannot overwrite a newer preset, brightness or websit
   await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
   await requested;
   await setBrightness(page, 27);
-  await page.getByLabel('Background', { exact: true }).selectOption('paper');
+  await page.getByLabel('Background', { exact: true }).selectOption('sakura');
   await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
-  await wallpaper(page, 'paper');
+  await wallpaper(page, 'harbor-daylight');
   const response = page.waitForResponse(url);
   release();
   await (await response).finished();
   await page.waitForLoadState('networkidle');
-  await wallpaper(page, 'paper');
+  await wallpaper(page, 'harbor-daylight');
   await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.27)');
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), KEY);
-  expect(saved.choice).toBe('paper');
+  expect(saved.choice).toBe('website');
   expect(saved.brightness).toBe(27);
+});
+
+test('rapid theme reversals share bundled decodes and reuse loaded images without network', async ({ page }) => {
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function () {
+      if (this.src.includes('/wallpapers/')) {
+        const key = `decode:${new URL(this.src).pathname}`;
+        sessionStorage.setItem(key, String(Number(sessionStorage.getItem(key) ?? 0) + 1));
+      }
+      return decode.call(this);
+    };
+  });
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/wallpapers/harbor-daylight.webp', async route => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  const requested = page.waitForRequest('**/wallpapers/harbor-daylight.webp');
+  await page.locator('#theme').click();
+  await requested;
+  await page.evaluate(() => {
+    const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+    for (let count = 0; count < 20; count++) toggle.click();
+  });
+  release();
+  await wallpaper(page, 'harbor-daylight');
+  await page.waitForLoadState('networkidle');
+  expect(await page.evaluate(() => Number(sessionStorage.getItem(`decode:${new URL('./wallpapers/harbor-daylight.webp', document.baseURI).pathname}`)))).toBe(1);
+  await page.route('**/wallpapers/*.webp', route => route.abort());
+  for (const id of ['deepseafoam', 'harbor-daylight', 'deepseafoam']) {
+    await page.locator('#theme').click();
+    await wallpaper(page, id);
+    await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 3840)).toBe(true);
+  }
+  await expect(page.locator('#notice')).toBeHidden();
+});
+
+test('a genuinely failed bundled image remains explicit and can recover on a later selection', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/wallpapers/harbor-daylight.webp', route => ++requests === 1 ? route.abort() : route.continue());
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await page.locator('#theme').click();
+  await expect(page.locator('#notice')).toContainText('could not be loaded');
+  await wallpaper(page, 'deepseafoam');
+  await page.locator('#theme').click();
+  await page.locator('#theme').click();
+  await wallpaper(page, 'harbor-daylight');
+  expect(requests).toBe(2);
+  await expect(page.locator('#notice')).toBeHidden();
 });
 
 test('unavailable file storage is explicitly session-only and never persists a broken file reference', async ({ page }) => {

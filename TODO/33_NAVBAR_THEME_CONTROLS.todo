@@ -1,0 +1,35 @@
+Workspace-width navbar and consolidated theme controls
+Workstream-ID: cotg-33
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/32
+
+Status: DONE
+Milestone: All appearance controls in the full-width workspace navbar
+Dependencies: cotg-24, cotg-31
+Purpose: Move theme selection out of the editor bar and give the brand room.
+
+Tasks:
+  Move the whole-site theme dropdown into the navbar beside mode/wallpaper controls.
+  Match navbar edges to the combined editor and console workspace at all widths.
+  Add space between brand and actions without losing equal outer padding.
+  Keep controls usable on narrow screens and preserve theme/storage behavior.
+
+Acceptance criteria:
+  Theme selector, dark/light switch and wallpaper menu are all in the navbar.
+  Navbar aligns with the combined workspace, not a narrow centered island.
+  Narrow screens wrap controls without clipping or horizontal page overflow.
+
+Completion evidence:
+  Theme dropdown now sits beside dark/light and wallpaper controls in navbar.
+  Navbar aligns exactly to combined workspace edges, with24pxbrand/action gap,
+  equal6pxouter insets and responsive wrapping. Real geometry/location checks
+  pass at1440/1000/701/390/320pxwithout page overflow. Updated obsolete coastal
+  assertions for the explicitly requested full width and46pxdesktop height.
+  All48final affected browser cases pass; final desktop/mobile renders and
+  encoded README media reviewed. Final504239e1build is in refresh-only local
+  preview; no user browser reload or public deployment occurred.
+
+Completion log:
+  2026-11-28 - Completed consolidated controls and full-width navbar with
+  distinct brand spacing, preserving compact language logos and equal padding.
+  2026-11-28 - Owner requested all theme options in the navbar, more space after
+  the logo and a navbar as wide as the code plus console views.

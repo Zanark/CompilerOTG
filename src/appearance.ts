@@ -1,15 +1,15 @@
 import * as monaco from 'monaco-editor';
-import type { EditorTheme } from './editor-themes.ts';
+import { themeMode, type ThemeVariant } from './editor-themes.ts';
 
 type Theme = 'dark' | 'light';
 const MOTION_MS = 1200;
 
-export function applyEditorTheme(host: HTMLElement, selection: EditorTheme) {
+export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
+  document.documentElement.dataset.palette = selection;
   host.dataset.codeTheme = selection;
   const css = getComputedStyle(host);
   const color = (name: string) => css.getPropertyValue(`--code-${name}`).trim();
-  const light = selection === 'auto' ? document.documentElement.dataset.theme === 'light'
-    : selection === 'harbor-daylight' || selection === 'paper' || selection === 'light-academia';
+  const light = themeMode(selection) === 'light';
   const academia = selection === 'dark-academia' || selection === 'light-academia';
   monaco.editor.defineTheme('code-area', {
     base: light ? 'vs' : 'vs-dark', inherit: false,
@@ -85,7 +85,7 @@ export function createAppearance(button: HTMLButtonElement) {
     orbit.style.transform = `rotate(${angle}deg)`;
     button.dataset.motion = theme === 'light' ? 'sunrise' : 'sunset';
     button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-    button.title = theme === 'dark' ? 'Sunrise · Harbor Daylight' : 'Sunset · DeepSeaFoam';
+    button.title = theme === 'dark' ? 'Sunrise · light variant' : 'Sunset · dark variant';
     button.setAttribute('aria-pressed', String(theme === 'light'));
     if (animate && changed && !reduced.matches) {
       animation = orbit.animate(

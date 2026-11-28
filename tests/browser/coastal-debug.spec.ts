@@ -17,8 +17,9 @@ test('minimal square glass workspace uses canonical palettes and accessible help
   await expect(page.locator('.intro, .details, footer')).toHaveCount(0);
   await expect(page.getByText('Small workspace. Real possibilities.', { exact: true })).toHaveCount(0);
   const navbar = await page.locator('.topbar').boundingBox();
-  expect(navbar!.width).toBeLessThan(650);
-  expect(navbar!.height).toBe(52);
+  const workspace = await page.locator('.workspace').boundingBox();
+  expect(navbar!.width).toBeCloseTo(workspace!.width, 1);
+  expect(navbar!.height).toBe(46);
   for (const [theme, background, surface, ink] of [
     ['dark', '#000f13', '#001e26', '#93a1a1'], ['light', '#f3f2e9', '#e3ece7', '#355451'],
   ]) {

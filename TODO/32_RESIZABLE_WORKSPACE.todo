@@ -1,0 +1,41 @@
+Drag-resizable workspace panes
+Workstream-ID: cotg-32
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/31
+
+Status: DONE
+Milestone: Adjustable editor, console, debugger and input windows
+Dependencies: cotg-09, cotg-31
+Purpose: Let the owner drag section margins to resize the actual working panes.
+
+Tasks:
+  Add draggable editor/output divider and overall workspace height control.
+  Add console/debugger/input boundaries with sensible minimum sizes.
+  Support pointer capture, touch, keyboard adjustment and per-divider reset.
+  Preserve source, breakpoints, active execution and fullscreen behavior.
+  Keep local layout preferences separate from portable code projects.
+  Qualify real resizing, narrow screens, persistence and explicit storage errors.
+
+Acceptance criteria:
+  Dragging changes actual pane bounds and Monaco follows its available space.
+  Closed or unsupported debugging never leaves an unusable separator.
+  Keyboard and mobile users can adjust layout without pointer-only controls.
+  Reload retains usable preferences without losing saved programs.
+
+Completion evidence:
+  Four accessible separators resize editor/output columns, console/debugger,
+  debugger/input (or console/input when closed) and workspace height. On narrow
+  screens they adjust stacked editor/output heights. Pointer capture, real
+  touch, arrow/Shift/Home/End keys, Escape cancellation and double-click reset
+  pass real browser checks. Bounds retain usable editor/console/debugger/input
+  minima; controls wrap at a260pxeditor width instead of escaping the pane.
+  Separate validated cotg.layout.v1state survives reload; blocked/malformed
+  storage is explicit and never replaces programs. Monaco follows actual bounds.
+  All3layout cases and all48final affected cases pass on final504239e1build.
+  Actual desktop/mobile media reviewed and refresh-only local preview updated.
+
+Completion log:
+  2026-11-28 - Completed actual pane resizing, touch/keyboard support and
+  isolated geometry persistence. Preserved legitimate console/input minima
+  when correcting a test that attempted to allocate more free room than existed.
+  2026-11-28 - Owner requested dragging debugger and other section margins to
+  increase, decrease or change the size of all windows.
