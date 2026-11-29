@@ -677,6 +677,201 @@
       "number": 45,
       "url": "https://github.com/Zanark/CompilerOTG/issues/45",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM0uxE"
+    },
+    "cotg-47": {
+      "baseline": {
+        "title": "[cotg-47] Multi-case program verification",
+        "managed": "71f5bb343f51c02f42cdaed5bae62869a78e989c68ff1f12a36189fcdd243591",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7gHw",
+      "number": 46,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/46",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FBM"
+    },
+    "cotg-48": {
+      "baseline": {
+        "title": "[cotg-48] Bounded runtime benchmark",
+        "managed": "14f3b7571ef486a7aa0db8a8cfc287654ce27c882e60a267edcc4d86675d3506",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7j8w",
+      "number": 47,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/47",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FEQ"
+    },
+    "cotg-49": {
+      "baseline": {
+        "title": "[cotg-49] Reproducible test-input generator",
+        "managed": "7091371024cf4bd564d59e504c88d200facf79b3a8f1d724d7e22e4521f54d73",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7nkA",
+      "number": 48,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/48",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FG4"
+    },
+    "cotg-50": {
+      "baseline": {
+        "title": "[cotg-50] JSON-to-native literal workbench",
+        "managed": "ee6da03bf650a0608f80b4fb0179b32d7e6e3fe936a93cdfed22bfbad811c90b",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7rCA",
+      "number": 49,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/49",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FJ4"
+    },
+    "cotg-51": {
+      "baseline": {
+        "title": "[cotg-51] Personal language-aware snippet shelf",
+        "managed": "f556ffc1601a68b75e50636198b8496f3e866c78d904057465eadd5cca318596",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7uZg",
+      "number": 50,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/50",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FMw"
+    },
+    "cotg-52": {
+      "baseline": {
+        "title": "[cotg-52] Interactive algorithm trace explorer",
+        "managed": "5a393ac82e14aa880ba682b66274aee51768774722bb093b0662c4f76a8d0a0d",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk7yXQ",
+      "number": 51,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/51",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FQA"
+    },
+    "cotg-53": {
+      "baseline": {
+        "title": "[cotg-53] Guided DSA pattern finder",
+        "managed": "beb49ea44199ae456669473eb090472db089a9a7d47a6466163bd2f09165dfb2",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk72Dw",
+      "number": 52,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/52",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FSc"
+    },
+    "cotg-54": {
+      "baseline": {
+        "title": "[cotg-54] DSA contract comparison",
+        "managed": "8e33a3ac89459e9cd1601733db4d458f81581ae685942a761b405b5c0fc31a5a",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk75qw",
+      "number": 53,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/53",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FVc"
+    },
+    "cotg-55": {
+      "baseline": {
+        "title": "[cotg-55] Persistent DSA quick-access collection",
+        "managed": "08c5e5377a96853ded1f198682aa537f25a255084e7b875a3c69f1cb37f38e05",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk79YA",
+      "number": 54,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/54",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FYo"
+    },
+    "cotg-56": {
+      "baseline": {
+        "title": "[cotg-56] Isolated regular-expression playground",
+        "managed": "3bb3a0a9f9e6eeafd9d89dc23644fe7e9c2ea1c7815e0524c42f22b909c99c91",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk8Bgw",
+      "number": 55,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/55",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FcQ"
+    },
+    "cotg-57": {
+      "baseline": {
+        "title": "[cotg-57] Owner-selected Academia photographs and coordinated palettes",
+        "managed": "464b16efc41d53b9534346c772fb8988ae2601a36456499b9ff10f75526d20da",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "50e00ca7"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk8FDg",
+      "number": 56,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/56",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3Fek"
+    },
+    "cotg-58": {
+      "baseline": {
+        "title": "[cotg-58] Current README media and ten-feature delivery",
+        "managed": "7a351b26e51ff522e3d240ed2cf14ce8cd85287a70368c0c80efee6e47107a58",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk8JSQ",
+      "number": 57,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/57",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3Fhs"
+    },
+    "cotg-59": {
+      "baseline": {
+        "title": "[cotg-59] Theme-selector alignment with Console frame",
+        "managed": "d3decf32b22f677cd966829813c22ad8307e70107cad9e404efc1b4467483a5c",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjk8NIg",
+      "number": 58,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/58",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FmY"
     }
   }
 }

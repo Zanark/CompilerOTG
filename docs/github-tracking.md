@@ -103,6 +103,13 @@ make its repository issues private.
   Project items Done and persistent backlinks. Immediate repeat is two no-ops,
   no creations/blockers; other mappings are not freshly verified here. Receipts:
   `.todo-sync/compact-dsa-delivery-{preview,apply,noop}.json`.
+- The autonomous ten-feature request adopts `cotg-47` through `cotg-56`
+  before implementation. Separate `cotg-57` covers selected Academia photos,
+  `cotg-58` media/release, and `cotg-59` Console/theme-selector alignment.
+  Reviewed preview has zero blockers; apply creates and verifies thirteen
+  original issues/Project items with matching initial stages and persistent
+  local backlinks. Receipt: `.todo-sync/ten-features-plan-apply.json`.
+  This is actual planning synchronization, not completed feature delivery.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

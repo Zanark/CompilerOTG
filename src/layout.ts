@@ -17,6 +17,7 @@ export function createPaneLayout(warn: (message: string) => void) {
   const workspace = document.querySelector<HTMLElement>('.workspace')!;
   const editor = element('editor-pane');
   const output = document.querySelector<HTMLElement>('.io-column')!;
+  const topbar = document.querySelector<HTMLElement>('.topbar')!;
   const debuggerPane = element<HTMLDetailsElement>('debugger-panel');
   const input = element('input-pane');
   const columns = element('column-resizer');
@@ -76,7 +77,13 @@ export function createPaneLayout(warn: (message: string) => void) {
     const availableWidth = workspace.clientWidth - 14;
     const editorWidth = clamp(availableWidth * state.columns, 260, availableWidth - 280);
     workspace.style.setProperty('--editor-width', `${editorWidth}px`);
-    if (output.getBoundingClientRect().width && !compact) document.documentElement.style.setProperty('--output-width', `${output.getBoundingClientRect().width}px`);
+    const outputBounds = output.getBoundingClientRect();
+    if (outputBounds.width && !compact && !mobile.matches) {
+      const barStyle = getComputedStyle(topbar);
+      const actionsRight = topbar.getBoundingClientRect().right
+        - parseFloat(barStyle.borderRightWidth) - parseFloat(barStyle.paddingRight);
+      document.documentElement.style.setProperty('--nav-width', `${actionsRight - outputBounds.left}px`);
+    }
     output.style.height = `${compact ? available : mobile.matches ? state.output : editor.getBoundingClientRect().height}px`;
     const fixed = !open && !debuggerPane.hidden ? debuggerPane.getBoundingClientRect().height : 0;
     const availableHeight = output.clientHeight - (open ? 16 : 8) - fixed - 160;

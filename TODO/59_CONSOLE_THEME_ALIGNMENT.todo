@@ -1,0 +1,25 @@
+Theme-selector alignment with Console frame
+Workstream-ID: cotg-59
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/58
+Status: DONE
+Milestone: Existing-UI geometry correction, not a counted new feature
+Dependencies: cotg-46
+Purpose: Align the theme selector's left edge with the Console window top bar.
+Tasks:
+  Derive navbar action width from actual Console/frame geometry.
+  Preserve alignment after pane resizing, DSA toggles and responsive wrapping.
+Acceptance criteria:
+  Actual selector and Console outer left edges agree when both columns fit.
+  Controls remain visible on narrow screens without horizontal page scrolling.
+Completion evidence:
+  Implemented actual-frame measurement and matching inter-column gap.
+  Strict build and 370 runtime hashes pass; seven targeted actual-browser
+  cases pass in two isolated runs, including both anchors, mouse/keyboard
+  resizing, reload, library toggles, maximum-width and narrow wrapping.
+  Existing navbar assertions now reflect the explicitly requested outer edge.
+  Actual captured header reviewed. Qualified immutable a0281c3b promoted
+  to owner4177; actual HTTP200 root bcd4c3f5 matches the receipt. Previous
+  snapshots retained; owner browser untouched. Public release pending.
+Completion log:
+  2026-11-29 - Additional owner correction; no questions or theme additions.
+  2026-11-29 - Corrected actual geometry and qualified local review milestone.

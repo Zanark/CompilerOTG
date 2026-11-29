@@ -17,6 +17,19 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - cotg59 fixes the theme selector's unwanted Console inset using
+    actual frame/navbar geometry and the shared14px column gap. Seven
+    targeted actual-browser cases and strict build pass; actual capture
+    reviewed. Immutable a0281c3b promoted to4177, HTTP/root independently
+    verified, old pinned builds retained and owner browser untouched.
+    Public release pending. Foundation24cases pass; no runtime changes.
+  2026-11-29 - Before implementation, create cotg47-56 for ten distinct
+    coding features: cases, benchmarks, seeded data, native literals, personal
+    snippets, algorithm traces, decision guide, comparison, quick access and
+    isolated regex. Existing-theme photos are separate57; media/delivery58.
+    Owner requests no new themes/languages/file-management features, current
+    UI preserved, all GIFs current, README showing all DSAs, and ongoing local
+    review plus remote delivery. Dark-library photograph reconfirmed.
   2026-11-29 - Publish source27881590f78f0f16dae446d1ce2d45ff9cb003dd as
     verified Zanark author/committer with required trailers; exact remote main
     matches. Exact workflow46277464758 passes all154hosted browser cases in

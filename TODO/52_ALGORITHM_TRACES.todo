@@ -1,0 +1,17 @@
+Interactive algorithm trace explorer
+Workstream-ID: cotg-52
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/51
+Status: READY
+Milestone: Feature 6 of 10 - see how a DSA processes values
+Dependencies: cotg-46
+Purpose: Step through illustrative algorithms on explicit user-supplied data.
+Tasks:
+  Add bounded binary-search, prefix-sum and BFS traces with state explanations.
+  Support first/previous/next/last steps without long scrolling output.
+Acceptance criteria:
+  States derive from real model operations with oracle-tested final results.
+  Illustrations are not represented as a debugger for arbitrary user code.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Complements native helpers rather than adding runtime providers.

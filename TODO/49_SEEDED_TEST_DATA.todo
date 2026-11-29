@@ -1,0 +1,17 @@
+Reproducible test-input generator
+Workstream-ID: cotg-49
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/48
+Status: READY
+Milestone: Feature 3 of 10 - generate bounded coding inputs
+Dependencies: cotg-46
+Purpose: Produce repeatable arrays, matrices, strings and graph edge lists.
+Tasks:
+  Validate seed, sizes and bounds; offer sorted and duplicate-heavy arrays.
+  Copy generated text or explicitly apply it to standard input.
+Acceptance criteria:
+  Identical settings reproduce identical output without network access.
+  Invalid settings report errors and do not replace existing input.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Code-and-copy workflow; no source files or new languages.

@@ -1,0 +1,17 @@
+DSA contract comparison
+Workstream-ID: cotg-54
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/53
+Status: READY
+Milestone: Feature 8 of 10 - compare alternatives before choosing
+Dependencies: cotg-46
+Purpose: Contrast two blocks' inputs, outputs, complexity and pitfalls.
+Tasks:
+  Pick two shipped algorithms and compare one dimension at a time.
+  Retain active-language availability and direct library navigation.
+Acceptance criteria:
+  Values come from canonical metadata; comparison never invents benchmark claims.
+  Compact views remain usable without horizontal page scrolling.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Comparison is distinct from recommendations and trace execution.

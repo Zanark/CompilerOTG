@@ -353,7 +353,7 @@ test('every workspace top bar keeps generous symmetric side padding and aligned 
       };
     }));
     expect(bars).toHaveLength(5);
-    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 27px' : '6px', contained: true });
+    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 14px' : '6px', contained: true });
     for (const selector of ['.editor-footer', '.output-footer']) {
       await expect(page.locator(selector)).toHaveCSS('padding-left', '12px');
       await expect(page.locator(selector)).toHaveCSS('padding-right', '12px');
@@ -389,7 +389,7 @@ test('wider day-night scene shows blue sky and white clouds; navbar actions trac
   const alignment = () => page.evaluate(() => {
     const nav = document.querySelector('.topbar nav')!.getBoundingClientRect();
     const console = document.querySelector('.io-column')!.getBoundingClientRect();
-    return Math.max(Math.abs(nav.left - console.left - 13), Math.abs(console.right - nav.right - 13));
+    return Math.max(Math.abs(nav.left - console.left), Math.abs(console.right - nav.right - 13));
   });
   await expect.poll(alignment).toBeLessThan(1);
   const divider = page.getByRole('separator', { name: 'Resize editor and output columns', exact: true });

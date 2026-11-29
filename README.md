@@ -80,7 +80,8 @@ appearance values are not an arbitrary-wallpaper accessibility guarantee.
 
 *Sakura's requested 57% / 77% / +200% settings, deep-blue reading text and
 full-width water in the sun/moon scene. Console and Standard input headings
-use 18px Consolas, 50% larger than before.*
+use 18px Consolas, 50% larger than before. The theme selector now follows
+the Console frame's left edge when panes resize.*
 
 ## Workspace tools
 

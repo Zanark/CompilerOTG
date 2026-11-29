@@ -1,0 +1,18 @@
+Owner-selected Academia photographs and coordinated palettes
+Workstream-ID: cotg-57
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/56
+Status: READY
+Milestone: Existing-theme refinement, not one of the ten new features
+Dependencies: cotg-46
+Purpose: Replace the two existing Academia wallpapers with the supplied photos.
+Tasks:
+  Dark: Pexels Juri Schick 16811482; light: Ioana Motoc 4346325.
+  Encode self-hosted crops with source/encoded hashes and verified attribution.
+  Coordinate existing dark/light semantic colors and review real-photo readability.
+Acceptance criteria:
+  No new theme IDs; prior themes/defaults and pinned old assets remain intact.
+  Existing family pairing, saved overrides and readable fallback tests pass.
+Completion evidence:
+  Planned; supplied dark image reconfirmed by the owner.
+Completion log:
+  2026-11-29 - Owner supplies both photos and repeats the dark-library selection.

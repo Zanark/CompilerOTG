@@ -29,6 +29,19 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-59": { "file": "59_CONSOLE_THEME_ALIGNMENT.todo", "public_safe": true },
+    "cotg-47": { "file": "47_PRACTICE_TEST_CASES.todo", "public_safe": true },
+    "cotg-48": { "file": "48_RUNTIME_BENCHMARK.todo", "public_safe": true },
+    "cotg-49": { "file": "49_SEEDED_TEST_DATA.todo", "public_safe": true },
+    "cotg-50": { "file": "50_NATIVE_LITERAL_CONVERTER.todo", "public_safe": true },
+    "cotg-51": { "file": "51_PERSONAL_SNIPPETS.todo", "public_safe": true },
+    "cotg-52": { "file": "52_ALGORITHM_TRACES.todo", "public_safe": true },
+    "cotg-53": { "file": "53_PATTERN_DECISION_GUIDE.todo", "public_safe": true },
+    "cotg-54": { "file": "54_DSA_COMPARISON.todo", "public_safe": true },
+    "cotg-55": { "file": "55_DSA_QUICK_ACCESS.todo", "public_safe": true },
+    "cotg-56": { "file": "56_REGEX_PLAYGROUND.todo", "public_safe": true },
+    "cotg-57": { "file": "57_ACADEMIA_PHOTO_REFRESH.todo", "public_safe": true },
+    "cotg-58": { "file": "58_CODING_FEATURES_RELEASE.todo", "public_safe": true },
     "cotg-46": {
       "file": "46_COMPACT_DSA_UI.todo",
       "public_safe": true

@@ -52,12 +52,31 @@ Tasks:
   cotg-44 | DONE | 44_DSA_WORKBENCH.todo | Depends on cotg-38, cotg-43
   cotg-45 | DONE | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
   cotg-46 | DONE | 46_COMPACT_DSA_UI.todo | Depends on cotg-44, cotg-45
+  cotg-47 | READY | 47_PRACTICE_TEST_CASES.todo | Depends on cotg-46
+  cotg-48 | READY | 48_RUNTIME_BENCHMARK.todo | Depends on cotg-47
+  cotg-49 | READY | 49_SEEDED_TEST_DATA.todo | Depends on cotg-46
+  cotg-50 | READY | 50_NATIVE_LITERAL_CONVERTER.todo | Depends on cotg-46
+  cotg-51 | READY | 51_PERSONAL_SNIPPETS.todo | Depends on cotg-46
+  cotg-52 | READY | 52_ALGORITHM_TRACES.todo | Depends on cotg-46
+  cotg-53 | READY | 53_PATTERN_DECISION_GUIDE.todo | Depends on cotg-46
+  cotg-54 | READY | 54_DSA_COMPARISON.todo | Depends on cotg-46
+  cotg-55 | READY | 55_DSA_QUICK_ACCESS.todo | Depends on cotg-46
+  cotg-56 | READY | 56_REGEX_PLAYGROUND.todo | Depends on cotg-46
+  cotg-57 | READY | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
+  cotg-58 | NOT_STARTED | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
+  cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Additional59 theme/Console correction is locally qualified: strict build,
+  370 hashes and seven targeted real-browser cases. Immutable a0281c3b is
+  promoted to4177 with actual HTTP/root verification and old builds retained;
+  public publication pending. Ten feature workstreams47-56, photos57 and
+  media/delivery58 were created before implementation, independently adopted
+  and verified as13new original issues/Project items with persistent backlinks.
   Latest 45/46 refinement is delivered from source27881590 through exact
   successful154-case hosted workflow46277464758 and matching Pages8147211042.
   All50targeted actual HTTPS cases pass, including122variants/nine runtimes,

@@ -1,0 +1,19 @@
+Multi-case program verification
+Workstream-ID: cotg-47
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/46
+Status: READY
+Milestone: Feature 1 of 10 - verify a solution against several inputs
+Dependencies: cotg-46
+Purpose: Run the current source against bounded stdin/expected-output cases.
+Tasks:
+  Capture source/language once; run cases sequentially through real runtimes.
+  Show per-case output, exit status and exact or normalized comparison.
+  Support cancellation and preserve editor/input contents.
+Acceptance criteria:
+  Nine executable languages use the existing isolated execution engine.
+  Java stays editor-only; no concurrent normal/debug/practice execution.
+  Actual browser cases exercise success, mismatch, errors and cancellation.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Owner requests ten distinct usable coding features, TODOs first.

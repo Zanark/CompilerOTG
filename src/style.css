@@ -137,7 +137,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 27px;
+  gap: 6px 14px;
   flex-wrap: wrap;
   padding: var(--bar-padding);
   background: var(--surface);
@@ -146,7 +146,7 @@ a { color: inherit; }
 .brand-icon { display: block; width: 32px; height: 32px; flex: none; }
 .brand-accent { color: var(--accent); }
 .nav-editor { display: flex; flex: 1; min-width: 190px; align-items: center; justify-content: space-between; gap: 12px; }
-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; width: calc(var(--output-width, 480px) - 26px); max-width: 100%; min-width: min(100%, 240px); gap: 6px 12px; }
+nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; width: var(--nav-width, 454px); max-width: 100%; min-width: min(100%, 240px); gap: 6px 12px; }
 .quiet, .text-button, .stop-button, .debug-button { background: transparent; }
 .quiet { padding: 10px 8px; font-size: 11px; min-height: 40px; }
 :is(.quiet, .text-button, .debug-button):hover:not(:disabled) { background: var(--hover); color: var(--heading); }

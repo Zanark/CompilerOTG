@@ -1,0 +1,18 @@
+Persistent DSA quick-access collection
+Workstream-ID: cotg-55
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/54
+Status: READY
+Milestone: Feature 9 of 10 - return to frequently used blocks
+Dependencies: cotg-46
+Purpose: Pin favorite library blocks and revisit recently selected helpers.
+Tasks:
+  Add explicit pin/unpin and favorites/recent views using stable pattern IDs.
+  Preserve current search, roadmap filters and per-language availability.
+  Bound storage and expose failure/reset behavior.
+Acceptance criteria:
+  Selection does not collect source code; unreadable preferences are preserved.
+  Favorite state survives reload and cannot enable an unavailable native helper.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Pins and recents count together as one quick-access feature.

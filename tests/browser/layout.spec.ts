@@ -13,6 +13,48 @@ async function drag(page: Page, selector: string, x: number, y: number) {
   await page.mouse.up();
 }
 
+test('theme selector follows the Console frame edge through resizing, library toggles and wide layouts', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('./');
+  const alignment = () => page.evaluate(() => {
+    const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    return {
+      theme: Math.abs(box('#editor-theme').left - box('.io-column').left),
+      library: Math.abs(box('#dsa').right - box('#editor-pane').right),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    };
+  });
+  async function aligned() {
+    await expect.poll(async () => (await alignment()).theme).toBeLessThan(1);
+    await expect.poll(async () => (await alignment()).library).toBeLessThan(1);
+    expect((await alignment()).overflow).toBe(false);
+  }
+  await aligned();
+  await drag(page, '#column-resizer', -100, 0);
+  await aligned();
+  await page.locator('#column-resizer').focus();
+  await page.keyboard.press('ArrowRight');
+  await aligned();
+  await page.reload();
+  await aligned();
+  for (const width of [1600, 2560, 1920, 1024, 701, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await aligned();
+  }
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.locator('#dsa').click();
+  await aligned();
+  await drag(page, '#column-resizer', 60, 0);
+  await aligned();
+  await page.locator('#dsa-close').click();
+  await aligned();
+  for (const width of [700, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('#editor-theme')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('real divider drags resize editor, console, debugger, input and height without editing saved programs', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('./');

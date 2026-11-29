@@ -16,6 +16,12 @@ Pinned SVG sources/hashes and the retained MIT notice are in
 [license](../public/languages/LICENSE). These are language identities, not
 endorsements or a grant of trademark rights.
 
+The theme selector starts at the Console window's outer left edge. Navbar
+action width follows the measured frame and navbar padding, rather than a
+second hard-coded inset. The DSA launcher still ends at the editor's right
+edge; both anchors follow pane resizing and opening/closing the library.
+Narrow layouts retain wrapping controls rather than overflowing the page.
+
 The editor and output windows blur independently, with 60% editor tint and
 50% chrome tint in dark variants. Light variants use 52% editor/48% chrome tint,
 softer colorful foregrounds and a single subtle neutral shadow. The owner

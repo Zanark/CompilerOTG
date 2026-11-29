@@ -1,0 +1,17 @@
+Guided DSA pattern finder
+Workstream-ID: cotg-53
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/52
+Status: READY
+Milestone: Feature 7 of 10 - choose a block from problem constraints
+Dependencies: cotg-46
+Purpose: Help recognize a useful black box without memorizing its implementation.
+Tasks:
+  Ask structured local questions about data, goal and key assumptions.
+  Explain recommendations and open compatible existing library blocks.
+Acceptance criteria:
+  Recommendations cite actual shipped contracts and assumptions.
+  Unknown or unsupported cases are explicit, not claims to solve any problem.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - A decision workflow, not another generic keyword-search button.

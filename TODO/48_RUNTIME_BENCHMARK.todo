@@ -1,0 +1,18 @@
+Bounded runtime benchmark
+Workstream-ID: cotg-48
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/47
+Status: READY
+Milestone: Feature 2 of 10 - measure repeated execution
+Dependencies: cotg-47
+Purpose: Compare repeated runs of the current solution without editing source.
+Tasks:
+  Add explicit warm-up and bounded measured runs with cancel.
+  Report individual timings and median/min/max; distinguish startup overhead.
+Acceptance criteria:
+  Timings come from actual execution events, not invented complexity estimates.
+  Compilation/startup and active execution are labelled separately.
+  Failed runs cannot produce a success-shaped benchmark.
+Completion evidence:
+  Planned; no implementation or qualification claimed.
+Completion log:
+  2026-11-29 - Counted separately from output-based multi-case verification.
