@@ -20,11 +20,75 @@ async function setBrightness(page: Page, value: number) {
   }, value);
 }
 
+test('Default alone adopts 80/98/+43, named palettes stay native and legacy Follow theme is migrated', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  const check = async (brightness: string, glass: string, text: string) => {
+    await expect(page.getByLabel('Brightness', { exact: true })).toHaveValue(brightness);
+    await expect(page.getByLabel('Glass transparency', { exact: true })).toHaveValue(glass);
+    await expect(page.getByLabel('Text brightness', { exact: true })).toHaveValue(text);
+  };
+  await check('80', '98', '43');
+  await expect(page.locator('#wallpaper-preset option[value="editor"]')).toHaveCount(0);
+  await expect(page.getByLabel('Text brightness', { exact: true })).toHaveAttribute('max', '200');
+  const waterSpansScene = () => page.locator('.theme-water').evaluate(element => {
+    const water = element.querySelector('path')!.getBoundingClientRect();
+    const scene = element.parentElement!.getBoundingClientRect();
+    return Math.abs(water.left - scene.left) < 1 && Math.abs(water.right - scene.right) < 1;
+  });
+  expect(await waterSpansScene()).toBe(true);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
+  await openSettings(page);
+  await check('45', '50', '0');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await check('45', '50', '0');
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('auto');
+  await openSettings(page);
+  await check('80', '98', '43');
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await check('80', '98', '43');
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+  await wallpaper(page, 'sakura');
+  await openSettings(page);
+  await check('67', '57', '79');
+  expect(await waterSpansScene()).toBe(true);
+  await page.reload();
+  await wallpaper(page, 'sakura');
+  await openSettings(page);
+  await check('67', '57', '79');
+  const pastel = await page.locator('.brand-accent').evaluate(element => {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = getComputedStyle(element).webkitTextFillColor;
+    context.fillRect(0, 0, 1, 1);
+    return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  });
+  expect(pastel[0]).toBeGreaterThan(200);
+  expect(pastel[1]).toBeGreaterThan(120);
+  expect(pastel[2]).toBeGreaterThan(180);
+  expect(Math.max(...pastel) - Math.min(...pastel)).toBeLessThan(95);
+  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
+    version: 1, choice: 'editor', brightness: 17, glassTransparency: 65, textBrightness: 100,
+  })), KEY);
+  await page.reload();
+  await wallpaper(page, 'sakura');
+  await openSettings(page);
+  await check('17', '65', '100');
+  await expect(page.getByLabel('Background', { exact: true })).toHaveValue('website');
+});
+
 test('coastal defaults, isolated brightness and keyboard/mobile hamburger controls persist', async ({ page }, info) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([3840, 2160]);
-  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.8)');
   await expect(page.locator('#appearance-menu')).toBeHidden();
   await openSettings(page);
   await expect(page.locator('#appearance')).toHaveAttribute('aria-expanded', 'true');
@@ -44,7 +108,7 @@ test('coastal defaults, isolated brightness and keyboard/mobile hamburger contro
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum');
   await wallpaper(page, 'plum');
   await openSettings(page);
-  await page.getByLabel('Background', { exact: true }).selectOption('editor');
+  await page.getByLabel('Background', { exact: true }).selectOption('website');
   await wallpaper(page, 'plum');
   await expect(page.locator('#wallpaper-credit')).toHaveText('Julia Filirovska / Pexels');
   await setBrightness(page, 45);
@@ -79,7 +143,7 @@ test('custom raster file survives reload separately from code and reset removes 
   await expect(page.locator('#wallpaper-file-name')).toHaveText('my-background.png');
   await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
   await wallpaper(page, 'deepseafoam');
-  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.8)');
   expect(await page.evaluate(() => new Promise((resolve, reject) => {
     const open = indexedDB.open('cotg.wallpapers.v1', 1);
     open.onerror = () => reject(open.error);
@@ -96,6 +160,7 @@ test('custom raster file survives reload separately from code and reset removes 
 test('global glass slider controls surfaces without fading text and survives pending images, themes, reload and reset', async ({ page, context }) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
   await openSettings(page);
   const glass = page.getByLabel('Glass transparency', { exact: true });
   expect((await glass.boundingBox())!.y).toBeGreaterThan((await page.getByLabel('Brightness', { exact: true }).boundingBox())!.y);
@@ -160,13 +225,14 @@ test('global glass slider controls surfaces without fading text and survives pen
   await session.detach();
   await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
   await wallpaper(page, 'sakura');
-  await expect(glass).toHaveValue('20');
-  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('');
+  await expect(glass).toHaveValue('57');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('43%');
 });
 
 test('text brightness defaults unchanged, brightens glyphs only and preserves live gain through images and reload', async ({ page }) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
   await page.locator('.monaco-editor textarea').first().focus();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.insertText('// Brightness probe\nconst value = 42;');
@@ -182,7 +248,8 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 1;
     const context = canvas.getContext('2d')!;
-    return [...document.querySelectorAll('.view-lines .mtki, .line-numbers, .panel-heading h2, #run-state')].map(element => {
+    return [...document.querySelectorAll('.view-lines .mtki, .line-numbers, .panel-heading h2, #run-state')]
+      .sort((a, b) => `${a.className}:${a.textContent}`.localeCompare(`${b.className}:${b.textContent}`)).map(element => {
       context.clearRect(0, 0, 1, 1);
       context.fillStyle = getComputedStyle(element).webkitTextFillColor;
       context.fillRect(0, 0, 1, 1);
@@ -207,6 +274,15 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
     }, value);
     await expect(page.locator('#text-brightness-level')).toHaveText(`+${value}%`);
   };
+  await setGain(100);
+  expect(await colors()).toEqual(baseColors.map(rgb => rgb.map(channel => Math.min(255, channel * 2))));
+  await setGain(200);
+  expect(await colors()).toEqual(baseColors.map(rgb => rgb.map(channel => Math.min(255, channel * 3))));
+  expect(await surfaces()).toEqual(baseSurfaces);
+  await page.reload();
+  await wallpaper(page, 'deepseafoam');
+  await openSettings(page);
+  await expect(slider).toHaveValue('200');
   await setGain(100);
   expect(await colors()).toEqual(baseColors.map(rgb => rgb.map(channel => Math.min(255, channel * 2))));
   expect(await surfaces()).toEqual(baseSurfaces);
@@ -243,8 +319,8 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).textBrightness, KEY)).toBe(30);
   await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
   await wallpaper(page, 'sakura');
-  await expect(slider).toHaveValue('0');
-  expect(await page.locator('html').getAttribute('data-text-brightness')).toBeNull();
+  await expect(slider).toHaveValue('79');
+  await expect(page.locator('#text-brightness-level')).toHaveText('+79%');
   await page.addInitScript(() => {
     const supports = CSS.supports.bind(CSS);
     CSS.supports = (property, value?) => property === '-webkit-text-fill-color'
@@ -260,7 +336,7 @@ test('Academia palettes have matching native 4K wallpapers and coordinated websi
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   await openSettings(page);
-  await page.getByLabel('Background', { exact: true }).selectOption('editor');
+  await page.getByLabel('Background', { exact: true }).selectOption('website');
   await page.keyboard.press('Escape');
   const consoleColor = await page.locator('#console').evaluate(element => getComputedStyle(element).color);
   for (const [id, scheme] of [

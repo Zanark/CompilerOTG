@@ -4,6 +4,30 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Local release parity and pending work
+
+The owner reported that localhost still showed a snapshot preceding the photo
+release. On November29, the running immutable review server is updated from
+the **exact `github-pages` artifact** of successful workflow46213235178,
+commit **`5a3382b12e170f40ef60bdc071146c320ef180f6`**.
+Actual local/public entry hashes and both Aurora/Glacier photographs match that
+artifact. Promotion retains pinned older assets and does not reload the owner's
+browser. This is release parity, not a rebuild of uncommitted DSA/appearance work.
+
+Workstreams44/45 separately implement the language-aware DSA dock and the
+subsequent appearance requests. Until their release evidence is recorded, do
+not infer that the published site or stable local release contains them.
+
+Local qualification: 46 unit / 24 foundation checks, strict build and 370
+runtime hashes pass. The complete 151-case browser run passes 150 and exposes
+one obsolete Sakura keyword-color expectation; the corrected assertion passes
+in the final 44-case affected suite. Actual render review then fixes code
+textarea font specificity; all 12 DSA cases pass again on final immutable
+`f0367f30`, including all 122 executable variants through nine real browser
+runtimes. Actual desktop/mobile captures and encoded documentation images are
+reviewed. Java remains editor-only. This is not a claim of a passing complete
+151-case local rerun, hosted publication or owner aesthetic acceptance.
+
 ## Photo-matched Aurora and Glacier
 
 The owner selected Pexels photos **1663376** and **1647220**, replacing the

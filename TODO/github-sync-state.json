@@ -632,6 +632,36 @@
       "number": 42,
       "url": "https://github.com/Zanark/CompilerOTG/issues/42",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMtSg0"
+    },
+    "cotg-44": {
+      "baseline": {
+        "title": "[cotg-44] Language-aware DSA workbench",
+        "managed": "91dffc21619c314256bb834f0027cdb5e23c3a14dd33483bb5ddeec0579abf11",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "059f7e51"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjhN3ow",
+      "number": 43,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/43",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMzaiY"
+    },
+    "cotg-45": {
+      "baseline": {
+        "title": "[cotg-45] Appearance defaults, extended text gain and synchronized local release",
+        "managed": "14a3bd06f26ef700179b550554382ddd8a3df8d81eb8e84487a8399c84f19395",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "059f7e51"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjhSiHQ",
+      "number": 44,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/44",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMze1o"
     }
   }
 }

@@ -106,7 +106,7 @@ test('all light palettes keep pastel buttons with dark readable labels', async (
   }
 });
 
-test('opaque light fallback preserves code and secondary UI contrast over black and white wallpapers', async ({ page, context }, info) => {
+test('unboosted opaque light fallback preserves code and secondary UI contrast over black and white wallpapers', async ({ page, context }, info) => {
   const programs = {
     javascript: '// contrast probe\nconst value = 42; console.log("fire", value);',
     typescript: '// contrast probe\nconst value: number = 42; console.log("fire", value);',
@@ -127,6 +127,8 @@ test('opaque light fallback preserves code and secondary UI contrast over black 
   await session.send('Emulation.setEmulatedMedia', {
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
+  await page.addInitScript(() => localStorage.setItem('cotg.wallpaper.v1',
+    JSON.stringify({ version: 1, choice: 'website', brightness: 45, textBrightness: 0 })));
   await page.goto('./');
   for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light', 'glacier']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
@@ -202,7 +204,7 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
     expect(material.lightness).toBeGreaterThan(theme === 'plum-light' ? .06 : .075);
     expect(material.chroma).toBeGreaterThan(theme === 'campfire-light' ? 10 : 15);
     expect(material.editorTint).toBeLessThan(theme === 'plum-light' ? 82 : 64);
-    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.78' : '0.52');
+    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.43' : '0.52');
     for (const shadow of material.shadows) {
       expect(shadow).toBe('rgba(23, 33, 43, 0.15) 0px 1px 2px');
     }
@@ -265,8 +267,10 @@ test('Campfire reading text and syntax remain readable on transparent glass over
 });
 
 for (const [theme, wallpaper] of [['plum-light', 'sakura'], ['aurora', 'aurora'], ['glacier', 'glacier']]) {
-test(`${wallpaper} has readable frosted panes on its actual wallpaper`, async ({ page }) => {
+test(`${wallpaper} has readable unboosted native-tint panes on its actual wallpaper`, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('cotg.wallpaper.v1',
+    JSON.stringify({ version: 1, choice: 'website', brightness: 45, textBrightness: 0 })));
   await page.goto('./');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
   await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', wallpaper);

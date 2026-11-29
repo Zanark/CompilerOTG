@@ -16,16 +16,31 @@ export const wallpaperPresets = [
 export type WallpaperPreset = typeof wallpaperPresets[number]['id'];
 export type WallpaperChoice = WallpaperPreset | 'website' | 'editor' | 'custom' | 'none';
 export type CustomWallpaper = { type: 'url'; url: string } | { type: 'file' };
+const appearanceFields = ['brightness', 'glassTransparency', 'textBrightness'] as const;
+export type AppearanceField = typeof appearanceFields[number];
 export interface WallpaperSettings {
   version: 1;
   choice: WallpaperChoice;
   brightness: number;
   glassTransparency?: number;
   textBrightness?: number;
+  themeDefaults?: AppearanceField[];
   custom?: CustomWallpaper;
 }
-export function defaultWallpaper(): WallpaperSettings {
-  return { version: 1, choice: 'website', brightness: 45 };
+export function defaultWallpaper(editor: EditorTheme = 'auto'): WallpaperSettings {
+  return applyWallpaperDefaults({
+    version: 1, choice: 'website', brightness: 45, themeDefaults: [...appearanceFields],
+  }, editor);
+}
+export function applyWallpaperDefaults(settings: WallpaperSettings, editor: EditorTheme): WallpaperSettings {
+  const next = { ...settings };
+  for (const field of settings.themeDefaults ?? []) {
+    if (editor === 'auto') next[field] = field === 'brightness' ? 80 : field === 'glassTransparency' ? 98 : 43;
+    else if (editor === 'plum-light') next[field] = field === 'brightness' ? 67 : field === 'glassTransparency' ? 57 : 79;
+    else if (field === 'brightness') next.brightness = 45;
+    else delete next[field];
+  }
+  return next;
 }
 export function wallpaperUrl(input: string): string {
   if (input.length > 4096) throw new Error('Image link must be at most 4,096 characters.');
@@ -40,7 +55,7 @@ export function wallpaperUrl(input: string): string {
 export function parseWallpaper(json: string): WallpaperSettings {
   const value = JSON.parse(json) as Partial<WallpaperSettings> | null;
   const savedChoice: unknown = value?.choice;
-  const choice = savedChoice === 'paper' ? 'website' : savedChoice;
+  const choice = savedChoice === 'paper' || savedChoice === 'editor' ? 'website' : savedChoice;
   if (!value || value.version !== 1 || typeof choice !== 'string'
     || !['website', 'editor', 'custom', 'none', ...wallpaperPresets.map(preset => preset.id)].includes(choice)
     || !Number.isInteger(value.brightness) || value.brightness! < 0 || value.brightness! > 100) {
@@ -51,8 +66,14 @@ export function parseWallpaper(json: string): WallpaperSettings {
     throw new Error('Invalid glass transparency.');
   }
   if (value.textBrightness !== undefined && (!Number.isInteger(value.textBrightness)
-    || value.textBrightness < 0 || value.textBrightness > 100)) {
+    || value.textBrightness < 0 || value.textBrightness > 200)) {
     throw new Error('Invalid text brightness.');
+  }
+  if (value.themeDefaults !== undefined && (!Array.isArray(value.themeDefaults)
+    || value.themeDefaults.length > appearanceFields.length
+    || new Set(value.themeDefaults).size !== value.themeDefaults.length
+    || value.themeDefaults.some(field => !appearanceFields.includes(field)))) {
+    throw new Error('Invalid appearance defaults.');
   }
   let custom: CustomWallpaper | undefined;
   if (value.custom !== undefined) {
@@ -65,6 +86,7 @@ export function parseWallpaper(json: string): WallpaperSettings {
     version: 1, choice: choice as WallpaperChoice, brightness: value.brightness!,
     ...(value.glassTransparency !== undefined ? { glassTransparency: value.glassTransparency } : {}),
     ...(value.textBrightness !== undefined ? { textBrightness: value.textBrightness } : {}),
+    ...(value.themeDefaults !== undefined ? { themeDefaults: [...value.themeDefaults] } : {}),
     ...(custom ? { custom } : {}),
   };
 }

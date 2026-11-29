@@ -2,8 +2,8 @@ import type { EditorTheme } from './editor-themes.ts';
 import { action, icon } from './icons.ts';
 import { errorText } from './protocol.ts';
 import {
-  defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperPresets, wallpaperUrl, WALLPAPER_KEY,
-  type WallpaperChoice, type WallpaperPreset, type WallpaperSettings,
+  applyWallpaperDefaults, defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperPresets, wallpaperUrl, WALLPAPER_KEY,
+  type AppearanceField, type WallpaperChoice, type WallpaperPreset, type WallpaperSettings,
 } from './wallpaper-settings.ts';
 
 const FILE_LIMIT = 20 * 1024 * 1024;
@@ -18,7 +18,7 @@ export function wallpaperMarkup() {
       <fieldset id="wallpaper-controls">
       <label for="wallpaper-preset">Background</label>
       <select id="wallpaper-preset">
-        <option value="website">Default (theme)</option><option value="editor">Follow theme (legacy)</option>
+        <option value="website">Default (theme)</option>
         ${wallpaperPresets.map(preset => `<option value="${preset.id}">${preset.name}</option>`).join('')}
         <option value="custom">Custom image</option><option value="none">No wallpaper</option>
       </select>
@@ -28,8 +28,8 @@ export function wallpaperMarkup() {
       <input id="glass-transparency" type="range" min="0" max="100" step="1" value="50" aria-describedby="glass-hint" />
       <p id="glass-hint" class="wallpaper-hint">Changes glass surfaces, not text. High transparency may reduce contrast. Reduced-transparency mode stays opaque; Reset restores theme defaults.</p>
       <div class="brightness-label"><label for="text-brightness">Text brightness</label><output id="text-brightness-level" for="text-brightness">+0%</output></div>
-      <input id="text-brightness" type="range" min="0" max="100" step="1" value="0" aria-describedby="text-brightness-hint" />
-      <p id="text-brightness-hint" class="wallpaper-hint">Brightens text only. +0% keeps theme colors; +100% doubles their RGB brightness, capped at white. Brighter text may reduce contrast on light backgrounds.</p>
+      <input id="text-brightness" type="range" min="0" max="200" step="1" value="0" aria-describedby="text-brightness-hint" />
+      <p id="text-brightness-hint" class="wallpaper-hint">Brightens text only. +0% keeps theme colors; +100% doubles and +200% triples their RGB brightness, capped at white. Brighter text may reduce contrast on light backgrounds.</p>
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>
@@ -238,7 +238,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       // Appearance sliders can change while an image is decoding.
       settings = {
         ...next, brightness: settings.brightness, glassTransparency: settings.glassTransparency,
-        textBrightness: settings.textBrightness,
+        textBrightness: settings.textBrightness, themeDefaults: settings.themeDefaults,
       };
       pending = undefined;
       if (selectedFile) cachedFile = selectedFile;
@@ -285,18 +285,24 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   window.addEventListener('resize', positionMenu);
   element('close-appearance').onclick = () => menu.hidePopover();
   preset.onchange = () => { void display({ ...settings, choice: preset.value as WallpaperChoice }); };
+  function override(field: AppearanceField) {
+    if (settings.themeDefaults) settings.themeDefaults = settings.themeDefaults.filter(item => item !== field);
+  }
   brightness.oninput = () => {
+    override('brightness');
     settings.brightness = Number(brightness.value);
     background.style.filter = `brightness(${settings.brightness / 100})`;
     element('wallpaper-level').textContent = `${settings.brightness}%`;
     persist();
   };
   glass.oninput = () => {
+    override('glassTransparency');
     settings.glassTransparency = Number(glass.value);
     syncGlass();
     persist();
   };
   textBrightness.oninput = () => {
+    override('textBrightness');
     settings.textBrightness = Number(textBrightness.value);
     syncTextBrightness();
     persist();
@@ -324,10 +330,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   element('reset-wallpaper').onclick = async () => {
     const token = ++revision;
     link.value = syncedLink = '';
-    pending = defaultWallpaper();
-    settings.brightness = defaultWallpaper().brightness;
-    delete settings.glassTransparency;
-    delete settings.textBrightness;
+    pending = defaultWallpaper(editorTheme);
+    settings = defaultWallpaper(editorTheme);
     syncGlass();
     syncTextBrightness();
     storageWritable = true;
@@ -338,7 +342,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     cachedFile = undefined;
     if (token !== revision) return;
     fileWritable = true;
-    await display(defaultWallpaper(), undefined, token);
+    await display(defaultWallpaper(editorTheme), undefined, token);
   };
   syncControls();
   return {
@@ -346,7 +350,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       const changed = theme !== next || editorTheme !== editor;
       theme = next;
       editorTheme = editor;
-      syncGlass();
+      settings = applyWallpaperDefaults(settings, editor);
+      syncControls();
       const desired = reset ? { ...settings, choice: 'website' as const } : pending ?? settings;
       if (reset || !initialized || (changed && (desired.choice === 'website' || desired.choice === 'editor'))) void display(desired);
       initialized = true;

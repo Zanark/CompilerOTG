@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperUrl } from '../src/wallpaper-settings.ts';
+import { applyWallpaperDefaults, defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperUrl } from '../src/wallpaper-settings.ts';
 
 test('default wallpapers follow the unified palette while explicit backgrounds stay independent', () => {
   const settings = defaultWallpaper();
@@ -50,12 +50,40 @@ test('glass transparency preserves legacy defaults, validates percentages and ro
 });
 test('text brightness keeps unchanged legacy defaults and validates its independent gain', () => {
   assert.deepEqual(parseWallpaper(JSON.stringify(defaultWallpaper())), defaultWallpaper());
-  for (const textBrightness of [0, 25, 100]) {
+  for (const textBrightness of [0, 25, 100, 150, 200]) {
     const saved = { ...defaultWallpaper(), glassTransparency: 65, textBrightness };
     assert.deepEqual(parseWallpaper(JSON.stringify(saved)), saved);
   }
-  for (const textBrightness of [-1, 101, 1.5, '25', null]) {
+  for (const textBrightness of [-1, 201, 1.5, '25', null]) {
     assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), textBrightness })), /text brightness/);
+  }
+});
+test('only Default uses screenshot defaults, while individual overrides and legacy saves remain explicit', () => {
+  const defaults = defaultWallpaper();
+  assert.equal(defaults.brightness, 80);
+  assert.equal(defaults.glassTransparency, 98);
+  assert.equal(defaults.textBrightness, 43);
+  const sakura = defaultWallpaper('plum-light');
+  assert.equal(sakura.brightness, 67);
+  assert.equal(sakura.glassTransparency, 57);
+  assert.equal(sakura.textBrightness, 79);
+  for (const theme of ['deepseafoam', 'harbor-daylight', 'aurora', 'glacier'] as const) {
+    const named = applyWallpaperDefaults(defaults, theme);
+    assert.equal(named.brightness, 45);
+    assert.equal(named.glassTransparency, undefined);
+    assert.equal(named.textBrightness, undefined);
+    assert.deepEqual(applyWallpaperDefaults(parseWallpaper(JSON.stringify(named)), 'auto'), defaults);
+  }
+  const overridden = { ...defaults, textBrightness: 200, themeDefaults: ['brightness', 'glassTransparency'] as const };
+  const named = applyWallpaperDefaults({ ...overridden, themeDefaults: [...overridden.themeDefaults] }, 'deepseafoam');
+  assert.equal(named.textBrightness, 200);
+  assert.equal(named.brightness, 45);
+  assert.equal(named.glassTransparency, undefined);
+  const legacy = { version: 1 as const, choice: 'website' as const, brightness: 17, textBrightness: 100 };
+  assert.deepEqual(applyWallpaperDefaults(parseWallpaper(JSON.stringify(legacy)), 'auto'), legacy);
+  assert.equal(parseWallpaper(JSON.stringify({ ...legacy, choice: 'editor' })).choice, 'website');
+  for (const themeDefaults of [null, true, ['unknown'], ['brightness', 'brightness']]) {
+    assert.throws(() => parseWallpaper(JSON.stringify({ ...legacy, themeDefaults })), /appearance defaults/);
   }
 });
 test('custom image links require HTTPS and reject credentials, executable schemes and oversized input', () => {

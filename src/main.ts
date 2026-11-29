@@ -12,6 +12,7 @@ import { formatDocument } from './formatting.ts';
 import { createWallpapers, wallpaperMarkup } from './wallpapers.ts';
 import { createPaneLayout } from './layout.ts';
 import { createWorkbench } from './workbench.ts';
+import { createDsaWorkbench } from './dsa-workbench.ts';
 import type { SourceDocument } from './workbench-state.ts';
 import './style.css';
 
@@ -24,6 +25,7 @@ app.innerHTML = `
   ${wallpaperMarkup()}
   <header class="topbar">
     <a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
+    <button id="dsa" class="dsa-launch" title="Language-aware data structures and algorithms">DSA library</button>
     <nav aria-label="Workspace actions">
       <select id="editor-theme" aria-label="Code editor theme" title="Theme · editor, windows and wallpaper">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
       ${action('import', 'Import project', 'import')}
@@ -129,6 +131,7 @@ let debugging = false;
 let paused = false;
 let running = false;
 let formattingActive = false;
+let dsaWorkbench: ReturnType<typeof createDsaWorkbench> | undefined;
 let runSource: { tab: string; model: monaco.editor.ITextModel; source: string; version: number } | undefined;
 const errorDecorations = new Map<string, string[]>();
 function clearErrors(model: monaco.editor.ITextModel) {
@@ -364,6 +367,7 @@ function updateTabControls() {
   for (const button of element('code-tabs').querySelectorAll<HTMLButtonElement>('button')) {
     button.disabled = locked || (running && button.dataset.closeTab === runSource?.tab);
   }
+  dsaWorkbench?.refresh();
 }
 function renameTab(id = tabId()) {
   if (!hasDocument() || debugging || formattingActive) return;
@@ -839,6 +843,7 @@ createWorkbench({
       ['format', 'Format code'], ['copy', 'Copy formatted code'], ['clear', 'Clear console'],
       ['import', 'Import project JSON'], ['export', 'Export project JSON'],
       ['appearance', 'Wallpaper and glass settings'], ['help', 'Workspace help'],
+      ['dsa', 'DSA library: data structures and algorithms'],
     ].map(([id, title]) => ({
       id, title, detail: 'Workspace action',
       enabled: () => !element<HTMLButtonElement>(id).disabled,
@@ -857,4 +862,29 @@ createWorkbench({
       enabled: () => button.isConnected && !button.disabled, run: () => button.click(),
     })),
   ],
+});
+dsaWorkbench = createDsaWorkbench({
+  selection: () => ({ language: current.active, filename: hasDocument() ? tabFilename(current) : '', hasDocument: hasDocument() }),
+  locked: () => debugging || formattingActive || running,
+  warn,
+  openExample: (language, name, source) => addSources([{ language, name, source }]),
+  insert: (source, marker) => {
+    const model = editor.getModel();
+    const position = editor.getPosition();
+    if (!model || !position || debugging || formattingActive || running) throw new Error('No editable source target.');
+    if (model.getValue().includes(marker)) throw new Error('This helper is already marked in this tab. Reuse it or rename/remove the earlier helper deliberately.');
+    const offset = model.getOffsetAt(position);
+    const text = `\n${source}\n`;
+    const proposed = model.getValue().slice(0, offset) + text + model.getValue().slice(offset);
+    if (proposed.length > MAX_SOURCE) throw new Error('Insertion exceeds the 128,000-character source limit.');
+    const candidate = structuredClone(workspace);
+    const owner = workspace.activeTab ? candidate.tabs!.find(tab => tab.id === workspace.activeTab)! : candidate;
+    owner.documents[current.active].source = proposed;
+    serializeWorkspace(candidate);
+    editor.pushUndoStop();
+    const applied = editor.executeEdits('cotg-dsa', [{ range: new monaco.Range(position.lineNumber, position.column, position.lineNumber, position.column), text, forceMoveMarkers: true }]);
+    editor.pushUndoStop();
+    if (!applied) throw new Error('The editor rejected the insertion.');
+    editor.focus();
+  },
 });

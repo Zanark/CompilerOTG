@@ -60,7 +60,7 @@ export function themeControlMarkup() {
       <svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <svg class="theme-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" fill="currentColor"/></svg>
     </span>
-    <svg class="theme-water" viewBox="0 0 56 12"><path d="M0 3Q7 0 14 3T28 3T42 3T56 3V12H0Z" fill="currentColor"/><path d="M5 7h12m8 0h8m7 0h10" stroke="#fdf6e3" stroke-opacity=".5"/></svg>
+    <svg class="theme-water" viewBox="0 0 56 12" preserveAspectRatio="none"><path d="M0 3Q7 0 14 3T28 3T42 3T56 3V12H0Z" fill="currentColor"/><path d="M5 7h12m8 0h8m7 0h10" stroke="#fdf6e3" stroke-opacity=".5"/></svg>
   </span>`;
 }
 

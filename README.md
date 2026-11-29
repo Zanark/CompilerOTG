@@ -34,6 +34,46 @@ Paused locals/parameters are supported; custom watches and expression evaluation
 
 Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
 
+## DSA workbench
+
+**Recognize the pattern. Plug in the building block. Learn the internals later.**
+Open **DSA library** in the top bar: search by need, read the input/output
+contract and pitfalls, then adapt an editable example or insert a reusable
+helper into the active tab. The language follows your selected file automatically.
+Examples open as new independent tabs; nothing runs or replaces your code.
+
+**24 patterns / 130 native variants:** all patterns in C#, JS, TS and Python,
+with focused C/C++/PHP/Lua/SQLite coverage and editor-only Java. Frequency maps,
+sets, stacks, queues, heaps, binary search, ranges, DP, graphs, DSU, strings and
+number theory. Unsupported combinations are explicit, not translated guesses.
+The responsive square-glass side dock uses spare screen width.
+
+![C# hash-map building block beside the Aurora editor](docs/assets/dsa-csharp-wide.webp)
+
+*Actual browser capture: C# contracts, a reusable Dictionary helper and an
+editable example beside the unchanged program. The dock uses the wider canvas.*
+
+[Usage, language matrix, deep research and limits](docs/dsa.md).
+The wider algorithm survey is a reading map, not a claim that every DSA has
+been implemented. Correct problem modeling and input assumptions still matter.
+
+## Appearance controls
+
+Text brightness reaches **+200%** (3x RGB, capped at white); +0% and +100%
+retain their original 1x/2x meanings. Default (theme), distinct from named
+DeepSeaFoam, starts at **80% wallpaper / 98% glass / +43% text**. Sakura starts
+at **67% / 57% / +79%**, with softer pastel-pink text accents. Explicit saved
+customizations are preserved; Reset restores the selected theme's defaults.
+The redundant Follow theme wallpaper option is removed, with old saves migrated.
+The day/night scene's water fills the switch's full width.
+High transparency/positive text gain can reduce contrast; these selected
+appearance values are not an arbitrary-wallpaper accessibility guarantee.
+
+![Sakura appearance controls and language-aware DSA dock](docs/assets/sakura-settings.webp)
+
+*Sakura's requested 67% / 57% / +79% settings, pastel-rose accents and
+full-width water in the sun/moon scene. These controls do not fade text.*
+
 ## Workspace tools
 
 Open the four-square **Workspace tools** button in the editor's file toolbar.

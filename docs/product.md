@@ -29,6 +29,13 @@ first-release feature. Runtime providers and editor documents are separate so a
 future block editor can generate source through the same execution protocol.
 This does not commit to a block format, extra languages or a package ecosystem.
 
+The [DSA workbench](dsa.md) adds original language-aware source building blocks,
+not visual blocks or an external plugin system. Its 24 specific contracts and
+130 native variants follow the active file; 122 are executable here and eight
+Java templates remain editor-only. Unsupported combinations are explicit.
+Recognition cues and editable examples help compose a solution; selecting a
+pattern does not prove that the problem satisfies its assumptions.
+
 ## Completion is not uniform
 
 JavaScript and TypeScript use Monaco's semantic language services. Other

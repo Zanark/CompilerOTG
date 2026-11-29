@@ -31,6 +31,20 @@ hosting must also return CORS headers on JS/WASM assets.
 
 ## Architecture
 
+### Language-aware DSA workbench
+
+The [DSA guide and research survey](dsa.md) distinguish ready implementations
+from the larger reference taxonomy. Catalogue metadata, native code variants
+and the non-modal UI are separate modules. The active Monaco/tab language is
+the only language selector: no hidden cross-language fallback. Draft examples
+are transient per pattern/language; opening one reuses atomic independent-tab
+creation. Insertion checks locks, duplicate markers, source length and the
+complete prospective project before one Monaco undo transaction. It inserts
+at a collapsed cursor and never replaces selected user code or rewrites imports.
+Scope and judge-signature integration are explicitly the caller's responsibility.
+The wide dock uses spare horizontal space and stacks above the IDE on narrow
+screens. No runtime provider, dependency or project schema changes.
+
 ### Local workbench
 
 The [workbench guide](workbench.md) documents the five workbench features.
@@ -131,15 +145,39 @@ and fullscreen keep opaque reading fallbacks. Query Monaco token nodes and read
 their colors within one browser evaluation: a locator snapshot can detach while
 the editor asynchronously recolors.
 
-Optional `textBrightness` uses the same validated 0-100 metadata range but a
-different rendering path: a positive value sets `--text-gain` to 1-2 and enables
+Optional `textBrightness` uses validated 0-200 metadata and a
+different rendering path: a positive value sets `--text-gain` to 1-3 and enables
 relative `-webkit-text-fill-color` on each text element/pseudo-element. Resolve
 from each element's `currentColor`, not a root-inherited computed fill, so Monaco
 syntax and secondary UI keep their own colors. No parent `filter`, opacity,
 theme-palette mutation or background recoloring is involved. At zero, remove
 the activation attribute entirely to retain original typography. Preserve the
-live value when asynchronous image work commits; Reset clears it. Unsupported
+live value when asynchronous image work commits; +0 remains1x and +100 remains2x,
+with no renormalization. Reset restores the active theme's defaults. Unsupported
 relative-color browsers retain normal text with an explicit disabled control.
+
+Fresh/Reset appearance follows the selector's actual identity: Default(auto)
+uses80%wallpaper/98%glass/+43%text, Sakura uses67/57/+79, and other named
+palettes retain45/nativeglass/+0. Named DeepSeaFoam is not Default even though
+they resolve to the same dark colors/photo. Optional validated `themeDefaults`
+tracks the unmodified fields; adjusting one slider detaches only that field.
+Explicit older saves have no marker and remain unchanged. Preserve both the
+live values and this provenance across image completion. Follow theme is
+removed from the picker; legacy saved `editor` canonicalizes to `website`.
+The scene's water SVG uses `preserveAspectRatio="none"` so the actual path,
+not merely its CSS box, fills the wide switch.
+
+The owner's selected Sakura57%transparency/+79%gain supersedes its earlier
+strong-tint/unboosted default qualification. Preserve the4.5:1regressions
+explicitly for **unboosted native tint** (including opaque fallback), rather
+than measuring base CSS colors while claiming boosted glyphs passed. Separate
+browser checks assert the actual requested67/57/+79 values and pastel accents.
+This intentionally selected presentation does not inherit the older default's
+contrast guarantee; high gain/light surfaces remain explicitly cautioned.
+Older snapshots accept text gain only through100; a saved higher value is
+therefore invalid to them and remains protected until their explicit Reset.
+Project JSON is unaffected because appearance stays in its separate browser
+store. Keeping old code/assets does not roll back browser-local preferences.
 
 For appearance-only verification, use `unified-themes.spec.ts`,
 `wallpapers.spec.ts`, `glass-languages.spec.ts` and the affected coastal/editor

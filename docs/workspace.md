@@ -40,11 +40,13 @@ the reading surface is intentionally no longer pale pink. A dedicated real
 transparent-pane regression checks Campfire code/UI over black and white
 backdrops, separately from the opaque fallback.
 
-Sakura uses a sky-blue reading tint with navy text, berry-pink keywords and
-pink accents. Its default 80% chrome/78% editor tint gives the text a controlled
-reading surface; a backdrop-only lift preserves the brighter frosted appearance
-without filtering text. A separate actual-wallpaper check measures background
-pixels behind the rendered tokens, line numbers and secondary labels.
+Sakura uses a sky-blue reading tint with navy text and muted pastel-rose
+accents. Its selected defaults are 67% wallpaper brightness, 57% glass
+transparency and +79% text brightness. The earlier unboosted native
+80% chrome/78% editor tint remains the separately checked reading baseline,
+not a contrast guarantee for the newly selected translucent/boosted defaults.
+A separate actual-wallpaper check measures background pixels behind the
+unboosted tokens, line numbers and secondary labels.
 
 **Glass transparency** is directly below wallpaper brightness. It changes the
 tint opacity of frosted windows, navbar, menus, dialogs and dropdowns together:
@@ -56,13 +58,26 @@ custom photographs can reduce contrast. Reduced-transparency/unsupported-blur
 fallbacks and fullscreen retain opaque reading backgrounds; Monaco suggestions
 and hover widgets also retain their solid reading surfaces.
 
-**Text brightness**, immediately below glass transparency, defaults to **+0%**
-(unchanged theme text) and reaches **+100%** (2x RGB color gain, clipped at white).
+**Text brightness**, immediately below glass transparency, reaches **+200%**
+(3x RGB color gain, clipped at white). **+0%** retains unchanged theme text
+and **+100%** retains its original 2x gain; neither is rescaled.
 It brightens editor syntax, line numbers and interface glyphs without changing
 wallpaper brightness, glass colors, text opacity or layout. Semantic color roles
-remain independent. The preference persists across themes/reloads; Reset returns
-to +0%. Brighter text may reduce contrast on light backgrounds. Browsers without
+remain independent. Explicit slider overrides persist across themes/reloads;
+Reset restores the selected theme's defaults. Default (theme), not named
+DeepSeaFoam, starts at 80% wallpaper / 98% glass / +43% text; Sakura uses
+67% / 57% / +79%. Other named palettes retain their native glass and +0% text.
+Brighter text may reduce contrast on light backgrounds. Browsers without
 relative text-color support show an explicit unavailable message and disable it.
+
+## DSA building blocks
+
+The top-bar **DSA library** follows the active file's language. Search by a
+problem cue, read the contract and assumptions, then open an editable example
+in a new tab or insert a helper as one undoable edit. Nothing runs automatically
+or replaces selected code. See the [DSA guide and research](dsa.md) for the
+24 patterns, native-language matrix, scope-placement rules and broader reading
+map. Java examples remain editor-only.
 
 ## Brand
 

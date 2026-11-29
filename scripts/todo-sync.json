@@ -29,6 +29,14 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-45": {
+      "file": "45_APPEARANCE_DEFAULTS.todo",
+      "public_safe": true
+    },
+    "cotg-44": {
+      "file": "44_DSA_WORKBENCH.todo",
+      "public_safe": true
+    },
     "cotg-01": {
       "file": "01_DEVELOPMENT_FOUNDATION.todo",
       "public_safe": true
