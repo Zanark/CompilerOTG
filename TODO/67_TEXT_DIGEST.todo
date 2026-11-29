@@ -1,7 +1,7 @@
 Browser-local text digest and verification
 Workstream-ID: cotg-67
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/66
-Status: NOT_STARTED
+Status: DONE
 Milestone: Second ten-feature expansion
 Dependencies: cotg-58
 Purpose: Produce or verify the exact UTF-8 digest of pasted text.
@@ -14,7 +14,12 @@ Acceptance criteria:
   Whitespace is never silently trimmed; lone UTF-16 surrogates are rejected.
   Text above 64,000 UTF-16 units and malformed expected digests fail.
   No upload, password-hashing claim or fake abort of platform computation.
+  Hashes use captured textarea text, not raw clipboard/file bytes; native LF normalization is documented.
 Completion evidence:
-  Planned; not yet implemented or qualified.
+  All three actual WebCrypto algorithms pass known unit vectors; browser
+  SHA256 verification and deferred native completions prove stale-run guards.
+  Included in final affected63browser passes and promoted immutable75fb9585.
+  Captured textarea text, not raw bytes; public delivery remains cotg-70.
 Completion log:
+  2026-11-30 - Implemented and locally qualified; platform abort not claimed.
   2026-11-30 - Created before implementation; text-only inspection, no file workflow.

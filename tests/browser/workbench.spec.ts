@@ -23,6 +23,7 @@ test('workspace command palette searches actions, tabs and themes with keyboard 
   const search = page.getByRole('combobox', { name: 'Search workspace commands' });
   await expect(search).toBeFocused();
   await search.fill('new code');
+  await expect(palette.getByRole('option').first()).toHaveAccessibleName('New code tab');
   await page.keyboard.press('Enter');
   await expect(palette).not.toBeVisible();
   await expect(page.locator('#code-tabs [role="tab"]')).toHaveCount(2);

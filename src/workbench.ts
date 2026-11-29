@@ -339,7 +339,8 @@ export function createWorkbench(host: WorkbenchHost) {
     ];
     const terms = search.value.toLowerCase().trim().split(/\s+/);
     matches = commands.filter(command => (!command.enabled || command.enabled())
-      && terms.every(term => `${command.title} ${command.detail} ${command.keywords ?? ''}`.toLowerCase().includes(term)));
+      && terms.every(term => `${command.title} ${command.detail} ${command.keywords ?? ''}`.toLowerCase().includes(term)))
+      .sort((a, b) => Number(terms.every(term => b.title.toLowerCase().includes(term))) - Number(terms.every(term => a.title.toLowerCase().includes(term))));
     active = 0;
     results.replaceChildren(...matches.map((command, index) => {
       const button = document.createElement('button');

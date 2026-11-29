@@ -53,13 +53,30 @@ Failed/nonzero/incomplete runs, including warmup, abort the benchmark and show t
 failure instead of statistics. This measures the selected browser/runtime lane;
 it does not establish asymptotic complexity or compare different providers fairly.
 
-Both tools take exclusive execution ownership. Editor/input, document-changing
+All execution tools take exclusive execution ownership. Editor/input, document-changing
 actions, normal Run and debug are locked until completion. **Cancel**, dialog
 close and page exit dispose the owned runtime. The central Stop handler also
 routes to that owner rather than a previous normal run. Source/input remain
 unchanged, earlier Console output is retained, and normal execution is restored.
 Every existing executable provider is used as-is; Java stays editor-only.
 Each run retains the existing four-minute startup / 15-second active limit.
+
+## Differential execution
+
+Compare the editor program against a pasted **same-language reference**.
+Switch Input view between Reference program and Input cases. Supply 1..4 JSON
+objects with `stdin` strings and optional names; no expected output is invented.
+Candidate and reference each get a fresh real provider, sequentially, under the
+same execution lock as verification/benchmark. SQLite cases require empty stdin.
+The reference is transient and never replaces or saves into the editor.
+
+Only zero-exit programs with matching stdout agree. Stderr and individual
+outputs/timings are retained. Exact/normalized comparison has the same semantics
+as verification. Nonzero exits never count as a match, even if both programs
+fail identically. Provider failure stops the batch; a null reference means it
+was not run after candidate provider failure. Agreement is not correctness:
+both implementations can contain the same mistake. Java remains editor-only.
+Cancel/close/Stop release the same exclusive owner and dispose its runtime.
 
 ![Actual runtime benchmark result](assets/practice-benchmark.webp)
 
@@ -151,6 +168,79 @@ Execution uses a disposable worker, never the main UI thread. Cancel, close or
 the two-second timeout terminates it. Invalid syntax, load failures and result
 truncation are explicit; no program/input is modified.
 
+## Output difference inspector
+
+Compare two pasted outputs without executing code. Input view switches left/right
+without stacking two large editors. Exact comparison preserves whitespace; the
+optional normalization matches verification. Results show aligned
+same/added/removed lines and the first zero-based UTF-16 mismatch.
+Each side accepts 16,000 input units and 200 decoded lines.
+
+HTML textareas normalize CR/CRLF to LF. For an exact escaped distinction choose
+**JSON string**, for example `"42\r\n"` versus `"42\n"`. Digest/table text inputs
+likewise operate on captured textarea text, not original clipboard bytes.
+
+## Exact integer and combinatorics labs
+
+The bit lab uses BigInt and modular 8/16/32/64-bit arithmetic, not JavaScript
+32-bit operators. A/B accept signed decimal, hex or binary, at most 80 characters.
+Inspect signed/two's-complement and unsigned values, masks, popcount, bitwise
+operations, wrapped arithmetic and logical/arithmetic shifts, including by width.
+
+Combinations, permutations and factorials support n up to 2,000; Catalan up to
+1,000. k must be 0..n. Optional positive modulus is applied to the exact integer,
+including composite moduli; no unjustified modular inverse is used.
+
+## Unicode inspection and text digests
+
+Inspect up to 2,048 UTF-16 units as code points, offsets, actual UTF-8 bytes and
+browser-version grapheme clusters. Deliberately copy NFC/NFD/NFKC/NFKD output;
+normalization never edits source. Lone surrogates are flagged and TextEncoder's
+replacement behavior is explicit.
+
+Text digest uses actual WebCrypto SHA-256/384/512 over captured UTF-8 text,
+including whitespace, up to 64,000 UTF-16 units. Lone surrogates are rejected
+instead of silently replaced. Optional expected hex is case-insensitive.
+Nothing is uploaded/saved. This is neither encryption nor password hashing.
+Requires localhost/HTTPS and WebCrypto. Cancel/close discards stale completions;
+the browser's digest operation itself has no abort API.
+
+## Supplied graph workbench
+
+Provide 1..100 vertices and up to 200 `[from,to]` or `[from,to,weight]` edges.
+Weights are safe integers. Adjacency JSON and n/m-prefixed edge-list output retain
+parallel edges and self-loops. Analysis includes degrees, weak/undirected
+components, isolation and cycles; directed acyclic input receives a topological
+order. Undirected loops contribute degree two. This analyzes supplied topology,
+not random generation, a BFS animation or a shortest-path solver.
+
+## JSON Pointer and delimited tables
+
+RFC 6901 string pointers select own JSON values: empty selects root, `/` selects
+an empty key, `~1` escapes slash and `~0` tilde. This is not JSONPath or JavaScript
+evaluation. Canonical existing array indices only; inherited properties fail.
+Inspect immediate child pointers (at most 200). Existing sample JSON bounds
+apply: 16,000 characters, 2,000 values, depth 12 and safe integer precision.
+Pointers are at most 1,024 characters. Output is reserialized JSON.
+
+CSV/TSV conversion handles quoted delimiters/newlines, doubled quotes and empty
+cells. Rows remain strings, including leading zeroes. Object mode requires
+nonempty unique headers and identical own keys for reverse conversion.
+Bounds: 32,000 text characters, 200 rows including header, 64 columns, 2,000 cells;
+JSON input additionally follows sample bounds. Export uses CRLF records.
+Spreadsheet formulas are preserved, not executed or neutralized; do not paste
+untrusted formulas into a spreadsheet. No files are read or written.
+
+## Complexity budget planning
+
+Compare explicit coefficient-one n, n-log, n-squared, n-cubed, exponential and
+factorial models against an operation budget up to 10^30. n and the largest-input
+search ceiling are 10^9. Capped exact arithmetic labels above-budget bounds
+instead of constructing gigantic integers. n-log means n*max(1,ceil(log2(n))).
+Zero largest-fitting input means no positive input fits. Array payload uses
+explicit bytes/element and excludes runtime/container overhead.
+This does not infer a program's Big-O, CPU speed or peak memory.
+
 ## Implementation
 
 ```mermaid
@@ -177,3 +267,8 @@ execution events; `main.ts` owns the exclusive lease and editor controls.
 `regex-worker.ts` owns bounded matching. No dependency, language or theme was
 added. Local model, browser and publication evidence belong to the numbered
 workstreams and release records, not an inference from this implementation.
+
+`math-tools.ts` owns bounded exact arithmetic/budget models, `text-tools.ts`
+owns output/Unicode/Pointer/digest inspection and `data-tools.ts` owns supplied
+graphs and delimited tables. WebCrypto completions carry an operation identity
+so cancel/close cannot let stale work overwrite a newer tool result.

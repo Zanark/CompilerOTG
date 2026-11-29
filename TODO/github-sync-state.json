@@ -876,12 +876,12 @@
     "cotg-60": {
       "baseline": {
         "title": "[cotg-60] Differential execution against a reference program",
-        "managed": "3bbe8821dbcf1b78d612f93a08040ae460da46f22b80e814e4e620d7d4a0ff38",
+        "managed": "a93b58e10e8f2e3b4f498010005ba2678abe357c8dbd05c115312a88714d975c",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmPzDg",
       "number": 59,
@@ -891,12 +891,12 @@
     "cotg-61": {
       "baseline": {
         "title": "[cotg-61] Output difference inspector",
-        "managed": "e28a3e2ceda52c4493eb0f63da56b200f517d6ff180c54dd146e82e3ddb4d29b",
+        "managed": "e89d5cc2bafe09ad248699f2a86f1905c7df898f1192c796150a495f85113bbc",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmP3JA",
       "number": 60,
@@ -906,12 +906,12 @@
     "cotg-62": {
       "baseline": {
         "title": "[cotg-62] Exact fixed-width integer and bit laboratory",
-        "managed": "b7ccdb5f92cf82902abb12d27eb3b7f2e418b4ac559c0e25e8755de8358dd037",
+        "managed": "92460ed3293c72b1f0d5d96bb010dde4386c6f32ee6ee98da013930855452b5f",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmP7TQ",
       "number": 61,
@@ -921,12 +921,12 @@
     "cotg-63": {
       "baseline": {
         "title": "[cotg-63] Unicode string and normalization inspector",
-        "managed": "b5d609cf53cdcdf163f961671648c53c332322c1ee7146f1965a953c928d1122",
+        "managed": "638e05e4c17c93b86b632de7fbc719493b72f59193129918439bab9347edc2bf",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmP_Pg",
       "number": 62,
@@ -936,12 +936,12 @@
     "cotg-64": {
       "baseline": {
         "title": "[cotg-64] Exact combinatorics calculator",
-        "managed": "23709f40f9637a9e2dc65c560e1f041aa4fae29379c295decae0aa91ab455cae",
+        "managed": "3867474e28efbe79de349f2118164fba87e1d7e9fdd2c1f00488e0a8f0b0e189",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQC5A",
       "number": 63,
@@ -951,12 +951,12 @@
     "cotg-65": {
       "baseline": {
         "title": "[cotg-65] Supplied-graph data and topology workbench",
-        "managed": "899635cb33b5f4a9f2127464a9f203a7e29d88003953323730d6ed6cdece7c9b",
+        "managed": "87fabbfb766061590b5f3793f2403a08429c49bb14c27e01e6f8afe8592a7e80",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQHNw",
       "number": 64,
@@ -966,12 +966,12 @@
     "cotg-66": {
       "baseline": {
         "title": "[cotg-66] JSON Pointer query laboratory",
-        "managed": "855909d294c2fbd776afc2f425a313bdbb675fe854bc0ed372dbfb94dc5e7952",
+        "managed": "466adff263d11b03eff77ca331a09ebfc028097206aaa2cb77a867c9ca213f00",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQMPw",
       "number": 65,
@@ -981,12 +981,12 @@
     "cotg-67": {
       "baseline": {
         "title": "[cotg-67] Browser-local text digest and verification",
-        "managed": "57a444d22608332833313df9f7542b3c194cf2d121fa8aa408fdab345c4c0aba",
+        "managed": "ec99870cf6b5dd96024b462214327fec83e0ef1b352e7d3a77a97f8de945c771",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQQYA",
       "number": 66,
@@ -996,12 +996,12 @@
     "cotg-68": {
       "baseline": {
         "title": "[cotg-68] Pasted CSV and TSV table converter",
-        "managed": "1f83e686736ec5dbe270d99e3936dcd6b2673ffd75fd50b0f020db2b6242814f",
+        "managed": "f5ea4a3397d6859256323d43be3123f65f3bfc5b610ac9c6b7b3fe6064741096",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQUmg",
       "number": 67,
@@ -1011,12 +1011,12 @@
     "cotg-69": {
       "baseline": {
         "title": "[cotg-69] Mathematical complexity-budget planner",
-        "managed": "2f1b9e0d99a21d1c5efe119a13f62c2347589efb75c6d7a31d9269be46079eef",
+        "managed": "865576d240f30f42bacc215f9705368269db873e8bb6dac6bd2d4ea0cec706e8",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "3d11dc3e"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQZNw",
       "number": 68,
@@ -1026,17 +1026,182 @@
     "cotg-70": {
       "baseline": {
         "title": "[cotg-70] Second ten-feature qualification and delivery",
-        "managed": "4c49eb1a7fd2a024c3747c55b80bcc9160f96621bd85d248b31647a20d907953",
+        "managed": "9e93eb627d88a51aabe5f161df990807e9ee9ebd007131d5e2d766900b1bab5a",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQdjQ",
+      "number": 69,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/69",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XUs"
+    },
+    "cotg-71": {
+      "baseline": {
+        "title": "[cotg-71] Copy-ready Markdown code packaging",
+        "managed": "fa1002d25ef3020c10af71c4a6954d180ff67e5e81c0e0d5baa9e5c18072e6c4",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjme2CA",
+      "number": 70,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/70",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4k8w"
+    },
+    "cotg-72": {
+      "baseline": {
+        "title": "[cotg-72] HTTP request recipe builder",
+        "managed": "a04f3abd810939566c3555951b7965e0a09741254597ebc90336a95f3b575594",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjme5zg",
+      "number": 71,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/71",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lBg"
+    },
+    "cotg-73": {
+      "baseline": {
+        "title": "[cotg-73] Strict Base64 and URL text encoding studio",
+        "managed": "533873e6fe5e43501b2c6b54ca97c659daf647cf0d1577832d1456dcf7ebc960",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjme-AA",
+      "number": 72,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/72",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lGs"
+    },
+    "cotg-74": {
+      "baseline": {
+        "title": "[cotg-74] Timestamp and timezone workbench",
+        "managed": "312b9ff8482bca1b014eaf375d16c249d65a452930014bc6d82922d7806a218e",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfCTA",
+      "number": 73,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/73",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lLI"
+    },
+    "cotg-75": {
+      "baseline": {
+        "title": "[cotg-75] UTC cron expression explainer and preview",
+        "managed": "27c8be8b83612d659e3cdb3f33d45391383c3ed152e84a76e7898da50d44a451",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfGPg",
+      "number": 74,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/74",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lP0"
+    },
+    "cotg-76": {
+      "baseline": {
+        "title": "[cotg-76] Untrusted JWT claim inspector",
+        "managed": "430b53f0246d996ee27103eba880672f5e4828410f1ac99ee31f824f7d49f145",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfKMw",
+      "number": 75,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/75",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lVY"
+    },
+    "cotg-77": {
+      "baseline": {
+        "title": "[cotg-77] CSS color conversion and contrast laboratory",
+        "managed": "d6ebb5bafb058fd5f15f4c60b4ca8fa4a4240e799fed7bd240c9f3ce6594e9a8",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfN9Q",
+      "number": 76,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/76",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lYs"
+    },
+    "cotg-78": {
+      "baseline": {
+        "title": "[cotg-78] Pasted JSON-lines log explorer",
+        "managed": "396b2f2723fa23ebc4c6a31cd68fd58000dc3c3f800e09e720d705ddf8700af0",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfSEA",
+      "number": 77,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/77",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lcw"
+    },
+    "cotg-79": {
+      "baseline": {
+        "title": "[cotg-79] Semantic-version compatibility checker",
+        "managed": "aa2d569d36359594303e662a4ebd6148b126495a562ffcf0fb18976a0bb22721",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfWmw",
+      "number": 78,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/78",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4liM"
+    },
+    "cotg-80": {
+      "baseline": {
+        "title": "[cotg-80] IPv4 and IPv6 CIDR subnet workbench",
+        "managed": "75286138839b2b813cf886349cdaa55bf2dcdeeab171d615df1ac0c75883ebf6",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmfa0w",
+      "number": 79,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/79",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lmQ"
+    },
+    "cotg-81": {
+      "baseline": {
+        "title": "[cotg-81] Ten non-DSA additions qualification and delivery",
+        "managed": "9a15ce75e90ac2e181c284c6c0e363d3a5c87cd8a4238203903bd9c25b7afe0c",
         "lifecycle": [
           "OPEN",
           null
         ],
         "status": "3d11dc3e"
       },
-      "issue_id": "I_kwDOV-dgaM8AAAABjmQdjQ",
-      "number": 69,
-      "url": "https://github.com/Zanark/CompilerOTG/issues/69",
-      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XUs"
+      "issue_id": "I_kwDOV-dgaM8AAAABjmffvg",
+      "number": 80,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/80",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lrs"
     }
   }
 }

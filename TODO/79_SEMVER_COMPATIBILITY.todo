@@ -1,0 +1,19 @@
+Semantic-version compatibility checker
+Workstream-ID: cotg-79
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/78
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-58
+Purpose: Check strict semantic-version precedence and explicit compatibility constraints offline.
+Tasks:
+  Parse SemVer 2.0 numeric/prerelease/build components without unsafe integer rounding.
+  Evaluate bounded comparison, caret/tilde and OR constraint subsets with explicit prerelease policy.
+  Explain satisfied/failed comparisons and unsupported package-manager shorthand.
+Acceptance criteria:
+  Prerelease numeric/lexical ordering and ignored build metadata follow SemVer precedence.
+  Zero-major caret boundaries, exact ranges and invalid leading zeros have focused checks.
+  No package installation, dependency resolution, network lookup or claim of all npm syntax.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; compatibility semantics, not source/language expansion.

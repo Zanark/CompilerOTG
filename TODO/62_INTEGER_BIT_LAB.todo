@@ -1,7 +1,7 @@
 Exact fixed-width integer and bit laboratory
 Workstream-ID: cotg-62
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/61
-Status: NOT_STARTED
+Status: DONE
 Milestone: Second ten-feature expansion
 Dependencies: cotg-58
 Purpose: Inspect signed/unsigned bit patterns without JavaScript's 32-bit coercion.
@@ -15,6 +15,10 @@ Acceptance criteria:
   Invalid syntax, excessively long numbers and out-of-range settings fail visibly.
   The editor and runtime language are irrelevant to these explicit integer models.
 Completion evidence:
-  Planned; not yet implemented or qualified.
+  math-tools.ts BigInt models and unit/browser cases cover 64-bit exact digits,
+  two's complement, shifts/wrapping and invalid settings.
+  Included in final affected63browser passes and promoted immutable75fb9585.
+  Public delivery remains cotg-70; no owner acceptance inferred.
 Completion log:
+  2026-11-30 - Implemented and locally qualified without provider coercion.
   2026-11-30 - Created before implementation; not a new language or source-template wrapper.

@@ -1,12 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { comparePracticeOutput, parsePracticeCases, summarizePracticeSamples, type PracticeSample } from '../src/practice-execution.ts';
+import { comparePracticeOutput, parsePracticeCases, parsePracticeInputs, summarizePracticeSamples, type PracticeSample } from '../src/practice-execution.ts';
 
 test('case validation preserves exact input/output, permits empty strings and rejects ambiguous or oversized requests', () => {
   assert.deepEqual(parsePracticeCases('[{"stdin":"\\n","expected":""}]'), [{ name: 'Case 1', stdin: '\n', expected: '' }]);
   for (const invalid of ['[]', '{}', '[{"stdin":""}]', JSON.stringify(Array(9).fill({ stdin: '', expected: '' })),
     JSON.stringify([{ name: ' ', stdin: '', expected: '' }]), JSON.stringify([{ stdin: 'a'.repeat(64_001), expected: '' }])]) {
     assert.throws(() => parsePracticeCases(invalid));
+  }
+});
+
+test('differential inputs require no fabricated expected output and bound doubled execution batches', () => {
+  assert.deepEqual(parsePracticeInputs('[{"stdin":"21\\n"},{"name":"Empty","stdin":""}]'), [
+    { name: 'Case 1', stdin: '21\n' }, { name: 'Empty', stdin: '' },
+  ]);
+  for (const invalid of ['[]', '{}', '[{}]', '[[]]', JSON.stringify(Array(5).fill({ stdin: '' })),
+    JSON.stringify([{ name: '', stdin: '' }]), JSON.stringify([{ stdin: 'a'.repeat(64001) }])]) {
+    assert.throws(() => parsePracticeInputs(invalid));
   }
 });
 

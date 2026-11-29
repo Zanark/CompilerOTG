@@ -1,0 +1,19 @@
+Strict Base64 and URL text encoding studio
+Workstream-ID: cotg-73
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/72
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-67
+Purpose: Encode/decode UTF-8 transport text deliberately rather than confusing characters with bytes.
+Tasks:
+  Reuse strict UTF-8 validation for Base64, Base64url and URL-component conversion.
+  Support both directions with complete-copy output and no implicit plus/space conversion.
+  Reject malformed encodings, noncanonical padding and invalid UTF-8 explicitly.
+Acceptance criteria:
+  Unicode, empty data, padding, reserved URL characters and literal plus round-trip.
+  Lone surrogates and malformed/truncated byte sequences never become replacement-character success.
+  Bounded input/output and explicit text-only semantics; no files or opaque binary claims.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; actual reversible transport coding, not Unicode inspection.

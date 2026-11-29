@@ -65,17 +65,28 @@ Tasks:
   cotg-57 | DONE | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
   cotg-58 | DONE | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
   cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
-  cotg-60 | NOT_STARTED | 60_DIFFERENTIAL_EXECUTION.todo | Depends on cotg-58
-  cotg-61 | NOT_STARTED | 61_OUTPUT_DIFF.todo | Depends on cotg-58
-  cotg-62 | NOT_STARTED | 62_INTEGER_BIT_LAB.todo | Depends on cotg-58
-  cotg-63 | NOT_STARTED | 63_UNICODE_INSPECTOR.todo | Depends on cotg-58
-  cotg-64 | NOT_STARTED | 64_COMBINATORICS.todo | Depends on cotg-58
-  cotg-65 | NOT_STARTED | 65_GRAPH_WORKBENCH.todo | Depends on cotg-58
-  cotg-66 | NOT_STARTED | 66_JSON_POINTER.todo | Depends on cotg-58
-  cotg-67 | NOT_STARTED | 67_TEXT_DIGEST.todo | Depends on cotg-58
-  cotg-68 | NOT_STARTED | 68_DELIMITED_TABLE.todo | Depends on cotg-58
-  cotg-69 | NOT_STARTED | 69_COMPLEXITY_BUDGET.todo | Depends on cotg-58
-  cotg-70 | NOT_STARTED | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
+  cotg-60 | DONE | 60_DIFFERENTIAL_EXECUTION.todo | Depends on cotg-58
+  cotg-61 | DONE | 61_OUTPUT_DIFF.todo | Depends on cotg-58
+  cotg-62 | DONE | 62_INTEGER_BIT_LAB.todo | Depends on cotg-58
+  cotg-63 | DONE | 63_UNICODE_INSPECTOR.todo | Depends on cotg-58
+  cotg-64 | DONE | 64_COMBINATORICS.todo | Depends on cotg-58
+  cotg-65 | DONE | 65_GRAPH_WORKBENCH.todo | Depends on cotg-58
+  cotg-66 | DONE | 66_JSON_POINTER.todo | Depends on cotg-58
+  cotg-67 | DONE | 67_TEXT_DIGEST.todo | Depends on cotg-58
+  cotg-68 | DONE | 68_DELIMITED_TABLE.todo | Depends on cotg-58
+  cotg-69 | DONE | 69_COMPLEXITY_BUDGET.todo | Depends on cotg-58
+  cotg-70 | IN_PROGRESS | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
+  cotg-71 | IN_PROGRESS | 71_MARKDOWN_CODE_COPY.todo | Depends on cotg-58
+  cotg-72 | IN_PROGRESS | 72_HTTP_REQUEST_BUILDER.todo | Depends on cotg-58
+  cotg-73 | IN_PROGRESS | 73_TEXT_CODEC.todo | Depends on cotg-67
+  cotg-74 | IN_PROGRESS | 74_TIMESTAMP_TIMEZONE.todo | Depends on cotg-58
+  cotg-75 | IN_PROGRESS | 75_CRON_PREVIEW.todo | Depends on cotg-74
+  cotg-76 | IN_PROGRESS | 76_JWT_INSPECTOR.todo | Depends on cotg-73, cotg-74
+  cotg-77 | IN_PROGRESS | 77_COLOR_CONTRAST_LAB.todo | Depends on cotg-58
+  cotg-78 | IN_PROGRESS | 78_JSONL_LOG_EXPLORER.todo | Depends on cotg-58
+  cotg-79 | IN_PROGRESS | 79_SEMVER_COMPATIBILITY.todo | Depends on cotg-58
+  cotg-80 | IN_PROGRESS | 80_CIDR_WORKBENCH.todo | Depends on cotg-58
+  cotg-81 | NOT_STARTED | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
@@ -404,6 +415,9 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-30 - Additional explicit request adds ten entirely non-DSA developer
+    capabilities on top of the current expansion. Created71-80 plus release81
+    before implementation; original60-70 remain active and are not replaced.
   2026-11-30 - Owner requests ten further completely new features after the
     verified first release. Created cotg-60 through cotg-69 plus release70
     before implementation; preserve current UI and qualified local preview.

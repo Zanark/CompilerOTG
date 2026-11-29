@@ -1,7 +1,8 @@
 import { Execution } from './execution.ts';
 import { OUTPUT_LIMIT, type RunRequest } from './protocol.ts';
 
-export interface PracticeCase { name: string; stdin: string; expected: string }
+export interface PracticeInput { name: string; stdin: string }
+export interface PracticeCase extends PracticeInput { expected: string }
 export interface PracticeSample {
   stdout: string;
   stderr: string;
@@ -13,27 +14,38 @@ export interface PracticeSample {
 }
 export type ComparisonMode = 'exact' | 'final-whitespace';
 
-export function parsePracticeCases(text: string): PracticeCase[] {
+function caseInputs(text: string, maximum: number) {
   if (text.length > 128_000) throw new Error('Case JSON is limited to 128,000 characters.');
   const parsed: unknown = JSON.parse(text);
-  if (!Array.isArray(parsed) || !parsed.length || parsed.length > 8) throw new Error('Supply an array of 1..8 cases.');
+  if (!Array.isArray(parsed) || !parsed.length || parsed.length > maximum) throw new Error(`Supply an array of 1..${maximum} cases.`);
   return parsed.map((item: unknown, index) => {
-    if (!item || typeof item !== 'object') throw new Error(`Case ${index + 1} must be an object.`);
+    if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Case ${index + 1} must be an object.`);
     const data = item as Record<string, unknown>, name = data.name ?? `Case ${index + 1}`;
     if (typeof name !== 'string' || !name.trim() || name.length > 60) throw new Error(`Case ${index + 1} needs a name of 1..60 characters.`);
-    if (typeof data.stdin !== 'string' || typeof data.expected !== 'string'
-      || data.stdin.length > OUTPUT_LIMIT || data.expected.length > OUTPUT_LIMIT) {
-      throw new Error(`Case ${index + 1} requires stdin and expected strings of at most 64,000 characters each.`);
-    }
-    return { name, stdin: data.stdin, expected: data.expected };
+    if (typeof data.stdin !== 'string' || data.stdin.length > OUTPUT_LIMIT) throw new Error(`Case ${index + 1} requires a stdin string of at most 64,000 characters.`);
+    return { name, stdin: data.stdin, data };
   });
 }
 
-export function comparePracticeOutput(actual: string, expected: string, mode: ComparisonMode): boolean {
-  if (mode === 'exact') return actual === expected;
+export function parsePracticeInputs(text: string): PracticeInput[] {
+  return caseInputs(text, 4).map(({ name, stdin }) => ({ name, stdin }));
+}
+
+export function parsePracticeCases(text: string): PracticeCase[] {
+  return caseInputs(text, 8).map(({ name, stdin, data }, index) => {
+    if (typeof data.expected !== 'string' || data.expected.length > OUTPUT_LIMIT) throw new Error(`Case ${index + 1} requires an expected string of at most 64,000 characters.`);
+    return { name, stdin, expected: data.expected };
+  });
+}
+
+export function normalizePracticeOutput(text: string, mode: ComparisonMode): string {
+  if (mode === 'exact') return text;
   if (mode !== 'final-whitespace') throw new Error('Choose a supported output comparison.');
-  const normalize = (text: string) => text.replace(/\r\n?/g, '\n').trimEnd();
-  return normalize(actual) === normalize(expected);
+  return text.replace(/\r\n?/g, '\n').trimEnd();
+}
+
+export function comparePracticeOutput(actual: string, expected: string, mode: ComparisonMode): boolean {
+  return normalizePracticeOutput(actual, mode) === normalizePracticeOutput(expected, mode);
 }
 
 export function summarizePracticeSamples(samples: PracticeSample[]) {

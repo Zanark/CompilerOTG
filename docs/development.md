@@ -358,6 +358,14 @@ the exact new bytes: `node scripts/check-runtime-assets.mjs --record`.
 
 ## Bounded work and ownership
 
+Practice regression suites are `practice`, `practice-execution`,
+`developer-tools` and `differential` under `tests/browser`. They cover all nine
+actual candidate/reference providers, cancellation during the reference run,
+same-failure rejection, exact text boundaries, stale native WebCrypto completions
+and every tool/launcher page at narrow/short dimensions. Title matches rank
+before keyword-only command matches so long help text cannot hijack **New code**.
+Model tests do not substitute for these actual-browser/provider checks.
+
 Use the [numbered index](../TODO/00_INDEX.todo) and stable Workstream-ID
 dependencies, not a flat checklist. Keep source implementation, technical
 qualification, human acceptance and deployed revision distinct.

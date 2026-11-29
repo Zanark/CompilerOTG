@@ -1,0 +1,20 @@
+Untrusted JWT claim inspector
+Workstream-ID: cotg-76
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/75
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-73, cotg-74
+Purpose: Inspect synthetic/development token structure and time claims without mistaking decoding for authentication.
+Tasks:
+  Strictly decode bounded Base64url header/payload JSON.
+  Interpret exp/nbf/iat against an explicit reference instant.
+  Keep signature status visibly unverified, including unsigned or apparently valid tokens.
+Acceptance criteria:
+  Malformed structure, encoding, JSON and invalid time claims fail explicitly.
+  Expired/not-yet-active claims are distinguished without asserting trust or issuer identity.
+  Inputs remain transient, never uploaded/saved/logged; examples are synthetic.
+  No signature verification, authentication, secret collection or production-token recommendation.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; claim interpretation, not a generic JSON query.

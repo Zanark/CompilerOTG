@@ -29,6 +29,17 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-71": { "file": "71_MARKDOWN_CODE_COPY.todo", "public_safe": true },
+    "cotg-72": { "file": "72_HTTP_REQUEST_BUILDER.todo", "public_safe": true },
+    "cotg-73": { "file": "73_TEXT_CODEC.todo", "public_safe": true },
+    "cotg-74": { "file": "74_TIMESTAMP_TIMEZONE.todo", "public_safe": true },
+    "cotg-75": { "file": "75_CRON_PREVIEW.todo", "public_safe": true },
+    "cotg-76": { "file": "76_JWT_INSPECTOR.todo", "public_safe": true },
+    "cotg-77": { "file": "77_COLOR_CONTRAST_LAB.todo", "public_safe": true },
+    "cotg-78": { "file": "78_JSONL_LOG_EXPLORER.todo", "public_safe": true },
+    "cotg-79": { "file": "79_SEMVER_COMPATIBILITY.todo", "public_safe": true },
+    "cotg-80": { "file": "80_CIDR_WORKBENCH.todo", "public_safe": true },
+    "cotg-81": { "file": "81_NON_DSA_FEATURES_RELEASE.todo", "public_safe": true },
     "cotg-60": { "file": "60_DIFFERENTIAL_EXECUTION.todo", "public_safe": true },
     "cotg-61": { "file": "61_OUTPUT_DIFF.todo", "public_safe": true },
     "cotg-62": { "file": "62_INTEGER_BIT_LAB.todo", "public_safe": true },

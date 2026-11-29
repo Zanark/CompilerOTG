@@ -8,7 +8,11 @@ import type { RegexResult } from './regex-worker.ts';
 import type { WorkbenchCommand } from './workbench.ts';
 import { createLocalStore } from './local-store.ts';
 import { parseSnippets, serializeSnippets, SNIPPETS_KEY, type DsaCollection, type PersonalSnippet } from './practice-state.ts';
-import { comparePracticeOutput, executePractice, parsePracticeCases, summarizePracticeSamples, type PracticeSample } from './practice-execution.ts';
+import { comparePracticeOutput, executePractice, parsePracticeCases, parsePracticeInputs, summarizePracticeSamples, type PracticeInput, type PracticeSample } from './practice-execution.ts';
+import { combinatorics, complexityBudget, integerBits } from './math-tools.ts';
+import { inspectUnicode, outputDifference, queryJson, textDigest } from './text-tools.ts';
+import { convertTable, graphWorkbench } from './data-tools.ts';
+import { MAX_SOURCE } from './workspace.ts';
 
 interface PracticeHost {
   language: () => LanguageId;
@@ -25,6 +29,7 @@ interface PracticeHost {
 const tools = [
   ['cases', 'Multi-case verification', 'Run a snapshot of the current program against 1..8 explicit JSON cases. Each needs stdin and expected strings; name is optional. Every case gets a fresh existing browser runtime. Exact stdout comparison is the default; optional normalization changes line endings and trailing whitespace only. Nonzero exits and runtime errors fail. Compilation/startup can be expensive; Cancel closes the owned runtime.'],
   ['benchmark', 'Runtime benchmark', 'Run the current source and stdin through the real browser provider: optional one warmup, then 1..5 measured runs. Min/median/max use observed startup (before Running), active (after Running) and total wall time. Compilation may be in the active phase; these are not pure CPU/algorithm measurements. Cache state, browser load and isolation startup affect results. Failed or incomplete runs have no statistics.'],
+  ['differential', 'Differential execution runner', 'Compare the current program with a pasted same-language reference on 1..4 JSON cases containing stdin (optional name). Each candidate/reference run uses a fresh actual browser provider and exclusive execution lease. Only zero-exit matching stdout counts as agreement; stderr is retained but not compared. A provider failure stops the batch; a null reference means it was not run after candidate failure. Java stays editor-only. Programs may both be wrong; agreement is not a correctness proof. Nothing edits your source/input or saves the reference. Cancel/close/Stop destroys the owned runtime.'],
   ['generator', 'Seeded input generator', 'Repeatable arrays, matrices, lowercase strings and simple undirected graphs. Output includes size headers; adapt it to your judge. Graphs may be disconnected.'],
   ['literals', 'Native sample literals', 'Validated JSON becomes a native expression for the active language. C/C++ support integer arrays/scalars and ASCII strings; C++ arrays need <vector>. C#/Java support arrays/scalars. SQLite supports scalars. Lua cannot preserve null. Numbers use JavaScript safe-integer precision.'],
   ['trace', 'Algorithm trace explorer', 'An illustration of a shipped algorithm, not a debugger for your program. Binary search needs sorted integers; BFS takes adjacency lists and a source vertex.'],
@@ -33,6 +38,15 @@ const tools = [
   ['regex', 'Regex playground', 'JavaScript regular-expression flavor, regardless of editor language. Add g for all matches. Offsets count UTF-16 code units; unmatched groups show null. A disposable worker is terminated after two seconds; previews and match counts are bounded.'],
   ['snippets', 'Personal snippet shelf', 'Explicitly save the current selection, or the current source if nothing is selected. Up to 20 fragments / 160,000 characters total; 16,000 per fragment. Stored only in this browser/profile, not encrypted or cloud-backed. Insert is one Undo step and never replaces selected text.'],
   ['quick-access', 'DSA quick access', 'Pin blocks using Pin in the DSA library header. Favorites and the 12 most recently opened blocks are stored locally by stable block ID, never by your program contents. Missing language variants remain unavailable.'],
+  ['output-diff', 'Output difference inspector', 'Compare outputs without running code. Each input accepts 16,000 UTF-16 units / 200 decoded lines. Browsers normalize textarea newlines: choose JSON-string input and paste quoted strings with escaped CR/LF when that distinction matters. Exact comparison preserves decoded CR, final newlines and spaces; optional normalization matches the case verifier. Line alignment uses longest common subsequences; first mismatch reports a zero-based UTF-16 offset and hexadecimal code units. Switch the input view to edit either side.'],
+  ['bits', 'Exact integer and bit lab', 'BigInt arithmetic, not JavaScript 32-bit operators. A/B accept signed decimal, 0x hex or 0b binary up to 80 characters. Every displayed operation wraps modulo the selected 8/16/32/64-bit width. Signed values use two\'s complement; logical right shift fills zeros, arithmetic right shift extends the sign. Shift may equal the width.'],
+  ['unicode', 'Unicode string inspector', 'Up to 2,048 UTF-16 units. Inspect graphemes, code points, UTF-16 offsets and actual UTF-8 bytes, or copy a deliberate NFC/NFD/NFKC/NFKD normalization. Grapheme rules follow this browser\'s Unicode version. Lone surrogates are identified; TextEncoder replaces them with U+FFFD. Normalization is never applied to your program.'],
+  ['counting', 'Exact combinatorics calculator', 'Exact combinations nCk, permutations nPk, factorials and Catalan numbers. n is 0..2,000, or 0..1,000 for Catalan; k is 0..n. Optional positive modulus accepts the same bounded exact integer syntax as the bit lab. Remainders are taken from the exact integer, so composite moduli work without prime assumptions.'],
+  ['graph-data', 'Graph data workbench', 'Analyze your supplied JSON edge list, not a random graph or a BFS trace. Use 1..100 zero-based vertices and at most 200 [from,to] or [from,to,integerWeight] edges. Preserve loops and parallel edges. Undirected loops contribute degree two. Directed components mean weak connectivity; only acyclic directed graphs have a topological ordering. No shortest-path computation is claimed. Output adjacency JSON, analysis or n/m-prefixed edge-list input.'],
+  ['json-pointer', 'JSON Pointer query lab', 'RFC 6901 string pointers: empty selects root; / selects an empty key; ~1 escapes slash and ~0 escapes tilde. This is not JSONPath, a URI fragment or JavaScript evaluation. Query existing own properties and canonical array indices only. Existing sample JSON bounds apply: 16,000 characters, 2,000 values, depth 12, safe integer precision. Pointer: 1,024 characters. Child discovery: at most 200 children. JSON output is reserialized, not original formatting.'],
+  ['digest', 'Text digest and verification', 'WebCrypto SHA-256/SHA-384/SHA-512 over the submitted textarea text as UTF-8, including whitespace. Browsers normalize textarea newlines to LF: this is not a raw clipboard/file-byte checksum. Up to 64,000 UTF-16 units; lone surrogates are rejected. Optional expected hex digest is compared case-insensitively. Nothing is uploaded or saved. This is not encryption or password hashing. Cancel/close discards stale results; the browser digest itself has no abort API. Requires HTTPS or localhost and WebCrypto.'],
+  ['table', 'CSV and TSV converter', 'Pasted comma/tab-delimited text to JSON and back. Quoted delimiters, doubled quotes and embedded newlines work. Rows remain strings: no numeric coercion. Object mode uses unique nonempty headers and identical own keys. Up to 32,000 text characters, 200 rows including a header, 64 columns and 2,000 cells; JSON input also uses the stricter sample bounds. Export uses CRLF records. Spreadsheet formulas are preserved, not executed or neutralized; do not paste untrusted formulas into a spreadsheet.'],
+  ['budget', 'Complexity budget planner', 'Compare explicit coefficient-one growth models with your operation budget (1..10^30). n is 1..1,000,000,000. Capped exact arithmetic avoids huge exponentials/factorials; over-budget values are labelled bounds. Largest fitting positive inputs are searched only up to the stated ceiling; zero means none fits. n-log uses n*max(1,ceil(log2(n))). Array payload uses your 1..1,000,000 bytes/element and excludes overhead. This never infers your program\'s Big-O, CPU speed or peak memory.'],
 ] as const;
 type Tool = typeof tools[number][0];
 const options = dsaCatalogue.map(entry => `<option value="${entry.id}">${entry.title}</option>`).join('');
@@ -51,6 +65,11 @@ export function createPracticeTools(host: PracticeHost) {
         </section>
         <section id="practice-panel-benchmark" class="practice-panel" hidden>
           <div class="practice-grid">${input('rounds', 'Measured runs (1..5)', '3')}<label>Warmup<select id="practice-warmup"><option value="1">One excluded run</option><option value="0">None</option></select></label></div>
+        </section>
+        <section id="practice-panel-differential" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Input view<select id="practice-differential-part"><option value="reference">Reference program</option><option value="inputs">Input cases</option></select></label><label>Stdout comparison<select id="practice-differential-comparison"><option value="exact">Exact</option><option value="final-whitespace">Normalize endings / trailing whitespace</option></select></label></div>
+          <div id="practice-differential-reference-pane" class="practice-panel"><label for="practice-reference-source">Reference in the active editor language</label><textarea id="practice-reference-source" spellcheck="false" maxlength="128000" placeholder="Paste an independent same-language reference program"></textarea></div>
+          <div id="practice-differential-inputs-pane" class="practice-panel" hidden><label for="practice-differential-cases">JSON cases: stdin string, optional name</label><textarea id="practice-differential-cases" spellcheck="false" maxlength="128000">[{"name":"Example","stdin":""}]</textarea></div>
         </section>
         <section id="practice-panel-generator" class="practice-panel">
           <div class="practice-grid">
@@ -87,6 +106,44 @@ export function createPracticeTools(host: PracticeHost) {
           <label>Building block<select id="practice-collection-list"></select></label>
           <div class="practice-row"><button id="practice-collection-open">Open block</button><button id="practice-collection-pin">Toggle pin</button><button id="practice-collection-clear" class="secondary">Reset collection</button></div>
         </section>
+        <section id="practice-panel-output-diff" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Input view<select id="practice-diff-side"><option value="left">Left output</option><option value="right">Right output</option></select></label><label>Input form<select id="practice-diff-form"><option value="text">Text</option><option value="json-string">JSON string</option></select></label><label>Comparison<select id="practice-diff-comparison"><option value="exact">Exact</option><option value="final-whitespace">Normalize endings / trailing whitespace</option></select></label></div>
+          <div id="practice-diff-left-pane" class="practice-panel"><label for="practice-diff-left">Left output</label><textarea id="practice-diff-left" spellcheck="false" maxlength="16000">42</textarea></div>
+          <div id="practice-diff-right-pane" class="practice-panel" hidden><label for="practice-diff-right">Right output</label><textarea id="practice-diff-right" spellcheck="false" maxlength="16000">43</textarea></div>
+        </section>
+        <section id="practice-panel-bits" class="practice-panel" hidden>
+          <div class="practice-grid">${input('bits-a', 'A (exact integer)', '0xffffffffffffffff', 'text')}${input('bits-b', 'B (exact integer)', '1', 'text')}
+          <label>Bit width<select id="practice-bits-width"><option>8</option><option>16</option><option>32</option><option selected>64</option></select></label>${input('bits-shift', 'Shift (0..width)', '1')}</div>
+        </section>
+        <section id="practice-panel-unicode" class="practice-panel" hidden>
+          <label>Output<select id="practice-unicode-form"><option value="inspect">Character / encoding inspection</option><option>NFC</option><option>NFD</option><option>NFKC</option><option>NFKD</option></select></label>
+          <label for="practice-unicode-text">Unicode text</label><textarea id="practice-unicode-text" spellcheck="false" maxlength="2048">e&#x301; &#x1f469;&#x200d;&#x1f4bb;</textarea>
+        </section>
+        <section id="practice-panel-counting" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Operation<select id="practice-counting-kind"><option value="choose">Combinations nCk</option><option value="permute">Permutations nPk</option><option value="factorial">Factorial n!</option><option value="catalan">Catalan Cn</option></select></label>
+          ${input('counting-n', 'n', '100')}${input('counting-k', 'k', '50')}${input('counting-modulus', 'Modulus (optional)', '', 'text')}</div>
+        </section>
+        <section id="practice-panel-graph-data" class="practice-panel" hidden>
+          <div class="practice-grid">${input('graph-vertices', 'Vertices', '4')}<label>Direction<select id="practice-graph-direction"><option value="undirected">Undirected</option><option value="directed">Directed</option></select></label><label>Edge shape<select id="practice-graph-weights"><option value="unweighted">[from, to]</option><option value="weighted">[from, to, weight]</option></select></label></div>
+          <label>Output<select id="practice-graph-format"><option value="analysis">Topology analysis</option><option value="adjacency">Adjacency JSON</option><option value="edge-list">Size-prefixed edge list</option></select></label>
+          <label for="practice-graph-edges">JSON edge list</label><textarea id="practice-graph-edges" spellcheck="false" maxlength="16000">[[0,1],[1,2]]</textarea>
+        </section>
+        <section id="practice-panel-json-pointer" class="practice-panel" hidden>
+          <div class="practice-grid">${input('pointer', 'JSON Pointer', '/items/0/name', 'text')}<label>Output<select id="practice-pointer-output"><option value="value">Selected JSON</option><option value="children">Child pointers</option></select></label></div>
+          <label for="practice-pointer-json">JSON document</label><textarea id="practice-pointer-json" spellcheck="false" maxlength="16000">{"items":[{"name":"Ada"}]}</textarea>
+        </section>
+        <section id="practice-panel-digest" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Algorithm<select id="practice-digest-algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></label>${input('digest-expected', 'Expected hex (optional)', '', 'text')}</div>
+          <label for="practice-digest-text">Exact text, including whitespace</label><textarea id="practice-digest-text" spellcheck="false" maxlength="64000">abc</textarea>
+        </section>
+        <section id="practice-panel-table" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Direction<select id="practice-table-direction"><option value="to-json">Table to JSON</option><option value="from-json">JSON to table</option></select></label><label>Delimiter<select id="practice-table-delimiter"><option value=",">Comma (CSV)</option><option value="tab">Tab (TSV)</option></select></label><label>JSON shape<select id="practice-table-layout"><option value="rows">String rows</option><option value="objects">Header objects</option></select></label></div>
+          <label for="practice-table-text">Pasted table / JSON</label><textarea id="practice-table-text" spellcheck="false" maxlength="32000">name,score
+Ada,42</textarea>
+        </section>
+        <section id="practice-panel-budget" class="practice-panel" hidden>
+          <div class="practice-grid">${input('budget-n', 'Input size n', '1000')}${input('budget-operations', 'Operation budget', '1000000', 'text')}${input('budget-bytes', 'Bytes / element', '8')}</div>
+        </section>
         <button id="practice-run">Generate</button>
       </div>
       <div id="practice-results" role="tabpanel" aria-labelledby="practice-tab-results" hidden>
@@ -105,6 +162,7 @@ export function createPracticeTools(host: PracticeHost) {
   let steps: TraceStep[] = [], step = 0, recommended = '';
   let worker: Worker | undefined, timer: ReturnType<typeof setTimeout> | undefined, lastWarning: string | undefined;
   let activeRun: { controller: AbortController; release: (message: string, failed?: boolean) => void } | undefined;
+  let digestRun: object | undefined;
   const value = (id: string) => element<HTMLInputElement>(id).value;
   const number = (id: string) => {
     if (element<HTMLInputElement>(id).disabled) return 0;
@@ -247,15 +305,25 @@ export function createPracticeTools(host: PracticeHost) {
   }
   element('shape').onchange = shape; shape();
   element('algorithm').onchange = () => { element<HTMLInputElement>('target').disabled = value('algorithm') === 'prefix'; };
+  element('diff-side').onchange = () => {
+    for (const side of ['left', 'right']) element(`diff-${side}-pane`).hidden = value('diff-side') !== side;
+  };
+  element('differential-part').onchange = () => {
+    for (const part of ['reference', 'inputs']) element(`differential-${part}-pane`).hidden = value('differential-part') !== part;
+  };
+  element('counting-kind').onchange = () => {
+    element<HTMLInputElement>('counting-k').disabled = !['choose', 'permute'].includes(value('counting-kind'));
+  };
   function setBusy(next: boolean) {
     busy = next;
     picker.disabled = next;
-    element<HTMLButtonElement>('run').disabled = next || (['cases', 'benchmark'].includes(selected) && host.language() === 'java');
+    element<HTMLButtonElement>('run').disabled = next || (['cases', 'benchmark', 'differential'].includes(selected) && host.language() === 'java');
     element('cancel').hidden = !next;
   }
   function cancel() {
     const operation = activeRun;
     activeRun = undefined;
+    digestRun = undefined;
     operation?.controller.abort();
     operation?.release('Practice cancelled');
     if (timer !== undefined) clearTimeout(timer);
@@ -289,11 +357,28 @@ export function createPracticeTools(host: PracticeHost) {
     timer = setTimeout(() => { stop(); report('Regex timed out after two seconds. Worker terminated; simplify the pattern or shorten the input.', true); }, 2000);
     current.postMessage(request);
   }
-  async function runExecution(kind: 'cases' | 'benchmark') {
+  async function digest() {
+    const operation = {};
+    digestRun = operation; setBusy(true); report('Computing the submitted text with browser WebCrypto...');
+    try {
+      const answer = await textDigest(value('digest-text'), value('digest-algorithm'), value('digest-expected'));
+      if (digestRun !== operation) return;
+      result(answer.hex);
+      report(`${answer.utf8Bytes} UTF-8 bytes. ${answer.matches === undefined ? 'Digest ready.' : answer.matches ? 'Expected digest matches.' : 'Expected digest does not match.'}`, answer.matches === false);
+    } catch (error) {
+      if (digestRun === operation) report(`Digest failed: ${errorText(error)}`, true);
+    } finally {
+      if (digestRun === operation) { digestRun = undefined; setBusy(false); }
+    }
+  }
+  async function runExecution(kind: 'cases' | 'benchmark' | 'differential') {
     let operation: typeof activeRun, completion = 'Practice cancelled', failed = false;
     try {
       const cases = kind === 'cases' ? parsePracticeCases(value('cases')) : [];
-      const comparison = value('comparison');
+      const inputs = kind === 'differential' ? parsePracticeInputs(value('differential-cases')) : [];
+      const referenceSource = kind === 'differential' ? value('reference-source') : '';
+      if (kind === 'differential' && (!referenceSource.trim() || referenceSource.length > MAX_SOURCE)) throw new Error(`Paste a same-language reference program of 1..${MAX_SOURCE.toLocaleString('en-US')} characters.`);
+      const comparison = value(kind === 'differential' ? 'differential-comparison' : 'comparison');
       if (comparison !== 'exact' && comparison !== 'final-whitespace') throw new Error('Choose a supported stdout comparison.');
       const rounds = kind === 'benchmark' ? number('rounds') : 0, warmup = kind === 'benchmark' ? number('warmup') : 0;
       if (kind === 'benchmark' && (!Number.isInteger(rounds) || rounds < 1 || rounds > 5 || ![0, 1].includes(warmup))) throw new Error('Choose 1..5 measured runs and zero or one warmup.');
@@ -302,10 +387,30 @@ export function createPracticeTools(host: PracticeHost) {
       activeRun = operation;
       const owned = operation;
       setBusy(true); result('');
-      const execute = (stdin: string, phase: string) => executePractice({ ...lease.request, stdin }, owned.controller.signal, text => {
+      const execute = (stdin: string, phase: string, source = lease.request.source) => executePractice({ ...lease.request, source, stdin }, owned.controller.signal, text => {
         if (activeRun === owned) report(`${phase}: ${text}`);
       });
-      if (kind === 'cases') {
+      if (kind === 'differential') {
+        const results: (PracticeInput & { matched: boolean; candidate: PracticeSample; reference: PracticeSample | null })[] = [];
+        let providerFailed = false;
+        for (const [index, item] of inputs.entries()) {
+          const label = `${index + 1} / ${inputs.length}: ${item.name}`;
+          const candidate = await execute(item.stdin, `Candidate ${label}`);
+          if (activeRun !== owned) return;
+          const reference = candidate.error !== undefined ? null : await execute(item.stdin, `Reference ${label}`, referenceSource);
+          if (activeRun !== owned) return;
+          const matched = !candidate.error && candidate.exitCode === 0 && reference !== null && !reference.error
+            && reference.exitCode === 0 && comparePracticeOutput(candidate.stdout, reference.stdout, comparison);
+          results.push({ ...item, matched, candidate, reference });
+          result(JSON.stringify({ comparison, referenceMeaning: 'null: reference not run after candidate provider failure. Agreement is not a proof of correctness.', cases: results }, null, 2));
+          providerFailed = candidate.error !== undefined || reference?.error !== undefined;
+          if (providerFailed) break;
+        }
+        const matched = results.filter(item => item.matched).length;
+        failed = matched !== inputs.length;
+        completion = `${matched} / ${inputs.length} matched${providerFailed ? '; batch stopped after runtime failure' : ''}`;
+        report(completion, failed);
+      } else if (kind === 'cases') {
         const results: { name: string; stdin: string; expected: string; passed: boolean; actual: PracticeSample }[] = [];
         for (const [index, item] of cases.entries()) {
           report(`Case ${index + 1} / ${cases.length}: ${item.name}`);
@@ -342,7 +447,7 @@ export function createPracticeTools(host: PracticeHost) {
       }
     } catch (error) {
       if (operation && activeRun !== operation) return;
-      completion = kind === 'cases' ? 'Verification failed' : 'Benchmark failed'; failed = true;
+      completion = kind === 'cases' ? 'Verification failed' : kind === 'benchmark' ? 'Benchmark failed' : 'Differential run failed'; failed = true;
       result(JSON.stringify({ error: errorText(error) }, null, 2)); report(`${completion}: ${errorText(error)}`, true);
     } finally {
       operation?.release(completion, failed);
@@ -354,7 +459,7 @@ export function createPracticeTools(host: PracticeHost) {
     output = ''; page = 0; recommended = '';
     if (selected === 'trace') steps = [];
     try {
-      if (selected === 'cases' || selected === 'benchmark') {
+      if (selected === 'cases' || selected === 'benchmark' || selected === 'differential') {
         void runExecution(selected);
       } else if (selected === 'generator') {
         const kind = value('shape');
@@ -397,7 +502,36 @@ export function createPracticeTools(host: PracticeHost) {
         recommended = entry.id;
         result(`${entry.title}\n\n${entry.contract}\n\n${entry.pitfalls}`);
         report(entry.variants[host.language()] ? 'Helper available in the active language.' : 'No helper in the active language; Learn remains available.');
-      } else regex();
+      } else if (selected === 'output-diff') {
+        const comparison = value('diff-comparison');
+        if (comparison !== 'exact' && comparison !== 'final-whitespace') throw new Error('Choose a supported comparison.');
+        const difference = outputDifference(value('diff-left'), value('diff-right'), comparison, value('diff-form'));
+        result(JSON.stringify(difference, null, 2)); report(difference.equal ? 'Outputs match under the selected comparison.' : 'Outputs differ. Inspect the first code-unit mismatch and aligned lines.');
+      } else if (selected === 'bits') {
+        result(JSON.stringify(integerBits(value('bits-a'), value('bits-b'), number('bits-width'), number('bits-shift')), null, 2));
+        report('Exact fixed-width patterns; signed and unsigned views share the same bits.');
+      } else if (selected === 'unicode') {
+        result(inspectUnicode(value('unicode-text'), value('unicode-form'))); report('Computed locally; your original text and program are unchanged.');
+      } else if (selected === 'counting') {
+        result(JSON.stringify(combinatorics(value('counting-kind'), number('counting-n'), number('counting-k'), value('counting-modulus')), null, 2));
+        report('Exact integer answer; any remainder uses the supplied positive modulus.');
+      } else if (selected === 'graph-data') {
+        result(graphWorkbench(value('graph-edges'), number('graph-vertices'), value('graph-direction'), value('graph-weights'), value('graph-format')));
+        report('Zero-based vertices; loops and parallel edges preserved. Directions and weights are explicit.');
+      } else if (selected === 'json-pointer') {
+        result(queryJson(value('pointer-json'), value('pointer'), value('pointer-output'))); report('Selected own JSON data; no code or query expression was evaluated.');
+      } else if (selected === 'digest') {
+        void digest();
+      } else if (selected === 'table') {
+        const delimiter = value('table-delimiter');
+        if (![',', 'tab'].includes(delimiter)) throw new Error('Choose comma or tab.');
+        result(convertTable(value('table-text'), value('table-direction'), delimiter === 'tab' ? '\t' : ',', value('table-layout')));
+        report('Cells remain strings. Complete copy includes hidden result pages.');
+      } else if (selected === 'budget') {
+        result(JSON.stringify(complexityBudget(number('budget-n'), value('budget-operations'), number('budget-bytes')), null, 2));
+        report('Mathematical models, not inferred code complexity or runtime predictions.');
+      } else if (selected === 'regex') regex();
+      else throw new Error('This tool is unavailable.');
     } catch (error) { report(errorText(error), true); }
   }
   element('run').onclick = run;
@@ -425,9 +559,15 @@ export function createPracticeTools(host: PracticeHost) {
     }
     output = ''; page = 0; recommended = ''; steps = [];
     element('language').textContent = languageFor(host.language()).name;
-    element('run').textContent = id === 'cases' ? 'Verify cases' : id === 'benchmark' ? 'Benchmark' : id === 'generator' ? 'Generate' : id === 'literals' ? 'Convert' : id === 'trace' ? 'Build trace' : id === 'guide' ? 'Find a pattern' : id === 'compare' ? 'Compare' : id === 'regex' ? 'Test regex' : 'Preview';
+    element('run').textContent = {
+      cases: 'Verify cases', benchmark: 'Benchmark', differential: 'Compare implementations', generator: 'Generate', literals: 'Convert',
+      trace: 'Build trace', guide: 'Find a pattern', compare: 'Compare', regex: 'Test regex',
+      snippets: 'Preview', 'quick-access': 'Preview', 'output-diff': 'Compare outputs', bits: 'Inspect bits',
+      unicode: 'Inspect / normalize', counting: 'Calculate', 'graph-data': 'Analyze / convert',
+      'json-pointer': 'Query JSON', digest: 'Compute / verify digest', table: 'Convert table', budget: 'Plan budget',
+    }[id];
     setBusy(false);
-    report(['cases', 'benchmark'].includes(id) && host.language() === 'java' ? 'Java is editor-only; no qualified execution provider.' : ''); show('configure');
+    report(['cases', 'benchmark', 'differential'].includes(id) && host.language() === 'java' ? 'Java is editor-only; no qualified execution provider.' : ''); show('configure');
   }
   picker.onchange = () => {
     const tool = tools.find(([id]) => id === picker.value);

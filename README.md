@@ -94,18 +94,31 @@ JSON-to-native literals · Personal snippet shelf · Step-by-step
 algorithm traces · DSA decision guide · Contract comparison · Favorite/recent
 DSA blocks · Worker-isolated regex playground.
 
+**Ten additional tools:** Differential execution against a pasted reference ·
+Output difference inspection · Exact integer/bit lab · Unicode inspection ·
+Exact combinatorics · Supplied-graph workbench · JSON Pointer queries ·
+Text digest verification · CSV/TSV conversion · Complexity budget planning.
+
 Nothing automatically replaces or runs your program. Full-result copy includes
 hidden pages; saved fragments are explicit, language-aware and browser-local.
 Verification runs up to eight stdin/expected-output cases. Benchmarks use up to
 five measured real runs with an optional excluded warmup, label startup/active/
 total wall time honestly, and never summarize failed executions. Both preserve
-your code/input and support cancellation; Java remains editor-only.
+your code/input and support cancellation; Java remains editor-only. Differential
+execution compares two fresh actual programs on up to four inputs; agreement
+is not proof of correctness. Inspection tools never run or rewrite the editor.
 [Usage, privacy and precise bounds](docs/practice.md).
 
-![All ten compact Practice tools in the current browser build](docs/assets/practice-tools.gif)
+![The original ten compact Practice tools](docs/assets/practice-tools.gif)
 
 *Actual results and controls for all ten additions, including real verification
 and benchmark runs; no new themes, languages or file manager counted as features.*
+
+![Ten additional tools, including real differential execution](docs/assets/developer-tools.gif)
+
+*Actual results for the second ten: real candidate/reference execution, exact
+arithmetic, encoding/data inspection and explicit mathematical budgets.
+All twenty share the existing paginated square-glass dialog and complete copy.*
 
 ## Appearance settings
 

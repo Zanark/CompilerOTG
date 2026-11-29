@@ -1,0 +1,20 @@
+Copy-ready Markdown code packaging
+Workstream-ID: cotg-71
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/70
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-58
+Purpose: Copy the active selection/program directly into documentation or a technical discussion.
+Tasks:
+  Capture the existing active-language selection/source without modifying it.
+  Generate a language-tagged Markdown fence that cannot close on contained code.
+  Keep ordinary raw Copy unchanged and preserve complete paginated-result copy.
+Acceptance criteria:
+  Backticks/tildes inside programs cannot escape the generated fence.
+  Active language and exact selected code are retained, with wrapper newlines explicit.
+  Empty/no-document and maximum-source cases have deliberate bounded behavior.
+  No files, source collection, new editor language or DSA functionality.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; distinct from saved snippets and native literals.

@@ -1,7 +1,7 @@
 Pasted CSV and TSV table converter
 Workstream-ID: cotg-68
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/67
-Status: NOT_STARTED
+Status: DONE
 Milestone: Second ten-feature expansion
 Dependencies: cotg-58
 Purpose: Turn tabular sample data into JSON and back without manually repairing quotes.
@@ -17,6 +17,10 @@ Acceptance criteria:
   JSON uses existing stricter sample limits. No implicit numeric coercion.
   No files, spreadsheet formula execution or silent formula neutralization.
 Completion evidence:
-  Planned; not yet implemented or qualified.
+  data-tools.ts and unit/browser checks retain multiline quoted cells, empty
+  strings, leading zeroes, own special keys and explicit malformed-header errors.
+  Included in final affected63browser passes and promoted immutable75fb9585.
+  Public delivery remains cotg-70; no spreadsheet-safety or owner approval claim.
 Completion log:
+  2026-11-30 - Implemented and locally qualified; generated CRLF copy preserved.
   2026-11-30 - Created before implementation; table transformation, not native-language literals.

@@ -1,0 +1,19 @@
+CSS color conversion and contrast laboratory
+Workstream-ID: cotg-77
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/76
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-58
+Purpose: Produce CSS color values and assess an explicit foreground/background pair without changing IDE themes.
+Tasks:
+  Convert bounded explicit color inputs to hexadecimal, RGB and HSL.
+  Composite foreground alpha over an opaque background before WCAG contrast calculation.
+  Explain normal/large text thresholds and the limits of a two-color model.
+Acceptance criteria:
+  Known ratios, channel boundaries and transparent foregrounds agree with reference math.
+  Unsupported syntax and nonopaque background assumptions fail visibly.
+  No new theme, wallpaper, IDE appearance setting or arbitrary-image readability guarantee.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; standalone developer color analysis.

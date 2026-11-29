@@ -1,7 +1,7 @@
 JSON Pointer query laboratory
 Workstream-ID: cotg-66
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/65
-Status: NOT_STARTED
+Status: DONE
 Milestone: Second ten-feature expansion
 Dependencies: cotg-58
 Purpose: Extract a precise value or discover child paths in pasted JSON without eval.
@@ -16,6 +16,10 @@ Acceptance criteria:
   1,024-character pointers and at most 200 children for discovery.
   No arbitrary query evaluation, network access or source mutation.
 Completion evidence:
-  Planned; not yet implemented or qualified.
+  text-tools.ts and unit/browser cases verify escaped/empty/own keys, strict
+  array indices, child discovery and explicit inherited/invalid-key errors.
+  Included in final affected63browser passes and promoted immutable75fb9585.
+  Public delivery remains cotg-70; no owner acceptance inferred.
 Completion log:
+  2026-11-30 - Implemented and locally qualified; no eval or source changes.
   2026-11-30 - Created before implementation; JSON querying, not JSON-to-native code emission.

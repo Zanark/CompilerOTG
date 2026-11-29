@@ -1,7 +1,7 @@
 Second ten-feature qualification and delivery
 Workstream-ID: cotg-70
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/69
-Status: NOT_STARTED
+Status: IN_PROGRESS
 Milestone: Twenty distinct Practice tools locally and on GitHub Pages
 Dependencies: cotg-60, cotg-61, cotg-62, cotg-63, cotg-64, cotg-65, cotg-66, cotg-67, cotg-68, cotg-69
 Purpose: Deliver the additional ten actual features without regressing the existing IDE.
@@ -18,6 +18,13 @@ Acceptance criteria:
   Actual runtime/HTTPS/publication evidence is distinct from fixtures and human approval.
   Local 4177 serves a verified current immutable build and final successful Pages artifact.
 Completion evidence:
-  Planning only; no second-wave source implementation or publication yet.
+  All ten implemented and locally qualified;72source-unit/24foundation pass.
+  Complete initial gate198/199 exposed keyword help hijacking New code;
+  title-first ranking fixes the root cause, final affected63cases all pass.
+  Strict build/370runtime hashes,20actual captured configure/result states,
+  ten-frame developer-tools.gif and reviewed contact sheet; guides updated.
+  Owner4177 immutable75fb9585/rootaa85c3a9 verifiedHTTP200; retained old assets,
+  no reload/browser automation. Public release/HTTPS evidence remains pending.
 Completion log:
+  2026-11-30 - Local twenty-tool milestone qualified; public delivery pending.
   2026-11-30 - Created all eleven bounded workstreams before implementation.

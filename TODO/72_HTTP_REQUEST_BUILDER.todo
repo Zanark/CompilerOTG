@@ -1,0 +1,20 @@
+HTTP request recipe builder
+Workstream-ID: cotg-72
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/71
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-58
+Purpose: Turn an explicit HTTP request into copy-ready client code without sending it.
+Tasks:
+  Validate bounded URL/method/headers/body JSON and generate fetch/cURL/PowerShell recipes.
+  Escape client-language and shell quoting correctly, preserving repeated query parameters.
+  Keep all request contents transient and make execution/network boundaries explicit.
+Acceptance criteria:
+  Only HTTP(S) URLs without embedded credentials are accepted.
+  Header names/values reject control-character injection and bodies obey method rules.
+  Quotes, Unicode, newlines and shell metacharacters cannot escape generated arguments.
+  No actual request, dependency installation or browser-runtime networking is implied.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; request construction, not a new execution language.

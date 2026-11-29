@@ -1,0 +1,19 @@
+Pasted JSON-lines log explorer
+Workstream-ID: cotg-78
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/77
+Status: IN_PROGRESS
+Milestone: Third expansion: ten non-DSA developer features
+Dependencies: cotg-58
+Purpose: Filter and inspect bounded structured diagnostic records without importing files or running queries.
+Tasks:
+  Parse bounded JSON objects one per nonblank line with original line numbers.
+  Filter by explicit level and literal text; optionally sort valid timestamps stably.
+  Return selected records and honest matched/total/error metadata.
+Acceptance criteria:
+  Malformed lines never disappear as success; missing/invalid timestamps are explicit.
+  Original string values, own prototype-like keys and equal-time input order survive.
+  No regex evaluation, real-log fixtures, collection, persistence or network service.
+Completion evidence:
+  Planned before implementation; not yet qualified or published.
+Completion log:
+  2026-11-30 - Additional non-DSA feature; multi-record diagnostics, not single-value JSON Pointer.

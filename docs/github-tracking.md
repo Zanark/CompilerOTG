@@ -134,6 +134,19 @@ make its repository issues private.
   preview has eleven no-op plans. This records planning, not feature completion;
   other original mappings are not freshly qualified by this scoped operation.
   Receipts: `.todo-sync/second-ten-plan-{preview,apply,noop}.json`.
+- The additional non-DSA request separately adopts `cotg-71` through `cotg-80`
+  and release `cotg-81` before implementation. Apply creates/verifies eleven
+  original Open/Backlog issue/Project pairs with persistent backlinks.
+  Immediate scoped preview has eleven no-op plans and zero blockers; inventory
+  contains 80 original pairs. No completion or fresh verification of older
+  mappings is implied. Receipts:
+  `.todo-sync/non-dsa-plan-{preview,apply,noop}.json`.
+- At the local twenty-tool checkpoint, scoped apply reuses/verifies all
+  22 original60-81 mappings with zero creates/blockers:60-69 Closed/completed/
+  Done, release70 and third features71-80 Open/In progress, release81
+  Open/Backlog. Persistent backlinks remain; immediate preview has22no-op
+  plans. Public delivery and older mappings are not inferred from that readback.
+  Receipts: `.todo-sync/second-source-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
