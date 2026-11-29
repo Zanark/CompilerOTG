@@ -14,6 +14,7 @@ import { createPaneLayout } from './layout.ts';
 import { createWorkbench } from './workbench.ts';
 import { createDsaWorkbench } from './dsa-workbench.ts';
 import { createPracticeTools } from './practice-tools.ts';
+import { createTutorial } from './tutorial.ts';
 import { createDsaCollection } from './practice-state.ts';
 import type { SourceDocument } from './workbench-state.ts';
 import './style.css';
@@ -87,6 +88,9 @@ app.innerHTML = `
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Workspace help</h2>${action('close-help', 'Close help', 'close')}</div>
     <p><span id="save-state" role="status">Saved on this device</span> · <span id="runtime"></span></p>
+    <button id="start-tutorial" class="tutorial-launch">Start guided tutorial</button>
+    <p>One highlighted step at a time. Jump between chapters or close anytime; your program never changes or runs.</p>
+    <details><summary>Full reference and runtime limits</summary>
     <p>The four-square Workspace tools button in the file toolbar opens source-file import, local project checkpoints, original code recipes and editor-view settings. Ctrl/Cmd + Shift + P opens searchable workspace commands, tabs and themes; use arrow keys and Enter, or click a result. Monaco's own F1 editor commands remain available.</p>
     <p>Source files open as new named independent tabs, never as a linked multi-file project. UTF-8 only; up to 16 files, 128,000 characters per source and 2 MB per project. Checkpoints explicitly copy all project documents, input and breakpoints to this browser/profile; they are not encrypted or cloud-backed. Up to six checkpoints/2 MB total; restore replaces the entire project after confirmation. Export portable backups. Editor font/wrap/minimap/whitespace/line-number preferences are separate from project JSON and do not rewrite source.</p>
     <p>Use + New code tab beside the file strip for an independent program. Each tab keeps its own language buffers, input and breakpoints. Double-click a tab, press F2 on it or use Rename current tab to name it; the current language supplies its file extension. Download current tab saves exactly that source file. Export project separately backs up all tabs and names as JSON. Arrow keys, Home and End switch focused tabs. Every tab can close, including the original; edited tabs require confirmation and the last close leaves an empty workspace. The console is shared: one program runs at a time, not a linked multi-file project. Debugging/formatting lock tab changes. Export important work; total project import/export size is 2 MB.</p>
@@ -99,6 +103,7 @@ app.innerHTML = `
     <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
     <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>
     <p>DeepSeaFoam / Harbor Daylight palettes. <a href="https://github.com/Zanark/CompilerOTG" target="_blank" rel="noopener noreferrer">Source and runtime notices</a>.</p>
+    </details>
   </dialog>
   <input id="project-file" type="file" accept=".json,application/json" hidden />
 `;
@@ -921,11 +926,12 @@ function insertSource(source: string, marker?: string) {
   editor.focus();
 }
 const dsaCollection = createDsaCollection(warn);
-createWorkbench({
+const workbench = createWorkbench({
   editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive || practiceActive,
   addSources, replaceProject, warn,
   clearWarning,
   commands: () => [
+    { id: 'guided-tutorial', title: 'Guided tutorial', detail: 'Highlighted workspace and all thirty tools', keywords: 'onboarding walkthrough learn help', run: () => tutorial.start() },
     ...practiceTools.commands(),
     ...[
       ['new-tab', 'New code tab'], ['rename-tab', 'Rename current tab'], ['download-tab', 'Download current tab'],
@@ -1006,3 +1012,46 @@ const practiceTools = createPracticeTools({
     stdin.value = text; current.documents[current.active].stdin = text; save();
   },
 });
+const tutorial = createTutorial({
+  locked: () => running || debugging || formattingActive || !!document.fullscreenElement || element<HTMLDialogElement>('practice-dialog').open,
+  warn,
+  capture() {
+    const previous = {
+      view: document.body.dataset.workspaceView ?? 'library',
+      io: document.body.dataset.ioView ?? 'output',
+      library: !element('dsa-panel').hidden,
+      dsaView: element('dsa-panel').dataset.view ?? 'browse',
+      debugger: element<HTMLDetailsElement>('debugger-panel').open,
+    };
+    const restorePage = practiceTools.captureLauncherPage(), restoreSection = workbench.captureSection();
+    for (const id of ['help-dialog', 'command-dialog', 'workbench-dialog']) {
+      const dialog = element<HTMLDialogElement>(id);
+      if (dialog.open) dialog.close();
+    }
+    return () => {
+      const tools = element<HTMLDialogElement>('workbench-dialog');
+      if (tools.open) tools.close();
+      tools.classList.remove('tutorial-tool-preview');
+      restoreSection(); restorePage();
+      element(`dsa-tab-${previous.dsaView}`).click();
+      dsaWorkbench?.preview(previous.library);
+      workspaceView(previous.view); ioView(previous.io);
+      element<HTMLDetailsElement>('debugger-panel').open = previous.debugger;
+    };
+  },
+  prepare(step) {
+    const tools = element<HTMLDialogElement>('workbench-dialog');
+    if (tools.open) tools.close();
+    tools.classList.toggle('tutorial-tool-preview', !!step.tool);
+    if (step.tool) {
+      workbench.open('practice');
+      practiceTools.revealLauncher(step.tool);
+    } else {
+      if (element('dsa-panel').hidden) dsaWorkbench?.preview(true);
+      if (step.view === 'library') element('dsa-tab-browse').click();
+      if (step.view) workspaceView(step.view === 'input' || step.view === 'console' ? 'console' : step.view);
+      if (step.view === 'input' || step.view === 'console') ioView(step.view === 'input' ? 'input' : 'output');
+    }
+  },
+});
+element('start-tutorial').onclick = () => tutorial.start();

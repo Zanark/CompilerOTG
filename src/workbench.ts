@@ -293,12 +293,17 @@ export function createWorkbench(host: WorkbenchHost) {
   element('recipe-search').oninput = renderRecipes;
   element('recipe-language').onchange = renderRecipes;
   renderRecipes();
-  function open(section: Section = 'files') {
+  let selectedSection: Section = 'files';
+  function selectSection(section: Section) {
+    selectedSection = section;
     tools.classList.toggle('practice-hub', section === 'practice');
     for (const id of ['files', 'checkpoints', 'recipes', 'settings', 'practice'] as const) {
       element(`workbench-${id}`).hidden = id !== section;
       tools.querySelector<HTMLButtonElement>(`[data-section="${id}"]`)!.setAttribute('aria-pressed', String(id === section));
     }
+  }
+  function open(section: Section = 'files') {
+    selectSection(section);
     if (!tools.open) tools.showModal();
   }
   for (const button of tools.querySelectorAll<HTMLButtonElement>('[data-section]')) {
@@ -388,11 +393,15 @@ export function createWorkbench(host: WorkbenchHost) {
   element('open-commands').onclick = openCommands;
   element('close-commands').onclick = () => palette.close();
   document.addEventListener('keydown', event => {
+    if (document.getElementById('tutorial-dialog')?.hasAttribute('open')) return;
     if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.key.toLowerCase() !== 'p' || event.repeat) return;
     event.preventDefault();
     event.stopPropagation();
     if (palette.open) palette.close();
     else openCommands();
   }, true);
-  return { open, openCommands };
+  return {
+    open, openCommands,
+    captureSection() { const previous = selectedSection; return () => selectSection(previous); },
+  };
 }

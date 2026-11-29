@@ -4,6 +4,27 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Highlighted tutorial: qualified local checkpoint
+
+The opt-in [guided tutorial](tutorial.md) is locally complete: **49 steps,
+eight chapters and all thirty real tool launchers**. The complete **216-case
+browser gate passes in 12.6 minutes**, including full explanation reconstruction
+and geometry at 1440x900, 320x568 and 900x420, keyboard/replay, unchanged
+source-related stores/layout and refusal to interrupt a real running program.
+The 86 unit / 24 foundation checks, strict build and 370 runtime hashes pass.
+
+Actual 52-state browser captures support the new 19-frame workspace and 30-frame
+tool tutorial GIFs. Contact-sheet and representative full desktop/mobile/Sakura
+screens were reviewed; captions explicitly distinguish samples from video.
+The five existing theme-switch GIFs and thirty-tool result overviews remain.
+
+Owner preview **http://127.0.0.1:4177/** serves qualified immutable `3d85b480`,
+608 files, with actual HTTP200 verified. Wrapper root SHA256:
+`7bcf4039ba5c2871dcad9dab28b576aa63089d0c10be094b6df5b634c9ec1a8b`.
+Older pinned assets remain; no owner browser restart, reload or automation.
+This checkpoint is not yet a new Pages publication or owner visual acceptance.
+The preceding successful thirty-tool release below remains the public baseline.
+
 ## Thirty-tool expansion delivered
 
 Source **`b3f566ada2de90ca33f930c2af8c53011c44838b`** passes exact

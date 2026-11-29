@@ -5,6 +5,7 @@
 | What exists? | [Repository overview](../README.md) |
 | What is intended and undecided? | [Product boundaries](product.md) |
 | How do I work here? | [Development workflow](development.md) |
+| Can the page guide me through the IDE and every tool? | [Highlighted tutorial](tutorial.md) |
 | How do themes, resizable panes and real breakpoints work? | [Workspace and debugging](workspace.md) |
 | How do commands, files, checkpoints, recipes and editor settings work? | [Workspace tools](workbench.md) |
 | How do I compare real programs, inspect developer data and use the thirty Practice tools? | [Practice tools](practice.md) |

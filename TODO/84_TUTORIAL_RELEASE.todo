@@ -1,0 +1,30 @@
+Guided tutorial deployment and monitoring
+Workstream-ID: cotg-84
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/83
+Status: IN_PROGRESS
+Milestone: Qualified current local preview and monitored exact Pages release
+Dependencies: cotg-82, cotg-83
+Purpose: Deliver the requested tutorial and media locally and publicly.
+Tasks:
+  Qualify isolated candidate, existing gates and actual tutorial screenshots.
+  Keep the protected owner preview current using immutable promotion.
+  Commit/push as verified Zanark and monitor exact CI/Pages to completion.
+  Verify actual HTTPS tutorial and public assets, synchronize original tracking.
+Acceptance criteria:
+  No restart, reload or automation of the owner's active browser.
+  All relevant gates pass; runtime, media and publication evidence stay distinct.
+  Actual tutorial HTTPS behavior and exact local/public artifact parity verified.
+  Original issue/Project pairs retain backlinks and matching final states.
+Completion evidence:
+ Complete216actual browser cases pass12.6minutes in the isolated4173lane;
+ 86unit/24foundation/strict build/370runtime hashes pass. Protected owner
+ snapshots unchanged through verification/capture.
+ Qualified608-file immutable3d85b480 promoted to4177 without reload/restart;
+ actualHTTP200 verified, old pinned builds retained. Served wrapper SHA256:
+ 7bcf4039ba5c2871dcad9dab28b576aa63089d0c10be094b6df5b634c9ec1a8b.
+ Current source/GIFs/docs are locally complete; exact hosted/Pages/HTTPS/
+ successful-artifact promotion still pending. No new publication claimed.
+Completion log:
+  2026-11-30 - Qualified local tutorial and current README media ready;
+    preserve previous successful public release until new exact delivery.
+  2026-11-30 - Created before implementation/publication of this request.

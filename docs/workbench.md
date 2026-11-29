@@ -10,6 +10,10 @@ The workspace itself stays focused on code: no new navbar row or bottom footer.
 
 ## 1. Workspace command palette
 
+Search **Guided tutorial** for the replayable highlighted walkthrough of the
+workspace and all thirty tools. **Help → Start guided tutorial** opens the
+same experience; [navigation and safety](tutorial.md).
+
 Press **Ctrl/Cmd + Shift + P**, or choose **Find a command** in Workspace tools.
 Search workspace actions, open tabs and every theme. Multiple words narrow the
 results; Up/Down selects, Enter applies, Escape closes. Results can also be clicked.

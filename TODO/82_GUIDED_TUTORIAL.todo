@@ -1,0 +1,34 @@
+Highlighted guided workspace tutorial
+Workstream-ID: cotg-82
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/81
+Status: DONE
+Milestone: Replayable step-by-step learning without changing user programs
+Dependencies: cotg-81
+Purpose: Explain the real IDE and all thirty tools with bounded highlighted steps.
+Tasks:
+  Add an explicit Help/command-palette entry, chapter jumps, Back/Next and Close.
+  Spotlight actual controls with responsive positioning and keyboard focus.
+  Explain coding, input/output, debugging, DSA, appearance and all thirty tools.
+  Preserve programs, inputs, breakpoints, preferences and pre-tour layout.
+  Add focused browser checks for complete traversal, narrow layouts and safety.
+Acceptance criteria:
+  No automatic tour takeover, execution, code insertion or project writes.
+  Every step highlights a real visible target, without forced page scrolling.
+  Keyboard navigation, Escape, Close and replay work without stacked stale UI.
+  Details fit one view through steps/chapters, not a long scrolling guide.
+  Starting during execution is refused; source and UI restoration are verified.
+Completion evidence:
+ 49 real highlighted steps in eight chapters, including all thirty tool
+ launchers; explicit Help/palette entry, chapter jumps, Back/Next/More,
+ Close/Escape/Finish/replay. No source, input, preference or runtime writes.
+ Five focused cases pass inside the complete216-case browser gate12.6minutes:
+ all steps/details at1440x900/320x568/900x420, exact full explanation
+ reassembly, modal keyboard/replay, unchanged stores/layout and real-run guard.
+ Strict build/370runtime hashes,86unit/24foundation checks pass.
+ Native modal Tab escape and inherited nav width were measured and fixed.
+ Actual scroll offsets are preserved; unrelated pre-existing root extent
+ is not claimed fixed. README/tutorial guide document boundaries.
+Completion log:
+  2026-11-30 - Complete local qualification and actual desktop/mobile/Sakura
+    captures; technically complete, not owner visual acceptance/publication.
+  2026-11-30 - Created before implementation after the guided tutorial request.

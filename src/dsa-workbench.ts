@@ -330,11 +330,11 @@ export function createDsaWorkbench(host: DsaHost) {
     } else if (view === 'helper' || view === 'example') renderCode(view);
   }
   new ResizeObserver(measure).observe(panel);
-  function toggle(open: boolean) {
+  function toggle(open: boolean, visit = true) {
     panel.hidden = !open; main.classList.toggle('dsa-open', open);
     document.body.classList.toggle('has-dsa', open);
     trigger.setAttribute('aria-expanded', String(open));
-    if (open) { host.showLibrary(); render(); if (entry()) host.collection.visit(selected); show(view); (view === 'browse' ? search : element(`dsa-tab-${view}`)).focus({ preventScroll: true }); }
+    if (open) { host.showLibrary(); render(); if (visit && entry()) host.collection.visit(selected); show(view); (view === 'browse' ? search : element(`dsa-tab-${view}`)).focus({ preventScroll: true }); }
     else {
       if (filters.matches(':popover-open')) filters.hidePopover();
       if (explanation.matches(':popover-open')) explanation.hidePopover();
@@ -353,6 +353,7 @@ export function createDsaWorkbench(host: DsaHost) {
   element('dsa-pin').onclick = () => { if (entry()) host.collection.toggle(selected); };
   host.collection.subscribe(() => { if (!panel.hidden) render(); });
   return {
+    preview: (open: boolean) => toggle(open, false),
     refresh: () => { if (!panel.hidden) render(); },
     openPattern(id: string) {
       if (!dsaCatalogue.some(item => item.id === id)) throw new Error('Unknown building block.');

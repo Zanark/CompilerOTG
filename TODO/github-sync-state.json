@@ -1202,6 +1202,51 @@
       "number": 80,
       "url": "https://github.com/Zanark/CompilerOTG/issues/80",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4lrs"
+    },
+    "cotg-82": {
+      "baseline": {
+        "title": "[cotg-82] Highlighted guided workspace tutorial",
+        "managed": "f3c1e9bf61a4c4a6baf67b0e7eb949a934569d3bd2163430694e600b3d2d7686",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjnpoMw",
+      "number": 81,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/81",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM5ufE"
+    },
+    "cotg-83": {
+      "baseline": {
+        "title": "[cotg-83] Current tutorial and README GIFs",
+        "managed": "6faa150c0eb8d98ccb8ffa3c92ee4b13359fec2da64b000b772d32248e277915",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjnpr6Q",
+      "number": 82,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/82",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM5uiY"
+    },
+    "cotg-84": {
+      "baseline": {
+        "title": "[cotg-84] Guided tutorial deployment and monitoring",
+        "managed": "9995ec1ed1d43ee9254a54e669aa20604eab2f4c660560bbdb91d49b8424d13e",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjnpvrQ",
+      "number": 83,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/83",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM5uls"
     }
   }
 }

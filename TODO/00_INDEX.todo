@@ -87,12 +87,20 @@ Tasks:
   cotg-79 | DONE | 79_SEMVER_COMPATIBILITY.todo | Depends on cotg-58
   cotg-80 | DONE | 80_CIDR_WORKBENCH.todo | Depends on cotg-58
   cotg-81 | DONE | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
+  cotg-82 | DONE | 82_GUIDED_TUTORIAL.todo | Depends on cotg-81
+  cotg-83 | DONE | 83_TUTORIAL_README_MEDIA.todo | Depends on cotg-82
+  cotg-84 | IN_PROGRESS | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Guided tutorial82/media83locally complete:49steps/eightchapters/all30tools;
+  complete216browser cases12.6minutes,86unit/24foundation/strict build/370hashes.
+  Actual52-state capture/contact and representative full screens reviewed;
+  two new19/30frame GIFs. Owner4177 qualified608-file3d85b480/root7bcf4039,
+  old pinned assets retained/no reload.84delivery remains active.
   All thirty features delivered atb3f566a, successful workflow46315938768/
   Pages8152392193:211hosted browser15.2minutes,86unit/24foundation/strict
   build/370hashes. All47targeted actual-HTTPS cases pass4.0minutes.

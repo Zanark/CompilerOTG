@@ -31,6 +31,23 @@ hosting must also return CORS headers on JS/WASM assets.
 
 ## Architecture
 
+### Highlighted tutorial
+
+`src/tutorial.ts` owns the explicit, chaptered walkthrough and its read-only
+content. A native modal dialog provides the keyboard boundary; a fixed spotlight
+and measured glass card highlight a real control. Candidate placements avoid
+the highlighted region. If none fits, word-boundary detail pages retain the
+complete explanation behind More/Back instead of scrolling or clipping it.
+ResizeObserver and viewport resize remeasure without a persistent animation loop.
+
+`src/main.ts` captures/restores presentation state and routes existing compact
+views. DSA `preview` explicitly suppresses collection visits. Practice exposes
+launcher-page capture/reveal, not execution; a temporary one-launcher preview
+uses the original button and metadata. Workbench restores its previous section.
+No project/store schema, runtime provider, dependency or theme changes.
+The tutorial refuses active-operation takeover and intercepts background command/
+execution shortcuts. [User behavior and limits](tutorial.md).
+
 ### Language-aware DSA workbench
 
 The [DSA guide and research survey](dsa.md) distinguish ready implementations

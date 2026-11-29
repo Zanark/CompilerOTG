@@ -62,7 +62,8 @@ const tools = [
   ['semver', 'Semantic version compatibility', 'Strict SemVer 2.0 full versions, exact BigInt numeric precedence and ASCII prerelease ordering; build metadata is ignored for precedence. Ranges: full-version comparators, whitespace AND, || OR, caret and tilde only; no partials/wildcards/npm resolution. Up to 200 characters/version, 1,000/range, eight branches/16 comparators each. Default prerelease policy needs a named prerelease with the same core tuple in that branch; explicit Include opts in more broadly.'],
   ['cidr', 'IPv4 and IPv6 CIDR workbench', 'Exact address/prefix ranges, counts and optional same-family membership, never address enumeration, DNS or network requests. Strict decimal IPv4 without leading zeros; hexadecimal IPv6 with optional ::, no embedded IPv4 or zones. IPv4 /31 point-to-point pairs and /32 host routes have no directed broadcast; IPv6 never has broadcast. Not a reachability, allocation or public-routability claim.'],
 ] as const;
-type Tool = typeof tools[number][0];
+export type PracticeTool = typeof tools[number][0];
+type Tool = PracticeTool;
 const options = dsaCatalogue.map(entry => `<option value="${entry.id}">${entry.title}</option>`).join('');
 const input = (id: string, label: string, value: string, type = 'number') => `<label>${label}<input id="practice-${id}" type="${type}" value="${value}" /></label>`;
 
@@ -661,12 +662,13 @@ Ada,42</textarea>
   const launchers = document.getElementById('practice-launchers')!;
   for (const [id, title, help] of tools) {
     const button = document.createElement('button');
-    button.textContent = title; button.title = help; button.onclick = () => open(id);
+    button.textContent = title; button.title = help; button.dataset.practiceTool = id; button.onclick = () => open(id);
     launchers.append(button);
   }
   let toolsPage = 0;
+  const launcherPageSize = () => document.body.hasAttribute('data-touring') ? 1 : innerWidth <= 560 ? 2 : innerHeight < 560 ? 4 : 6;
   function renderLaunchers() {
-    const perPage = innerWidth <= 560 ? 2 : innerHeight < 560 ? 4 : 6;
+    const perPage = launcherPageSize();
     const pages = Math.ceil(tools.length / perPage);
     toolsPage = Math.min(toolsPage, pages - 1);
     for (const [index, button] of [...launchers.children].entries()) (button as HTMLElement).hidden = index < toolsPage * perPage || index >= (toolsPage + 1) * perPage;
@@ -680,6 +682,8 @@ Ada,42</textarea>
   renderLaunchers();
   return {
     open,
+    captureLauncherPage() { const previous = toolsPage; return () => { toolsPage = previous; renderLaunchers(); }; },
+    revealLauncher(id: Tool) { toolsPage = Math.floor(tools.findIndex(([name]) => name === id) / launcherPageSize()); renderLaunchers(); },
     commands: (): WorkbenchCommand[] => tools.map(([id, title, help]) => ({ id: `practice-${id}`, title, detail: 'Practice tools', keywords: help, run: () => open(id) })),
   };
 }

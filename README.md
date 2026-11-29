@@ -36,6 +36,31 @@ Paused locals/parameters are supported; custom watches and expression evaluation
 
 Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
 
+## Guided tutorial
+
+Open **Help → Start guided tutorial**, or search **Guided tutorial** in
+**Ctrl/Cmd + Shift + P**. Follow **49 highlighted steps in eight chapters**:
+writing/copying code, stdin and console, real runs and debugging, the DSA library,
+all thirty Practice tools and appearance. Every highlight points at a real control.
+
+Use **Back / Next**, jump between chapters, or close with **Close / Escape**.
+On small screens, **More** reveals the next short part of an explanation rather
+than hiding it or requiring scrolling. Replay whenever needed. The tour never
+runs or inserts code, sends requests, or changes your program, input, breakpoints
+or preferences; it restores the prior panels when closed. Active runs are left
+alone. [Full tutorial guide and boundaries](docs/tutorial.md).
+
+![Actual highlighted workspace tutorial](docs/assets/guided-tutorial.gif)
+
+*Nineteen actual workspace tutorial states: editor, input/output, debugging,
+DSA and appearance. Sampled captures, not a continuous screen recording.*
+
+![Every Practice tool highlighted by the guided tutorial](docs/assets/guided-tools.gif)
+
+*All thirty real tool launchers, one highlighted explanation at a time.
+The tutorial previews their controls without executing a program or opening
+an active tool. Existing square glass, themes and compact navigation remain.*
+
 ## DSA workbench
 
 **Recognize the pattern. Plug in the building block. Learn the internals later.**

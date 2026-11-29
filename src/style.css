@@ -654,6 +654,32 @@ body.resizing-rows, body.resizing-rows * { cursor: row-resize !important; user-s
 .output-panel:fullscreen #console { flex: 1; height: auto; max-height: none; }
 .monaco-editor :is(.monaco-hover, .suggest-widget, .find-widget, .monaco-editor-overlaymessage) { border-radius: 0 !important; }
 .sr-only { position: absolute; height: 1px; width: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.tutorial-launch { padding: 10px 16px; background: var(--accent); color: var(--button-ink); font-weight: 600; }
+#help-dialog summary { cursor: pointer; color: var(--heading); font-size: 13px; }
+#tutorial-dialog { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent !important; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: hidden; }
+#tutorial-dialog::backdrop { background: transparent; }
+#tutorial-spotlight { position: fixed; pointer-events: none; border: 2px solid var(--heading); outline: 2px solid var(--accent); box-shadow: 0 0 0 100vmax #0009; }
+#tutorial-card { position: fixed; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; width: min(400px, calc(100vw - 24px)); padding: 16px; border: 1px solid var(--glass-edge); color: var(--heading); background: color-mix(in srgb, var(--surface) 96%, transparent); box-shadow: var(--window-shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow-wrap: anywhere; }
+#tutorial-card .dialog-heading { gap: 8px; }
+#tutorial-card .dialog-heading button { width: 32px; height: 28px; min-height: 28px; }
+#tutorial-card h2 { font: 600 18px/1.3 Consolas, monospace; }
+#tutorial-card p { margin: 0; font-size: 13px; line-height: 1.65; }
+#tutorial-chapter { width: 100%; min-width: 0; padding: 6px; font-size: 12px; }
+#tutorial-progress { font: 12px Consolas, monospace; }
+.tutorial-controls { display: flex; width: 100%; min-width: 0; justify-content: space-between; gap: 12px; }
+.tutorial-controls button { min-height: 34px; padding: 6px 16px; border: 1px solid var(--line); }
+#tutorial-next { background: var(--accent); color: var(--button-ink); font-weight: 600; }
+#tutorial-card :is(button, select):focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
+.tutorial-tool-preview[open] { position: fixed; top: 12px; bottom: auto; left: 12px; right: auto; width: min(340px, calc(100vw - 24px)); height: auto; margin: 0; padding: 12px; }
+.tutorial-tool-preview :is(#open-commands, .workbench-nav, .practice-tool-pages, #workbench-status) { display: none; }
+.tutorial-tool-preview #practice-launchers { display: block; margin-top: 8px; }
+.tutorial-tool-preview #practice-launchers button { width: 100%; padding: 10px; min-height: 48px; }
+html:has(#tutorial-dialog[open]) { overflow: hidden; }
+@media (max-width: 560px), (max-height: 560px) {
+  #tutorial-card { gap: 6px; padding: 12px; }
+  #tutorial-card h2 { font-size: 16px; }
+  #tutorial-card p { font-size: 12px; line-height: 1.5; }
+}
 @media (max-width: 1000px) {
   .run-button kbd { display: none; }
 }

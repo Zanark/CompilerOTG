@@ -2,6 +2,13 @@
 
 ## Adopted contract
 
+Tutorial source checkpoint: scoped readback verifies the original `cotg-82` /
+`cotg-83` issues Closed/completed and Project items Done; `cotg-84` remains
+Open/In progress until actual publication. All three local backlinks persist.
+Immediate preview is three no-ops, zero creations/blockers. Receipts:
+`.todo-sync/tutorial-source-{preview,apply,noop}.json`. Older mappings are not
+freshly verified by this scoped operation.
+
 The owner authorized public-safe setup issues and a dedicated private Project
 on 2026-11-28. The repository is public; private Project visibility does **not**
 make its repository issues private.
@@ -155,6 +162,12 @@ make its repository issues private.
   still separate; older mappings are not freshly verified by this operation.
   Receipts: `.todo-sync/third-source-{preview,apply,noop}.json`.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
+- The highlighted tutorial request adopts `cotg-82` tutorial, `cotg-83`
+  actual README media and `cotg-84` monitored delivery before implementation.
+  Reviewed apply creates/verifies three original Open/In progress issue/Project
+  pairs and local backlinks; immediate preview has three no-op plans and zero
+  blockers. Inventory is83original mappings. This is planning, not publication.
+  Receipts: `.todo-sync/tutorial-plan-{preview,apply,noop}.json`.
 - Thirty-tool delivery at `b3f566a` completes original releases70/81 after
   successful exact211-case workflow46315938768/Pages8152392193 and47targeted
   actual-HTTPS cases. Final scoped readback verifies **all22original60-81

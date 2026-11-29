@@ -1,0 +1,28 @@
+Current tutorial and README GIFs
+Workstream-ID: cotg-83
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/82
+Status: DONE
+Milestone: Actual current-browser guidance and discoverable README media
+Dependencies: cotg-82
+Purpose: Show the highlighted tutorial and current feature UI in the README.
+Tasks:
+  Capture actual updated browser states with synthetic examples.
+  Encode/review a guided-tutorial GIF and refresh affected overview media.
+  Update README captions, usage/navigation and implementation guides.
+Acceptance criteria:
+  GIFs show actual implemented states, not mockups or implied continuous video.
+  README retains all five theme-switch GIFs and all thirty feature groups.
+  Media and help do not disclose private programs, context, tokens or logs.
+Completion evidence:
+ Captured52actual browser states in an owned disposable profile, including
+ all49steps/all30launchers plus Help/Sakura/mobile. Reviewed contact sheet
+ and representative complete mobile/Sakura/cases screens.
+ Encoded guided-tutorial.gif:19frames/3,536,488bytes and guided-tools.gif:
+ 30frames/4,946,694bytes. Captions label sampled states, not continuous video.
+ README adds tutorial entry/controls/safety and both GIFs; all five existing
+ theme switches and all thirty tools remain. Tutorial/module/development
+ navigation updated. Foundation24checks pass with actual media present.
+Completion log:
+  2026-11-30 - Real current captures, encoding, representative visual review
+    and README/media checks complete; publication remains separate in84.
+  2026-11-30 - Created before tutorial media work.
