@@ -1026,7 +1026,7 @@
     "cotg-70": {
       "baseline": {
         "title": "[cotg-70] Second ten-feature qualification and delivery",
-        "managed": "9e93eb627d88a51aabe5f161df990807e9ee9ebd007131d5e2d766900b1bab5a",
+        "managed": "e2d7b4e7a32898649dd53fe348c29e53172dfa055460028c8a690697bc05b20d",
         "lifecycle": [
           "OPEN",
           null
@@ -1041,12 +1041,12 @@
     "cotg-71": {
       "baseline": {
         "title": "[cotg-71] Copy-ready Markdown code packaging",
-        "managed": "fa1002d25ef3020c10af71c4a6954d180ff67e5e81c0e0d5baa9e5c18072e6c4",
+        "managed": "a7adf8b63c10367fc757af68dd249f26a0de89b77306581ba937032faed1ba3c",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjme2CA",
       "number": 70,
@@ -1056,12 +1056,12 @@
     "cotg-72": {
       "baseline": {
         "title": "[cotg-72] HTTP request recipe builder",
-        "managed": "a04f3abd810939566c3555951b7965e0a09741254597ebc90336a95f3b575594",
+        "managed": "28bc2a66440643ae632ceef62b7a8bea7edb3e58ee2ed03afdb411a059215b36",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjme5zg",
       "number": 71,
@@ -1071,12 +1071,12 @@
     "cotg-73": {
       "baseline": {
         "title": "[cotg-73] Strict Base64 and URL text encoding studio",
-        "managed": "533873e6fe5e43501b2c6b54ca97c659daf647cf0d1577832d1456dcf7ebc960",
+        "managed": "59eff20567a909b073ca66ca30e7178f9102904c22f7f0780dcf4b74ac2aabd8",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjme-AA",
       "number": 72,
@@ -1086,12 +1086,12 @@
     "cotg-74": {
       "baseline": {
         "title": "[cotg-74] Timestamp and timezone workbench",
-        "managed": "312b9ff8482bca1b014eaf375d16c249d65a452930014bc6d82922d7806a218e",
+        "managed": "5ea7b68380ef5fa248a5bab1a8a764281c87488cf1a1b7984ad19ae525350f4f",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfCTA",
       "number": 73,
@@ -1101,12 +1101,12 @@
     "cotg-75": {
       "baseline": {
         "title": "[cotg-75] UTC cron expression explainer and preview",
-        "managed": "27c8be8b83612d659e3cdb3f33d45391383c3ed152e84a76e7898da50d44a451",
+        "managed": "760d9c72966a5e960c5557e8c652c1b806f2da70b954391060c4e87708bd230a",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfGPg",
       "number": 74,
@@ -1116,12 +1116,12 @@
     "cotg-76": {
       "baseline": {
         "title": "[cotg-76] Untrusted JWT claim inspector",
-        "managed": "430b53f0246d996ee27103eba880672f5e4828410f1ac99ee31f824f7d49f145",
+        "managed": "e79994eb2098cf70b7eadaef0d454b79c46610e518de63b75fb97b88afcd41cb",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfKMw",
       "number": 75,
@@ -1131,12 +1131,12 @@
     "cotg-77": {
       "baseline": {
         "title": "[cotg-77] CSS color conversion and contrast laboratory",
-        "managed": "d6ebb5bafb058fd5f15f4c60b4ca8fa4a4240e799fed7bd240c9f3ce6594e9a8",
+        "managed": "2f218c2d277a0c01b6d2357e4c47170b9b6247d1e524b97a0deaa08dcdfa13c9",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfN9Q",
       "number": 76,
@@ -1146,12 +1146,12 @@
     "cotg-78": {
       "baseline": {
         "title": "[cotg-78] Pasted JSON-lines log explorer",
-        "managed": "396b2f2723fa23ebc4c6a31cd68fd58000dc3c3f800e09e720d705ddf8700af0",
+        "managed": "78432cbc37ee49cd915af6bc3456c0df0b4bb1a29ddf444db6d7f0c5db34c41c",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfSEA",
       "number": 77,
@@ -1161,12 +1161,12 @@
     "cotg-79": {
       "baseline": {
         "title": "[cotg-79] Semantic-version compatibility checker",
-        "managed": "aa2d569d36359594303e662a4ebd6148b126495a562ffcf0fb18976a0bb22721",
+        "managed": "0dcd5c9857389afda806deba0064103b9d1b0d7735c7ea3751b21e1ea52c7aaf",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfWmw",
       "number": 78,
@@ -1176,12 +1176,12 @@
     "cotg-80": {
       "baseline": {
         "title": "[cotg-80] IPv4 and IPv6 CIDR subnet workbench",
-        "managed": "75286138839b2b813cf886349cdaa55bf2dcdeeab171d615df1ac0c75883ebf6",
+        "managed": "fddf28f1ee5174f8439910afb70f108ac41b13a5a2740d4a82ca54366f3833f2",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmfa0w",
       "number": 79,
@@ -1191,12 +1191,12 @@
     "cotg-81": {
       "baseline": {
         "title": "[cotg-81] Ten non-DSA additions qualification and delivery",
-        "managed": "9a15ce75e90ac2e181c284c6c0e363d3a5c87cd8a4238203903bd9c25b7afe0c",
+        "managed": "a87eed0b19460bf0221f25951ff8cb8d3782da7bc1dd7f3a431ef169985542ec",
         "lifecycle": [
           "OPEN",
           null
         ],
-        "status": "3d11dc3e"
+        "status": "07e35a7d"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmffvg",
       "number": 80,

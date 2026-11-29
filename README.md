@@ -99,6 +99,11 @@ Output difference inspection · Exact integer/bit lab · Unicode inspection ·
 Exact combinatorics · Supplied-graph workbench · JSON Pointer queries ·
 Text digest verification · CSV/TSV conversion · Complexity budget planning.
 
+**Ten more, all non-DSA:** Markdown code packaging · No-send HTTP recipes ·
+Strict text codecs · Timestamps and timezones · UTC cron preview ·
+Unverified JWT inspection · Color contrast lab · JSONL explorer ·
+SemVer compatibility · IPv4/IPv6 CIDR inspection.
+
 Nothing automatically replaces or runs your program. Full-result copy includes
 hidden pages; saved fragments are explicit, language-aware and browser-local.
 Verification runs up to eight stdin/expected-output cases. Benchmarks use up to
@@ -119,6 +124,12 @@ and benchmark runs; no new themes, languages or file manager counted as features
 *Actual results for the second ten: real candidate/reference execution, exact
 arithmetic, encoding/data inspection and explicit mathematical budgets.
 All twenty share the existing paginated square-glass dialog and complete copy.*
+
+![Ten non-DSA developer tools](docs/assets/non-dsa-tools.gif)
+
+*Actual results for the third ten: copy-ready code and requests, strict codecs,
+time/schedule inspection, untrusted claims, colors, logs, versions and networks.
+All thirty reuse the existing UI; HTTP recipes send nothing and cron only previews.*
 
 ## Appearance settings
 

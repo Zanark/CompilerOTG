@@ -1,5 +1,6 @@
 import { parseSample } from './practice-models.ts';
 import { normalizePracticeOutput, type ComparisonMode } from './practice-execution.ts';
+import { strictUtf8 } from './utf8.ts';
 
 export function outputDifference(left: string, right: string, comparison: ComparisonMode, inputForm = 'text') {
   if ([left, right].some(text => text.length > 16000)) throw new Error('Each output input is limited to 16,000 UTF-16 units.');
@@ -94,16 +95,13 @@ export function queryJson(text: string, pointer: string, output: string): string
 export async function textDigest(text: string, algorithm: string, expected: string) {
   if (!['SHA-256', 'SHA-384', 'SHA-512'].includes(algorithm)) throw new Error('Choose SHA-256, SHA-384 or SHA-512.');
   if (text.length > 64000) throw new Error('Digest text is limited to 64,000 UTF-16 units.');
-  if (Array.from(text).some(character => {
-    const point = character.codePointAt(0)!;
-    return point >= 0xd800 && point <= 0xdfff;
-  })) throw new Error('Digest input contains a lone UTF-16 surrogate; choose its intended Unicode replacement explicitly.');
+  const bytes = strictUtf8(text);
   const length = Number(algorithm.slice(4)) / 4, wanted = expected.trim();
   if (wanted && (wanted.length !== length || !/^[0-9a-fA-F]+$/.test(wanted))) {
     throw new Error(`Expected ${algorithm} digest needs exactly ${length} hexadecimal characters.`);
   }
   if (!crypto.subtle) throw new Error('WebCrypto is unavailable; use HTTPS or localhost in a supported browser.');
-  const bytes = new TextEncoder().encode(text), buffer = await crypto.subtle.digest(algorithm, bytes);
+  const buffer = await crypto.subtle.digest(algorithm, bytes);
   const hex = Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, '0')).join('');
   return { hex, utf8Bytes: bytes.length, matches: wanted ? hex === wanted.toLowerCase() : undefined };
 }

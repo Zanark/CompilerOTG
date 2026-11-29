@@ -359,12 +359,27 @@ the exact new bytes: `node scripts/check-runtime-assets.mjs --record`.
 ## Bounded work and ownership
 
 Practice regression suites are `practice`, `practice-execution`,
-`developer-tools` and `differential` under `tests/browser`. They cover all nine
+`developer-tools`, `differential` and `non-dsa-tools` under `tests/browser`. They cover all nine
 actual candidate/reference providers, cancellation during the reference run,
 same-failure rejection, exact text boundaries, stale native WebCrypto completions
 and every tool/launcher page at narrow/short dimensions. Title matches rank
 before keyword-only command matches so long help text cannot hijack **New code**.
 Model tests do not substitute for these actual-browser/provider checks.
+
+The third ten developer features use strict models in `web-tools.ts`,
+`time-tools.ts` and `developer-data.ts`; shared `utf8.ts` rejects lone
+surrogates for both digests and codecs. Cron search uses a disposable worker,
+with actual-worker results and deliberately nonresponding-worker
+cancel/close/timeout regressions. HTTP generation sends nothing, JWT claims
+remain untrusted and CIDR inspection sends no packets. No new dependency,
+provider, theme or project schema is introduced.
+
+`tests/browser/practice-results.ts` waits for fonts and rendered frames before
+joining result pages: ResizeObserver can repaginate the initially revealed
+textarea. Reading slices from two layouts produced malformed/duplicated JSON
+in the hosted browser even though model output and local checks passed.
+Narrow launchers show two fully labelled cards; geometry covers every actual
+page rather than assuming equal label heights.
 
 Use the [numbered index](../TODO/00_INDEX.todo) and stable Workstream-ID
 dependencies, not a flat checklist. Keep source implementation, technical

@@ -1,7 +1,7 @@
 Copy-ready Markdown code packaging
 Workstream-ID: cotg-71
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/70
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Third expansion: ten non-DSA developer features
 Dependencies: cotg-58
 Purpose: Copy the active selection/program directly into documentation or a technical discussion.
@@ -15,6 +15,10 @@ Acceptance criteria:
   Empty/no-document and maximum-source cases have deliberate bounded behavior.
   No files, source collection, new editor language or DSA functionality.
 Completion evidence:
-  Planned before implementation; not yet qualified or published.
+  Safe backtick/tilde fences package actual selection/source with language tag.
+  Exact complete copy and unchanged source verified in actual browser.
+  86unit/24foundation/strict build/370hashes; full211browser cases pass.
+  Actual configure/result captures and README media reviewed. Publication separate.
 Completion log:
+  2026-11-30 - Locally complete in qualified thirty-tool build2b85d59e on4177.
   2026-11-30 - Additional non-DSA feature; distinct from saved snippets and native literals.

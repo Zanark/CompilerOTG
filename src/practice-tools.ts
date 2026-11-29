@@ -13,6 +13,10 @@ import { combinatorics, complexityBudget, integerBits } from './math-tools.ts';
 import { inspectUnicode, outputDifference, queryJson, textDigest } from './text-tools.ts';
 import { convertTable, graphWorkbench } from './data-tools.ts';
 import { MAX_SOURCE } from './workspace.ts';
+import { markdownCode, httpRecipe, textCodec, inspectJwt, colorContrast } from './web-tools.ts';
+import { timestampView } from './time-tools.ts';
+import { exploreJsonl, semverCheck, cidrView } from './developer-data.ts';
+import type { CronResult } from './cron-worker.ts';
 
 interface PracticeHost {
   language: () => LanguageId;
@@ -47,6 +51,16 @@ const tools = [
   ['digest', 'Text digest and verification', 'WebCrypto SHA-256/SHA-384/SHA-512 over the submitted textarea text as UTF-8, including whitespace. Browsers normalize textarea newlines to LF: this is not a raw clipboard/file-byte checksum. Up to 64,000 UTF-16 units; lone surrogates are rejected. Optional expected hex digest is compared case-insensitively. Nothing is uploaded or saved. This is not encryption or password hashing. Cancel/close discards stale results; the browser digest itself has no abort API. Requires HTTPS or localhost and WebCrypto.'],
   ['table', 'CSV and TSV converter', 'Pasted comma/tab-delimited text to JSON and back. Quoted delimiters, doubled quotes and embedded newlines work. Rows remain strings: no numeric coercion. Object mode uses unique nonempty headers and identical own keys. Up to 32,000 text characters, 200 rows including a header, 64 columns and 2,000 cells; JSON input also uses the stricter sample bounds. Export uses CRLF records. Spreadsheet formulas are preserved, not executed or neutralized; do not paste untrusted formulas into a spreadsheet.'],
   ['budget', 'Complexity budget planner', 'Compare explicit coefficient-one growth models with your operation budget (1..10^30). n is 1..1,000,000,000. Capped exact arithmetic avoids huge exponentials/factorials; over-budget values are labelled bounds. Largest fitting positive inputs are searched only up to the stated ceiling; zero means none fits. n-log uses n*max(1,ceil(log2(n))). Array payload uses your 1..1,000,000 bytes/element and excludes overhead. This never infers your program\'s Big-O, CPU speed or peak memory.'],
+  ['markdown', 'Markdown code packaging', 'Package the current selection, or the whole active program, as language-tagged Markdown. A backtick/tilde fence is longer than every contained run, so code cannot close it. Original code is retained; wrapper newlines are added around it, including a final code newline if absent. Empty code is rejected; source limit 128,000 characters. Raw Copy is unchanged. Nothing is saved or inserted.'],
+  ['http', 'HTTP request recipe builder', 'Generate fetch, POSIX-shell cURL or PowerShell source from explicit JSON url/method/headers/body fields. NO request is sent. HTTP(S) only, no embedded URL credentials, unique token headers with printable ASCII values, no GET/HEAD body. JSON uses existing 16,000-character/depth/value bounds. Shell bodies cannot contain NUL. Client APIs, encodings, CORS and forbidden headers depend on the target environment; browser-local QuickJS does not gain network APIs. Inputs are transient.'],
+  ['codecs', 'Strict text transport codecs', 'Encode/decode UTF-8 text with padded Base64, unpadded Base64url or URL components. Input up to 64,000 UTF-16 units; output is bounded by expansion. Malformed/noncanonical Base64, unused padding bits, invalid UTF-8 and lone surrogates fail, never silently become replacement characters. URL decoding preserves literal + (not HTML form decoding). Not opaque binary/file conversion; textarea newlines follow browser normalization.'],
+  ['time', 'Timestamp and timezone workbench', 'Explicit-offset ISO YYYY-MM-DDTHH:mm:ss[.SSS]Z or +/-HH:mm; epoch seconds allow three fractional digits, milliseconds are integers. Reject impossible dates, leap seconds, 24:00 and naive local times. Format one instant using this browser IANA timezone database, including DST. Epoch seconds are exact decimal text. Does not resolve ambiguous local wall times or change clocks/timezones; no timer or persistence.'],
+  ['cron', 'UTC cron preview', 'Pure UTC preview, NEVER schedules a job. Numeric five-field minute/hour/DOM/month/DOW subset: lists, ascending ranges, */step or range/step. Star clauses stand alone; singleton/step, names, aliases, ?, L, W, # and seconds are unsupported. Sunday 0 or 7. If either day field is star-based both must match; otherwise DOM OR DOW. At most five strictly future minute instants within 366 days. Exhaustion is explicit. Disposable worker; cancel/close/four-second timeout terminates it.'],
+  ['jwt', 'Untrusted JWT claim inspector', 'Use synthetic development tokens only; do not paste production credentials. Three compact segments, strict canonical Base64url JSON object header/payload and optional signature. exp/nbf/iat are observed against an explicit ISO reference, not the current clock. SIGNATURE ALWAYS UNVERIFIED, including alg:none: decoding never authenticates identity, issuer or permissions. 16,000-character limit and existing sample JSON bounds. No upload, persistence or token logging.'],
+  ['colors', 'CSS color and contrast lab', 'Standalone analysis, not a new theme or an IDE appearance change. #RGB[A], #RRGGBB[AA], comma rgb[a] numeric channels 0..255 or hsl[a] hue/saturation/lightness; alpha 0..1. Composite foreground on an explicitly opaque background, then calculate two-color WCAG ratio and AA/AAA normal/large thresholds. No arbitrary-wallpaper, font or whole-page accessibility guarantee. Hex output rounds to byte channels.'],
+  ['jsonl', 'JSON-lines log explorer', 'Paste synthetic object records: 32,000 characters / 200 lines. Nonblank lines must be valid JSON objects under existing sample bounds; malformed lines fail with their original line number. Literal case-sensitive search uses serialized JSON; level is an exact string. Stable timestamp sorting accepts explicit ISO timestamp fields; missing/invalid timestamps are reported and sort last. No regex/query execution, log collection, upload, saving or files.'],
+  ['semver', 'Semantic version compatibility', 'Strict SemVer 2.0 full versions, exact BigInt numeric precedence and ASCII prerelease ordering; build metadata is ignored for precedence. Ranges: full-version comparators, whitespace AND, || OR, caret and tilde only; no partials/wildcards/npm resolution. Up to 200 characters/version, 1,000/range, eight branches/16 comparators each. Default prerelease policy needs a named prerelease with the same core tuple in that branch; explicit Include opts in more broadly.'],
+  ['cidr', 'IPv4 and IPv6 CIDR workbench', 'Exact address/prefix ranges, counts and optional same-family membership, never address enumeration, DNS or network requests. Strict decimal IPv4 without leading zeros; hexadecimal IPv6 with optional ::, no embedded IPv4 or zones. IPv4 /31 point-to-point pairs and /32 host routes have no directed broadcast; IPv6 never has broadcast. Not a reachability, allocation or public-routability claim.'],
 ] as const;
 type Tool = typeof tools[number][0];
 const options = dsaCatalogue.map(entry => `<option value="${entry.id}">${entry.title}</option>`).join('');
@@ -144,6 +158,28 @@ Ada,42</textarea>
         <section id="practice-panel-budget" class="practice-panel" hidden>
           <div class="practice-grid">${input('budget-n', 'Input size n', '1000')}${input('budget-operations', 'Operation budget', '1000000', 'text')}${input('budget-bytes', 'Bytes / element', '8')}</div>
         </section>
+        <section id="practice-panel-markdown" class="practice-panel" hidden><label>Fence marker<select id="practice-markdown-marker"><option value="\`">Backticks</option><option value="~">Tildes</option></select></label></section>
+        <section id="practice-panel-http" class="practice-panel" hidden>
+          <label>Client recipe<select id="practice-http-client"><option value="fetch">JavaScript fetch</option><option value="curl">cURL / POSIX shell</option><option value="powershell">PowerShell</option></select></label>
+          <label for="practice-http-json">Request JSON (not sent)</label><textarea id="practice-http-json" spellcheck="false" maxlength="16000">{"url":"https://example.com/api?tag=a&amp;tag=b","method":"POST","headers":{"Content-Type":"application/json"},"body":"{\\"message\\":\\"hello\\"}"}</textarea>
+        </section>
+        <section id="practice-panel-codecs" class="practice-panel" hidden>
+          <div class="practice-grid"><label>Codec<select id="practice-codec-kind"><option value="base64">Base64</option><option value="base64url">Base64url</option><option value="url">URL component</option></select></label><label>Direction<select id="practice-codec-direction"><option value="encode">Encode</option><option value="decode">Decode</option></select></label></div>
+          <label for="practice-codec-text">Text / encoded text</label><textarea id="practice-codec-text" spellcheck="false" maxlength="64000">hello + world</textarea>
+        </section>
+        <section id="practice-panel-time" class="practice-panel" hidden><div class="practice-grid"><label>Input format<select id="practice-time-format"><option value="iso">Explicit-offset ISO</option><option value="seconds">Epoch seconds</option><option value="milliseconds">Epoch milliseconds</option></select></label>${input('time-zone', 'IANA timezone', 'UTC', 'text')}${input('time-text', 'Timestamp', '2024-02-29T00:00:00Z', 'text')}</div></section>
+        <section id="practice-panel-cron" class="practice-panel" hidden><div class="practice-grid">${input('cron-expression', 'Five-field UTC expression', '*/15 * * * *', 'text')}${input('cron-reference', 'After explicit ISO instant', '2024-02-29T00:00:00Z', 'text')}</div></section>
+        <section id="practice-panel-jwt" class="practice-panel" hidden>
+          ${input('jwt-reference', 'Reference ISO instant (signature never verified)', '2024-02-29T00:00:00Z', 'text')}
+          <label for="practice-jwt-token">Synthetic development token only</label><textarea id="practice-jwt-token" spellcheck="false" maxlength="16000">${textCodec('{"alg":"none"}', 'base64url', 'encode')}.${textCodec('{"sub":"synthetic","exp":0}', 'base64url', 'encode')}.</textarea>
+        </section>
+        <section id="practice-panel-colors" class="practice-panel" hidden><div class="practice-grid">${input('color-foreground', 'CSS foreground', '#000000', 'text')}${input('color-background', 'Opaque CSS background', '#ffffff', 'text')}</div></section>
+        <section id="practice-panel-jsonl" class="practice-panel" hidden>
+          <div class="practice-grid">${input('jsonl-query', 'Literal JSON text', '', 'text')}${input('jsonl-level', 'Exact level (optional)', '', 'text')}<label>Order<select id="practice-jsonl-order"><option value="input">Original lines</option><option value="oldest">Oldest timestamp</option><option value="newest">Newest timestamp</option></select></label></div>
+          <label for="practice-jsonl-text">Synthetic JSON object per line</label><textarea id="practice-jsonl-text" spellcheck="false" maxlength="32000">{"timestamp":"2024-02-29T00:00:00Z","level":"info","message":"synthetic example"}</textarea>
+        </section>
+        <section id="practice-panel-semver" class="practice-panel" hidden><div class="practice-grid">${input('semver-candidate', 'Candidate version', '1.2.3', 'text')}${input('semver-other', 'Compare against', '1.2.0', 'text')}${input('semver-range', 'Compatibility range', '^1.2.0', 'text')}<label>Prereleases<select id="practice-semver-prerelease"><option value="explicit">Named core tuple only</option><option value="include">Include</option></select></label></div></section>
+        <section id="practice-panel-cidr" class="practice-panel" hidden><div class="practice-grid">${input('cidr-network', 'Address / prefix', '192.168.1.42/24', 'text')}${input('cidr-probe', 'Membership address (optional)', '192.168.1.200', 'text')}</div></section>
         <button id="practice-run">Generate</button>
       </div>
       <div id="practice-results" role="tabpanel" aria-labelledby="practice-tab-results" hidden>
@@ -370,7 +406,24 @@ Ada,42</textarea>
     } finally {
       if (digestRun === operation) { digestRun = undefined; setBusy(false); }
     }
-  }
+    }
+    function cron() {
+      const request = { expression: value('cron-expression'), reference: value('cron-reference') };
+      if (request.expression.length > 200 || request.reference.length > 100) throw new Error('Cron expression/reference limits: 200 / 100 characters.');
+      const current = new Worker(new URL('./cron-worker.ts', import.meta.url), { type: 'module' });
+      worker = current; setBusy(true); report('Calculating UTC preview in an isolated worker; nothing is scheduled.');
+      const stop = () => { if (timer !== undefined) clearTimeout(timer); timer = undefined; current.terminate(); worker = undefined; setBusy(false); };
+      current.onmessage = (event: MessageEvent<CronResult>) => {
+        if (worker !== current) return;
+        stop();
+        if ('error' in event.data) { report(`Cron preview failed: ${event.data.error}`, true); return; }
+        result(JSON.stringify(event.data, null, 2));
+        report(`${event.data.next.length} future instant(s).${event.data.exhausted ? ' Search horizon exhausted (366 days).' : ''} Preview only; nothing scheduled.`);
+      };
+      current.onerror = () => { if (worker !== current) return; stop(); report('Cron preview worker failed to load or execute.', true); };
+      timer = setTimeout(() => { if (worker !== current) return; stop(); report('Cron preview timed out after four seconds; worker terminated.', true); }, 4000);
+      current.postMessage(request);
+    }
   async function runExecution(kind: 'cases' | 'benchmark' | 'differential') {
     let operation: typeof activeRun, completion = 'Practice cancelled', failed = false;
     try {
@@ -530,6 +583,28 @@ Ada,42</textarea>
       } else if (selected === 'budget') {
         result(JSON.stringify(complexityBudget(number('budget-n'), value('budget-operations'), number('budget-bytes')), null, 2));
         report('Mathematical models, not inferred code complexity or runtime predictions.');
+      } else if (selected === 'markdown') {
+        const fragment = host.fragment();
+        result(markdownCode(fragment.source, fragment.language, value('markdown-marker')));
+        report('Selection / source packaged. Wrapper newlines are explicit; raw Copy and your program are unchanged.');
+      } else if (selected === 'http') {
+        result(httpRecipe(value('http-json'), value('http-client'))); report('Recipe generated only. No HTTP request was sent; target APIs and policies still apply.');
+      } else if (selected === 'codecs') {
+        result(textCodec(value('codec-text'), value('codec-kind'), value('codec-direction'))); report('Strict UTF-8 text conversion; literal plus is not a form-space.');
+      } else if (selected === 'time') {
+        result(JSON.stringify(timestampView(value('time-text'), value('time-format'), value('time-zone')), null, 2)); report('One explicit instant, formatted locally. System settings unchanged.');
+      } else if (selected === 'cron') {
+        cron();
+      } else if (selected === 'jwt') {
+        result(JSON.stringify(inspectJwt(value('jwt-token'), value('jwt-reference')), null, 2)); report('UNVERIFIED SIGNATURE. Decoded claims are untrusted; no authentication performed.');
+      } else if (selected === 'colors') {
+        result(JSON.stringify(colorContrast(value('color-foreground'), value('color-background')), null, 2)); report('Explicit two-color contrast, not an IDE theme or wallpaper assessment.');
+      } else if (selected === 'jsonl') {
+        result(JSON.stringify(exploreJsonl(value('jsonl-text'), value('jsonl-query'), value('jsonl-level'), value('jsonl-order')), null, 2)); report('Literal filtered records; malformed lines fail and timestamp problems remain explicit.');
+      } else if (selected === 'semver') {
+        result(JSON.stringify(semverCheck(value('semver-candidate'), value('semver-other'), value('semver-range'), value('semver-prerelease')), null, 2)); report('Strict SemVer and documented range subset; no packages looked up or installed.');
+      } else if (selected === 'cidr') {
+        result(JSON.stringify(cidrView(value('cidr-network'), value('cidr-probe')), null, 2)); report('Exact network range and membership only; no packets or DNS requests.');
       } else if (selected === 'regex') regex();
       else throw new Error('This tool is unavailable.');
     } catch (error) { report(errorText(error), true); }
@@ -565,6 +640,9 @@ Ada,42</textarea>
       snippets: 'Preview', 'quick-access': 'Preview', 'output-diff': 'Compare outputs', bits: 'Inspect bits',
       unicode: 'Inspect / normalize', counting: 'Calculate', 'graph-data': 'Analyze / convert',
       'json-pointer': 'Query JSON', digest: 'Compute / verify digest', table: 'Convert table', budget: 'Plan budget',
+      markdown: 'Package selection / source', http: 'Build recipe (do not send)', codecs: 'Encode / decode text',
+      time: 'Convert instant', cron: 'Preview UTC times', jwt: 'Inspect untrusted claims',
+      colors: 'Convert / check contrast', jsonl: 'Explore pasted records', semver: 'Check compatibility', cidr: 'Calculate subnet',
     }[id];
     setBusy(false);
     report(['cases', 'benchmark', 'differential'].includes(id) && host.language() === 'java' ? 'Java is editor-only; no qualified execution provider.' : ''); show('configure');
@@ -588,7 +666,7 @@ Ada,42</textarea>
   }
   let toolsPage = 0;
   function renderLaunchers() {
-    const perPage = innerWidth <= 560 ? (innerHeight < 560 ? 2 : 4) : innerHeight < 560 ? 4 : 6;
+    const perPage = innerWidth <= 560 ? 2 : innerHeight < 560 ? 4 : 6;
     const pages = Math.ceil(tools.length / perPage);
     toolsPage = Math.min(toolsPage, pages - 1);
     for (const [index, button] of [...launchers.children].entries()) (button as HTMLElement).hidden = index < toolsPage * perPage || index >= (toolsPage + 1) * perPage;

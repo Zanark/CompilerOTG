@@ -148,6 +148,12 @@ make its repository issues private.
   plans. Public delivery and older mappings are not inferred from that readback.
   Receipts: `.todo-sync/second-source-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
+- At the qualified thirty-tool checkpoint, scoped apply reuses/verifies all
+  22 original60-81 mappings with zero creates/blockers:60-69 and71-80
+  Closed/completed/Done; releases70/81 Open/In progress. Persistent backlinks
+  remain, and immediate preview has22no-op plans. Exact public delivery is
+  still separate; older mappings are not freshly verified by this operation.
+  Receipts: `.todo-sync/third-source-{preview,apply,noop}.json`.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
 - Runtime: [scripts/todo_sync.py](../scripts/todo_sync.py).

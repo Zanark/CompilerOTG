@@ -4,7 +4,32 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Ten-tool expansion delivered
+## Thirty-tool local checkpoint; public delivery pending
+
+The third ten non-DSA tools are locally complete alongside the earlier twenty.
+All **211 browser cases pass in 11.9 minutes**, with 86 unit / 24 foundation
+checks, strict build and 370 runtime hashes. Final 35 affected browser cases
+also pass after shared rendered-page reading was corrected. Every tool and
+launcher page fits 320x568 and 900x420; measured mobile vertical overflow was
+fixed with two fully labelled cards per narrow page, not scrolling or clipping.
+Actual 20-state captures, their contact sheet and representative full screens
+support the ten-frame `non-dsa-tools.gif`.
+
+The owner preview **http://127.0.0.1:4177/** serves qualified immutable
+`2b85d59e`, 608 files; HTTP200 and root SHA256
+`e238ce8758b43d3d490055e2a4d7a803ac0f63b6e30b2d2913196b0bbe1ce853`
+are independently verified. Older pinned assets remain; no owner browser
+reload or automation occurred. Dirty-source build identity is not mislabelled
+as a commit.
+
+Preceding second-feature source `67fdc07` was pushed, but exact workflow
+`46313131315` **failed 197/199**, with deploy skipped. Two browser tests joined
+initial textarea slices before ResizeObserver layout settled. The shared reader
+now waits for fonts/rendered frames, retaining exact output assertions.
+Final hosted/Pages/actual-HTTPS qualification remains pending at this checkpoint.
+Implementation and local checks are not publication or owner acceptance.
+
+## Preceding ten-tool expansion delivered
 
 Source **`3cba720c9be1f06a5e1cf5df165e2550676ae2ad`** passes exact
 [workflow 46303745590](https://github.com/Zanark/CompilerOTG/actions/runs/46303745590):

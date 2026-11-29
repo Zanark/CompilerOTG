@@ -1,7 +1,7 @@
 Timestamp and timezone workbench
 Workstream-ID: cotg-74
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/73
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Third expansion: ten non-DSA developer features
 Dependencies: cotg-58
 Purpose: Convert application timestamps while making epoch units and timezones explicit.
@@ -14,6 +14,10 @@ Acceptance criteria:
   Actual browser timezone formatting reflects DST without claiming local-time disambiguation.
   No system clock/timezone changes, timers, schedules or persistence.
 Completion evidence:
-  Planned before implementation; not yet qualified or published.
+  Strict calendar/offset/epoch validation, exact fractional epoch strings,
+  pre-epoch/leap-date cases and actual browser IANA/DST formatting pass.
+  No clock/zone setting changed. Full211browser/86unit/24foundation,
+  strict build/370hashes pass; actual captures/media reviewed.
 Completion log:
+  2026-11-30 - Locally complete in qualified thirty-tool build2b85d59e on4177.
   2026-11-30 - Additional non-DSA feature; calendar conversion, not execution timing.

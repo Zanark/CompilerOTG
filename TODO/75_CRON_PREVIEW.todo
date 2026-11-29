@@ -1,7 +1,7 @@
 UTC cron expression explainer and preview
 Workstream-ID: cotg-75
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/74
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Third expansion: ten non-DSA developer features
 Dependencies: cotg-74
 Purpose: Understand a five-field cron expression and inspect upcoming UTC instants without scheduling anything.
@@ -15,6 +15,10 @@ Acceptance criteria:
   Cancel/close/timeout cannot publish stale results or freeze the editor.
   No OS/browser/job scheduler, background service or network request is created.
 Completion evidence:
-  Planned before implementation; not yet qualified or published.
+  Numeric UTCsubset, strict future minutes, leap/day matching, Sunday alias
+  and exhausted horizon pass. Actual disposable worker succeeds; deliberately
+  nonresponding native worker verifies cancel/close/four-second timeout and recovery.
+  Full211browser/86unit/24foundation/strict build/370hashes pass. Nothing scheduled.
 Completion log:
+  2026-11-30 - Locally complete; actual captures/media reviewed,4177build2b85d59e.
   2026-11-30 - Additional non-DSA feature; schedule calculation only, never activation.

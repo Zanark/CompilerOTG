@@ -241,6 +241,120 @@ Zero largest-fitting input means no positive input fits. Array payload uses
 explicit bytes/element and excludes runtime/container overhead.
 This does not infer a program's Big-O, CPU speed or peak memory.
 
+## Markdown code packaging
+
+Package the active selection, or the whole program when nothing is selected,
+with the current language tag. Choose backticks or tildes; the fence is longer
+than every contained run, so code cannot close it prematurely. Source is
+preserved inside explicit wrapper newlines; a missing final newline is added.
+Empty programs fail explicitly. The existing 128,000-character source bound
+applies. Raw editor Copy remains unchanged; no snippet or file is saved.
+
+## HTTP request recipes
+
+Paste a JSON object with `url`, optional `method`, `headers` and text `body`.
+Generate browser fetch, POSIX cURL or PowerShell source, then copy it elsewhere.
+**Nothing is sent or executed.** Only HTTP(S), no embedded credentials,
+GET/HEAD/POST/PUT/PATCH/DELETE/OPTIONS and at most 32 distinct header names
+are accepted. GET/HEAD bodies, control-bearing headers and shell NUL bodies
+are rejected. JSON follows the existing sample bounds.
+
+JavaScript strings and shell quoting are target-specific; cURL uses `--data-raw`
+so a body beginning with `@` is not treated as a file. Actual target APIs,
+forbidden headers, encoding and CORS still depend on that environment.
+Do not paste real credentials into examples or assume generated requests bypass
+browser restrictions. This adds no networking to program runtimes.
+
+## Strict text transport codecs
+
+Encode/decode UTF-8 text with padded canonical Base64, unpadded canonical
+Base64url or URL-component escaping. The 64,000-character input bound applies.
+Lone UTF-16 surrogates, malformed UTF-8 and noncanonical Base64 are explicit
+errors, not replacement characters. BOM text remains data. A literal `+`
+is not decoded as a form-space. This is text conversion, not encryption or
+arbitrary binary/file handling.
+
+## Timestamps, timezones and cron
+
+Convert an explicit ISO instant, epoch seconds or integer epoch milliseconds.
+ISO input requires seconds and `Z` or a numeric offset; real calendar validation
+rejects rollover dates, leap seconds, naive dates and `24:00`. Epoch seconds
+accept up to three fractional digits and retain exact millisecond precision
+as decimal strings. Browser Intl formats the instant in the selected IANA zone,
+including its actual daylight-saving offset. No system setting is changed and
+ambiguous local wall times are not resolved. Date representability is
+plus/minus 8,640,000,000,000,000 milliseconds; time input is at most 100 characters.
+
+Cron previews at most five strictly future minute instants over 366 days,
+using an explicit reference instant and **UTC**, not the selected display zone.
+The numeric five-field subset accepts lists, ascending ranges, `*/step` and
+`range/step`; no names, seconds, macros, singleton steps or jobs. Sunday is 0/7.
+If either day field is star-based, day-of-month and weekday are ANDed;
+otherwise they are ORed. A star-based clause must stand alone.
+Expressions are at most 200 characters, lists at most 32 entries.
+An exhausted horizon is reported honestly, including impossible dates.
+
+Search runs in a disposable worker. Cancel/close or the four-second timeout
+terminates it; stale workers cannot overwrite a newer tool. **Nothing is
+scheduled:** no background service, alarm or operating-system cron entry.
+
+## Untrusted JWT inspection
+
+Decode a three-segment compact token of at most 16,000 characters.
+Header/payload must be canonical Base64url UTF-8 JSON objects; signature bytes
+can be empty or canonical Base64url. Claims are always **UNVERIFIED**:
+no signature, issuer or authentication check is performed.
+`exp`, `nbf` and `iat` must be representable finite NumericDates; observations
+use the explicit reference instant, not an implied trusted/current clock.
+Input is transient, not uploaded or saved. Use synthetic examples, never real
+authentication tokens.
+
+## Standalone color contrast
+
+Inspect #RGB[A], #RRGGBB[AA], numeric comma rgb[a] or hsl[a] colors.
+The background must be opaque. Foreground alpha is composited in sRGB;
+contrast uses WCAG relative luminance with AA 4.5/3 and AAA 7/4.5 thresholds
+for normal/large text. Hex channels are rounded to bytes; RGB/HSL output
+retains decimal values. This does not change an IDE theme or establish
+contrast against arbitrary wallpaper, fonts or the entire website.
+
+## JSONL record exploration
+
+Paste up to 32,000 characters / 200 lines of synthetic JSON-object records.
+Every nonblank line must validate; malformed input fails with its original
+line number. Literal case-sensitive search matches serialized JSON, not
+regular expressions; an optional level filter matches the exact string.
+Search/level limits are 200/60 characters. Stable timestamp ordering uses
+strict explicit ISO `timestamp` values; missing/invalid timestamps are counted
+and sorted last. Own keys such as `__proto__` remain data, never evaluated.
+Individual records follow the existing JSON sample limits.
+No live logs, files, background collection or external service is involved.
+
+## SemVer compatibility
+
+Compare strict SemVer 2 versions (at most 200 characters), including exact
+arbitrary-size numeric components. Build metadata does not affect precedence.
+The range subset supports full-version comparisons, whitespace AND, `||` OR,
+caret and tilde; at most 1,000 characters, eight OR branches and 16 comparators
+per branch. Partials, wildcards, hyphen ranges and package resolution are not
+implemented. Zero-major caret bounds are explicit.
+
+By default, prereleases require a named prerelease with the same core tuple
+in that branch; Include broadens eligibility. Generated upper bounds exclude
+the next boundary's prereleases. This checks supplied strings only, without
+package lookup or installation.
+
+## IPv4/IPv6 CIDR workbench
+
+Inspect exact network bounds/counts and optional same-family membership using
+BigInt. IPv4 uses strict decimal octets without leading zeroes; hexadecimal
+IPv6 supports a single optional `::`, not embedded IPv4 or zone identifiers.
+IPv6 output compresses the first longest zero run.
+IPv4 host ranges use traditional network/broadcast exclusions, except /31
+uses both addresses and /32 its single address. Broadcast is null for /31,
+/32 and IPv6. No host enumeration, packets, DNS, reachability or routability
+claim is made.
+
 ## Implementation
 
 ```mermaid
@@ -248,7 +362,7 @@ flowchart TD
     A[Practice launcher or command] --> B[Compact configure/results dialog]
     B --> C[Bounded models and canonical DSA contracts]
     B --> D[Explicit guarded browser-local stores]
-    B --> E[Disposable regex worker]
+    B --> E[Disposable regex or UTC cron worker]
     B --> H[Exclusive execution lease and source/input snapshot]
     H --> I[Sequential fresh existing runtime instances]
     I --> J[Real stdout comparison or observed timing summary]
@@ -272,3 +386,9 @@ workstreams and release records, not an inference from this implementation.
 owns output/Unicode/Pointer/digest inspection and `data-tools.ts` owns supplied
 graphs and delimited tables. WebCrypto completions carry an operation identity
 so cancel/close cannot let stale work overwrite a newer tool result.
+
+`web-tools.ts` owns Markdown/HTTP/codecs/JWT/color models; `time-tools.ts`
+owns strict instants and bounded UTC cron search. `cron-worker.ts` keeps that
+search off the UI thread. `developer-data.ts` owns JSONL, SemVer and CIDR;
+`utf8.ts` shares strict surrogate handling between codecs and digests.
+Narrow launchers show two fully labelled cards per page rather than scrolling.

@@ -1,19 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readPracticeResult as completeResult } from './practice-results.ts';
 
 async function open(page: Page, name: string) {
   await page.keyboard.press('Control+Shift+P');
   await page.locator('#command-search').fill(name);
   await page.keyboard.press('Enter');
   await expect(page.locator('#practice-dialog')).toBeVisible();
-}
-async function completeResult(page: Page) {
-  while (await page.locator('#practice-page-prev').isEnabled()) await page.locator('#practice-page-prev').click();
-  let text = '';
-  for (;;) {
-    text += await page.locator('#practice-output').inputValue();
-    if (await page.locator('#practice-page-next').isDisabled()) return text;
-    await page.locator('#practice-page-next').click();
-  }
 }
 async function configure(page: Page) { await page.locator('#practice-tab-configure').click(); }
 
@@ -207,7 +199,8 @@ test('every old/new tool and launcher page fits short/narrow screens with dismis
     await page.getByRole('button', { name: 'Practice', exact: true }).click();
     while (await page.locator('#practice-tools-prev').isEnabled()) await page.locator('#practice-tools-prev').click();
     for (;;) {
-      expect(await page.locator('#workbench-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth && dialog.scrollHeight <= dialog.clientHeight)).toBe(true);
+      expect(await page.locator('#workbench-dialog').evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth && dialog.scrollHeight <= dialog.clientHeight),
+        `Launcher ${await page.locator('#practice-tools-page').textContent()} at ${viewport.width}x${viewport.height}`).toBe(true);
       if (await page.locator('#practice-tools-next').isDisabled()) break;
       await page.locator('#practice-tools-next').click();
     }

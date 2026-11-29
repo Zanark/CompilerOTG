@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readPracticeResult } from './practice-results.ts';
 
 async function source(page: Page, language: string, text: string) {
   await page.locator('#language').selectOption(language);
@@ -16,13 +17,7 @@ async function open(page: Page, reference: string, inputs = [{ name: 'Sample', s
   await page.locator('#practice-differential-cases').fill(JSON.stringify(inputs));
 }
 async function result(page: Page) {
-  while (await page.locator('#practice-page-prev').isEnabled()) await page.locator('#practice-page-prev').click();
-  let text = '';
-  for (;;) {
-    text += await page.locator('#practice-output').inputValue();
-    if (await page.locator('#practice-page-next').isDisabled()) return JSON.parse(text);
-    await page.locator('#practice-page-next').click();
-  }
+  return JSON.parse(await readPracticeResult(page));
 }
 
 for (const [language, candidate, reference] of [

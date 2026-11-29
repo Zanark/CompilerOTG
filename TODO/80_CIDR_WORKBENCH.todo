@@ -1,7 +1,7 @@
 IPv4 and IPv6 CIDR subnet workbench
 Workstream-ID: cotg-80
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/79
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Third expansion: ten non-DSA developer features
 Dependencies: cotg-58
 Purpose: Calculate a specific network range and address membership without contacting a network.
@@ -14,6 +14,10 @@ Acceptance criteria:
   Ambiguous IPv4, invalid compression/prefixes/zones and mixed-family probes fail visibly.
   Never enumerate a huge subnet, perform DNS, send packets or claim reachability/public routability.
 Completion evidence:
-  Planned before implementation; not yet qualified or published.
+  Exact IPv4/IPv6 ranges/counts/membership, compressed IPv6, /0,/31,/32,
+  null broadcast rules and invalid/mixed-family inputs pass.
+  Actual browser checks huge IPv6count without enumeration or networking.
+  Full211browser/86unit/24foundation/strict build/370hashes; media reviewed.
 Completion log:
+  2026-11-30 - Locally complete in qualified thirty-tool build2b85d59e on4177.
   2026-11-30 - Additional non-DSA feature; network-address semantics, not bit-operation demonstrations.

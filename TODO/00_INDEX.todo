@@ -76,23 +76,33 @@ Tasks:
   cotg-68 | DONE | 68_DELIMITED_TABLE.todo | Depends on cotg-58
   cotg-69 | DONE | 69_COMPLEXITY_BUDGET.todo | Depends on cotg-58
   cotg-70 | IN_PROGRESS | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
-  cotg-71 | IN_PROGRESS | 71_MARKDOWN_CODE_COPY.todo | Depends on cotg-58
-  cotg-72 | IN_PROGRESS | 72_HTTP_REQUEST_BUILDER.todo | Depends on cotg-58
-  cotg-73 | IN_PROGRESS | 73_TEXT_CODEC.todo | Depends on cotg-67
-  cotg-74 | IN_PROGRESS | 74_TIMESTAMP_TIMEZONE.todo | Depends on cotg-58
-  cotg-75 | IN_PROGRESS | 75_CRON_PREVIEW.todo | Depends on cotg-74
-  cotg-76 | IN_PROGRESS | 76_JWT_INSPECTOR.todo | Depends on cotg-73, cotg-74
-  cotg-77 | IN_PROGRESS | 77_COLOR_CONTRAST_LAB.todo | Depends on cotg-58
-  cotg-78 | IN_PROGRESS | 78_JSONL_LOG_EXPLORER.todo | Depends on cotg-58
-  cotg-79 | IN_PROGRESS | 79_SEMVER_COMPATIBILITY.todo | Depends on cotg-58
-  cotg-80 | IN_PROGRESS | 80_CIDR_WORKBENCH.todo | Depends on cotg-58
-  cotg-81 | NOT_STARTED | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
+  cotg-71 | DONE | 71_MARKDOWN_CODE_COPY.todo | Depends on cotg-58
+  cotg-72 | DONE | 72_HTTP_REQUEST_BUILDER.todo | Depends on cotg-58
+  cotg-73 | DONE | 73_TEXT_CODEC.todo | Depends on cotg-67
+  cotg-74 | DONE | 74_TIMESTAMP_TIMEZONE.todo | Depends on cotg-58
+  cotg-75 | DONE | 75_CRON_PREVIEW.todo | Depends on cotg-74
+  cotg-76 | DONE | 76_JWT_INSPECTOR.todo | Depends on cotg-73, cotg-74
+  cotg-77 | DONE | 77_COLOR_CONTRAST_LAB.todo | Depends on cotg-58
+  cotg-78 | DONE | 78_JSONL_LOG_EXPLORER.todo | Depends on cotg-58
+  cotg-79 | DONE | 79_SEMVER_COMPATIBILITY.todo | Depends on cotg-58
+  cotg-80 | DONE | 80_CIDR_WORKBENCH.todo | Depends on cotg-58
+  cotg-81 | IN_PROGRESS | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Third-source sync verifies22original60-81pairs/backlinks, zero creates/
+  blockers:20Closed/completed/Done,70/81Open/In progress. Immediate preview
+  22no-op plans. Other mappings not freshly verified; public delivery separate.
+  Third ten locally complete:86unit/24foundation/strict build/370hashes;
+  full211browser cases pass11.9minutes, final35affected page-reader cases pass.
+  Actual20states/ten-frame non-dsa-tools.gif/contact/full-screen samples reviewed.
+  Measured29pxmobile launcher overflow fixed with two-card narrow pages;
+  every tool/page fits320x568/900x420. Qualified608-file2b85d59e promoted4177,
+  actualHTTP200/roote238ce87 verified, old pinned assets retained/no owner reload.
+  All71-80DONE locally;70/81 still await exact hosted/Pages/HTTPS delivery.
   Complete source3cba720 passes exact workflow46303745590:176hosted cases/
   9.9minutes,59unit/24foundation/strict build/370hashes; matching successful
   Pages8150686237. Ten public entry/assets and25raw docs/media/records match.
