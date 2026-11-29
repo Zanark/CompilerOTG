@@ -62,7 +62,20 @@ and copying always use the complete code, not just its visible page.*
 The wider algorithm survey is a reading map, not a claim that every DSA has
 been implemented. Correct problem modeling and input assumptions still matter.
 
-## Appearance controls
+## Practice tools
+
+**Workspace tools / Practice**, or **Ctrl/Cmd + Shift + P**, opens compact,
+paginated tools without another navbar row:
+
+Seeded inputs · JSON-to-native literals · Personal snippet shelf · Step-by-step
+algorithm traces · DSA decision guide · Contract comparison · Favorite/recent
+DSA blocks · Worker-isolated regex playground.
+
+Nothing automatically replaces or runs your program. Full-result copy includes
+hidden pages; saved fragments are explicit, language-aware and browser-local.
+[Usage, privacy and precise bounds](docs/practice.md).
+
+## Appearance settings
 
 Text brightness reaches **+200%** (3x RGB, capped at white); +0% and +100%
 retain their original 1x/2x meanings. Default (theme), distinct from named

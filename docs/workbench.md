@@ -112,7 +112,22 @@ not described as persistent success.
 *Change the editor's reading layout without rewriting the program. These
 preferences are separate from project backups and checkpoints.*
 
-## Aurora and Glacier
+## 6. Practice tools
+
+**Practice** adds a paginated launcher for seeded input generation, native sample
+literals, personal snippets, algorithm traces, the pattern decision guide,
+contract comparison, DSA quick access and isolated regex matching. The same
+tools are searchable in the command palette. [Usage and limits](practice.md).
+
+## Aurora and Glacier photos
+
+The existing **Academia** pair now uses the owner's selected library/coffee
+photographs: Juri Schick **16811482** and the Pexels account **ioanamtc / 4346325**.
+Dark uses charcoal/iron-green surfaces with warm brass and parchment;
+light uses latte/cream surfaces, espresso text and muted blossom accents.
+New immutable `dark-academia-library.webp` / `light-academia-coffee.webp` URLs
+preserve the old photo assets for pinned builds. The manifest records both
+selected-source hashes and truthful filename-based attribution.
 
 The fifth family pairs **Aurora**, dark teal glass with emerald accents and
 mint/cyan syntax, and **Glacier**, pale ice-cyan glass with slate/teal reading roles. The

@@ -54,15 +54,15 @@ Tasks:
   cotg-46 | DONE | 46_COMPACT_DSA_UI.todo | Depends on cotg-44, cotg-45
   cotg-47 | READY | 47_PRACTICE_TEST_CASES.todo | Depends on cotg-46
   cotg-48 | READY | 48_RUNTIME_BENCHMARK.todo | Depends on cotg-47
-  cotg-49 | READY | 49_SEEDED_TEST_DATA.todo | Depends on cotg-46
-  cotg-50 | READY | 50_NATIVE_LITERAL_CONVERTER.todo | Depends on cotg-46
-  cotg-51 | READY | 51_PERSONAL_SNIPPETS.todo | Depends on cotg-46
-  cotg-52 | READY | 52_ALGORITHM_TRACES.todo | Depends on cotg-46
-  cotg-53 | READY | 53_PATTERN_DECISION_GUIDE.todo | Depends on cotg-46
-  cotg-54 | READY | 54_DSA_COMPARISON.todo | Depends on cotg-46
-  cotg-55 | READY | 55_DSA_QUICK_ACCESS.todo | Depends on cotg-46
-  cotg-56 | READY | 56_REGEX_PLAYGROUND.todo | Depends on cotg-46
-  cotg-57 | READY | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
+  cotg-49 | DONE | 49_SEEDED_TEST_DATA.todo | Depends on cotg-46
+  cotg-50 | DONE | 50_NATIVE_LITERAL_CONVERTER.todo | Depends on cotg-46
+  cotg-51 | DONE | 51_PERSONAL_SNIPPETS.todo | Depends on cotg-46
+  cotg-52 | DONE | 52_ALGORITHM_TRACES.todo | Depends on cotg-46
+  cotg-53 | DONE | 53_PATTERN_DECISION_GUIDE.todo | Depends on cotg-46
+  cotg-54 | DONE | 54_DSA_COMPARISON.todo | Depends on cotg-46
+  cotg-55 | DONE | 55_DSA_QUICK_ACCESS.todo | Depends on cotg-46
+  cotg-56 | DONE | 56_REGEX_PLAYGROUND.todo | Depends on cotg-46
+  cotg-57 | DONE | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
   cotg-58 | NOT_STARTED | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
   cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
 
@@ -71,6 +71,20 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Local49-57 are complete: eight actual Practice features and existing
+  Academia-photo/palette refinement. 56unit/24foundation pass. Broad
+  eight-tool browser gate163/164 had one invalid option assertion; corrected
+  final nine-case Practice suite passes. Affected44-case appearance/tools
+  gate42passes; both genuine palette failures are corrected and final2pass.
+  Final compact launcher regression also passes320x568/900x420, and actual
+  dark/light renders reviewed. Immutable607-file f918a496 promoted4177 with
+  HTTP/root match and old assets retained, no owner reload. No final-full164,
+  human acceptance or public ten-feature release is claimed;47/48/58 remain.
+  Exact b76ded alignment workflow46296580132/deploy job succeed.
+  Scoped49-57 sync independently verifies all9original issue/item pairs
+  Closed/completed/Done with persistent backlinks; immediate preview9no-ops,
+  no creations/blockers. Other mappings not freshly verified.
+  Receipts .todo-sync/eight-practice-local-{preview,apply,noop}.json.
   Additional59 theme/Console correction is locally qualified: strict build,
   370 hashes and seven targeted real-browser cases. Immutable a0281c3b is
   promoted to4177 with actual HTTP/root verification and old builds retained;

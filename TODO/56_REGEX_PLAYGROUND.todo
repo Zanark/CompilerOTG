@@ -1,7 +1,7 @@
 Isolated regular-expression playground
 Workstream-ID: cotg-56
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/55
-Status: READY
+Status: DONE
 Milestone: Feature 10 of 10 - inspect matches and capture groups
 Dependencies: cotg-46
 Purpose: Test string-matching ideas without editing or running the user's program.
@@ -12,6 +12,11 @@ Acceptance criteria:
   Catastrophic patterns cannot block the UI; errors and truncation are explicit.
   JavaScript regex semantics are labelled even when another language is active.
 Completion evidence:
-  Planned; no implementation or qualification claimed.
+  Disposable bounded worker, syntax/flags checking, groups and UTF-16 offsets,
+  zero-width progress, cancel and two-second termination implemented.
+  Real-browser success/error/timeout/cancel case passes after correcting an
+  over-escaped default pattern. Final nine-case Practice browser suite passes.
+  Qualified f918a496 is on4177; public release belongs to cotg-58.
 Completion log:
+  2026-11-30 - Local feature complete; timeout terminates its actual worker.
   2026-11-29 - Regex experimentation is not counted as a new language.

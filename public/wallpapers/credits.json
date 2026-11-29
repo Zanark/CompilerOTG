@@ -8,6 +8,34 @@
   ],
   "photos": [
     {
+      "theme": "dark-academia",
+      "file": "dark-academia-library.webp",
+      "photographer": "Juri Schick",
+      "photo": "https://www.pexels.com/photo/16811482/",
+      "source": "Owner-supplied Pexels download: pexels-juri-schick-563552370-16811482.jpg",
+      "attributionBasis": "Photographer/account label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [4013, 6019],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "50bf7ef86e03854e7df9bfbfaac45cc9bcf149f68df1c688f58dc7c1cb120d90",
+      "sha256": "e78d8a211989b4b3a7f3512da2d3458938748efe94c62d57c9390a70744b4f78"
+    },
+    {
+      "theme": "light-academia",
+      "file": "light-academia-coffee.webp",
+      "photographer": "ioanamtc (Pexels account)",
+      "photo": "https://www.pexels.com/photo/4346325/",
+      "source": "Owner-supplied Pexels download: pexels-ioanamtc-4346325.jpg",
+      "attributionBasis": "Photographer/account label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [3456, 5184],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "d7606f020ce93922f47ad5b6f8bb32a1e5d2652c710742b7562b1b35eda7ef3f",
+      "sha256": "a8e3d627a7581115bea035089760c128856dabd59036bcda0282a8653174524c"
+    },
+    {
       "theme": "aurora",
       "file": "aurora.webp",
       "photographer": "Tobias Bjorkli",
@@ -135,6 +163,7 @@
     {
       "theme": "dark-academia",
       "file": "dark-academia.webp",
+      "status": "Superseded by the owner's selected library photograph; retained for earlier builds.",
       "photographer": "Pixabay",
       "photo": "https://www.pexels.com/photo/spiral-staircase-in-between-bookshelves-256477/",
       "source": "https://images.pexels.com/photos/256477/pexels-photo-256477.jpeg",
@@ -154,6 +183,7 @@
     {
       "theme": "light-academia",
       "file": "light-academia.webp",
+      "status": "Superseded by the owner's selected coffee photograph; retained for earlier builds.",
       "photographer": "Katia Miasoed",
       "photo": "https://www.pexels.com/photo/piles-of-books-19027156/",
       "source": "https://images.pexels.com/photos/19027156/pexels-photo-19027156.jpeg",

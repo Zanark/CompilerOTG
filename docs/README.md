@@ -7,6 +7,7 @@
 | How do I work here? | [Development workflow](development.md) |
 | How do themes, resizable panes and real breakpoints work? | [Workspace and debugging](workspace.md) |
 | How do commands, files, checkpoints, recipes and editor settings work? | [Workspace tools](workbench.md) |
+| How do I generate inputs, reuse fragments and explore DSA/regex? | [Practice tools](practice.md) |
 | How do I choose and plug in a data structure or algorithm? | [DSA workbench and research](dsa.md) |
 | Which compilers are actually used? | [Runtime assets and licenses](runtime-assets.md) |
 | What was published and checked? | [Deployment and verification](deployment.md) |

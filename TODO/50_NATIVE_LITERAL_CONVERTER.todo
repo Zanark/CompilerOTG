@@ -1,7 +1,7 @@
 JSON-to-native literal workbench
 Workstream-ID: cotg-50
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/49
-Status: READY
+Status: DONE
 Milestone: Feature 4 of 10 - turn sample data into pasteable native literals
 Dependencies: cotg-46
 Purpose: Convert validated JSON sample data for the selected editor language.
@@ -13,6 +13,10 @@ Acceptance criteria:
   No eval or execution of supplied JSON; sizes/depth/numbers are bounded.
   Language semantics and unsupported combinations remain visible.
 Completion evidence:
-  Planned; no implementation or qualification claimed.
+  Implemented bounded language-specific expressions and explicit unsupported
+  cases. Focused models and final nine-case Practice browser suite pass,
+  including escaping, active-language output and source preservation.
+  Qualified f918a496 is on4177; public release belongs to cotg-58.
 Completion log:
+  2026-11-30 - Local feature complete; Java remains editor-only.
   2026-11-29 - Data conversion is not a new execution language.

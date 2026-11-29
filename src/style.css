@@ -395,16 +395,16 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
 }
 :root[data-palette="dark-academia"] {
   color-scheme: dark;
-  --code-background: #191611; --code-surface: #29231b; --code-ink: #dfd0b1;
-  --code-muted: #b3a58f; --code-heading: #f2e5cb; --code-accent: #d4ad72;
-  --code-string: #a7b68b; --code-number: #d8a47a; --code-error: #e69b8a;
+  --code-background: #171b19; --code-surface: #252b26; --code-ink: #e7d9bd;
+  --code-muted: #b7b29f; --code-heading: #fff0d3; --code-accent: #dfb675;
+  --code-string: #abc59f; --code-number: #d8aa8a; --code-error: #f0aaa0;
 }
 :root[data-palette="light-academia"] {
   color-scheme: light;
-  --code-background: #f3ead7; --code-surface: #e9dcc2; --code-ink: #665340;
-  --code-muted: #6d5c48; --code-heading: #60442e; --code-accent: #94454f;
-  --code-string: #506536; --code-number: #84571c; --code-error: #a23a49;
-  --pastel-accent: #d8b8b0;
+  --code-background: #f4ecdf; --code-surface: #e7d8c0; --code-ink: #61513e;
+  --code-muted: #665743; --code-heading: #453526; --code-accent: #78502f;
+  --code-string: #4c623f; --code-number: #855635; --code-error: #a23a49;
+  --pastel-accent: #d6bd9c;
 }
 :root[data-palette="plum-light"] {
   --code-background: #dff3ff; --code-surface: #c7e9fb; --code-ink: #304b63;
@@ -520,13 +520,45 @@ dialog::backdrop { background: #00000099; }
 .workbench-dialog :is(.workbench-actions, .checkpoint-create, .recipe-card) button:not(.secondary):hover:not(:disabled) { background: var(--accent-hover); }
 .command-launcher { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0 16px; padding: 12px; background: var(--hover); border: 1px solid var(--line); color: var(--heading); text-align: left; }
 .command-launcher kbd { font: 10px Consolas, monospace; color: var(--muted); }
-.workbench-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; min-width: 0; }
+.workbench-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; min-width: 0; }
 .workbench-nav button { padding: 12px 6px; background: transparent; color: var(--ink); border-bottom: 2px solid var(--line); white-space: normal; }
 .workbench-nav button[aria-pressed="true"] { border-color: var(--code-accent); color: var(--heading); background: var(--hover); }
 .workbench-status { padding: 10px 12px; border-left: 2px solid var(--code-accent); background: var(--hover); overflow-wrap: anywhere; }
 .workbench-status.failed { border-color: var(--error); }
 .workbench-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
 .workbench-actions button, .checkpoint-create button, .workbench-dialog #reset-editor-settings { padding: 10px 14px; }
+.practice-launchers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.practice-launchers button { padding: 12px; text-align: left; background: var(--hover); border: 1px solid var(--line); color: var(--heading); }
+.practice-hub .workbench-kicker { display: none; }
+.practice-hub .dialog-heading h2 { margin: 0; font-size: 20px; }
+.practice-hub .command-launcher { margin: 12px 0; padding: 8px; }
+.practice-hub .workbench-nav button { padding: 8px 4px; }
+.practice-tool-pages { justify-content: center; margin-top: 12px; }
+.practice-dialog[open] { display: flex; flex-direction: column; gap: 10px; height: min(680px, calc(100dvh - 24px)); padding: 16px; overflow: hidden; }
+.practice-dialog .dialog-heading h2 { margin: 0; font-size: 20px; }
+.practice-picker, .practice-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.practice-picker select { flex: 1; }
+.practice-picker small { color: var(--muted); font: 11px Consolas, monospace; }
+.practice-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.practice-tabs button { background: transparent; color: var(--heading); border-bottom: 2px solid var(--line); }
+.practice-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--hover); }
+.practice-dialog :is(#practice-configure, #practice-results, .practice-panel) { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 6px; }
+.practice-dialog label { margin: 2px 0; gap: 4px; font-size: 11px; }
+.practice-dialog :is(input:not([type="file"]), select) { padding: 6px; min-height: 32px; }
+.practice-dialog textarea { display: block; flex: 1; min-height: 40px; width: 100%; resize: none; padding: 8px; border: 1px solid var(--line); background: var(--input); color: var(--heading); font: 12px/18px Consolas, monospace; }
+.practice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.practice-dialog button { min-height: 32px; padding: 6px 10px; }
+#practice-run { background: var(--accent); color: var(--button-ink); }
+#practice-status { flex: 1; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+#practice-status.failed { color: var(--error); }
+#practice-explanation { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--heading); overflow: auto; }
+#practice-explanation p { margin-bottom: 0; font-size: 13px; line-height: 1.6; }
+@media (max-height: 560px) {
+  .practice-dialog[open] { gap: 6px; padding: 10px; }
+  .practice-dialog label { margin: 0; gap: 2px; }
+  .practice-grid { gap: 6px; }
+  .practice-dialog button { min-height: 28px; padding-block: 4px; }
+}
 .source-drop-hint { display: grid; gap: 12px; margin: 24px 0; padding: 24px; border: 1px dashed var(--line); background: var(--hover); color: var(--heading); font-size: 13px; overflow-wrap: anywhere; }
 .source-drop-hint span, .workbench-dialog .workbench-note { color: var(--muted); font-size: 12px; }
 .checkpoint-create, .recipe-filters, .editor-settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }

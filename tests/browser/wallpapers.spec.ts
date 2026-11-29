@@ -341,9 +341,9 @@ test('Academia palettes have matching native 4K wallpapers and coordinated websi
   await page.getByLabel('Background', { exact: true }).selectOption('website');
   await page.keyboard.press('Escape');
   const consoleColor = await page.locator('#console').evaluate(element => getComputedStyle(element).color);
-  for (const [id, scheme] of [
-    ['dark-academia', 'dark'],
-    ['light-academia', 'light'],
+  for (const [id, scheme, file, hash, photo] of [
+    ['dark-academia', 'dark', 'dark-academia-library.webp', 'e78d8a211989b4b3a7f3512da2d3458938748efe94c62d57c9390a70744b4f78', '16811482'],
+    ['light-academia', 'light', 'light-academia-coffee.webp', 'a8e3d627a7581115bea035089760c128856dabd59036bcda0282a8653174524c', '4346325'],
   ]) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(id);
     await wallpaper(page, id);
@@ -356,6 +356,13 @@ test('Academia palettes have matching native 4K wallpapers and coordinated websi
       return !!keyword && !!bracket && getComputedStyle(keyword).color === getComputedStyle(bracket).color;
     })).toBe(true);
     expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([3840, 2160]);
+    expect(await page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => new URL(image.src).pathname)).toMatch(new RegExp(`/wallpapers/${file.replace('.', '\\.')}$`));
+    await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', new RegExp(photo));
+    expect(await page.locator('#wallpaper img').evaluate(async (image: HTMLImageElement) => {
+      const response = await fetch(image.src);
+      if (!response.ok) throw new Error('Selected Academia image is unavailable.');
+      return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    })).toBe(hash);
     expect(await page.locator('#console').evaluate(element => getComputedStyle(element).color)).not.toBe(consoleColor);
     await page.screenshot({ path: info.outputPath(`${id}.png`), fullPage: true });
     await page.reload();

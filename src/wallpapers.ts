@@ -218,7 +218,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
           source = objectUrl;
         }
       } else if (resolved !== 'none') {
-        const url = new URL(`./wallpapers/${resolved}.webp`, document.baseURI);
+        const file = photo && 'file' in photo ? photo.file : `${resolved}.webp`;
+        const url = new URL(`./wallpapers/${file}`, document.baseURI);
         // Replacing this photo must also invalidate already-fresh browser caches.
         if (photo?.id === 'midnight') url.searchParams.set('photo', photo.photo);
         source = url.href;

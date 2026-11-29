@@ -13,6 +13,8 @@ import { createWallpapers, wallpaperMarkup } from './wallpapers.ts';
 import { createPaneLayout } from './layout.ts';
 import { createWorkbench } from './workbench.ts';
 import { createDsaWorkbench } from './dsa-workbench.ts';
+import { createPracticeTools } from './practice-tools.ts';
+import { createDsaCollection } from './practice-state.ts';
 import type { SourceDocument } from './workbench-state.ts';
 import './style.css';
 
@@ -105,6 +107,9 @@ const element = <T extends HTMLElement>(id: string) => document.getElementById(i
 const notice = element<HTMLDivElement>('notice');
 const noticeMessage = element('notice-message');
 function warn(message: string) { noticeMessage.textContent = message; notice.hidden = false; }
+function clearWarning(message: string) {
+  if (noticeMessage.textContent === message) { notice.hidden = true; noticeMessage.textContent = ''; }
+}
 element('dismiss-notice').onclick = () => {
   notice.hidden = true;
   element('dsa').focus({ preventScroll: true });
@@ -889,11 +894,32 @@ function addSources(documents: SourceDocument[]) {
   workspace.tabs = tabs;
   selectTab(activeTab);
 }
+function insertSource(source: string, marker?: string) {
+  const model = editor.getModel();
+  const position = editor.getPosition();
+  if (!model || !position || debugging || formattingActive || running) throw new Error('No editable source target.');
+  if (marker && model.getValue().includes(marker)) throw new Error('This helper is already marked in this tab. Reuse it or rename/remove the earlier helper deliberately.');
+  const offset = model.getOffsetAt(position);
+  const text = `\n${source}\n`;
+  const proposed = model.getValue().slice(0, offset) + text + model.getValue().slice(offset);
+  if (proposed.length > MAX_SOURCE) throw new Error('Insertion exceeds the 128,000-character source limit.');
+  const candidate = structuredClone(workspace);
+  const owner = workspace.activeTab ? candidate.tabs!.find(tab => tab.id === workspace.activeTab)! : candidate;
+  owner.documents[current.active].source = proposed;
+  serializeWorkspace(candidate);
+  editor.pushUndoStop();
+  const applied = editor.executeEdits('cotg-insert', [{ range: new monaco.Range(position.lineNumber, position.column, position.lineNumber, position.column), text, forceMoveMarkers: true }]);
+  editor.pushUndoStop();
+  if (!applied) throw new Error('The editor rejected the insertion.');
+  editor.focus();
+}
+const dsaCollection = createDsaCollection(warn);
 createWorkbench({
   editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive,
   addSources, replaceProject, warn,
-  clearWarning: message => { if (noticeMessage.textContent === message) { notice.hidden = true; noticeMessage.textContent = ''; } },
+  clearWarning,
   commands: () => [
+    ...practiceTools.commands(),
     ...[
       ['new-tab', 'New code tab'], ['rename-tab', 'Rename current tab'], ['download-tab', 'Download current tab'],
       ['run', 'Run code'], ['debug', 'Start debugger'], ['stop', 'Stop execution'],
@@ -925,24 +951,23 @@ dsaWorkbench = createDsaWorkbench({
   selection: () => ({ language: current.active, filename: hasDocument() ? tabFilename(current) : '', hasDocument: hasDocument() }),
   locked: () => debugging || formattingActive || running,
   warn,
+  collection: dsaCollection,
   openExample: (language, name, source) => addSources([{ language, name, source }]),
-  insert: (source, marker) => {
-    const model = editor.getModel();
-    const position = editor.getPosition();
-    if (!model || !position || debugging || formattingActive || running) throw new Error('No editable source target.');
-    if (model.getValue().includes(marker)) throw new Error('This helper is already marked in this tab. Reuse it or rename/remove the earlier helper deliberately.');
-    const offset = model.getOffsetAt(position);
-    const text = `\n${source}\n`;
-    const proposed = model.getValue().slice(0, offset) + text + model.getValue().slice(offset);
-    if (proposed.length > MAX_SOURCE) throw new Error('Insertion exceeds the 128,000-character source limit.');
-    const candidate = structuredClone(workspace);
-    const owner = workspace.activeTab ? candidate.tabs!.find(tab => tab.id === workspace.activeTab)! : candidate;
-    owner.documents[current.active].source = proposed;
-    serializeWorkspace(candidate);
-    editor.pushUndoStop();
-    const applied = editor.executeEdits('cotg-dsa', [{ range: new monaco.Range(position.lineNumber, position.column, position.lineNumber, position.column), text, forceMoveMarkers: true }]);
-    editor.pushUndoStop();
-    if (!applied) throw new Error('The editor rejected the insertion.');
-    editor.focus();
+  insert: insertSource,
+});
+const practiceTools = createPracticeTools({
+  warn, clearWarning, collection: dsaCollection, insert: insertSource, focusEditor: () => editor.focus(),
+  fragment() {
+    const model = editor.getModel(), selection = editor.getSelection();
+    if (!hasDocument() || !model) throw new Error('Choose a code tab first.');
+    return { language: current.active, source: selection && !selection.isEmpty() ? model.getValueInRange(selection) : model.getValue() };
+  },
+  language: () => current.active,
+  openDsa: id => dsaWorkbench?.openPattern(id),
+  applyInput(text) {
+    if (!hasDocument() || debugging || formattingActive || running) throw new Error('Choose a code tab and finish execution/debugging/formatting first.');
+    if (text.length > MAX_INPUT) throw new Error(`Input exceeds ${MAX_INPUT} characters.`);
+    if (stdin.value && !confirm('Replace the current standard input with this generated input? Your program is unchanged.')) throw new Error('Replacement cancelled; previous input preserved.');
+    stdin.value = text; current.documents[current.active].stdin = text; save();
   },
 });

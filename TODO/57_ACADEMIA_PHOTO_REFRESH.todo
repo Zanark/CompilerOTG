@@ -1,18 +1,30 @@
 Owner-selected Academia photographs and coordinated palettes
 Workstream-ID: cotg-57
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/56
-Status: READY
+Status: DONE
 Milestone: Existing-theme refinement, not one of the ten new features
 Dependencies: cotg-46
 Purpose: Replace the two existing Academia wallpapers with the supplied photos.
 Tasks:
-  Dark: Pexels Juri Schick 16811482; light: Ioana Motoc 4346325.
+  Dark: Pexels Juri Schick 16811482; light: ioanamtc account 4346325.
   Encode self-hosted crops with source/encoded hashes and verified attribution.
   Coordinate existing dark/light semantic colors and review real-photo readability.
 Acceptance criteria:
   No new theme IDs; prior themes/defaults and pinned old assets remain intact.
   Existing family pairing, saved overrides and readable fallback tests pass.
 Completion evidence:
-  Planned; supplied dark image reconfirmed by the owner.
+  Selected sources encoded as new immutable 3840x2160 WebPs, source/encoded
+  hashes recorded. Filename-based attribution is explicit, not a claimed live
+  photographer-page verification. Old photos retained. Contact sheet inspected;
+  coordinated brass/iron-green and cream/espresso CSS implemented, but actual
+  updated-browser identity/hash/dimensions/credit/reload/family tests pass.
+  The44-case affected run passed42; two genuine light-Academia reading
+  failures were fixed with softer espresso ink and a darker accent. Both
+  final actual-pixel contrast cases pass without weakening thresholds.
+  Final actual dark/light photographs and compact launchers visually reviewed.
+  Qualified607-file f918a496 is HTTP-verified on4177, old assets retained;
+  no owner reload or arbitrary-wallpaper contrast guarantee. Release is cotg-58.
 Completion log:
+  2026-11-30 - Local refinement complete; publication and aesthetic acceptance
+    remain distinct from browser qualification.
   2026-11-29 - Owner supplies both photos and repeats the dark-library selection.

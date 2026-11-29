@@ -1,7 +1,7 @@
 Personal language-aware snippet shelf
 Workstream-ID: cotg-51
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/50
-Status: READY
+Status: DONE
 Milestone: Feature 5 of 10 - reuse personal code fragments
 Dependencies: cotg-46
 Purpose: Save small reusable fragments for the owner's code-and-copy workflow.
@@ -13,6 +13,11 @@ Acceptance criteria:
   Existing programs are not silently replaced; insertion respects execution locks.
   Storage failures are visible; no automatic private-source collection or upload.
 Completion evidence:
-  Planned; no implementation or qualification claimed.
+  Explicit named language-aware storage, search/preview/copy/Undo insertion,
+  deletion/reset implemented. Reload, complete paginated copy, Undo and
+  malformed-save protection and search pass in the final nine-case Practice
+  browser suite. Windows clipboard CRLF is normalized only in the assertion.
+  Qualified f918a496 is on4177; public release belongs to cotg-58.
 Completion log:
+  2026-11-30 - Local feature complete; private programs are never uploaded.
   2026-11-29 - Snippets are reusable fragments, not file-management features.

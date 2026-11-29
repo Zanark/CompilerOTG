@@ -711,12 +711,12 @@
     "cotg-49": {
       "baseline": {
         "title": "[cotg-49] Reproducible test-input generator",
-        "managed": "7091371024cf4bd564d59e504c88d200facf79b3a8f1d724d7e22e4521f54d73",
+        "managed": "1fa6670f10c074e96b1218a52ea7f2ecda7f9ec28f6f680de3821f9ff6e0a98e",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7nkA",
       "number": 48,
@@ -726,12 +726,12 @@
     "cotg-50": {
       "baseline": {
         "title": "[cotg-50] JSON-to-native literal workbench",
-        "managed": "ee6da03bf650a0608f80b4fb0179b32d7e6e3fe936a93cdfed22bfbad811c90b",
+        "managed": "8107f4232b27aad645eb5417371dfe3b81e9cfd71cb16cbc8b18c77fcb73e16a",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7rCA",
       "number": 49,
@@ -741,12 +741,12 @@
     "cotg-51": {
       "baseline": {
         "title": "[cotg-51] Personal language-aware snippet shelf",
-        "managed": "f556ffc1601a68b75e50636198b8496f3e866c78d904057465eadd5cca318596",
+        "managed": "766bcad1e4864282c75a69c650ee6fb8c29cc966683017423f489850a5fe0e69",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7uZg",
       "number": 50,
@@ -756,12 +756,12 @@
     "cotg-52": {
       "baseline": {
         "title": "[cotg-52] Interactive algorithm trace explorer",
-        "managed": "5a393ac82e14aa880ba682b66274aee51768774722bb093b0662c4f76a8d0a0d",
+        "managed": "4bce2c5769bf3a53a54e8d32ccb6aa667109c8e0de91a24be1d48e5906e65fe4",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7yXQ",
       "number": 51,
@@ -771,12 +771,12 @@
     "cotg-53": {
       "baseline": {
         "title": "[cotg-53] Guided DSA pattern finder",
-        "managed": "beb49ea44199ae456669473eb090472db089a9a7d47a6466163bd2f09165dfb2",
+        "managed": "882f16d52f2fad61e6567a85bc3bd9a28863b7abee3f19c28fc202f1c5d705de",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk72Dw",
       "number": 52,
@@ -786,12 +786,12 @@
     "cotg-54": {
       "baseline": {
         "title": "[cotg-54] DSA contract comparison",
-        "managed": "8e33a3ac89459e9cd1601733db4d458f81581ae685942a761b405b5c0fc31a5a",
+        "managed": "676f913e3de20548d58c511b46ec78f84607c66e91e8d117931acc2845614a9f",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk75qw",
       "number": 53,
@@ -801,12 +801,12 @@
     "cotg-55": {
       "baseline": {
         "title": "[cotg-55] Persistent DSA quick-access collection",
-        "managed": "08c5e5377a96853ded1f198682aa537f25a255084e7b875a3c69f1cb37f38e05",
+        "managed": "c4d5d22ac786eb734516b5ec6a5a6336d27f247abb8fedc4cb4b3417e2f88e9a",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk79YA",
       "number": 54,
@@ -816,12 +816,12 @@
     "cotg-56": {
       "baseline": {
         "title": "[cotg-56] Isolated regular-expression playground",
-        "managed": "3bb3a0a9f9e6eeafd9d89dc23644fe7e9c2ea1c7815e0524c42f22b909c99c91",
+        "managed": "b3112bcfecac92101384a70101bcd11c60af21162915af771fb0d8a021648f42",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk8Bgw",
       "number": 55,
@@ -831,12 +831,12 @@
     "cotg-57": {
       "baseline": {
         "title": "[cotg-57] Owner-selected Academia photographs and coordinated palettes",
-        "managed": "464b16efc41d53b9534346c772fb8988ae2601a36456499b9ff10f75526d20da",
+        "managed": "7627ff49e673e18494315d42579c8770b91e8cffdeef8708524f8d452f3bff2e",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk8FDg",
       "number": 56,

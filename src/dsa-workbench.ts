@@ -6,6 +6,7 @@ import { languageFor, type LanguageId } from './languages.ts';
 import { errorText } from './protocol.ts';
 import { MAX_SOURCE } from './workspace.ts';
 import { action } from './icons.ts';
+import type { DsaCollection } from './practice-state.ts';
 
 interface DsaHost {
   showLibrary: () => void;
@@ -14,6 +15,7 @@ interface DsaHost {
   insert: (source: string, marker: string) => void;
   openExample: (language: LanguageId, name: string, source: string) => void;
   warn: (message: string) => void;
+  collection: DsaCollection;
 }
 type View = 'browse' | 'helper' | 'example' | 'learn';
 export function createDsaWorkbench(host: DsaHost) {
@@ -37,7 +39,7 @@ export function createDsaWorkbench(host: DsaHost) {
         <div class="dsa-pagination">${action('dsa-prev', 'Previous building blocks', 'continue')}<span id="dsa-count" role="status"></span>${action('dsa-next', 'Next building blocks', 'continue')}</div>
       </section>
       <section id="dsa-detail" aria-label="Selected DSA">
-        <div class="dsa-selection"><h3 id="dsa-title"></h3><button id="dsa-simple" class="dsa-help" aria-label="What does this block do?" popovertarget="dsa-explanation">?</button></div>
+        <div class="dsa-selection"><h3 id="dsa-title"></h3><button id="dsa-pin" class="dsa-help" aria-label="Pin building block" title="Pin this block for Practice / DSA quick access" aria-pressed="false">Pin</button><button id="dsa-simple" class="dsa-help" aria-label="What does this block do?" popovertarget="dsa-explanation">?</button></div>
         <div id="dsa-explanation" popover role="tooltip"></div>
         <section id="dsa-view-helper" role="tabpanel" aria-labelledby="dsa-tab-helper" hidden>
           <label class="sr-only" for="dsa-helper">Reusable helper</label><textarea id="dsa-helper" readonly spellcheck="false" wrap="soft"></textarea>
@@ -257,7 +259,7 @@ export function createDsaWorkbench(host: DsaHost) {
       const button = document.createElement('button'); button.className = 'dsa-card';
       button.setAttribute('aria-pressed', String(item.id === selected));
       button.textContent = item.title; button.title = `${dsaSimple[item.id]}${item.variants[language] ? '' : ' No helper in this language.'}`;
-      button.onclick = () => { selected = item.id; render(); show(item.variants[language] ? 'helper' : 'learn', true); };
+      button.onclick = () => { selected = item.id; host.collection.visit(item.id); render(); show(item.variants[language] ? 'helper' : 'learn', true); };
       list.append(button);
     }
     if (!results.length) {
@@ -268,6 +270,9 @@ export function createDsaWorkbench(host: DsaHost) {
       list.append(empty);
     }
     const item = entry();
+    element<HTMLButtonElement>('dsa-pin').disabled = !item;
+    element('dsa-pin').setAttribute('aria-pressed', String(!!item && host.collection.pinned(item.id)));
+    element('dsa-pin').textContent = item && host.collection.pinned(item.id) ? 'Pinned' : 'Pin';
     element('dsa-title').textContent = item?.title ?? 'No block selected';
     explanation.textContent = item ? `${dsaSimple[item.id]} Insert defines the tool; call it to use it.` : 'Select a block in Browse.';
     const available = !!variant();
@@ -329,7 +334,7 @@ export function createDsaWorkbench(host: DsaHost) {
     panel.hidden = !open; main.classList.toggle('dsa-open', open);
     document.body.classList.toggle('has-dsa', open);
     trigger.setAttribute('aria-expanded', String(open));
-    if (open) { host.showLibrary(); render(); show(view); (view === 'browse' ? search : element(`dsa-tab-${view}`)).focus({ preventScroll: true }); }
+    if (open) { host.showLibrary(); render(); if (entry()) host.collection.visit(selected); show(view); (view === 'browse' ? search : element(`dsa-tab-${view}`)).focus({ preventScroll: true }); }
     else {
       if (filters.matches(':popover-open')) filters.hidePopover();
       if (explanation.matches(':popover-open')) explanation.hidePopover();
@@ -345,5 +350,15 @@ export function createDsaWorkbench(host: DsaHost) {
   });
   search.oninput = category.onchange = ready.onchange = () => { resultPage = 0; render(); };
   stage.onchange = () => { topics(); resultPage = 0; render(); };
-  return { refresh: () => { if (!panel.hidden) render(); } };
+  element('dsa-pin').onclick = () => { if (entry()) host.collection.toggle(selected); };
+  host.collection.subscribe(() => { if (!panel.hidden) render(); });
+  return {
+    refresh: () => { if (!panel.hidden) render(); },
+    openPattern(id: string) {
+      if (!dsaCatalogue.some(item => item.id === id)) throw new Error('Unknown building block.');
+      search.value = stage.value = ''; topics(); category.value = '';
+      ready.checked = false; selected = id; resultPage = 0;
+      toggle(true); show(variant() ? 'helper' : 'learn');
+    },
+  };
 }

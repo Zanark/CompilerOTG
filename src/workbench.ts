@@ -3,6 +3,7 @@ import { languageFor, languages } from './languages.ts';
 import { errorText } from './protocol.ts';
 import { MAX_SOURCE, parseWorkspace, serializeWorkspace, tabFilename, type Workspace } from './workspace.ts';
 import { action } from './icons.ts';
+import { createLocalStore } from './local-store.ts';
 import { recipes } from './recipes.ts';
 import {
   CHECKPOINTS_KEY, EDITOR_SETTINGS_KEY, MAX_CHECKPOINTS, MAX_SOURCE_FILES,
@@ -28,7 +29,7 @@ interface WorkbenchHost {
   warn: (message: string) => void;
   clearWarning: (message: string) => void;
 }
-type Section = 'files' | 'checkpoints' | 'recipes' | 'settings';
+type Section = 'files' | 'checkpoints' | 'recipes' | 'settings' | 'practice';
 export function createWorkbench(host: WorkbenchHost) {
   document.getElementById('app')!.insertAdjacentHTML('beforeend', `
     <dialog id="workbench-dialog" class="workbench-dialog" aria-labelledby="workbench-title">
@@ -39,8 +40,10 @@ export function createWorkbench(host: WorkbenchHost) {
         <button data-section="checkpoints" aria-controls="workbench-checkpoints">Checkpoints</button>
         <button data-section="recipes" aria-controls="workbench-recipes">Recipes</button>
         <button data-section="settings" aria-controls="workbench-settings">Editor settings</button>
+        <button data-section="practice" aria-controls="workbench-practice">Practice</button>
       </nav>
       <p id="workbench-status" class="workbench-status" role="status" hidden></p>
+      <section id="workbench-practice" hidden><div id="practice-launchers" class="practice-launchers"></div><div class="practice-row practice-tool-pages"><button id="practice-tools-prev" aria-label="Previous practice tools">&lt;</button><span id="practice-tools-page"></span><button id="practice-tools-next" aria-label="Next practice tools">&gt;</button></div></section>
       <section id="workbench-files">
         <h3>Bring your code, not a new account.</h3>
         <p>Open up to 16 UTF-8 source files at once, or drop them on the code editor. Each becomes a named independent tab; existing code is never replaced.</p>
@@ -99,32 +102,7 @@ export function createWorkbench(host: WorkbenchHost) {
     else if (lastWarning) { host.clearWarning(lastWarning); lastWarning = undefined; }
   };
   function store<T>(key: string, label: string, fallback: T, parse: (text: string) => T, serialize: (value: T) => string) {
-    let value = fallback;
-    let writable = true;
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved !== null) value = parse(saved);
-    } catch (error) {
-      writable = false;
-      report(`${label} could not be loaded: ${errorText(error)} Existing data was preserved. Use its explicit reset/clear control before saving again.`, true);
-    }
-    return {
-      get value() { return value; },
-      set(next: T) {
-        if (!writable) { report(`${label} was not saved: existing unreadable data is protected. Reset/clear it explicitly first.`, true); return false; }
-        try {
-          const text = serialize(next);
-          const checked = parse(text);
-          localStorage.setItem(key, text);
-          value = checked;
-          return true;
-        } catch (error) { report(`${label} was not saved: ${errorText(error)} Existing saved data was preserved.`, true); return false; }
-      },
-      reset() {
-        try { localStorage.removeItem(key); value = fallback; writable = true; return true; }
-        catch (error) { report(`${label} could not be cleared: ${errorText(error)}`, true); return false; }
-      },
-    };
+    return createLocalStore(key, label, fallback, parse, serialize, report);
   }
   const settings = store(EDITOR_SETTINGS_KEY, 'Editor settings', { ...defaultEditorPreferences }, parseEditorPreferences, JSON.stringify);
   const checkpoints = store<Checkpoint[]>(CHECKPOINTS_KEY, 'Checkpoint history', [], parseCheckpoints, serializeCheckpoints);
@@ -316,7 +294,8 @@ export function createWorkbench(host: WorkbenchHost) {
   element('recipe-language').onchange = renderRecipes;
   renderRecipes();
   function open(section: Section = 'files') {
-    for (const id of ['files', 'checkpoints', 'recipes', 'settings'] as const) {
+    tools.classList.toggle('practice-hub', section === 'practice');
+    for (const id of ['files', 'checkpoints', 'recipes', 'settings', 'practice'] as const) {
       element(`workbench-${id}`).hidden = id !== section;
       tools.querySelector<HTMLButtonElement>(`[data-section="${id}"]`)!.setAttribute('aria-pressed', String(id === section));
     }
@@ -352,6 +331,7 @@ export function createWorkbench(host: WorkbenchHost) {
       ['checkpoints', 'Project checkpoints', 'history save backup restore snapshots'],
       ['recipes', 'Browse code recipes', 'examples snippets algorithms starters'],
       ['settings', 'Editor view settings', 'font size word wrap minimap whitespace line numbers preferences'],
+      ['practice', 'Practice tools', 'tests samples input patterns compare regex'],
     ];
     const commands: WorkbenchCommand[] = [
       ...sections.map(([section, title, keywords]) => ({ id: `tools-${section}`, title, detail: 'Workspace tools', keywords, run: () => open(section) })),
@@ -387,6 +367,8 @@ export function createWorkbench(host: WorkbenchHost) {
     if (tools.open) tools.close();
     const help = document.getElementById('help-dialog');
     if (help instanceof HTMLDialogElement && help.open) help.close();
+    const practice = document.getElementById('practice-dialog');
+    if (practice instanceof HTMLDialogElement && practice.open) practice.close();
     search.value = '';
     if (!palette.open) palette.showModal();
     renderCommands();
