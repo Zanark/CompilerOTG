@@ -73,6 +73,32 @@ test('all families coordinate the entire website, switch both variants and survi
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents)).toEqual(original);
 });
 
+for (const photo of [
+  { theme: 'aurora', author: 'Tobias Bjorkli', id: '1663376', sha256: '9f706e18264e33d5a1b0994937edc5a4a5fd997dd11e039fd4e381e8b2c743d5' },
+  { theme: 'glacier', author: 'Kristoffer Brink Jonsson', id: '1647220', sha256: 'd2d98a1046cfb019712f4b39cd53f5dc977b38f7836bd16b920ddc748a80fb97' },
+]) {
+  test(`${photo.theme} loads the owner's exact photograph and retains attribution after reload`, async ({ page }) => {
+    await page.goto('./');
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(photo.theme);
+    await selectedWallpaper(page, photo.theme);
+    const image = page.locator('#wallpaper img');
+    await expect(image).toHaveAttribute('src', new RegExp(`/${photo.theme}\\.webp$`));
+    const digest = await image.evaluate(async (image: HTMLImageElement) => {
+      const response = await fetch(image.src);
+      if (!response.ok) throw new Error('Selected photograph is unavailable.');
+      return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()))]
+        .map(byte => byte.toString(16).padStart(2, '0')).join('');
+    });
+    expect(digest).toBe(photo.sha256);
+    await page.reload();
+    await expect(page.getByLabel('Code editor theme', { exact: true })).toHaveValue(photo.theme);
+    await selectedWallpaper(page, photo.theme);
+    await expect(image).toHaveAttribute('src', new RegExp(`/${photo.theme}\\.webp$`));
+    await expect(page.locator('#wallpaper-credit')).toHaveText(`${photo.author} / Pexels`);
+    await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', `https://www.pexels.com/photo/${photo.id}/`);
+  });
+}
+
 test('Paper is absent from both pickers and legacy saves retain code, inputs and breakpoints', async ({ page }) => {
   const project = newWorkspace();
   project.documents.python = { source: 'print("preserve")', stdin: 'input\n', breakpoints: [1] };

@@ -90,13 +90,14 @@ New language edits and inputs round-trip independently in the same schema.
 
 ## Minimal interface
 
-The local-review expansion adds a single four-square Workspace tools button in
+The workbench expansion adds a single four-square Workspace tools button in
 the file toolbar, not another navbar row or bottom footer. Its
 [workbench guide](workbench.md) covers workspace commands, source import/drop,
 explicit local checkpoints, code recipes and persistent editor-view settings.
-Aurora/Glacier add a fifth paired family with original self-hosted artwork;
+Aurora/Glacier add a fifth paired family. Their owner-selected northern-lights
+and glacier photos coordinate with emerald/teal and icy cyan/slate palettes;
 Glacier deliberately uses 84% chrome/82% editor tint for reading contrast.
-These additions are not yet a new public Pages release.
+[Deployment records](deployment.md) separate local checks from public delivery.
 
 The editor is the main view. The header contains project import/export, Help,
 the theme selector, sun/moon button and icon-only wallpaper hamburger. There is no hero, slogan, marketing section or descriptive

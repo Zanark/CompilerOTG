@@ -76,6 +76,11 @@ make its repository issues private.
   original Project item Done and persistent local backlink; immediate repeat
   is one no-op, with no creation or blockers. Receipts:
   `.todo-sync/workbench-complete-{preview,apply,noop}.json`.
+  The owner subsequently authorizes push: source `7979286` passes exact
+  136-case hosted workflow `46210052489` and its matching Pages deployment.
+  Their next selected-photo/color request reopens original `cotg-43` / issue42
+  and its existing Project item to In progress, without creating replacements.
+  Receipt: `.todo-sync/photo-themes-start-apply.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

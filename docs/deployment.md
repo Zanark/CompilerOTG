@@ -4,11 +4,36 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Local workbench preview, not a new release
+## Photo-matched Aurora and Glacier
 
-The five-feature expansion and Aurora/Glacier are ready for owner review at
-**http://127.0.0.1:4177/**. They have **not been pushed or deployed**; the public
-site still serves the preceding release below. See
+The owner selected Pexels photos **1663376** and **1647220**, replacing the
+initial Aurora/Glacier vector backgrounds. Self-hosted 3840x2160 WebP crops
+retain source/encoded hashes and photographer links. Aurora now uses dark teal,
+emerald and mint/cyan; Glacier uses pale ice-cyan, slate and teal.
+
+The isolated refinement passes all **21 affected browser cases**, including
+exact photograph bytes/attribution, theme pairing/reload, actual-photo sampled
+reading contrast, ten-language opaque fallbacks and square responsive controls.
+The 39 unit/24 foundation checks, strict build and 370 exact runtime hashes pass.
+Actual desktop/tools/mobile captures and C++ execution are reviewed; six
+captioned README/guide images are refreshed. The owner's immutable4177preview
+is unchanged. These are local results, not a claim about a later hosted run.
+
+## Initial workbench publication
+
+After the owner explicitly requests a push, source
+**`79792861fba9c1c50a4bdf6382e113ae22ac3de4`** reaches remote main and exact
+[workflow 46210052489](https://github.com/Zanark/CompilerOTG/actions/runs/46210052489)
+succeeds. All **136 hosted browser cases** pass in 8.5 minutes after the final
+button polish; the unit/foundation/build gates and matching Pages deployment
+also succeed. The transparent README logo's exact raw GitHub bytes match.
+This publication precedes the subsequent photo selection above and does not
+qualify that refinement. No owner aesthetic acceptance is inferred.
+
+### Initial local workbench qualification
+
+The five-feature expansion and Aurora/Glacier were first prepared for review at
+**http://127.0.0.1:4177/** under an explicit local-only hold. See
 [Workspace tools](workbench.md) and [workstream 43](../TODO/43_LOCAL_WORKBENCH_PREVIEW.todo).
 
 The complete isolated browser gate passes **136/136** in 9.7 minutes. Actual
@@ -26,7 +51,8 @@ snapshots/assets and does not reload the owner's browser. Independent HTTP
 readback verifies the served root
 `924f1ad49db5a0ca0b0f4dbc93c6d87351279647504cffa1dc1ec6c72c6cd0bc`
 and five exact entry/artwork assets. This is local technical qualification,
-not owner aesthetic acceptance or publication clearance.
+not owner aesthetic acceptance or, by itself, publication clearance. The later
+explicit push and exact hosted outcome are recorded separately above.
 
 ## Independent text brightness
 

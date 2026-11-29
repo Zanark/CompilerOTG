@@ -40,7 +40,11 @@ Completion evidence:
   pixels retain exact RGB. Canonical device/navbar/favicon sources unchanged.
   Outer background and letter counters are transparent. Actual PNG composites
   on dark, white and checkerboard backgrounds reviewed; no added outline.
-  README caption updated. This correction is local, not pushed or deployed.
+  README caption updated. The owner subsequently explicitly requested a push:
+  source79792861fba9c1c50a4bdf6382e113ae22ac3de4is on remote main, and
+  the exact raw GitHub PNG matches local SHA256
+  710cb3ac10c91404c47a764dec8bd70a36c582c8929667fc8644c3f99788e68e.
+  Actual hosted/Pages qualification is recorded separately in docs/deployment.md.
   Earlier geometry/material qualification below used the preceding opaque banner:
   Seven texture planes share exact projection axes: width (330,155), length
   (575,-330), height (0,235); all opposite-edge equality/parallel checks pass.

@@ -1,9 +1,9 @@
 # Workspace tools
 
-The expansion in this checkout is **local-review work, not a new Pages release**.
-The existing public IDE remains unchanged until owner review and publication
-approval. Qualification evidence belongs in
-[workstream 43](../TODO/43_LOCAL_WORKBENCH_PREVIEW.todo).
+The expansion was first qualified as a local review build. The owner subsequently
+authorized pushing it on 2026-11-29. Local qualification remains recorded in
+[workstream 43](../TODO/43_LOCAL_WORKBENCH_PREVIEW.todo); hosted verification and
+actual Pages delivery are separate [deployment records](deployment.md).
 
 Open the four-square **Workspace tools** button in the editor's file toolbar.
 The workspace itself stays focused on code: no new navbar row or bottom footer.
@@ -114,12 +114,15 @@ preferences are separate from project backups and checkpoints.*
 
 ## Aurora and Glacier
 
-The new fifth family pairs **Aurora**, deep polar teal with mint/violet syntax,
-and **Glacier**, icy blue-white glass with cobalt/navy reading roles. The
+The fifth family pairs **Aurora**, dark teal glass with emerald accents and
+mint/cyan syntax, and **Glacier**, pale ice-cyan glass with slate/teal reading roles. The
 sun/moon control pairs them; editor, whole-site colors and background move together.
-Both backgrounds are original self-hosted SVG artwork, not downloaded photos or
-third-party generated assets. Credits distinguish this artwork from the eight
-existing Pexels photographs.
+The owner's selected Pexels photographs replace the initial vector backgrounds:
+Aurora uses Tobias Bjorkli's photo **1663376**; Glacier uses Kristoffer Brink
+Jonsson's photo **1647220**. Both are self-hosted 3840x2160 WebP crops, not
+hotlinks. Wallpaper settings show their photographer/source links; the
+[credits manifest](../public/wallpapers/credits.json) records source and encoded
+hashes. The superseded original SVGs remain available for earlier builds.
 
 Glacier's native **84% chrome / 82% editor tint** and backdrop-only lift deliberately
 favor a controlled reading surface. Existing theme defaults are unchanged.
@@ -127,9 +130,8 @@ Global glass transparency and independent text brightness still apply. Arbitrary
 custom images or high gain/transparency are not universally contrast-certified;
 reduced-transparency/unsupported-blur fallbacks remain opaque.
 
-The public pre-expansion build does not know these new theme IDs. Select
-**Default (theme)** before exporting a project for that older build, or use the
-current local preview. New preferences/checkpoints themselves do not migrate or
+Pre-expansion builds do not know these new theme IDs. Select **Default (theme)**
+before exporting a project for one of those older builds. New preferences/checkpoints themselves do not migrate or
 rewrite the existing v1 project schema.
 
 ## Implementation boundaries
@@ -168,4 +170,6 @@ Fresh desktop/tools/mobile captures were reviewed, and the complete 602-file
 snapshot was also exercised through the versioned preview server before
 promotion. The root and five entry/artwork assets served at
 **http://127.0.0.1:4177/** independently match that snapshot. No owner browser was
-reloaded, and no new public deployment or aesthetic approval is claimed.
+reloaded. Those were initial local results; subsequent authorized hosted/public
+qualification is recorded in [deployment records](deployment.md), not inferred
+from the local run or treated as aesthetic approval.

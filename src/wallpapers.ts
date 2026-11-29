@@ -218,7 +218,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
           source = objectUrl;
         }
       } else if (resolved !== 'none') {
-        const url = new URL(`./wallpapers/${photo && 'artwork' in photo ? photo.artwork : `${resolved}.webp`}`, document.baseURI);
+        const url = new URL(`./wallpapers/${resolved}.webp`, document.baseURI);
         // Replacing this photo must also invalidate already-fresh browser caches.
         if (photo?.id === 'midnight') url.searchParams.set('photo', photo.photo);
         source = url.href;
@@ -250,8 +250,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
         loadedSource = source;
       }
       credit.hidden = !photo;
-      credit.textContent = photo ? `${photo.author} / ${'artwork' in photo ? 'original artwork' : 'Pexels'}` : '';
-      if (photo) credit.href = 'artwork' in photo ? new URL('./wallpapers/credits.json', document.baseURI).href : `https://www.pexels.com/photo/${photo.photo}/`;
+      credit.textContent = photo ? `${photo.author} / Pexels` : '';
+      if (photo) credit.href = `https://www.pexels.com/photo/${photo.photo}/`;
       else credit.removeAttribute('href');
       element('wallpaper-file-name').textContent = resolved === 'custom' && selectedFile ? selectedFile.name : 'Your own image';
       background.dataset.wallpaper = resolved;

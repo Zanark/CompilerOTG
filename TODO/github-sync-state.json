@@ -231,7 +231,7 @@
     "cotg-17": {
       "baseline": {
         "title": "[cotg-17] Correct OTG logo geometry and material depth",
-        "managed": "542e36371c52eb0259ed46980b5cc09330bfe614402774903ed2369453d99fc3",
+        "managed": "b2f44195578416b78c98f6649ba84acf137934cd67db191a45ba366940ac7935",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -621,12 +621,12 @@
     "cotg-43": {
       "baseline": {
         "title": "[cotg-43] Local workbench expansion",
-        "managed": "dc68781bcffb1149482d27a79db8ccccd2da0781882057dfa5c033b181479cb5",
+        "managed": "a8d5d585b8c72023d002c75c693b8c394e9bf8dd29a1a9477a9f1b04ada914bd",
         "lifecycle": [
-          "CLOSED",
-          "COMPLETED"
+          "OPEN",
+          null
         ],
-        "status": "a208305b"
+        "status": "07e35a7d"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABja1aZA",
       "number": 42,

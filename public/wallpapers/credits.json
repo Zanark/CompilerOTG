@@ -3,10 +3,38 @@
   "licenseScope": "The top-level Pexels license applies to photos only; the artwork entries identify original project art.",
   "use": "In-application coding-workspace backgrounds, not a wallpaper redistribution service or brand mark.",
   "artwork": [
-    { "theme": "aurora", "file": "aurora.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160] },
-    { "theme": "glacier", "file": "glacier.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160] }
+    { "theme": "aurora", "file": "aurora.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160], "status": "Superseded by the owner's selected photograph; retained for earlier builds." },
+    { "theme": "glacier", "file": "glacier.svg", "creator": "CompilerOTG", "source": "Original vector artwork created for this project; no third-party image.", "dimensions": [3840, 2160], "status": "Superseded by the owner's selected photograph; retained for earlier builds." }
   ],
   "photos": [
+    {
+      "theme": "aurora",
+      "file": "aurora.webp",
+      "photographer": "Tobias Bjorkli",
+      "photo": "https://www.pexels.com/photo/1663376/",
+      "source": "Owner-supplied Pexels download: pexels-tobiasbjorkli-1663376.jpg",
+      "attributionBasis": "Photographer label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [5304, 3977],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "1a246f29314529a840bd9b00fd6fff286f28ce79bb0e9327dcb8ce72e96501af",
+      "sha256": "9f706e18264e33d5a1b0994937edc5a4a5fd997dd11e039fd4e381e8b2c743d5"
+    },
+    {
+      "theme": "glacier",
+      "file": "glacier.webp",
+      "photographer": "Kristoffer Brink Jonsson",
+      "photo": "https://www.pexels.com/photo/1647220/",
+      "source": "Owner-supplied Pexels download: pexels-kristoffer-brink-jonsson-783389-1647220.jpg",
+      "attributionBasis": "Photographer label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [5928, 3957],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "51b246fe20e8bcfdb73043417a61d134afdb2b52d71feb5cdd85fa4c31616a95",
+      "sha256": "d2d98a1046cfb019712f4b39cd53f5dc977b38f7836bd16b920ddc748a80fb97"
+    },
     {
       "theme": "deepseafoam",
       "file": "deepseafoam.webp",

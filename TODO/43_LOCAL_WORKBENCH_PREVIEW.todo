@@ -2,10 +2,10 @@ Local workbench expansion
 Workstream-ID: cotg-43
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/42
 
-Status: DONE
-Milestone: Five new features and two themes ready for local owner review
+Status: IN_PROGRESS
+Milestone: Photo-matched Aurora/Glacier after the published workbench expansion
 Dependencies: cotg-38, cotg-40, cotg-42
-Purpose: Expand the static IDE without publishing unreviewed changes.
+Purpose: Expand the static IDE with local qualification separated from owner-authorized publication.
 
 Tasks:
   Add searchable keyboard-accessible workspace commands.
@@ -15,7 +15,11 @@ Tasks:
   Persist editor font size, wrapping, minimap, whitespace and line-number settings.
   Add paired Aurora/Glacier themes and original self-hosted backgrounds.
   Refine square glass tools, update README/guides and prepare isolated localhost.
-  Synchronize public-safe tracking; retain local-only publication boundary.
+  Synchronize public-safe tracking; retain the initial local-only boundary
+    until the owner's subsequent explicit push authorization.
+  Replace Aurora/Glacier backgrounds with the two owner-selected Pexels photos,
+    coordinate editor/site colors, retain credits and qualify readable glass.
+  Refresh actual README captures, push the refinement and monitor its release.
 
 Acceptance criteria:
   All five features work through actual browser interactions and survive reload
@@ -25,9 +29,27 @@ Acceptance criteria:
   Responsive keyboard-accessible UI preserves sharp corners and existing glass controls.
   Full application/foundation checks pass; actual renders are reviewed.
   Complete immutable localhost candidate is promoted without reloading the owner.
-  README distinguishes local additions from stable public site; no push/deployment.
+  README distinguishes initial local qualification from subsequent publication;
+    no push/deployment before explicit owner authorization.
+  Owner-selected Aurora1663376andGlacier1647220are served as matching
+    self-hosted photographs, with attribution, exact asset identity and
+    readable photo-coordinated palettes through switching and reload.
+  Exact authorized refinement workflow, Pages deployment and live assets
+    are verified separately from local checks and aesthetic acceptance.
 
 Completion evidence:
+  Selected-photo refinement passes39unit/24foundation checks, strict build
+    and370exact runtime hashes. All21affected actual browser cases pass,
+    including exact photo bytes/credit/reload, default actual-photo reading
+    contrast, ten-language opaque fallback and square responsive controls.
+    Actual C++ execution and desktop/tools/mobile captures reviewed; six
+    captioned WebP screenshots refreshed. Owner4177remains unchanged.
+    Hosted/public refinement qualification remains separate and pending.
+  Owner explicitly requests push. Source79792861fba9c1c50a4bdf6382e113ae22ac3de4
+    reaches remote main and exact successful workflow46210052489:
+    all136hosted browser cases pass after final button polish, and the
+    matching Pages deployment succeeds. Transparent logo raw bytes match.
+    The subsequent selected-photo refinement is not qualified by that run.
   Five features and Aurora/Glacier implemented; 39 unit/24 foundation checks,
     strict build and 370 exact runtime hashes pass.
   All 38 affected actual browser cases pass, including nine recipe runtimes,
@@ -41,9 +63,20 @@ Completion evidence:
     HTTP root924f1ad49db5a0ca0b0f4dbc93c6d87351279647504cffa1dc1ec6c72c6cd0bc
     and five entry/artwork assets independently match; old assets retained.
     No owner browser reload. README/guides distinguish local from public.
-  No owner acceptance, push or deployment claimed.
+  At the initial local-review milestone, no owner acceptance, push or
+    deployment was claimed. Later publication does not imply aesthetic approval.
 
 Completion log:
+  2026-11-29 - Convert exact supplied photos to3840x2160WebP, retain original
+    hashes/photographer links and superseded SVGs. Match both semantic palettes
+    to emerald/teal and icy cyan/slate; retain the contrast-focused glass defaults.
+    First browser command selects no tests because Windows paths are interpreted
+    as regular expressions; filename selectors correct the invocation.
+    All21actual affected cases then pass. Actual C++/desktop/tools/mobile
+    renders reviewed and six captioned encoded images refreshed.
+  2026-11-29 - Owner supplies Aurora1663376andGlacier1647220, requests
+    matching theme colors, then push and release monitoring. Reopen original
+    workstream43and retain its existing issue42/card identity.
   2026-11-29 - Owner requests autonomous local expansion, README and localhost;
     publication remains paused pending personal review.
   2026-11-29 - First affected gate: 22/37 pass; remaining cases stop at exact

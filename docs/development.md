@@ -33,7 +33,7 @@ hosting must also return CORS headers on JS/WASM assets.
 
 ### Local workbench
 
-The [workbench guide](workbench.md) documents the five new local-review features.
+The [workbench guide](workbench.md) documents the five workbench features.
 `src/workbench.ts` owns dialogs and guarded optional local stores;
 `src/workbench-state.ts` validates source imports, editor preferences and complete
 checkpoint snapshots. `src/recipes.ts` contains original programs, not network
@@ -48,14 +48,18 @@ saved history. Existing unreadable optional stores are write-protected until
 explicit reset/clear. Failed persistence is visible and does not manufacture a
 saved checkpoint. Preferences update Monaco without rewriting documents.
 Commands reuse existing action/disabled-state logic; F1 editor commands remain.
-All this remains local until owner review; do not infer push/Pages permission.
+The initial qualification was local-only; the owner subsequently authorized
+publication on 2026-11-29. Future changes still require their own applicable
+publication authority; passing tests alone does not grant push/Pages permission.
 
 Aurora/Glacier extend the existing theme pair/allowlists and finite wallpaper
-cache. Artwork presets use original SVG filenames and separate credit text;
-Pexels photo paths, attribution and Midnight cache identity remain unchanged.
+cache. The owner-selected Pexels photographs use the same self-hosted WebP path
+and photographer links as other photo presets. Changing from SVG to WebP gives
+existing browsers a distinct asset URL; superseded SVGs remain available for
+earlier builds. Midnight's explicit cache identity remains unchanged.
 Glacier has an intentional native 84/82 reading-tint exception. New theme IDs
-are not understood by the previous public parser: use Default when transferring
-an export to that older build.
+are not understood by pre-expansion parsers: use Default when transferring
+an export to one of those older builds.
 
 ### Appearance state
 
