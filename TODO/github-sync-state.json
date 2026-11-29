@@ -846,12 +846,12 @@
     "cotg-58": {
       "baseline": {
         "title": "[cotg-58] Current README media and ten-feature delivery",
-        "managed": "5d46fcb67e5363a12fb3aefb2fe2bdc876b2aa24b17f2fe0df680011954cebd5",
+        "managed": "c976334253619fb42f32d57bca6afb6cc64fbb2ebb6bd6f079d48f3b9551f632",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk8JSQ",
       "number": 57,

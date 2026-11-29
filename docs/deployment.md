@@ -4,22 +4,39 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Ten-tool expansion: qualified local review
+## Ten-tool expansion delivered
+
+Source **`3cba720c9be1f06a5e1cf5df165e2550676ae2ad`** passes exact
+[workflow 46303745590](https://github.com/Zanark/CompilerOTG/actions/runs/46303745590):
+all **176 hosted browser cases** pass in 9.9 minutes, alongside 59 unit /
+24 foundation checks, the strict build and 370 exact runtime hashes.
+Matching successful Pages deployment **8150686237** identifies that exact SHA.
+
+Ten public entry/assets and 25 exact raw GitHub documents/media/records
+independently match, including all eight refreshed GIFs and both Academia
+photographs. Public entry SHA256:
+`5c48878d708f6059e2897ed206229646f9e872d2e00341e3bbfe1068c0953521`.
+All **75 targeted actual-HTTPS cases pass in 5.5 minutes**: all ten Practice
+tools, all 122 executable DSA variants through nine real providers, current
+theme/reading/layout contracts, failures, cancellation, ownership and editor-only
+Java. This is not a full 176-case actual-HTTPS run or owner aesthetic acceptance.
 
 The owner's **http://127.0.0.1:4177/** preview now includes all ten
 [Practice tools](practice.md), the selected Academia photographs/palettes and
-corrected Console/theme-selector alignment. Immutable `2c0a7001` contains
-607 files; actual HTTP root
-`3ac637ae7fe09762c84a0a7d534da302ab9c66382ee051e77a6df4c1c0189a01`
-matches its promotion receipt. Older pinned builds remain available; the
-owner's browser is never reloaded or automated.
+corrected Console/theme-selector alignment. It serves the **exact successful
+Pages artifact**, immutable `c800484c`, 607 files. Actual HTTP roots and
+Aurora/Glacier/both Academia photographs independently match. Local served
+root SHA256:
+`f7c01ff7d884d4b5159e5e001cdd56984ccbf2de505a3e98c14eaa13495d9b2d`.
+Older pinned builds remain available; the owner's browser is never reloaded
+or automated.
 
 All 21 targeted browser cases pass, including actual cases/benchmarks in nine
 providers, explicit comparisons, failures, exclusive ownership, cancellation
 and normal-run recovery. The 59 unit / 24 foundation checks, strict build and
 370 exact runtime hashes pass. The complete **176-case browser gate passes
-in 10.2 minutes**, with protected owner snapshots unchanged. Final public
-release is still separate from this complete local qualification.
+in 10.2 minutes**, with protected owner snapshots unchanged. These local
+results preceded the separately verified hosted publication above.
 
 Eight current GIFs include refreshed execution/appearance showcases, switches
 between all five existing theme pairs and the ten-tool overview. Actual

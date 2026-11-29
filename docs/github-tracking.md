@@ -113,12 +113,20 @@ make its repository issues private.
   Local completion subsequently verifies original `cotg-49` through `cotg-57`
   Closed/completed/Done without replacement issues/cards; its immediate preview
   has nine no-op plans. The final targeted runtime gate qualifies47/48, whose
-  original issues/cards are now also verified Closed/completed/Done. Release58
-  remains Open/In progress until actual public/local artifact delivery.
+  original issues/cards are also verified Closed/completed/Done. At that local
+  checkpoint, release58 remains Open/In progress pending actual public delivery.
   Scoped three-item readback and repeat retain persistent backlinks with no
   creations/blockers; this is not a fresh verification of every older mapping.
   Receipts: `.todo-sync/eight-practice-local-{preview,apply,noop}.json` and
   `.todo-sync/ten-tools-source-{preview,apply,noop}.json`.
+  Complete source `3cba720` subsequently passes exact 176-case workflow
+  `46303745590`, matching successful Pages `8150686237` and all 75 targeted
+  actual-HTTPS cases. Local4177 serves its exact successful607-file artifact,
+  with actual roots/four photographs verified and no owner reload.
+  Final scoped apply verifies **all thirteen original47-59 mappings**
+  Closed/completed/Done and persistent local backlinks; immediate preview has
+  thirteen no-op plans, zero creations/blockers. Older mappings are not freshly
+  verified. Receipts: `.todo-sync/ten-tools-delivery-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

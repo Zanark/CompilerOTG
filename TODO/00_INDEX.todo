@@ -63,7 +63,7 @@ Tasks:
   cotg-55 | DONE | 55_DSA_QUICK_ACCESS.todo | Depends on cotg-46
   cotg-56 | DONE | 56_REGEX_PLAYGROUND.todo | Depends on cotg-46
   cotg-57 | DONE | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
-  cotg-58 | IN_PROGRESS | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
+  cotg-58 | DONE | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
   cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
 
 Acceptance criteria:
@@ -71,6 +71,17 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Complete source3cba720 passes exact workflow46303745590:176hosted cases/
+  9.9minutes,59unit/24foundation/strict build/370hashes; matching successful
+  Pages8150686237. Ten public entry/assets and25raw docs/media/records match.
+  Owner4177 serves its exact607-filec800484c artifact, root/4photos verified,
+  old pinned assets retained/no reload. All75targeted actual-HTTPS cases pass
+  in5.5minutes, including all10tools/122DSAvariants/nine real providers and
+  appearance/layout. All13requested workstreams47-59 are complete.
+  Final scoped apply verifies all13original issues Closed/completed, existing
+  Project items Done and persistent backlinks; immediate preview13no-op plans,
+  no creations/blockers. Other older mappings are not freshly verified.
+  Receipts .todo-sync/ten-tools-delivery-{preview,apply,noop}.json.
   All10feature workstreams47-56 and photo refinement57 are locally complete.
   Final21targeted actual-browser cases pass, including cases and benchmarks
   in all9providers, failure/normalization, locks/cancel/recovery and Java off.
@@ -80,7 +91,7 @@ Completion evidence:
   and owner browser untouched. Actual28-state capture/8currentGIFs reviewed;
   README covers24DSAs,10features and all5theme-pair switches. Original47/48
   Closed/completed/Done and58Open/In progress verified with persistent mappings;
-  immediate preview3no-op plans. Final public ten-feature release58 remains.
+  immediate preview3no-op plans. Those local results preceded release58above.
   Receipts .todo-sync/ten-tools-source-{preview,apply,noop}.json.
   Eight-tool checkpoint36cd728 successfully passes exact hosted
   workflow46301038202:164browser/56unit/24foundation/370hashes/strict build
