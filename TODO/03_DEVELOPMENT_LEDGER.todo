@@ -17,17 +17,38 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
-  2026-11-29 - Qualify44/45locally:46unit/24foundation/370runtime hashes and
-    strict build pass. Broad actual browser gate passes150/151in9.9minutes;
+  2026-11-29 - Publish source fb61242eef6e67da49328a691f81ccf24d5d86fa as
+    verified Zanark with required trailers / exact remote main readback.
+    Exact workflow 46264954143 passes 151 hosted browser cases in 10.5 minutes,
+    46 unit / 24 foundation / strict build / 370 hashes; matching Pages
+    8145520384 success identifies the exact SHA.
+    All 65 targeted actual HTTPS cases pass in 3.9 minutes, including all 122
+    DSA variants in 9 real runtimes, Java editor-only, new defaults/gain/pastel/
+    water, family switching/photo identity and native/opaque reading regressions.
+    Eight public entry/assets independently match; HTML normalizes Windows CR
+    only, binary compiled/media assets remain byte-exact. Exact successful
+    Pages artifact promoted to immutable fc429ad7 on 4177; local root 4e6053be /
+    public 96add91a and 3 theme photos independently verified. Prior assets
+    retained, no owner reload. Source 44/45 delivery complete; not full 151
+    actual HTTPS qualification or human acceptance.
+    Completion sync encounters GitHub HTTP 504 after a mutation has actually
+    completed. Inspect original issue state, then use bounded mapped-node
+    readback with the existing conflict/backlink/baseline checks; prohibit
+    further remote mutations during recovery. Original issues 43/44 read back
+    Closed/completed, their existing Project items Done, persistent backlinks
+    intact. Immediate repeat: two no-ops, no creations/blockers. Other mappings
+    are not reverified. Receipts: dsa-delivery-mapped-{reconciled,noop}.
+  2026-11-29 - Qualify 44/45 locally: 46 unit / 24 foundation / 370 runtime
+    hashes and strict build pass. Broad browser gate passes 150/151 in 9.9 minutes;
     only failure expects the intentionally superseded Sakura keyword color.
-    Correct that assertion; final44affected cases pass. Render review catches
+    Correct that assertion; final 44 affected cases pass. Render review catches
     code textarea font specificity; separate shared input styling from code
-    typography and verify actual monospace fields/all12DSA cases again.
-    Final immutable f0367f30is exercised through disposable4173, including
-    every122executable variant in9actual runtime batches. Final desktop/
+    typography and verify actual monospace fields / all 12 DSA cases again.
+    Final immutable f0367f30 is exercised through disposable 4173, including
+    all 122 executable variants in 9 actual runtime batches. Final desktop/
     graph/Sakura/mobile captures and encoded README/guide images reviewed.
-    Actual-photo4.5:1Sakura checks remain explicitly unboosted/native-tint,
-    separate from requested67/57/+79presentation. Protected4177unchanged;
+    Actual-photo 4.5:1 Sakura checks remain explicitly unboosted/native-tint,
+    separate from requested 67/57/+79 presentation. Protected 4177 unchanged;
     new code remains unpublished until exact hosted/live qualification.
   2026-11-29 - Owner requests a black-box-first, active-language DSA library
     and explicitly authorizes implementation/docs/push/monitoring. Research

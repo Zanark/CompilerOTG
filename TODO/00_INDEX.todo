@@ -49,19 +49,29 @@ Tasks:
   cotg-41 | DONE | 41_GLASS_TRANSPARENCY.todo | Depends on cotg-24, cotg-28
   cotg-42 | DONE | 42_TEXT_BRIGHTNESS.todo | Depends on cotg-41
   cotg-43 | DONE | 43_LOCAL_WORKBENCH_PREVIEW.todo | Depends on cotg-38, cotg-40, cotg-42
-  cotg-44 | IN_REVIEW | 44_DSA_WORKBENCH.todo | Depends on cotg-38, cotg-43
-  cotg-45 | IN_REVIEW | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
+  cotg-44 | DONE | 44_DSA_WORKBENCH.todo | Depends on cotg-38, cotg-43
+  cotg-45 | DONE | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
-  Workstreams44/45locally qualified:46unit/24foundation/370hashes/strict build,
-  150/151broad browser cases; one outdated Sakura assertion corrected and all
-  44affected cases pass. Final code-font correction passes12DSA cases again.
-  All122executable variants run through their real9browser providers.
-  Actual captured/encoded desktop/mobile media reviewed. Publication pending.
+  Source fb61242 delivers 44/45 through exact successful 151-case hosted
+  workflow 46264954143 and matching Pages 8145520384. All 65 targeted actual HTTPS
+  cases pass, including 122 DSA variants / nine runtimes and appearance. Eight
+  public entry/assets verified. Local 4177 exact released artifact fc429ad7
+  matches public; old assets retained, no owner reload. Aesthetic acceptance
+  remains separate.
+  Completion readback verifies original issues 43/44 Closed/completed, original
+  Project items Done and persistent backlinks; immediate repeat is two no-ops,
+  no creations/blockers. Other mappings are not reverified here.
+  Earlier local 44/45 qualification: 46 unit / 24 foundation / 370 hashes /
+  strict build, 150/151 broad browser cases; one outdated Sakura assertion
+  corrected and all 44 affected cases pass. Final code-font correction passes
+  12 DSA cases again. All 122 executable variants run through their real 9
+  browser providers. Actual captured/encoded desktop/mobile media reviewed.
+  These local results preceded the independently verified publication above.
   Photo-matched source e8e73aa passes exact 138-case hosted workflow
   46211802754 and matching Pages deployment. All 40 targeted actual HTTPS
   cases pass, including nine recipe runtimes and editor-only Java.

@@ -636,12 +636,12 @@
     "cotg-44": {
       "baseline": {
         "title": "[cotg-44] Language-aware DSA workbench",
-        "managed": "91dffc21619c314256bb834f0027cdb5e23c3a14dd33483bb5ddeec0579abf11",
+        "managed": "91cab185bd3585831ac5c32759300cc37a560cb2067d372d48c494c48a15d8b8",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "059f7e51"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjhN3ow",
       "number": 43,
@@ -651,12 +651,12 @@
     "cotg-45": {
       "baseline": {
         "title": "[cotg-45] Appearance defaults, extended text gain and synchronized local release",
-        "managed": "14a3bd06f26ef700179b550554382ddd8a3df8d81eb8e84487a8399c84f19395",
+        "managed": "627ed0d6a1e0135e7506e57e6a2a455cfdd9ebad8633ffc5994b0842718d11cd",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "059f7e51"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjhSiHQ",
       "number": 44,

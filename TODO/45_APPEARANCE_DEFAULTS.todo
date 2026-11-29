@@ -1,15 +1,15 @@
 Appearance defaults, extended text gain and synchronized local release
 Workstream-ID: cotg-45
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/44
-Status: IN_REVIEW
+Status: DONE
 Milestone: Preserve existing gain semantics and match the public preview
 Dependencies: cotg-42, cotg-43
 Purpose: Apply the owner's exact Default-theme appearance without changing named palettes.
 
 Tasks:
   Extend text gain to +200%; keep +0% at 1x and +100% at 2x.
-  Default theme only: wallpaper80%, glass98%, text+43%.
-  Sakura only: wallpaper67%, glass57%, text+79%; soften pink text to pastels.
+  Default theme only: wallpaper 80%, glass 98%, text +43%.
+  Sakura only: wallpaper 67%, glass 57%, text +79%; soften pink text to pastels.
   Preserve explicitly saved values and independent per-field user overrides.
   Remove Follow theme from the wallpaper chooser; retain legacy saved compatibility.
   Stretch the day/night scene's water drawing, not only its SVG box, to full width.
@@ -23,21 +23,28 @@ Acceptance criteria:
   Local preview uses the same deployed artifact and retains pinned prior assets.
 
 Completion evidence:
-  +200retains original0/100gain; Default80/98/+43 andSakura67/57/+79
+  +200% retains original 0/100 gain; Default 80/98/+43 and Sakura 67/57/+79
   are scoped by selector identity and per-field provenance; explicit saves
   retained. Legacy Follow theme migrated. Actual water path spans scene.
-  46unit/24foundation/strict build/370runtime hashes pass.
-  Final44affected browser cases pass after obsolete Sakura assertion update.
+  46 unit / 24 foundation / strict build / 370 runtime hashes pass.
+  Final 44 affected browser cases pass after obsolete Sakura assertion update.
   Actual-photo unboosted/native Sakura contrast passes separately from
   requested translucent/boosted defaults; arbitrary positive-gain contrast
   is not claimed. Final actual captures reviewed; no aesthetic acceptance.
-  Local4177matches exact published5a3382bartifact, including both photos.
-  New appearance publication is pending; final local will match that artifact.
+  Published fb61242 passes exact 151-case hosted workflow 46264954143 and
+  successful matching Pages 8145520384. All 65 targeted actual HTTPS cases
+  pass, including water path bounds, +200% gain/defaults/persistence/pastel and
+  existing family/contrast behavior. Eight public entry/assets match.
+  Local 4177 now matches this exact successful Pages artifact, immutable fc429ad7;
+  root and Aurora/Glacier/Sakura photos independently match. Old pinned assets
+  retained; no owner browser reload. Earlier 5a3382b parity remains history.
 
 Completion log:
+  2026-11-29 - Publish and qualify source fb61242, successful exact workflow /
+    matching Pages, 65 actual HTTPS cases and independently verified artifact parity.
   2026-11-29 - Local technical qualification complete, including theme-default
-    scope/persistence, legacy metadata,200%glyph gain and water path geometry.
+    scope/persistence, legacy metadata, +200% glyph gain and water path geometry.
   2026-11-29 - Owner requests extended text gain, exact public/local parity,
     screenshot defaults only for Default (not DeepSeaFoam), and removal of Follow theme.
-  2026-11-29 - Subsequent Sakura screenshots explicitly select67/57/+79 and
+  2026-11-29 - Subsequent Sakura screenshots explicitly select 67/57/+79 and
     pastel pink text accents. This is separate from the Default theme defaults.

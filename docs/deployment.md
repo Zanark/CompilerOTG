@@ -4,7 +4,35 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Local release parity and pending work
+## DSA workbench and scoped appearance release
+
+Source **`fb61242eef6e67da49328a691f81ccf24d5d86fa`** passes exact
+[workflow 46264954143](https://github.com/Zanark/CompilerOTG/actions/runs/46264954143):
+all **151 hosted browser cases** pass in 10.5 minutes, alongside 46 unit /
+24 foundation checks, the strict build and 370 exact runtime hashes.
+Matching successful Pages deployment **8145520384** identifies that exact SHA.
+
+All **65 targeted actual HTTPS cases** pass in 3.9 minutes: the 24-pattern DSA
+library executes every one of its 122 executable variants through nine real
+browser runtimes; Java's eight templates remain editor-only. Appearance
+checks cover +200% gain without rescaling, distinct Default/Sakura defaults,
+saved overrides, pastel accents, the painted water path's full width, theme
+pairing and existing native/opaque reading baselines. This is not a full
+151-case actual-HTTPS run or owner aesthetic acceptance.
+
+Eight public entry/assets independently match the qualified build and exact
+Git blobs. HTML is identical after removing Windows carriage returns; compiled
+JavaScript/CSS and media remain byte-exact. Public entry SHA256:
+`96add91a9bd87c71ddb674d50776071e8bcf2be8a94bc2b864748d50aa4d2d02`.
+
+The owner's **http://127.0.0.1:4177/** preview now serves the **exact successful
+Pages artifact**, not a dirty-source rebuild. Immutable build `fc429ad7`
+contains 604 files; root and Aurora/Glacier/Sakura photos independently match
+the public artifact. Older pinned assets remain available; promotion never
+reloads or automates the owner's browser. This supersedes the older parity
+checkpoint below.
+
+### Earlier local parity and qualification
 
 The owner reported that localhost still showed a snapshot preceding the photo
 release. On November29, the running immutable review server is updated from
@@ -14,9 +42,8 @@ Actual local/public entry hashes and both Aurora/Glacier photographs match that
 artifact. Promotion retains pinned older assets and does not reload the owner's
 browser. This is release parity, not a rebuild of uncommitted DSA/appearance work.
 
-Workstreams44/45 separately implement the language-aware DSA dock and the
-subsequent appearance requests. Until their release evidence is recorded, do
-not infer that the published site or stable local release contains them.
+At that earlier checkpoint, workstreams44/45 were still in progress.
+Their independently verified subsequent release is recorded above.
 
 Local qualification: 46 unit / 24 foundation checks, strict build and 370
 runtime hashes pass. The complete 151-case browser run passes 150 and exposes

@@ -1,7 +1,7 @@
 Language-aware DSA workbench
 Workstream-ID: cotg-44
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/43
-Status: IN_REVIEW
+Status: DONE
 Milestone: Research-backed plug-and-play problem-solving library
 Dependencies: cotg-38, cotg-43
 Purpose: Let learners select an appropriate reusable black box without first memorizing its syntax.
@@ -14,7 +14,7 @@ Tasks:
   Insert helpers with undo and size/ownership guards; keep examples in independent new tabs.
   Use the available width with responsive square themed glass panels.
   Verify executable variants and user interactions in disposable browser contexts.
-  Promote a complete qualified immutable candidate to the owner's4177preview
+  Promote a complete qualified immutable candidate to the owner's 4177 preview
     without reloading their browser; retain the preceding snapshot/assets.
   Update README/guides, synchronize original tracking and publish under explicit owner authority.
 
@@ -26,17 +26,27 @@ Acceptance criteria:
   Research scope, technical evidence, human approval and actual publication stay separate.
 
 Completion evidence:
-  24patterns/130native variants;122executable and8Java editor-only.
-  All12DSA browser cases pass, including every executable variant through
-  all9actual language runtimes;46unit/24foundation/strict build/370hashes pass.
-  Complete151-case local gate passes150and exposes one outdated Sakura-color
-  assertion. Corrected assertion passes in final44-case affected suite.
+  24 patterns / 130 native variants; 122 executable and 8 Java editor-only.
+  All 12 DSA browser cases pass, including every executable variant through
+  all 9 actual language runtimes; 46 unit / 24 foundation / strict build /
+  370 hashes pass.
+  Complete 151-case local gate passes 150 and exposes one outdated Sakura-color
+  assertion. Corrected assertion passes in final 44-case affected suite.
   Actual render review catches inherited sans code fonts; scoped monospace
-  correction passes all12DSA cases again. Final immutable f0367f30 verified.
+  correction passes all 12 DSA cases again. Final immutable f0367f30 verified.
   Actual desktop/graph/Sakura/mobile captures and encoded guide images reviewed.
-  Publication and owner acceptance remain separate; not yet published.
+  Published source fb61242eef6e67da49328a691f81ccf24d5d86fa passes exact
+  workflow 46264954143: all 151 hosted browser cases in 10.5 minutes, all other
+  gates and successful matching Pages deployment 8145520384.
+  All 65 targeted actual HTTPS cases pass, including all 122 executable variants.
+  Eight public entry/assets independently match qualified build/Git blobs.
+  Local 4177 uses the exact successful Pages artifact, immutable fc429ad7;
+  root and 3 theme photos independently match public/artifact. Old assets
+  retained; owner browser not reloaded. Owner aesthetic acceptance is separate.
 
 Completion log:
+  2026-11-29 - Authorized source publication and exact release monitoring
+    complete. Actual HTTPS qualification 65/65 passes; local matches artifact.
   2026-11-29 - Local technical qualification complete; awaiting authorized
     push/exact hosted release and actual HTTPS qualification.
   2026-11-29 - Owner explicitly also requests an updated local preview before
