@@ -193,6 +193,8 @@ let debugging = false;
 let paused = false;
 let running = false;
 let formattingActive = false;
+let practiceActive = false;
+let cancelPractice: (() => void) | undefined;
 let dsaWorkbench: ReturnType<typeof createDsaWorkbench> | undefined;
 let runSource: { tab: string; model: monaco.editor.ITextModel; source: string; version: number } | undefined;
 const errorDecorations = new Map<string, string[]>();
@@ -294,14 +296,14 @@ function renderBreakpoints() {
     button.innerHTML = icon('close');
     button.setAttribute('aria-label', `Remove breakpoint at line ${line}`);
     button.title = `Remove breakpoint at line ${line}`;
-    button.disabled = debugging;
+    button.disabled = debugging || practiceActive;
     button.onclick = () => toggleBreakpoint(line);
     chip.append(label, button);
     list.append(chip);
   }
 }
 function toggleBreakpoint(line = editor.getPosition()?.lineNumber) {
-  if (!supportsDebug() || debugging || line === undefined) return;
+  if (!supportsDebug() || debugging || practiceActive || line === undefined) return;
   const document = current.documents[current.active];
   const points = new Set(document.breakpoints ?? []);
   if (points.has(line)) points.delete(line);
@@ -415,7 +417,7 @@ function selectLanguage() {
   debugControls();
 }
 function selectTab(id: string) {
-  if (debugging || formattingActive) return;
+  if (debugging || formattingActive || practiceActive) return;
   if (id === 'primary') delete workspace.activeTab;
   else workspace.activeTab = id;
   current = tabState(id);
@@ -423,7 +425,7 @@ function selectTab(id: string) {
   save();
 }
 function updateTabControls() {
-  const locked = debugging || formattingActive;
+  const locked = debugging || formattingActive || practiceActive;
   element<HTMLButtonElement>('new-tab').disabled = locked;
   for (const id of ['rename-tab', 'download-tab']) element<HTMLButtonElement>(id).disabled = locked || !hasDocument();
   for (const button of element('code-tabs').querySelectorAll<HTMLButtonElement>('button')) {
@@ -432,7 +434,7 @@ function updateTabControls() {
   dsaWorkbench?.refresh();
 }
 function renameTab(id = tabId()) {
-  if (!hasDocument() || debugging || formattingActive) return;
+  if (!hasDocument() || debugging || formattingActive || practiceActive) return;
   const state = tabState(id);
   const file = languageFor(state.active).file;
   const extension = file.slice(file.lastIndexOf('.'));
@@ -497,7 +499,7 @@ function renderTabs() {
       close.title = `Close tab ${index + 1}`;
       close.tabIndex = selected ? 0 : -1;
       close.onclick = () => {
-        if (debugging || formattingActive || (running && id === runSource?.tab)) return;
+        if (debugging || formattingActive || practiceActive || (running && id === runSource?.tab)) return;
         const edited = languages.some(language => {
           const document = state.documents[language.id];
           return document.source !== language.sample || document.stdin !== '' || !!document.breakpoints?.length;
@@ -536,7 +538,7 @@ function renderTabs() {
 }
 element('rename-tab').onclick = () => renameTab();
 element('new-tab').onclick = () => {
-  if (debugging || formattingActive) return;
+  if (debugging || formattingActive || practiceActive) return;
   const id = crypto.randomUUID();
   const tab = { id, active: current.active, documents: newWorkspace().documents };
   const tabs = [...workspace.tabs ?? [], tab];
@@ -570,15 +572,17 @@ function debugControls() {
   element<HTMLButtonElement>('pause').disabled = !debugging || paused;
   element<HTMLButtonElement>('debug').disabled = !supportsDebug() || running || formattingActive;
   runButton.disabled = !hasDocument() || current.active === 'java' || running || formattingActive;
-  element<HTMLButtonElement>('format').disabled = !hasDocument() || debugging || formattingActive;
-  element<HTMLButtonElement>('copy').disabled = !hasDocument() || formattingActive;
-  element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging;
-  element<HTMLButtonElement>('reset').disabled = !hasDocument() || debugging;
+  element<HTMLButtonElement>('format').disabled = !hasDocument() || debugging || formattingActive || practiceActive;
+  element<HTMLButtonElement>('copy').disabled = !hasDocument() || formattingActive || practiceActive;
+  element<HTMLButtonElement>('toggle-breakpoint').disabled = !supportsDebug() || debugging || practiceActive;
+  element<HTMLButtonElement>('reset').disabled = !hasDocument() || debugging || practiceActive;
+  element<HTMLButtonElement>('import').disabled = practiceActive;
   element<HTMLButtonElement>('debug-example').disabled = running || formattingActive;
-  selector.disabled = !hasDocument() || debugging || formattingActive;
+  selector.disabled = !hasDocument() || debugging || formattingActive || practiceActive;
   stdin.disabled = !hasDocument();
-  stdin.readOnly = debugging;
-  editor.updateOptions({ readOnly: !hasDocument() || debugging, tabIndex: hasDocument() ? 0 : -1 });
+  stdin.readOnly = debugging || practiceActive;
+  const sourceLocked = !hasDocument() || debugging || practiceActive;
+  editor.updateOptions({ readOnly: sourceLocked, domReadOnly: sourceLocked, tabIndex: hasDocument() ? 0 : -1 });
   updateTabControls();
   renderBreakpoints();
 }
@@ -728,6 +732,7 @@ for (const command of ['continue', 'step'] as const) {
 }
 element('pause').onclick = () => execution.command('pause');
 stopButton.onclick = () => {
+  if (cancelPractice) { cancelPractice(); return; }
   execution.dispose();
   appendOutput('\nExecution stopped.\n', 'stderr');
   finish('Stopped');
@@ -737,7 +742,7 @@ for (const language of languages) {
   monaco.languages.registerDocumentFormattingEditProvider(language.id, {
     displayName: 'CompilerOTG formatter',
     async provideDocumentFormattingEdits(model, _options, token) {
-      if (debugging || formattingActive) throw new Error('Finish the active editor action before formatting.');
+      if (debugging || formattingActive || practiceActive) throw new Error('Finish the active editor action before formatting.');
       const version = model.getVersionId();
       formattingActive = true;
       debugControls();
@@ -762,7 +767,7 @@ element('format').onclick = () => {
   void editor.getAction('editor.action.formatDocument')?.run().catch(error => warn(`Format failed: ${errorText(error)}`));
 };
 element('copy').onclick = async () => {
-  if (!hasDocument() || formattingActive) return;
+  if (!hasDocument() || formattingActive || practiceActive) return;
   const language = languageFor(current.active);
   try {
     if (!navigator.clipboard) throw new Error('Clipboard access is unavailable in this browser/context.');
@@ -811,8 +816,9 @@ document.addEventListener('keydown', event => {
 addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run(); }
 });
-addEventListener('pagehide', () => { clearTimeout(saveTimer); save(); execution.dispose(); });
+addEventListener('pagehide', () => { clearTimeout(saveTimer); save(); cancelPractice?.(); execution.dispose(); });
 element('reset').onclick = () => {
+  if (practiceActive) return;
   if (confirm(`Replace your ${languageFor(current.active).name} code with its starter example?`)) {
     modelFor(current.active).setValue(languageFor(current.active).sample);
   }
@@ -842,12 +848,13 @@ element('export').onclick = () => {
   downloadFile('compilerotg.json', project, 'application/json');
 };
 element('download-tab').onclick = () => {
-  if (!hasDocument() || debugging || formattingActive) return;
+  if (!hasDocument() || debugging || formattingActive || practiceActive) return;
   downloadFile(tabFilename(current), current.documents[current.active].source, 'text/plain;charset=utf-8');
 };
 const fileInput = element<HTMLInputElement>('project-file');
 element('import').onclick = () => fileInput.click();
 function replaceProject(imported: typeof workspace) {
+  if (practiceActive) throw new Error('Finish or cancel practice execution before replacing the project.');
   clearTimeout(saveTimer);
   execution.dispose();
   if (running) finish('Stopped for project replacement');
@@ -874,14 +881,14 @@ fileInput.onchange = async () => {
     if (!file) return;
     if (file.size > MAX_IMPORT) throw new Error('Project exceeds the 2 MB import limit.');
     const imported = parseWorkspace(await file.text());
+    if (debugging || formattingActive || practiceActive) throw new Error('Finish debugging, formatting or practice execution before replacing the project.');
     if (!confirm('Replace all language documents with this imported project?')) return;
-    if (debugging || formattingActive) throw new Error('Finish debugging or formatting before replacing the project.');
     replaceProject(imported);
   } catch (error) { warn(`Import failed: ${errorText(error)} Your workspace was not replaced.`); }
   finally { fileInput.value = ''; }
 };
 function addSources(documents: SourceDocument[]) {
-  if (debugging || formattingActive) throw new Error('Finish debugging or formatting before opening source files.');
+  if (debugging || formattingActive || practiceActive) throw new Error('Finish debugging, formatting or practice execution before opening source files.');
   const additions = documents.map(document => {
     const documents = newWorkspace().documents;
     documents[document.language] = { source: document.source, stdin: '' };
@@ -915,7 +922,7 @@ function insertSource(source: string, marker?: string) {
 }
 const dsaCollection = createDsaCollection(warn);
 createWorkbench({
-  editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive,
+  editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive || practiceActive,
   addSources, replaceProject, warn,
   clearWarning,
   commands: () => [
@@ -963,6 +970,34 @@ const practiceTools = createPracticeTools({
     return { language: current.active, source: selection && !selection.isEmpty() ? model.getValueInRange(selection) : model.getValue() };
   },
   language: () => current.active,
+  acquire(cancel) {
+    if (!hasDocument() || running || debugging || formattingActive) throw new Error('Choose a code tab and finish execution/debugging/formatting first.');
+    if (current.active === 'java') throw new Error('Java is editor-only; no qualified execution provider is available.');
+    const program = current.documents[current.active];
+    if (program.source.length > MAX_SOURCE || program.stdin.length > MAX_INPUT) throw new Error('Source or input exceeds the workspace execution limit.');
+    const request = { language: current.active, source: program.source, stdin: program.stdin, base: new URL('./', document.baseURI).href, debug: false };
+    save();
+    running = practiceActive = true;
+    cancelPractice = cancel;
+    runSource = undefined;
+    started = performance.now();
+    stopButton.disabled = false;
+    element('run-state').textContent = 'Practice owns execution...';
+    element('run-state').classList.remove('failed');
+    element('elapsed').textContent = '';
+    debugControls();
+    let released = false;
+    return {
+      request,
+      release(message, failed = false) {
+        if (released) return;
+        released = true;
+        cancelPractice = undefined;
+        practiceActive = false;
+        finish(message, failed);
+      },
+    };
+  },
   openDsa: id => dsaWorkbench?.openPattern(id),
   applyInput(text) {
     if (!hasDocument() || debugging || formattingActive || running) throw new Error('Choose a code tab and finish execution/debugging/formatting first.');

@@ -681,12 +681,12 @@
     "cotg-47": {
       "baseline": {
         "title": "[cotg-47] Multi-case program verification",
-        "managed": "71f5bb343f51c02f42cdaed5bae62869a78e989c68ff1f12a36189fcdd243591",
+        "managed": "0fe98ecdf7e0542a0abce27144d962f581e7103dfb64ba43a2f156d1c5f406e4",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7gHw",
       "number": 46,
@@ -696,12 +696,12 @@
     "cotg-48": {
       "baseline": {
         "title": "[cotg-48] Bounded runtime benchmark",
-        "managed": "14f3b7571ef486a7aa0db8a8cfc287654ce27c882e60a267edcc4d86675d3506",
+        "managed": "9b171b3c60fca4c29d297f7f1fa04705474148c3bfbc7bf4d304129185a222bd",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "50e00ca7"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk7j8w",
       "number": 47,
@@ -846,12 +846,12 @@
     "cotg-58": {
       "baseline": {
         "title": "[cotg-58] Current README media and ten-feature delivery",
-        "managed": "7a351b26e51ff522e3d240ed2cf14ce8cd85287a70368c0c80efee6e47107a58",
+        "managed": "5d46fcb67e5363a12fb3aefb2fe2bdc876b2aa24b17f2fe0df680011954cebd5",
         "lifecycle": [
           "OPEN",
           null
         ],
-        "status": "3d11dc3e"
+        "status": "07e35a7d"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjk8JSQ",
       "number": 57,

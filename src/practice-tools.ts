@@ -1,6 +1,6 @@
 import { action } from './icons.ts';
 import { languageFor, type LanguageId } from './languages.ts';
-import { errorText } from './protocol.ts';
+import { errorText, type RunRequest } from './protocol.ts';
 import { dsaCatalogue } from './dsa-catalogue.ts';
 import { codePages } from './dsa-code-pages.ts';
 import { algorithmTrace, generateInput, nativeLiteral, patternQuestions, recommendPattern, type TraceStep } from './practice-models.ts';
@@ -8,9 +8,11 @@ import type { RegexResult } from './regex-worker.ts';
 import type { WorkbenchCommand } from './workbench.ts';
 import { createLocalStore } from './local-store.ts';
 import { parseSnippets, serializeSnippets, SNIPPETS_KEY, type DsaCollection, type PersonalSnippet } from './practice-state.ts';
+import { comparePracticeOutput, executePractice, parsePracticeCases, summarizePracticeSamples, type PracticeSample } from './practice-execution.ts';
 
 interface PracticeHost {
   language: () => LanguageId;
+  acquire: (cancel: () => void) => { request: RunRequest; release: (message: string, failed?: boolean) => void };
   applyInput: (text: string) => void;
   openDsa: (id: string) => void;
   collection: DsaCollection;
@@ -21,6 +23,8 @@ interface PracticeHost {
   clearWarning: (message: string) => void;
 }
 const tools = [
+  ['cases', 'Multi-case verification', 'Run a snapshot of the current program against 1..8 explicit JSON cases. Each needs stdin and expected strings; name is optional. Every case gets a fresh existing browser runtime. Exact stdout comparison is the default; optional normalization changes line endings and trailing whitespace only. Nonzero exits and runtime errors fail. Compilation/startup can be expensive; Cancel closes the owned runtime.'],
+  ['benchmark', 'Runtime benchmark', 'Run the current source and stdin through the real browser provider: optional one warmup, then 1..5 measured runs. Min/median/max use observed startup (before Running), active (after Running) and total wall time. Compilation may be in the active phase; these are not pure CPU/algorithm measurements. Cache state, browser load and isolation startup affect results. Failed or incomplete runs have no statistics.'],
   ['generator', 'Seeded input generator', 'Repeatable arrays, matrices, lowercase strings and simple undirected graphs. Output includes size headers; adapt it to your judge. Graphs may be disconnected.'],
   ['literals', 'Native sample literals', 'Validated JSON becomes a native expression for the active language. C/C++ support integer arrays/scalars and ASCII strings; C++ arrays need <vector>. C#/Java support arrays/scalars. SQLite supports scalars. Lua cannot preserve null. Numbers use JavaScript safe-integer precision.'],
   ['trace', 'Algorithm trace explorer', 'An illustration of a shipped algorithm, not a debugger for your program. Binary search needs sorted integers; BFS takes adjacency lists and a source vertex.'],
@@ -41,6 +45,13 @@ export function createPracticeTools(host: PracticeHost) {
       <div class="practice-picker"><select id="practice-tool" aria-label="Practice tool">${tools.map(([id, title]) => `<option value="${id}">${title}</option>`).join('')}</select><button id="practice-help" aria-label="About this practice tool">?</button><small id="practice-language"></small></div>
       <div class="practice-tabs" role="tablist" aria-label="Practice view"><button id="practice-tab-configure" role="tab" aria-selected="true">Configure</button><button id="practice-tab-results" role="tab" aria-selected="false" tabindex="-1">Results</button></div>
       <div id="practice-configure" role="tabpanel" aria-labelledby="practice-tab-configure">
+        <section id="practice-panel-cases" class="practice-panel" hidden>
+          <label>Stdout comparison<select id="practice-comparison"><option value="exact">Exact</option><option value="final-whitespace">Normalize line endings / trailing whitespace</option></select></label>
+          <label for="practice-cases">JSON cases: stdin and expected strings</label><textarea id="practice-cases" spellcheck="false" maxlength="128000">[{"name":"Example","stdin":"","expected":""}]</textarea>
+        </section>
+        <section id="practice-panel-benchmark" class="practice-panel" hidden>
+          <div class="practice-grid">${input('rounds', 'Measured runs (1..5)', '3')}<label>Warmup<select id="practice-warmup"><option value="1">One excluded run</option><option value="0">None</option></select></label></div>
+        </section>
         <section id="practice-panel-generator" class="practice-panel">
           <div class="practice-grid">
             <label>Shape<select id="practice-shape"><option value="array">Array</option><option value="sorted">Sorted array</option><option value="duplicates">Duplicate-heavy array</option><option value="matrix">Matrix</option><option value="string">Lowercase string</option><option value="graph">Undirected graph</option></select></label>
@@ -93,6 +104,7 @@ export function createPracticeTools(host: PracticeHost) {
   let selected: Tool = 'generator', busy = false, output = '', page = 0, ranges: [number, number][] = [[0, 0]];
   let steps: TraceStep[] = [], step = 0, recommended = '';
   let worker: Worker | undefined, timer: ReturnType<typeof setTimeout> | undefined, lastWarning: string | undefined;
+  let activeRun: { controller: AbortController; release: (message: string, failed?: boolean) => void } | undefined;
   const value = (id: string) => element<HTMLInputElement>(id).value;
   const number = (id: string) => {
     if (element<HTMLInputElement>(id).disabled) return 0;
@@ -101,6 +113,7 @@ export function createPracticeTools(host: PracticeHost) {
   };
   function report(message: string, failed = false) {
     element('status').textContent = message;
+    element('status').title = message;
     element('status').classList.toggle('failed', failed);
     if (failed) { lastWarning = message; host.warn(message); }
     else if (message && lastWarning) { host.clearWarning(lastWarning); lastWarning = undefined; }
@@ -237,10 +250,14 @@ export function createPracticeTools(host: PracticeHost) {
   function setBusy(next: boolean) {
     busy = next;
     picker.disabled = next;
-    element<HTMLButtonElement>('run').disabled = next;
+    element<HTMLButtonElement>('run').disabled = next || (['cases', 'benchmark'].includes(selected) && host.language() === 'java');
     element('cancel').hidden = !next;
   }
   function cancel() {
+    const operation = activeRun;
+    activeRun = undefined;
+    operation?.controller.abort();
+    operation?.release('Practice cancelled');
     if (timer !== undefined) clearTimeout(timer);
     timer = undefined;
     worker?.terminate(); worker = undefined;
@@ -249,9 +266,11 @@ export function createPracticeTools(host: PracticeHost) {
   }
   element('cancel').onclick = cancel;
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     cancel();
     if (element('explanation').matches(':popover-open')) element('explanation').hidePopover();
   });
+  addEventListener('pagehide', cancel);
   element('close').onclick = () => dialog.close();
   function regex() {
     const request = { pattern: value('pattern'), flags: value('flags'), text: value('regex-text') };
@@ -260,21 +279,84 @@ export function createPracticeTools(host: PracticeHost) {
     worker = current; setBusy(true); report('Matching in an isolated worker...');
     const stop = () => { if (timer !== undefined) clearTimeout(timer); timer = undefined; current.terminate(); worker = undefined; setBusy(false); };
     current.onmessage = (event: MessageEvent<RegexResult>) => {
+      if (worker !== current) return;
       stop();
       if ('error' in event.data) { report(`Regex failed: ${event.data.error}`, true); return; }
       result(JSON.stringify(event.data.matches, null, 2));
       report(`${event.data.matches.length} match(es).${event.data.truncated ? ' Preview truncated by match/group/text limits.' : ''}`);
     };
-    current.onerror = () => { stop(); report('Regex worker failed to load or execute.', true); };
+    current.onerror = () => { if (worker !== current) return; stop(); report('Regex worker failed to load or execute.', true); };
     timer = setTimeout(() => { stop(); report('Regex timed out after two seconds. Worker terminated; simplify the pattern or shorten the input.', true); }, 2000);
     current.postMessage(request);
+  }
+  async function runExecution(kind: 'cases' | 'benchmark') {
+    let operation: typeof activeRun, completion = 'Practice cancelled', failed = false;
+    try {
+      const cases = kind === 'cases' ? parsePracticeCases(value('cases')) : [];
+      const comparison = value('comparison');
+      if (comparison !== 'exact' && comparison !== 'final-whitespace') throw new Error('Choose a supported stdout comparison.');
+      const rounds = kind === 'benchmark' ? number('rounds') : 0, warmup = kind === 'benchmark' ? number('warmup') : 0;
+      if (kind === 'benchmark' && (!Number.isInteger(rounds) || rounds < 1 || rounds > 5 || ![0, 1].includes(warmup))) throw new Error('Choose 1..5 measured runs and zero or one warmup.');
+      const lease = host.acquire(cancel);
+      operation = { controller: new AbortController(), release: lease.release };
+      activeRun = operation;
+      const owned = operation;
+      setBusy(true); result('');
+      const execute = (stdin: string, phase: string) => executePractice({ ...lease.request, stdin }, owned.controller.signal, text => {
+        if (activeRun === owned) report(`${phase}: ${text}`);
+      });
+      if (kind === 'cases') {
+        const results: { name: string; stdin: string; expected: string; passed: boolean; actual: PracticeSample }[] = [];
+        for (const [index, item] of cases.entries()) {
+          report(`Case ${index + 1} / ${cases.length}: ${item.name}`);
+          const actual = await execute(item.stdin, `Case ${index + 1} / ${cases.length}`);
+          if (activeRun !== owned) return;
+          results.push({ ...item, passed: !actual.error && actual.exitCode === 0 && comparePracticeOutput(actual.stdout, item.expected, comparison), actual });
+          result(JSON.stringify({ comparison, cases: results }, null, 2));
+          if (actual.error) break;
+        }
+        const passed = results.filter(item => item.passed).length;
+        failed = passed !== cases.length;
+        completion = `${passed} / ${cases.length} passed${results.length < cases.length ? '; batch stopped after runtime failure' : ''}`;
+        report(completion, failed);
+      } else {
+        const samples: PracticeSample[] = [];
+        for (let index = 0; index < rounds + warmup; index++) {
+          const phase = index < warmup ? 'Warmup (excluded)' : `Measured run ${index - warmup + 1} / ${rounds}`;
+          report(phase);
+          const sample = await execute(lease.request.stdin, phase);
+          if (activeRun !== owned) return;
+          if (sample.error || sample.exitCode !== 0 || sample.activeMs === undefined) {
+            result(JSON.stringify({ phase, failure: sample }, null, 2));
+            completion = 'Benchmark failed'; failed = true;
+            report(`${completion}: ${sample.error || (sample.exitCode !== 0 ? `exit code ${sample.exitCode}` : 'No Running event; timing is incomplete.')}`, true);
+            return;
+          }
+          if (index >= warmup) samples.push(sample);
+        }
+        result(JSON.stringify({
+          timing: 'Observed wall milliseconds. Startup: before Running; active: after Running, possibly including compilation. Not pure CPU/algorithm time.',
+          warmupRunsExcluded: warmup, measuredRuns: rounds, summary: summarizePracticeSamples(samples), runs: samples,
+        }, null, 2));
+        completion = 'Benchmark complete'; report(`${completion}: ${rounds} measured run(s), ${warmup} warmup excluded.`);
+      }
+    } catch (error) {
+      if (operation && activeRun !== operation) return;
+      completion = kind === 'cases' ? 'Verification failed' : 'Benchmark failed'; failed = true;
+      result(JSON.stringify({ error: errorText(error) }, null, 2)); report(`${completion}: ${errorText(error)}`, true);
+    } finally {
+      operation?.release(completion, failed);
+      if (operation && activeRun === operation) { activeRun = undefined; setBusy(false); }
+    }
   }
   function run() {
     if (busy) return;
     output = ''; page = 0; recommended = '';
     if (selected === 'trace') steps = [];
     try {
-      if (selected === 'generator') {
+      if (selected === 'cases' || selected === 'benchmark') {
+        void runExecution(selected);
+      } else if (selected === 'generator') {
         const kind = value('shape');
         if (!['array', 'sorted', 'duplicates', 'matrix', 'string', 'graph'].includes(kind)) throw new Error('Choose a supported shape.');
         result(generateInput({
@@ -343,14 +425,16 @@ export function createPracticeTools(host: PracticeHost) {
     }
     output = ''; page = 0; recommended = ''; steps = [];
     element('language').textContent = languageFor(host.language()).name;
-    element('run').textContent = id === 'generator' ? 'Generate' : id === 'literals' ? 'Convert' : id === 'trace' ? 'Build trace' : id === 'guide' ? 'Find a pattern' : id === 'compare' ? 'Compare' : id === 'regex' ? 'Test regex' : 'Preview';
-    report(''); show('configure');
+    element('run').textContent = id === 'cases' ? 'Verify cases' : id === 'benchmark' ? 'Benchmark' : id === 'generator' ? 'Generate' : id === 'literals' ? 'Convert' : id === 'trace' ? 'Build trace' : id === 'guide' ? 'Find a pattern' : id === 'compare' ? 'Compare' : id === 'regex' ? 'Test regex' : 'Preview';
+    setBusy(false);
+    report(['cases', 'benchmark'].includes(id) && host.language() === 'java' ? 'Java is editor-only; no qualified execution provider.' : ''); show('configure');
   }
   picker.onchange = () => {
     const tool = tools.find(([id]) => id === picker.value);
     if (tool) select(tool[0]);
   };
   function open(id: Tool = selected) {
+    if (busy) cancel();
     const workbench = document.getElementById('workbench-dialog') as HTMLDialogElement;
     if (workbench.open) workbench.close();
     select(id);

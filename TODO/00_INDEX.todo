@@ -52,8 +52,8 @@ Tasks:
   cotg-44 | DONE | 44_DSA_WORKBENCH.todo | Depends on cotg-38, cotg-43
   cotg-45 | DONE | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
   cotg-46 | DONE | 46_COMPACT_DSA_UI.todo | Depends on cotg-44, cotg-45
-  cotg-47 | READY | 47_PRACTICE_TEST_CASES.todo | Depends on cotg-46
-  cotg-48 | READY | 48_RUNTIME_BENCHMARK.todo | Depends on cotg-47
+  cotg-47 | DONE | 47_PRACTICE_TEST_CASES.todo | Depends on cotg-46
+  cotg-48 | DONE | 48_RUNTIME_BENCHMARK.todo | Depends on cotg-47
   cotg-49 | DONE | 49_SEEDED_TEST_DATA.todo | Depends on cotg-46
   cotg-50 | DONE | 50_NATIVE_LITERAL_CONVERTER.todo | Depends on cotg-46
   cotg-51 | DONE | 51_PERSONAL_SNIPPETS.todo | Depends on cotg-46
@@ -63,7 +63,7 @@ Tasks:
   cotg-55 | DONE | 55_DSA_QUICK_ACCESS.todo | Depends on cotg-46
   cotg-56 | DONE | 56_REGEX_PLAYGROUND.todo | Depends on cotg-46
   cotg-57 | DONE | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
-  cotg-58 | NOT_STARTED | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
+  cotg-58 | IN_PROGRESS | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
   cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
 
 Acceptance criteria:
@@ -71,7 +71,21 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
-  Local49-57 are complete: eight actual Practice features and existing
+  All10feature workstreams47-56 and photo refinement57 are locally complete.
+  Final21targeted actual-browser cases pass, including cases and benchmarks
+  in all9providers, failure/normalization, locks/cancel/recovery and Java off.
+  59unit/24foundation/strict build/370hashes and all176browser cases pass
+  (10.2minutes), with protected owner snapshots unchanged.
+  Current607-file2c0a7001 promoted4177, HTTP/root verified, old builds retained
+  and owner browser untouched. Actual28-state capture/8currentGIFs reviewed;
+  README covers24DSAs,10features and all5theme-pair switches. Original47/48
+  Closed/completed/Done and58Open/In progress verified with persistent mappings;
+  immediate preview3no-op plans. Final public ten-feature release58 remains.
+  Receipts .todo-sync/ten-tools-source-{preview,apply,noop}.json.
+  Eight-tool checkpoint36cd728 successfully passes exact hosted
+  workflow46301038202:164browser/56unit/24foundation/370hashes/strict build
+  and deploy job; not the final ten-feature release. Earlier49-57 qualification:
+  eight actual Practice features and existing
   Academia-photo/palette refinement. 56unit/24foundation pass. Broad
   eight-tool browser gate163/164 had one invalid option assertion; corrected
   final nine-case Practice suite passes. Affected44-case appearance/tools
@@ -79,7 +93,7 @@ Completion evidence:
   Final compact launcher regression also passes320x568/900x420, and actual
   dark/light renders reviewed. Immutable607-file f918a496 promoted4177 with
   HTTP/root match and old assets retained, no owner reload. No final-full164,
-  human acceptance or public ten-feature release is claimed;47/48/58 remain.
+  human acceptance or public ten-feature release was claimed at that checkpoint.
   Exact b76ded alignment workflow46296580132/deploy job succeed.
   Scoped49-57 sync independently verifies all9original issue/item pairs
   Closed/completed/Done with persistent backlinks; immediate preview9no-ops,

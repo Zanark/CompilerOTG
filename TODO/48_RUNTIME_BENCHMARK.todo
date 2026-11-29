@@ -1,7 +1,7 @@
 Bounded runtime benchmark
 Workstream-ID: cotg-48
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/47
-Status: READY
+Status: DONE
 Milestone: Feature 2 of 10 - measure repeated execution
 Dependencies: cotg-47
 Purpose: Compare repeated runs of the current solution without editing source.
@@ -13,6 +13,15 @@ Acceptance criteria:
   Compilation/startup and active execution are labelled separately.
   Failed runs cannot produce a success-shaped benchmark.
 Completion evidence:
-  Planned; no implementation or qualification claimed.
+  Implemented zero/one warmup and1..5measured sequential real runs, observed
+  pre/post-Running and total timings, individual samples and min/median/max.
+  Failed/incomplete runs have no statistics. Final59unit/strict build/370hashes
+  pass and all21targeted actual-browser cases pass, including two cases plus
+  excluded warmup/two measured runs in every real provider. Error paths produce
+  no median; SQL preserves empty-stdin/fresh-database semantics.
+  Actual current results captured/reviewed. Qualified2c0a7001 is HTTP-verified
+  on4177; complete public release belongs to cotg-58, not inferred here.
 Completion log:
+  2026-11-30 - Local feature complete; no pure CPU/complexity claim.
+  2026-11-30 - Timings explicitly include provider/compilation/cache effects.
   2026-11-29 - Counted separately from output-based multi-case verification.

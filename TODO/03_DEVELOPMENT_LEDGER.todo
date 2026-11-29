@@ -17,6 +17,32 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-30 - Complete final application gate passes176/176actual-browser
+    cases in10.2minutes on isolated immutable2c0a7001. Agent candidate stopped;
+    protected snapshots/owner preview unchanged.59unit/24foundation/strict
+    build/370runtime hashes and current encoded media also pass. This qualifies
+    the complete local expansion, not its pending public release.
+  2026-11-30 - Corrected runtime gate21/21passes, including actual cases and
+    warmup/benchmarks for all9providers, nonzero exits versus provider errors,
+    SQL empty stdin/fresh DB, exclusive mutation locks, cancel/close/centralStop,
+    next normal-run recovery, malformed settings and editor-only Java.
+    Explicit native DOM readonly supplements Monaco's existing lock. Current
+    607-file2c0a7001 promoted4177, HTTP/root3ac637ae verified, old pinned
+    assets retained/no owner reload.59unit/strict build/370hashes pass.
+    Actual28-state capture produces all8currentGIFs,5pair switches and updated
+    gallery/DSA/runtime/snippet images; encoded contact sheet reviewed. Hash
+    receipt proves both originally trackedGIFs changed. README shows all24DSAs
+    and all10features. Initial doc-link check raced encoding; after assets
+    completed,24foundation tests pass. Complete176browser gate still running.
+  2026-11-30 - Eight-tool36cd728 passes exact hosted46301038202:
+    all164browser cases,56unit,24foundation,strict build/370hashes and deploy.
+    Remaining runtime-tool gate initially18/21: eight providers pass actual
+    sequential cases/benchmarks. SQL fixture wrongly supplied stdin, JS uncaught
+    exception uses real nonzero exit rather than provider-error event, and
+    Monaco source readonly did not imply a native aria-readonly attribute.
+    Preserve SQL's existing rejection, correct fixture/event expectations and
+    expose native DOM readonly alongside Monaco locks. Corrected gate running;
+    no success-shaped statistics, final ten-feature delivery or new language.
   2026-11-30 - Complete local49-57: seeded data, native literals, explicit
     snippets, algorithm traces, decision guide, comparison, stable-ID DSA
     pins/recents and terminable-worker regex; existing Academia photographs

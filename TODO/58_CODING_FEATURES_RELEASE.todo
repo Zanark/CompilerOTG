@@ -1,7 +1,7 @@
 Current README media and ten-feature delivery
 Workstream-ID: cotg-58
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/57
-Status: NOT_STARTED
+Status: IN_PROGRESS
 Milestone: Updated local review and verified remote release
 Dependencies: cotg-47, cotg-48, cotg-49, cotg-50, cotg-51, cotg-52, cotg-53, cotg-54, cotg-55, cotg-56, cotg-57, cotg-59
 Purpose: Document and deliver the complete expansion without changing the existing UI identity.
@@ -15,6 +15,20 @@ Acceptance criteria:
   README explains all DSA entries and new features with current captioned media.
   Local4177 and public Pages match the final successful artifact; owner tab untouched.
 Completion evidence:
-  Planned; no new publication claimed.
+  Eight-tool/Academia checkpoint36cd728 is pushed as verified Zanark. Exact
+  workflow46301038202 succeeds with164hosted browser cases,56unit,24foundation,
+  strict build and370runtime hashes; exact deploy job succeeds. Local4177
+  is now HTTP-verified2c0a7001 with all10tools, old builds retained/no reload.
+  Final21targeted cases pass, including both runtime tools in all9providers.
+  59unit/24foundation pass; strict build/370hashes pass. Complete176browser
+  gate passes in10.2minutes, protected owner snapshots unchanged. Actual28-state capture
+  covers5theme pairs, JS/TS runs, real C#breakpoint/step/continue and10tools.
+  Both old trackedGIFs changed, five pairGIFs and PracticeGIF added:8validated
+  GIFs/12.5MB. Encoded theme/result contact sheet reviewed. README enumerates
+  all24shipped blocks, captioned pair switches and10unique feature additions.
+  No complete ten-feature delivery or final artifact parity claimed.
 Completion log:
+  2026-11-30 - Complete176-case local application gate passes; public delivery next.
+  2026-11-30 - Current media produced/reviewed, complete qualification running.
+  2026-11-30 - Partial milestone published; final expansion/media still active.
   2026-11-29 - Owner authorizes autonomous implementation and local/remote delivery.

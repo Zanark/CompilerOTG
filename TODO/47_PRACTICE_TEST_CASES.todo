@@ -1,7 +1,7 @@
 Multi-case program verification
 Workstream-ID: cotg-47
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/46
-Status: READY
+Status: DONE
 Milestone: Feature 1 of 10 - verify a solution against several inputs
 Dependencies: cotg-46
 Purpose: Run the current source against bounded stdin/expected-output cases.
@@ -14,6 +14,19 @@ Acceptance criteria:
   Java stays editor-only; no concurrent normal/debug/practice execution.
   Actual browser cases exercise success, mismatch, errors and cancellation.
 Completion evidence:
-  Planned; no implementation or qualification claimed.
+  Implemented bounded case parsing, explicit comparison modes, cancellable
+  real Execution adapter and exclusive editor/input/execution lease.
+  Final59unit/strict build/370hashes pass. All21targeted actual-browser cases
+  pass, including cases/benchmarks in all9providers, explicit comparisons,
+  failure handling, cancel/close/Stop, native readonly/input locks, normal-run
+  recovery, ownership refusal and Java disabled. Actual current capture reviewed.
+  Qualified607-file2c0a7001 promoted4177 with HTTP/root verification and old
+  assets retained; no owner reload. Complete release remains cotg-58.
 Completion log:
+  2026-11-30 - Local feature complete on actual providers, not model fixtures.
+  2026-11-30 - Initial21-case gate18pass, including eight actual providers.
+    Correct SQL fixture to preserve the existing empty-stdin rule and distinguish
+    nonzero program exit from provider failure. Native DOM readonly is now
+    explicit alongside Monaco's source lock; corrected qualification running.
+  2026-11-30 - Runtime UI integrated without a new provider or navbar row.
   2026-11-29 - Owner requests ten distinct usable coding features, TODOs first.

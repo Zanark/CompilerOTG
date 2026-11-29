@@ -114,12 +114,13 @@ preferences are separate from project backups and checkpoints.*
 
 ## 6. Practice tools
 
-**Practice** adds a paginated launcher for seeded input generation, native sample
+**Practice** adds a paginated launcher for multi-case verification, actual runtime
+benchmarking, seeded input generation, native sample
 literals, personal snippets, algorithm traces, the pattern decision guide,
 contract comparison, DSA quick access and isolated regex matching. The same
 tools are searchable in the command palette. [Usage and limits](practice.md).
 
-## Aurora and Glacier photos
+## Existing theme photographs
 
 The existing **Academia** pair now uses the owner's selected library/coffee
 photographs: Juri Schick **16811482** and the Pexels account **ioanamtc / 4346325**.

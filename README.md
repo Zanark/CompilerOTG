@@ -22,11 +22,13 @@ Nine languages. Browser-local execution. No execution server.
 
 ![Captured dark and light whole-site themes](docs/assets/appearance.gif)
 
-*Four theme pairs, adjustable frosted glass and text brightness, pastel accents, independent tabs and draggable panes.*
+*Five existing theme pairs, adjustable frosted glass, pastel accents and independent panes.
+GIFs sequence actual captured UI states, rather than continuous screen recordings.*
 
-![Academia, Campfire, Midnight, Plum and Sakura workspace gallery](docs/assets/theme-gallery.webp)
+![All five current dark/light theme pairs](docs/assets/theme-gallery.webp)
 
-*DeepSeaFoam/Harbor Daylight, moonlit Midnight/ember-red Campfire, Plum/Sakura and Academia.*
+*All five pairs: DeepSeaFoam/Harbor Daylight, refreshed Academia, Midnight/Campfire,
+Plum/Sakura and Aurora/Glacier.*
 
 **Run:** JavaScript · TypeScript · Python · C · C++ · C# · PHP · Lua · SQLite.
 **Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).
@@ -48,6 +50,26 @@ Examples open as new independent tabs; nothing runs or replaces your code.
 with focused C/C++/PHP/Lua/SQLite coverage and editor-only Java. Frequency maps,
 sets, stacks, queues, heaps, binary search, ranges, DP, graphs, DSU, strings and
 number theory. Unsupported combinations are explicit, not translated guesses.
+
+| Family | Every shipped building block |
+|---|---|
+| Containers | Frequency map, hash set, bracket stack, FIFO queue, min-heap extraction |
+| Search and arrays | Lower bound, prefix sums, fixed sliding window, sorted two pointers, hash-map two sum, monotonic next-greater stack |
+| Dynamic programming | Kadane, strict LIS length, 0/1 subset sum |
+| Graphs | BFS distances, iterative DFS reachability, Kahn ordering, DSU, dense Dijkstra |
+| Number theory | Euclidean GCD, modular binary power, sieve |
+| Strings and range structures | KMP prefix function, Fenwick tree |
+
+**122 variants execute through the nine existing providers; eight Java templates
+remain editor-only.** Each block includes its input/output contract, complexity,
+pitfalls and a simple explanation. These are the shipped 24, not the entire
+algorithm survey or a claim that every pattern exists in every language.
+
+![Current paginated DSA library browser](docs/assets/dsa-library.webp)
+
+*Browse one compact page at a time; the table above enumerates all 24 shipped
+blocks. Roadmap filters and active-language availability remain separate.*
+
 The square-glass dock shares the editor/console height. Lists and code use
 pages; smaller screens use Library / Editor / Console tabs instead of stacking
 long windows. Extra help stays in tooltips, and notifications have close buttons.
@@ -67,13 +89,23 @@ been implemented. Correct problem modeling and input assumptions still matter.
 **Workspace tools / Practice**, or **Ctrl/Cmd + Shift + P**, opens compact,
 paginated tools without another navbar row:
 
-Seeded inputs · JSON-to-native literals · Personal snippet shelf · Step-by-step
+Multi-case verification · Actual runtime benchmarks · Seeded inputs ·
+JSON-to-native literals · Personal snippet shelf · Step-by-step
 algorithm traces · DSA decision guide · Contract comparison · Favorite/recent
 DSA blocks · Worker-isolated regex playground.
 
 Nothing automatically replaces or runs your program. Full-result copy includes
 hidden pages; saved fragments are explicit, language-aware and browser-local.
+Verification runs up to eight stdin/expected-output cases. Benchmarks use up to
+five measured real runs with an optional excluded warmup, label startup/active/
+total wall time honestly, and never summarize failed executions. Both preserve
+your code/input and support cancellation; Java remains editor-only.
 [Usage, privacy and precise bounds](docs/practice.md).
+
+![All ten compact Practice tools in the current browser build](docs/assets/practice-tools.gif)
+
+*Actual results and controls for all ten additions, including real verification
+and benchmark runs; no new themes, languages or file manager counted as features.*
 
 ## Appearance settings
 
@@ -96,6 +128,36 @@ full-width water in the sun/moon scene. Console and Standard input headings
 use 18px Consolas, 50% larger than before. The theme selector now follows
 the Console frame's left edge when panes resize.*
 
+The existing **Academia** pair uses the selected library and coffee photographs:
+charcoal/iron-green, brass and parchment at night; cream, latte and espresso by
+day. Source/encoded hashes and filename-based Pexels attribution are retained in
+the [credits manifest](public/wallpapers/credits.json), alongside preserved older assets.
+
+<details>
+<summary>Switch every existing dark/light theme pair</summary>
+
+![DeepSeaFoam and Harbor Daylight switching](docs/assets/theme-switch-coastal.gif)
+
+*Coastal: dark DeepSeaFoam and light Harbor Daylight.*
+
+![Dark and Light Academia switching with the selected photographs](docs/assets/theme-switch-academia.gif)
+
+*Academia: the selected library and coffee photographs, with coordinated reading colors.*
+
+![Midnight and Campfire switching](docs/assets/theme-switch-midnight-campfire.gif)
+
+*Midnight and Campfire: moonlit blues and warm ember-red glass.*
+
+![Plum and Sakura switching](docs/assets/theme-switch-plum-sakura.gif)
+
+*Plum and Sakura: dark plum and pastel blossoms, preserving Sakura's selected defaults.*
+
+![Aurora and Glacier switching](docs/assets/theme-switch-aurora-glacier.gif)
+
+*Aurora and Glacier: emerald northern lights and pale icy cyan.*
+
+</details>
+
 ## Workspace tools
 
 Open the four-square **Workspace tools** button in the editor's file toolbar.
@@ -108,7 +170,7 @@ workflow records which revision has passed and reached Pages.
 4. **Code recipes** — ten original examples: nine executable languages plus editor-only Java, always opened in new tabs.
 5. **Editor preferences** — persistent font size, wrapping, minimap, whitespace and line-number controls.
 
-**Two new themes:** emerald/teal **Aurora** and icy cyan/slate **Glacier**, paired
+**The existing fifth pair:** emerald/teal **Aurora** and icy cyan/slate **Glacier**, paired
 through the sun/moon control. Their colors match the owner's selected northern-lights
 and glacier photographs, hosted locally with Pexels attribution. Square frosted tools,
 searchable cards and clearer action hierarchy extend the existing glass style

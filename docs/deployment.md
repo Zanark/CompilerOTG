@@ -4,7 +4,35 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Compact roadmap workspace release
+## Ten-tool expansion: qualified local review
+
+The owner's **http://127.0.0.1:4177/** preview now includes all ten
+[Practice tools](practice.md), the selected Academia photographs/palettes and
+corrected Console/theme-selector alignment. Immutable `2c0a7001` contains
+607 files; actual HTTP root
+`3ac637ae7fe09762c84a0a7d534da302ab9c66382ee051e77a6df4c1c0189a01`
+matches its promotion receipt. Older pinned builds remain available; the
+owner's browser is never reloaded or automated.
+
+All 21 targeted browser cases pass, including actual cases/benchmarks in nine
+providers, explicit comparisons, failures, exclusive ownership, cancellation
+and normal-run recovery. The 59 unit / 24 foundation checks, strict build and
+370 exact runtime hashes pass. The complete **176-case browser gate passes
+in 10.2 minutes**, with protected owner snapshots unchanged. Final public
+release is still separate from this complete local qualification.
+
+Eight current GIFs include refreshed execution/appearance showcases, switches
+between all five existing theme pairs and the ten-tool overview. Actual
+28-state captures and encoded contact review support the documentation; these
+are sampled UI states, not continuous screen recordings or owner acceptance.
+
+Earlier eight-tool checkpoint `36cd728199d0e3e1b195219e9a25222daee1d97d`
+passes exact [workflow 46301038202](https://github.com/Zanark/CompilerOTG/actions/runs/46301038202):
+164 hosted browser / 56 unit / 24 foundation checks, strict build and all
+370 hashes, with a successful matching deploy job. That partial publication
+does not qualify the remaining two runtime tools.
+
+## Preceding compact roadmap workspace release
 
 Source **`27881590f78f0f16dae446d1ce2d45ff9cb003dd`** passes exact
 [workflow 46277464758](https://github.com/Zanark/CompilerOTG/actions/runs/46277464758):

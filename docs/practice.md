@@ -6,6 +6,66 @@ The launcher is paginated; each tool has Configure/Results tabs, closable **?**
 help and a close button. Results use pages; **Copy complete result** copies every
 page, not only the visible text. Nothing runs or replaces source on opening a tool.
 
+## Multi-case verification
+
+Run a single snapshot of the current source/language against **1..8 cases**:
+
+```json
+[
+  {"name": "Small input", "stdin": "21\n", "expected": "42\n"},
+  {"name": "Larger input", "stdin": "42\n", "expected": "84\n"}
+]
+```
+
+Each case starts a fresh instance of the existing browser-local provider.
+The program must read the specified stdin; SQLite requires **empty stdin** and
+executes editor SQL against a fresh in-memory database, not an invented stdin
+API. Results include actual stdout, stderr, exit status,
+errors, expected output and pass/fail. A nonzero exit always fails. A runtime
+provider/transport/startup error stops the remaining batch rather than repeatedly
+retrying compiler startup. A nonzero program exit is recorded per case; later
+cases still run, since their different inputs might succeed.
+
+**Exact** compares stdout character-for-character as a JavaScript string. Optional
+**Normalize line endings / trailing whitespace** changes CRLF/CR to LF and trims
+only the end of the entire output. It does not erase leading or interior spaces.
+Case JSON is at most 128,000 characters; stdin/expected strings at most 64,000
+each, names at most 60. An empty input or expected output is valid.
+
+![Actual two-case verification result](assets/practice-cases.webp)
+
+*Two real browser-local executions pass. Results preserve each case's actual
+output and exit status; copying includes pages not currently visible.*
+
+## Runtime benchmark
+
+Choose **1..5 measured runs**, optionally preceded by **one excluded warmup**.
+The current source and stdin are snapshotted once. Each run uses a fresh runtime;
+browser downloads/caches, machine load and provider initialization still affect it.
+The result includes individual actual outputs/timings and min/median/max for:
+
+- **Startup:** observed time before the provider's first Running event.
+- **Active:** observed time after Running until completion; compilation may occur
+  here, depending on the provider. This is not pure CPU or algorithm time.
+- **Total:** observed wall time from starting the isolated execution to completion.
+
+Failed/nonzero/incomplete runs, including warmup, abort the benchmark and show the
+failure instead of statistics. This measures the selected browser/runtime lane;
+it does not establish asymptotic complexity or compare different providers fairly.
+
+Both tools take exclusive execution ownership. Editor/input, document-changing
+actions, normal Run and debug are locked until completion. **Cancel**, dialog
+close and page exit dispose the owned runtime. The central Stop handler also
+routes to that owner rather than a previous normal run. Source/input remain
+unchanged, earlier Console output is retained, and normal execution is restored.
+Every existing executable provider is used as-is; Java stays editor-only.
+Each run retains the existing four-minute startup / 15-second active limit.
+
+![Actual runtime benchmark result](assets/practice-benchmark.webp)
+
+*Two measured JavaScript executions, with real individual samples and
+startup/active/total min/median/max. These wall timings are not CPU benchmarks.*
+
 ## Reproducible inputs
 
 The **Seeded input generator** creates arrays, sorted arrays, duplicate-heavy
@@ -46,6 +106,11 @@ the current program alone. No automatic source collection or upload is performed
 Storage belongs to this browser/profile, is not encrypted and is not cloud-backed.
 Malformed data is preserved until explicit reset; failed writes are reported and
 never shown as saved.
+
+![Explicit language-tagged personal fragment](assets/practice-snippets.webp)
+
+*A deliberately saved JavaScript fragment, not automatic collection of edits.
+Preview, copy and one-step-Undo insertion do not replace the current program.*
 
 ## Algorithm traces
 
@@ -94,15 +159,21 @@ flowchart TD
     B --> C[Bounded models and canonical DSA contracts]
     B --> D[Explicit guarded browser-local stores]
     B --> E[Disposable regex worker]
+    B --> H[Exclusive execution lease and source/input snapshot]
+    H --> I[Sequential fresh existing runtime instances]
+    I --> J[Real stdout comparison or observed timing summary]
     C --> F[Paginated preview and complete-result copy]
     D --> F
     E --> F
-    F --> G[Explicit input application or undoable fragment insertion]
+    J --> F
+    F --> G[Eligible results: explicit input application or undoable insertion]
 ```
 
 `src/practice-tools.ts` owns the UI, `practice-models.ts` the deterministic
 models, `practice-state.ts` the snippet/collection schemas and `local-store.ts`
 the shared malformed/quota protection also used by existing workbench storage.
+`practice-execution.ts` validates cases, compares output and summarizes actual
+execution events; `main.ts` owns the exclusive lease and editor controls.
 `regex-worker.ts` owns bounded matching. No dependency, language or theme was
 added. Local model, browser and publication evidence belong to the numbered
 workstreams and release records, not an inference from this implementation.

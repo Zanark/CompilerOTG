@@ -110,6 +110,15 @@ make its repository issues private.
   original issues/Project items with matching initial stages and persistent
   local backlinks. Receipt: `.todo-sync/ten-features-plan-apply.json`.
   This is actual planning synchronization, not completed feature delivery.
+  Local completion subsequently verifies original `cotg-49` through `cotg-57`
+  Closed/completed/Done without replacement issues/cards; its immediate preview
+  has nine no-op plans. The final targeted runtime gate qualifies47/48, whose
+  original issues/cards are now also verified Closed/completed/Done. Release58
+  remains Open/In progress until actual public/local artifact delivery.
+  Scoped three-item readback and repeat retain persistent backlinks with no
+  creations/blockers; this is not a fresh verification of every older mapping.
+  Receipts: `.todo-sync/eight-practice-local-{preview,apply,noop}.json` and
+  `.todo-sync/ten-tools-source-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

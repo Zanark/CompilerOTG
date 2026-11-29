@@ -135,7 +135,7 @@ test('practice controls fit narrow and short viewports, keyboard tabs work and t
   await expect(page.locator('#practice-dialog')).toBeVisible();
   for (const viewport of [{ width: 320, height: 568 }, { width: 900, height: 420 }]) {
     await page.setViewportSize(viewport);
-    for (const id of ['generator', 'literals', 'trace', 'guide', 'compare', 'regex', 'snippets', 'quick-access']) {
+    for (const id of ['cases', 'benchmark', 'generator', 'literals', 'trace', 'guide', 'compare', 'regex', 'snippets', 'quick-access']) {
       await tool(page, id);
       expect(await page.locator('#practice-dialog').evaluate(dialog => {
         const bounds = dialog.getBoundingClientRect();
