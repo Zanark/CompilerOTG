@@ -9,11 +9,14 @@ plugin installer, problem scraper or guarantee of a correct LeetCode submission.
 
 1. Identify what the problem needs: membership, counts, a frontier, range totals,
    an ordering, connectivity or a recurrence.
-2. Search that cue rather than remembering the algorithm name. Filter by family.
+2. Search that cue rather than remembering the algorithm name. Open **Filters**
+   to choose a roadmap stage/topic or show unavailable language references.
    The library automatically follows the **active tab's language**, including
    when switching between same-project files.
-3. Read the input/output contract, complexity and pitfalls. An algorithm is only
-   a valid black box when your input satisfies its assumptions.
+3. Use **?** for an everyday explanation, or **Learn** for simple explanations,
+   input/output, complexity, pitfalls, placement and references. All 24 blocks
+   explain their purpose in plain language. An algorithm is only a valid black
+   box when your input satisfies its assumptions.
 4. Change the values/calls in the editable runnable example and choose **Open
    example in new tab**. Nothing runs automatically or replaces an existing tab.
    Use ordinary **Run code**. The baseline output is for the original example,
@@ -36,28 +39,71 @@ removal and key/value iteration. Fully qualified type names let the helper
 class live outside `Main` without inventing or rewriting `using` directives.
 The map is not sorted; use another structure when order is the requirement.
 
-The side dock uses available screen width rather than opening a blocking modal.
-At very wide sizes it has a separate catalogue and detail column; smaller screens
-place it above the IDE and stack its controls. Square corners and existing
-theme/text/glass roles remain. Escape inside the dock closes it and restores
-focus to the launcher. Draft edits are remembered separately for each pattern
-and language **in this page only**; open a code tab or copy them before reloading.
+The floating square-glass launcher aligns with the editor's right navbar edge.
+The dock uses **Browse / Helper / Example / Learn** tabs and matches the
+editor/output column height. Search stays visible in Browse; the dismissible
+Filters popover holds secondary controls. `Filters *` marks an active filter;
+its tooltip names the selected stage/topic. Lists, explanations and source use
+pages rather than a long nested scrollbar. Source pagination preserves the
+complete draft: Copy, Insert and Open example operate on every page together.
+Editing one example page preserves the rest of the program.
+
+At narrower widths, **Library / Editor / Console** tabs show one workspace
+view at a time; Console has **Output / Input / Debugger** tabs. This avoids
+stacking three windows beyond the viewport. The editor and potentially large
+program output retain their own normal content scrolling; finite screens and
+arbitrary zoom/output cannot guarantee zero scrolling everywhere.
+
+Escape first dismisses an open help/filter popover; otherwise it closes the
+dock and restores launcher focus. Notifications have named close buttons.
+Draft edits are remembered separately for each pattern and language **in this
+page only**; open a code tab or copy them before reloading.
 
 ![C# dense shortest-path contract and native code](assets/dsa-graph.webp)
 
-*Actual Aurora browser capture: searching "shortest" finds the dense Dijkstra
-contract, non-negative-weight restriction and matching C# helper/example.
-The existing editor remains independent; this image is not an execution receipt.*
+*Actual Aurora browser capture: the dense Dijkstra helper and its simple
+explanation. Learn retains the non-negative-weight restriction and full contract.
+The independent editor is unchanged; this image is not an execution receipt.*
 
 <details>
 <summary>Narrow-screen layout</summary>
 
-<img src="assets/dsa-mobile.webp" width="390" alt="Sakura DSA library stacked above the independent editor and console on mobile" />
+<img src="assets/dsa-mobile.webp" width="360" alt="Sakura DSA library with workspace tabs and paged search results on mobile" />
 
-*Actual 390px browser capture: the library stacks above the IDE, keeping search,
-contracts and both code actions accessible without horizontal page overflow.*
+*Actual 360px browser capture: Library / Editor / Console navigation keeps one
+workspace view visible. Browse results use pages; help and code remain in tabs
+instead of extending the document horizontally or vertically.*
 
 </details>
+
+## Roadmap navigation
+
+The owner-selected study sequence preserves the **original HashMap start**:
+Fundamentals, Seen Before, Frequency, then Complement Lookup / Grouping.
+It then appends the foundation bridge and dependency-aware phases below.
+Section numbers are topic identities, **not** a numerically sorted sequence.
+
+| Stage | Section order |
+|---|---|
+| Foundation bridge | 2, 42, 3, 4 |
+| 1. HashMap transfer | 5 |
+| 2. Linear patterns | 9, 10, 11, 12, 14 |
+| 3. Pointers and state | 6, 7, 8 |
+| 4. Monotonic search | 13 |
+| 5. Recursive reasoning | 15, 16, 38 |
+| 6. Hierarchy and priority | 17, 18, 19, 20 |
+| 7. Graph core | 21, 22, 23, 24, 25 |
+| 8. Optimization | 26, 27, 28, 29, 30 |
+| 9. Advanced tools | 31, 32, 33, 34, 35, 36 |
+| 10. Specialization | 37, 39, 40, 41 |
+| 11. Transfer | 43, 50 |
+
+Divide & Conquer (38) is deliberately integrated into Phase 5, not silently
+dropped because it is absent from the source phase appendix. Study-support
+sections 1 and 44-49 are cross-cutting references, not prerequisite plugin gates.
+Topics without a shipped helper say **reference**; choosing one does not
+manufacture code, completion or mastery. This is a navigation map, not progress
+tracking or evidence of the user's understanding.
 
 ## Shipped implementation boundary
 
@@ -218,8 +264,11 @@ flowchart TD
 
 `src/dsa-catalogue.ts` owns contracts and the wider reading map.
 `src/dsa-variants.ts` owns original native implementations and complete examples.
-`src/dsa-workbench.ts` owns the responsive non-modal browser, transient drafts
-and guarded actions. Main owns mutation: validate the entire prospective
+`src/dsa-roadmap.ts` owns study order, explicit reference gaps and plain-language
+explanations. `src/dsa-code-pages.ts` produces contiguous source offsets;
+reassembly is exact, including blank lines, Unicode and tabbed drafts.
+`src/dsa-workbench.ts` owns the tabbed non-modal browser, transient drafts,
+pagination and guarded actions. Main owns mutation: validate the entire prospective
 workspace before editing, never alias a checkpoint or replace another tab.
 No new dependency, remote code fetch, storage migration or hosted execution
 service is introduced.

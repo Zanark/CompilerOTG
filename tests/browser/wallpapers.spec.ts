@@ -57,23 +57,25 @@ test('Default alone adopts 80/98/+43, named palettes stay native and legacy Foll
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
   await wallpaper(page, 'sakura');
   await openSettings(page);
-  await check('67', '57', '79');
+  await check('57', '77', '200');
   expect(await waterSpansScene()).toBe(true);
   await page.reload();
   await wallpaper(page, 'sakura');
   await openSettings(page);
-  await check('67', '57', '79');
-  const pastel = await page.locator('.brand-accent').evaluate(element => {
+  await check('57', '77', '200');
+  const chrome = await page.locator('.brand-accent').evaluate(element => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d')!;
     context.fillStyle = getComputedStyle(element).webkitTextFillColor;
     context.fillRect(0, 0, 1, 1);
     return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
   });
-  expect(pastel[0]).toBeGreaterThan(200);
-  expect(pastel[1]).toBeGreaterThan(120);
-  expect(pastel[2]).toBeGreaterThan(180);
-  expect(Math.max(...pastel) - Math.min(...pastel)).toBeLessThan(95);
+  expect(chrome).toEqual([21, 59, 105]);
+  for (const selector of ['.panel-heading h2', '#console', '#appearance-title', '#glass-hint', '#wallpaper-url']) {
+    await expect(page.locator(selector).first()).toHaveCSS('-webkit-text-fill-color', 'rgb(21, 59, 105)');
+  }
+  await expect(page.locator('.panel-heading h2').first()).toHaveCSS('font-size', '18px');
+  await expect(page.locator('.panel-heading h2').first()).toHaveCSS('font-family', /Consolas/);
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
     version: 1, choice: 'editor', brightness: 17, glassTransparency: 65, textBrightness: 100,
   })), KEY);
@@ -225,8 +227,8 @@ test('global glass slider controls surfaces without fading text and survives pen
   await session.detach();
   await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
   await wallpaper(page, 'sakura');
-  await expect(glass).toHaveValue('57');
-  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('43%');
+  await expect(glass).toHaveValue('77');
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('23%');
 });
 
 test('text brightness defaults unchanged, brightens glyphs only and preserves live gain through images and reload', async ({ page }) => {
@@ -319,8 +321,8 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).textBrightness, KEY)).toBe(30);
   await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
   await wallpaper(page, 'sakura');
-  await expect(slider).toHaveValue('79');
-  await expect(page.locator('#text-brightness-level')).toHaveText('+79%');
+  await expect(slider).toHaveValue('200');
+  await expect(page.locator('#text-brightness-level')).toHaveText('+200%');
   await page.addInitScript(() => {
     const supports = CSS.supports.bind(CSS);
     CSS.supports = (property, value?) => property === '-webkit-text-fill-color'

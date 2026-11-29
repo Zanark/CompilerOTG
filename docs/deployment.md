@@ -4,7 +4,35 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## DSA workbench and scoped appearance release
+## Compact roadmap workspace: current local review
+
+The owner's **http://127.0.0.1:4177/** preview now includes the compact
+roadmap-aligned DSA library, 24 plain-language explanations, dismissible
+notices, aligned panes and floating glass launcher. Console/Input headings
+are 18px Consolas; Sakura uses the latest 57% wallpaper / 77% glass / +200%
+text defaults, with deep-blue outside-editor text and preserved saved overrides.
+
+The qualified immutable review snapshot `99085b5c` contains 604 files.
+Actual HTTP root SHA256
+`56f2903605460551bb733e27f04c0247649a353feb323c92875a6ac9ee3f57d5`
+and three referenced entry assets are independently verified. Prior pinned
+assets remain available; promotion never reloads the owner's browser.
+This working-tree snapshot is deliberately not labelled as the prior commit.
+After release, localhost will be promoted from the exact successful Pages
+artifact to restore public/local commit parity.
+
+Local checks: 48 unit / 24 foundation, strict build and 370 runtime hashes
+pass. The broad browser run passes 150/154; three obsolete layout/appearance
+expectations and one real short-landscape textarea overflow are corrected.
+Subsequent 38 affected appearance/layout cases and the final six DSA UI cases
+pass in separate runs. The latter include full-source later-page edits,
+compact I/O navigation, shared bounds and an actual-pixel navigation test.
+All 122 executable variants pass in the broad run's nine runtime batches.
+Java remains editor-only. This is not a complete 154-case local rerun.
+Final actual desktop/mobile captures and four encoded guide images are
+reviewed; owner aesthetic acceptance and public delivery remain separate.
+
+## Preceding DSA workbench and scoped appearance release
 
 Source **`fb61242eef6e67da49328a691f81ccf24d5d86fa`** passes exact
 [workflow 46264954143](https://github.com/Zanark/CompilerOTG/actions/runs/46264954143):
@@ -25,12 +53,12 @@ Git blobs. HTML is identical after removing Windows carriage returns; compiled
 JavaScript/CSS and media remain byte-exact. Public entry SHA256:
 `96add91a9bd87c71ddb674d50776071e8bcf2be8a94bc2b864748d50aa4d2d02`.
 
-The owner's **http://127.0.0.1:4177/** preview now serves the **exact successful
+At that checkpoint, **http://127.0.0.1:4177/** served the **exact successful
 Pages artifact**, not a dirty-source rebuild. Immutable build `fc429ad7`
 contains 604 files; root and Aurora/Glacier/Sakura photos independently match
 the public artifact. Older pinned assets remain available; promotion never
 reloads or automates the owner's browser. This supersedes the older parity
-checkpoint below.
+checkpoint below. The newer qualified local review is recorded above.
 
 ### Earlier local parity and qualification
 

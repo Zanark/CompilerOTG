@@ -60,13 +60,24 @@ export function createPaneLayout(warn: (message: string) => void) {
   function refresh() {
     if (document.fullscreenElement) return;
     const open = debugOpen();
-    if (state.editor !== undefined) workspace.style.setProperty('--editor-height', `${Math.max(state.editor, open && !mobile.matches ? 300 : 240)}px`);
+    const libraryOpen = document.body.classList.contains('has-dsa');
+    const compact = libraryOpen && matchMedia('(max-width: 1150px)').matches;
+    const panel = document.getElementById('dsa-panel');
+    const notice = element('notice');
+    const top = document.querySelector('main')!.getBoundingClientRect().top + 14 + (notice.hidden ? 0 : notice.getBoundingClientRect().height + 16);
+    const available = Math.max(200, innerHeight - top - 14);
+    if (libraryOpen) {
+      const chrome = [...editor.children].filter(child => child.id !== 'editor').reduce((height, child) => height + child.getBoundingClientRect().height, 2) || 126;
+      workspace.style.setProperty('--editor-height', `${Math.max(100, available - (chrome > 2 ? chrome : 126))}px`);
+      if (panel) panel.style.height = `${available}px`;
+    } else if (state.editor !== undefined) workspace.style.setProperty('--editor-height', `${Math.max(state.editor, open && !mobile.matches ? 300 : 240)}px`);
     else workspace.style.removeProperty('--editor-height');
+    if (libraryOpen && !workspace.getBoundingClientRect().width) return;
     const availableWidth = workspace.clientWidth - 14;
     const editorWidth = clamp(availableWidth * state.columns, 260, availableWidth - 280);
     workspace.style.setProperty('--editor-width', `${editorWidth}px`);
-    document.documentElement.style.setProperty('--output-width', `${output.getBoundingClientRect().width}px`);
-    output.style.height = `${mobile.matches ? state.output : editor.getBoundingClientRect().height}px`;
+    if (output.getBoundingClientRect().width && !compact) document.documentElement.style.setProperty('--output-width', `${output.getBoundingClientRect().width}px`);
+    output.style.height = `${compact ? available : mobile.matches ? state.output : editor.getBoundingClientRect().height}px`;
     const fixed = !open && !debuggerPane.hidden ? debuggerPane.getBoundingClientRect().height : 0;
     const availableHeight = output.clientHeight - (open ? 16 : 8) - fixed - 160;
     const inputHeight = clamp(state.input, 124, availableHeight - (open ? 100 : 0));
@@ -163,9 +174,11 @@ export function createPaneLayout(warn: (message: string) => void) {
   const observer = new ResizeObserver(refresh);
   observer.observe(workspace);
   observer.observe(editor);
+  observer.observe(element('notice'));
   debuggerPane.addEventListener('toggle', refresh);
   mobile.addEventListener('change', refresh);
   document.addEventListener('fullscreenchange', refresh);
+  window.addEventListener('resize', refresh);
   refresh();
   return { refresh };
 }

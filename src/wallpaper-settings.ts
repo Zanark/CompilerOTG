@@ -36,7 +36,7 @@ export function applyWallpaperDefaults(settings: WallpaperSettings, editor: Edit
   const next = { ...settings };
   for (const field of settings.themeDefaults ?? []) {
     if (editor === 'auto') next[field] = field === 'brightness' ? 80 : field === 'glassTransparency' ? 98 : 43;
-    else if (editor === 'plum-light') next[field] = field === 'brightness' ? 67 : field === 'glassTransparency' ? 57 : 79;
+    else if (editor === 'plum-light') next[field] = field === 'brightness' ? 57 : field === 'glassTransparency' ? 77 : 200;
     else if (field === 'brightness') next.brightness = 45;
     else delete next[field];
   }

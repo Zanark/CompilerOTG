@@ -64,9 +64,9 @@ test('only Default uses screenshot defaults, while individual overrides and lega
   assert.equal(defaults.glassTransparency, 98);
   assert.equal(defaults.textBrightness, 43);
   const sakura = defaultWallpaper('plum-light');
-  assert.equal(sakura.brightness, 67);
-  assert.equal(sakura.glassTransparency, 57);
-  assert.equal(sakura.textBrightness, 79);
+  assert.equal(sakura.brightness, 57);
+  assert.equal(sakura.glassTransparency, 77);
+  assert.equal(sakura.textBrightness, 200);
   for (const theme of ['deepseafoam', 'harbor-daylight', 'aurora', 'glacier'] as const) {
     const named = applyWallpaperDefaults(defaults, theme);
     assert.equal(named.brightness, 45);

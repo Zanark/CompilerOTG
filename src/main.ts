@@ -24,8 +24,8 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   ${wallpaperMarkup()}
   <header class="topbar">
-    <a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
-    <button id="dsa" class="dsa-launch" title="Language-aware data structures and algorithms">DSA library</button>
+    <div class="nav-editor"><a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
+    <button id="dsa" class="dsa-launch" title="Language-aware data structures and algorithms">${icon('workbench')}<span>DSA library</span></button></div>
     <nav aria-label="Workspace actions">
       <select id="editor-theme" aria-label="Code editor theme" title="Theme · editor, windows and wallpaper">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
       ${action('import', 'Import project', 'import')}
@@ -35,8 +35,13 @@ app.innerHTML = `
       ${action('appearance', 'Wallpaper settings', 'menu')}
     </nav>
   </header>
+  <div id="workspace-view" role="tablist" aria-label="Workspace view">
+    <button role="tab" id="view-library" aria-selected="true">Library</button>
+    <button role="tab" id="view-editor" aria-selected="false" tabindex="-1">Editor</button>
+    <button role="tab" id="view-console" aria-selected="false" tabindex="-1">Console</button>
+  </div>
   <main>
-    <div id="notice" role="alert" hidden></div>
+    <div id="notice" role="alert" hidden><span id="notice-message"></span>${action('dismiss-notice', 'Dismiss notification', 'close')}</div>
     <section class="workspace" aria-label="Coding workspace">
       <div id="editor-pane" class="editor-column">
         <div class="toolbar">
@@ -58,6 +63,11 @@ app.innerHTML = `
       </div>
       <div id="column-resizer" class="pane-resizer column-resizer" role="separator" aria-label="Resize editor and output columns" aria-orientation="vertical" aria-controls="editor-pane console-pane" tabindex="0"></div>
       <aside class="io-column" aria-label="Program input and output">
+        <div id="io-views" role="tablist" aria-label="Input and output view">
+          <button role="tab" id="io-output" aria-selected="true">Output</button>
+          <button role="tab" id="io-input" aria-selected="false" tabindex="-1">Input</button>
+          <button role="tab" id="io-debugger" aria-selected="false" tabindex="-1">Debugger</button>
+        </div>
         <section id="console-pane" class="output-panel"><div class="panel-heading"><h2>Console</h2><div class="panel-actions">${action('clear', 'Clear console', 'clear')}${action('console-fullscreen', 'Enter console fullscreen', 'expand')}</div></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><span class="console-empty">Output</span></div><div class="output-footer"><span id="run-state" role="status">Ready</span><span id="elapsed"></span></div></section>
         <div id="debug-resizer" class="pane-resizer row-resizer" role="separator" aria-label="Resize console and debugger" aria-orientation="horizontal" aria-controls="console-pane debugger-panel" tabindex="0" hidden></div>
         <details id="debugger-panel" class="debugger-panel"><summary>Debugger</summary>
@@ -93,7 +103,54 @@ app.innerHTML = `
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const notice = element<HTMLDivElement>('notice');
-function warn(message: string) { notice.textContent = message; notice.hidden = false; }
+const noticeMessage = element('notice-message');
+function warn(message: string) { noticeMessage.textContent = message; notice.hidden = false; }
+element('dismiss-notice').onclick = () => {
+  notice.hidden = true;
+  element('dsa').focus({ preventScroll: true });
+  window.dispatchEvent(new Event('resize'));
+};
+notice.addEventListener('keydown', event => { if (event.key === 'Escape') element('dismiss-notice').click(); });
+function workspaceView(view: string, focus = false) {
+  document.body.dataset.workspaceView = view;
+  for (const name of ['library', 'editor', 'console']) {
+    const tab = element(`view-${name}`);
+    tab.setAttribute('aria-selected', String(name === view));
+    tab.tabIndex = name === view ? 0 : -1;
+    if (focus && name === view) tab.focus({ preventScroll: true });
+  }
+  window.dispatchEvent(new Event('resize'));
+}
+workspaceView('library');
+function ioView(view: string, focus = false) {
+  document.body.dataset.ioView = view;
+  for (const name of ['output', 'input', 'debugger']) {
+    const tab = element(`io-${name}`);
+    tab.setAttribute('aria-selected', String(name === view)); tab.tabIndex = name === view ? 0 : -1;
+    if (focus && name === view) tab.focus({ preventScroll: true });
+  }
+  if (view === 'debugger') element<HTMLDetailsElement>('debugger-panel').open = true;
+  window.dispatchEvent(new Event('resize'));
+}
+ioView('output');
+for (const name of ['output', 'input', 'debugger']) {
+  element(`io-${name}`).onclick = () => ioView(name);
+  element(`io-${name}`).onkeydown = event => {
+    const names = ['output', 'input', 'debugger'];
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    ioView(names[event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (names.indexOf(name) + (event.key === 'ArrowRight' ? 1 : 2)) % 3], true);
+  };
+}
+for (const name of ['library', 'editor', 'console']) {
+  element(`view-${name}`).onclick = () => workspaceView(name);
+  element(`view-${name}`).onkeydown = event => {
+    const names = ['library', 'editor', 'console'];
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    workspaceView(names[event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (names.indexOf(name) + (event.key === 'ArrowRight' ? 1 : 2)) % 3], true);
+  };
+}
 let workspace = newWorkspace();
 let storageWritable = true;
 try {
@@ -279,8 +336,8 @@ function scheduleSave() {
 const appearance = createAppearance(element<HTMLButtonElement>('theme'));
 const paneLayout = createPaneLayout(warn);
 const wallpapers = createWallpapers(warn, () => {
-  if (!notice.textContent?.startsWith('Wallpaper not changed: ')) return;
-  notice.textContent = '';
+  if (!noticeMessage.textContent?.startsWith('Wallpaper not changed: ')) return;
+  noticeMessage.textContent = '';
   notice.hidden = true;
 });
 function applyTheme(animate = false, resetWallpaper = false) {
@@ -835,7 +892,7 @@ function addSources(documents: SourceDocument[]) {
 createWorkbench({
   editor, getWorkspace: () => workspace, locked: () => debugging || formattingActive,
   addSources, replaceProject, warn,
-  clearWarning: message => { if (notice.textContent === message) { notice.hidden = true; notice.textContent = ''; } },
+  clearWarning: message => { if (noticeMessage.textContent === message) { notice.hidden = true; noticeMessage.textContent = ''; } },
   commands: () => [
     ...[
       ['new-tab', 'New code tab'], ['rename-tab', 'Rename current tab'], ['download-tab', 'Download current tab'],
@@ -864,6 +921,7 @@ createWorkbench({
   ],
 });
 dsaWorkbench = createDsaWorkbench({
+  showLibrary: () => workspaceView('library'),
   selection: () => ({ language: current.active, filename: hasDocument() ? tabFilename(current) : '', hasDocument: hasDocument() }),
   locked: () => debugging || formattingActive || running,
   warn,

@@ -41,8 +41,10 @@ transparent-pane regression checks Campfire code/UI over black and white
 backdrops, separately from the opaque fallback.
 
 Sakura uses a sky-blue reading tint with navy text and muted pastel-rose
-accents. Its selected defaults are 67% wallpaper brightness, 57% glass
-transparency and +79% text brightness. The earlier unboosted native
+accents. Its selected defaults are 57% wallpaper brightness, 77% glass
+transparency and +200% text brightness, superseding 67/57/+79.
+Outside-editor text stays deep blue independently of text gain; Monaco
+retains its own syntax and gain. The earlier unboosted native
 80% chrome/78% editor tint remains the separately checked reading baseline,
 not a contrast guarantee for the newly selected translucent/boosted defaults.
 A separate actual-wallpaper check measures background pixels behind the
@@ -61,12 +63,13 @@ and hover widgets also retain their solid reading surfaces.
 **Text brightness**, immediately below glass transparency, reaches **+200%**
 (3x RGB color gain, clipped at white). **+0%** retains unchanged theme text
 and **+100%** retains its original 2x gain; neither is rescaled.
-It brightens editor syntax, line numbers and interface glyphs without changing
+It brightens editor syntax, line numbers and interface glyphs (except Sakura's
+deliberately deep-blue chrome text) without changing
 wallpaper brightness, glass colors, text opacity or layout. Semantic color roles
 remain independent. Explicit slider overrides persist across themes/reloads;
 Reset restores the selected theme's defaults. Default (theme), not named
 DeepSeaFoam, starts at 80% wallpaper / 98% glass / +43% text; Sakura uses
-67% / 57% / +79%. Other named palettes retain their native glass and +0% text.
+57% / 77% / +200%. Other named palettes retain their native glass and +0% text.
 Brighter text may reduce contrast on light backgrounds. Browsers without
 relative text-color support show an explicit unavailable message and disable it.
 
@@ -77,7 +80,11 @@ problem cue, read the contract and assumptions, then open an editable example
 in a new tab or insert a helper as one undoable edit. Nothing runs automatically
 or replaces selected code. See the [DSA guide and research](dsa.md) for the
 24 patterns, native-language matrix, scope-placement rules and broader reading
-map. Java examples remain editor-only.
+map. Browse/Helper/Example/Learn tabs, plain-language help and roadmap filters
+keep secondary text hidden until needed. Paged content and compact workspace
+tabs keep the dock within the shared pane height. Notifications have close
+buttons. Console and Standard input headings use 18px Consolas, 50% larger.
+Java examples remain editor-only.
 
 ## Brand
 

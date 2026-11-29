@@ -204,7 +204,7 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
     expect(material.lightness).toBeGreaterThan(theme === 'plum-light' ? .06 : .075);
     expect(material.chroma).toBeGreaterThan(theme === 'campfire-light' ? 10 : 15);
     expect(material.editorTint).toBeLessThan(theme === 'plum-light' ? 82 : 64);
-    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.43' : '0.52');
+    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.23' : '0.52');
     for (const shadow of material.shadows) {
       expect(shadow).toBe('rgba(23, 33, 43, 0.15) 0px 1px 2px');
     }
@@ -353,7 +353,7 @@ test('every workspace top bar keeps generous symmetric side padding and aligned 
       };
     }));
     expect(bars).toHaveLength(5);
-    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 24px' : '6px', contained: true });
+    for (const bar of bars) expect(bar).toEqual({ navbar: bar.navbar, padding: ['6px', '12px', '6px', '12px'], gap: bar.navbar ? '6px 27px' : '6px', contained: true });
     for (const selector of ['.editor-footer', '.output-footer']) {
       await expect(page.locator(selector)).toHaveCSS('padding-left', '12px');
       await expect(page.locator(selector)).toHaveCSS('padding-right', '12px');

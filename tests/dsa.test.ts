@@ -4,6 +4,33 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { dsaCatalogue } from '../src/dsa-catalogue.ts';
 import { dsaVariant } from '../src/dsa-variants.ts';
+import { dsaRoadmap, dsaSimple } from '../src/dsa-roadmap.ts';
+import { codePages } from '../src/dsa-code-pages.ts';
+
+test('roadmap filters cover every shipped block without claiming unimplemented topics', () => {
+  const topics = dsaRoadmap.flatMap(stage => stage.topics);
+  for (const entry of dsaCatalogue) {
+    assert.ok(topics.some(topic => topic.patterns.includes(entry.id)), entry.id);
+    assert.ok(dsaSimple[entry.id]?.length > 40, `Missing explanation: ${entry.id}`);
+  }
+  for (const topic of topics) for (const id of topic.patterns) assert.ok(dsaCatalogue.some(entry => entry.id === id), id);
+  assert.deepEqual(dsaRoadmap[0].topics.map(topic => topic.patterns), [['frequency', 'set'], ['set'], ['frequency'], ['two-sum'], []]);
+  assert.deepEqual(dsaRoadmap.find(stage => stage.id === 'foundation-bridge')!.topics.map(topic => topic.section), [2, 42, 3, 4]);
+  assert.equal(dsaRoadmap.find(stage => stage.id === 'recursive-search')!.topics.at(-1)!.section, 38);
+});
+test('code paging preserves all original bytes across wraps, blank lines and small viewports', () => {
+  for (const source of ['', '\n\n\n', 'a'.repeat(1000), 'first\nsecond\n\nlast\n', ...dsaCatalogue.flatMap(entry => [entry.variants.javascript!.helper, entry.variants.csharp!.example])]) {
+    for (const [columns, rows] of [[1, 1], [20, 3], [40, 12], [80, 20]]) {
+      const ranges = codePages(source, columns, rows);
+      assert.equal(ranges.map(([start, end]) => source.slice(start, end)).join(''), source);
+      for (const [start, end] of ranges) assert.ok(end - start <= columns * rows);
+    }
+  }
+  const wide = '\tname = "\u4e2d\u6587\u{1f642}";\n\t\treturn name;\n';
+  const chunks = codePages(wide, 8, 2).map(([start, end]) => wide.slice(start, end));
+  assert.equal(chunks.join(''), wide);
+  assert.ok(chunks.every(chunk => !/[\ud800-\udbff]$/.test(chunk)));
+});
 
 function call(id: string, expression: string) {
   const helper = dsaVariant(id, 'javascript')!.helper;

@@ -1,0 +1,51 @@
+Compact roadmap-aligned DSA workspace
+Workstream-ID: cotg-46
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/45
+Status: IN_REVIEW
+Milestone: Minimal, dismissible, equal-height local review
+Dependencies: cotg-44, cotg-45
+Purpose: Make the plug-and-play library navigable without a long scrolling dock.
+
+Tasks:
+  Follow the preserved HashMap core and dependency-aware phase order.
+  Keep unimplemented roadmap topics explicit rather than inventing helpers.
+  Add plain-language explanations for every shipped building block.
+  Replace verbose stacked content with tabs, tooltips and paginated lists/code.
+  Add explicit dismissal to global and library notifications.
+  Float the glass library launcher at the editor's right navbar edge.
+  Align library/editor/output heights and qualify responsive navigation.
+  Increase Console/Standard input headings by 50% using Consolas.
+  Update guides, evidence, tracking and the protected local review snapshot.
+
+Acceptance criteria:
+  Every available block has a plain-language explanation and intact native code.
+  Existing insertion, draft, lock, availability and undo guarantees remain.
+  Library content and actions stay inside the shared window bounds.
+  Pointer, touch and keyboard can reveal help, change pages and dismiss notices.
+  Local preview is updated only after isolated qualification, without owner reload.
+
+Completion evidence:
+  Implemented 24 plain-language contracts, preserved CareerOS study order,
+  explicit reference-only gaps, compact tabs/popovers and source-preserving
+  pagination. Full-source Copy/Insert/Open and later-page edits are retained.
+  48 unit / 24 foundation / strict build / 370 runtime hashes pass.
+  Broad browser run: 150/154; three obsolete appearance/layout expectations
+  corrected, plus genuine short-landscape textarea overflow fixed at its
+  padding-specificity cause. Subsequent 38 appearance/layout cases pass.
+  Final six DSA UI cases pass, including source preservation, compact I/O,
+  shared bounds and an actual-pixel regression for tabs above the wallpaper.
+  All 122 executable variants passed in the broad run's nine runtime batches;
+  Java remains editor-only. No complete 154-case local rerun is claimed.
+  Actual final desktop/mobile captures and encoded guide images reviewed.
+  Owner preview 4177 serves qualified immutable 99085b5c, 604 files, verified
+  by actual root SHA and referenced assets. Older snapshots remain available;
+  no browser reload/automation or owner aesthetic acceptance is inferred.
+  Hosted release and exact public/local artifact parity remain pending.
+
+Completion log:
+  2026-11-29 - Qualify compact UI and promote the current local review build.
+    Visual review catches workspace navigation behind the fixed wallpaper;
+    establish positioned painting and a readable themed navigation surface.
+    Regression compares actual pixels, not just visible DOM bounds.
+  2026-11-29 - Owner requests minimalist roadmap categories, close controls,
+    a floating aligned glass launcher, shared pane lengths and explanations.

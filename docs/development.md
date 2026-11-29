@@ -42,8 +42,16 @@ creation. Insertion checks locks, duplicate markers, source length and the
 complete prospective project before one Monaco undo transaction. It inserts
 at a collapsed cursor and never replaces selected user code or rewrites imports.
 Scope and judge-signature integration are explicitly the caller's responsibility.
-The wide dock uses spare horizontal space and stacks above the IDE on narrow
-screens. No runtime provider, dependency or project schema changes.
+The dock uses spare horizontal space with Browse/Helper/Example/Learn tabs,
+measured result/source pages and a shared viewport-bounded pane height.
+`src/dsa-roadmap.ts` separates the preserved HashMap-first study sequence and
+reference-only gaps from shipped implementations. `src/dsa-code-pages.ts`
+returns contiguous UTF-16 offsets; visible-page editing splices into the full
+draft and follows the caret after repagination. Copy/Insert/Open always consume
+the entire source. Compact workspace and I/O tabs replace stacked panes at
+narrow widths; the existing editor/output content scroll remains available.
+Global and library notices are explicitly dismissible. No runtime provider,
+dependency or project schema changes.
 
 ### Local workbench
 
@@ -157,7 +165,7 @@ with no renormalization. Reset restores the active theme's defaults. Unsupported
 relative-color browsers retain normal text with an explicit disabled control.
 
 Fresh/Reset appearance follows the selector's actual identity: Default(auto)
-uses80%wallpaper/98%glass/+43%text, Sakura uses67/57/+79, and other named
+uses80%wallpaper/98%glass/+43%text, Sakura uses57/77/+200, and other named
 palettes retain45/nativeglass/+0. Named DeepSeaFoam is not Default even though
 they resolve to the same dark colors/photo. Optional validated `themeDefaults`
 tracks the unmodified fields; adjusting one slider detaches only that field.
@@ -167,11 +175,16 @@ removed from the picker; legacy saved `editor` canonicalizes to `website`.
 The scene's water SVG uses `preserveAspectRatio="none"` so the actual path,
 not merely its CSS box, fills the wide switch.
 
-The owner's selected Sakura57%transparency/+79%gain supersedes its earlier
+The owner's selected Sakura77%transparency/+200%gain supersedes the earlier
+67/57/+79 selection and the still-earlier
 strong-tint/unboosted default qualification. Preserve the4.5:1regressions
 explicitly for **unboosted native tint** (including opaque fallback), rather
 than measuring base CSS colors while claiming boosted glyphs passed. Separate
-browser checks assert the actual requested67/57/+79 values and pastel accents.
+browser checks assert the actual requested57/77/+200 values and pastel accents.
+Outside Monaco, Sakura uses deep-blue `#153b69` text and explicitly bypasses
+positive text-fill gain; editor syntax still uses the existing gain path.
+Verify rendered fill as well as base CSS color. Console/Standard input headings
+use18pxConsolas instead of12px, an exact50%increase.
 This intentionally selected presentation does not inherit the older default's
 contrast guarantee; high gain/light surfaces remain explicitly cautioned.
 Older snapshots accept text gain only through100; a saved higher value is
@@ -193,6 +206,10 @@ have usable minima. A ResizeObserver keeps output aligned with the actual
 editor pane and lets Monaco's existing automaticLayout follow its container.
 Narrow layouts resize stacked heights rather than nonexistent side-by-side
 columns. Fullscreen temporarily bypasses normal synchronization.
+While DSA is open, the library/editor/output column share the available viewport
+height. Resize and notice changes recompute the bound; compact mode uses
+Library/Editor/Console and Output/Input/Debugger tabs. `#app` establishes a
+flow root so the first child's margin cannot add document overflow.
 
 Local `cotg.layout.v1` preferences are validated independently of project
 imports. Drag completion/keyboard adjustments save explicitly; Escape restores

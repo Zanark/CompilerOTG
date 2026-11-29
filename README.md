@@ -37,21 +37,26 @@ Named, closable code tabs · Per-tab language and source download · IntelliSens
 ## DSA workbench
 
 **Recognize the pattern. Plug in the building block. Learn the internals later.**
-Open **DSA library** in the top bar: search by need, read the input/output
-contract and pitfalls, then adapt an editable example or insert a reusable
-helper into the active tab. The language follows your selected file automatically.
+Open the floating glass **DSA library** button at the editor's top-right edge.
+Use **Browse / Helper / Example / Learn** tabs: search by need, follow your
+roadmap stage, then adapt an editable example or insert a reusable helper.
+Every block has a simple everyday explanation under **?** or **Learn**.
+The language follows your selected file automatically.
 Examples open as new independent tabs; nothing runs or replaces your code.
 
 **24 patterns / 130 native variants:** all patterns in C#, JS, TS and Python,
 with focused C/C++/PHP/Lua/SQLite coverage and editor-only Java. Frequency maps,
 sets, stacks, queues, heaps, binary search, ranges, DP, graphs, DSU, strings and
 number theory. Unsupported combinations are explicit, not translated guesses.
-The responsive square-glass side dock uses spare screen width.
+The square-glass dock shares the editor/console height. Lists and code use
+pages; smaller screens use Library / Editor / Console tabs instead of stacking
+long windows. Extra help stays in tooltips, and notifications have close buttons.
 
 ![C# hash-map building block beside the Aurora editor](docs/assets/dsa-csharp-wide.webp)
 
-*Actual browser capture: C# contracts, a reusable Dictionary helper and an
-editable example beside the unchanged program. The dock uses the wider canvas.*
+*Actual browser capture: the native C# Dictionary helper in the compact dock,
+beside the independent editor. Helper and Example are separate tabs; insertion
+and copying always use the complete code, not just its visible page.*
 
 [Usage, language matrix, deep research and limits](docs/dsa.md).
 The wider algorithm survey is a reading map, not a claim that every DSA has
@@ -62,7 +67,9 @@ been implemented. Correct problem modeling and input assumptions still matter.
 Text brightness reaches **+200%** (3x RGB, capped at white); +0% and +100%
 retain their original 1x/2x meanings. Default (theme), distinct from named
 DeepSeaFoam, starts at **80% wallpaper / 98% glass / +43% text**. Sakura starts
-at **67% / 57% / +79%**, with softer pastel-pink text accents. Explicit saved
+at **57% / 77% / +200%**, with pastel accents and deep-blue text outside
+the editor. Sakura's chrome text stays blue rather than brightening to white;
+Monaco keeps its syntax colors and text gain. Explicit saved
 customizations are preserved; Reset restores the selected theme's defaults.
 The redundant Follow theme wallpaper option is removed, with old saves migrated.
 The day/night scene's water fills the switch's full width.
@@ -71,8 +78,9 @@ appearance values are not an arbitrary-wallpaper accessibility guarantee.
 
 ![Sakura appearance controls and language-aware DSA dock](docs/assets/sakura-settings.webp)
 
-*Sakura's requested 67% / 57% / +79% settings, pastel-rose accents and
-full-width water in the sun/moon scene. These controls do not fade text.*
+*Sakura's requested 57% / 77% / +200% settings, deep-blue reading text and
+full-width water in the sun/moon scene. Console and Standard input headings
+use 18px Consolas, 50% larger than before.*
 
 ## Workspace tools
 

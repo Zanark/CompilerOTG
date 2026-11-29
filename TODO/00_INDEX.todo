@@ -50,13 +50,22 @@ Tasks:
   cotg-42 | DONE | 42_TEXT_BRIGHTNESS.todo | Depends on cotg-41
   cotg-43 | DONE | 43_LOCAL_WORKBENCH_PREVIEW.todo | Depends on cotg-38, cotg-40, cotg-42
   cotg-44 | DONE | 44_DSA_WORKBENCH.todo | Depends on cotg-38, cotg-43
-  cotg-45 | DONE | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
+  cotg-45 | IN_REVIEW | 45_APPEARANCE_DEFAULTS.todo | Depends on cotg-42, cotg-43
+  cotg-46 | IN_REVIEW | 46_COMPACT_DSA_UI.todo | Depends on cotg-44, cotg-45
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest 45/46 refinement is locally qualified and available on 4177:
+  compact roadmap tabs, 24 plain-language explanations, equal pane bottoms,
+  dismissible notices, floating launcher, larger Consolas headings and latest
+  Sakura 57/77/+200 with deep-blue chrome. 48 unit / 24 foundation / strict
+  build / 370 hashes pass; 38 affected appearance/layout and final six DSA UI
+  cases pass in separate runs. Immutable 99085b5c actual root/assets verified;
+  older snapshots retained, no owner reload. Hosted/public parity is pending.
+  The following entries retain the preceding releases' evidence:
   Source fb61242 delivers 44/45 through exact successful 151-case hosted
   workflow 46264954143 and matching Pages 8145520384. All 65 targeted actual HTTPS
   cases pass, including 122 DSA variants / nine runtimes and appearance. Eight

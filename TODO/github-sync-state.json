@@ -651,17 +651,32 @@
     "cotg-45": {
       "baseline": {
         "title": "[cotg-45] Appearance defaults, extended text gain and synchronized local release",
-        "managed": "627ed0d6a1e0135e7506e57e6a2a455cfdd9ebad8633ffc5994b0842718d11cd",
+        "managed": "54ac9b742b880e2855c972ce6ce5f67ff55d112fa14ceff5628a2c6400ebd4e2",
         "lifecycle": [
-          "CLOSED",
-          "COMPLETED"
+          "OPEN",
+          null
         ],
-        "status": "a208305b"
+        "status": "059f7e51"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjhSiHQ",
       "number": 44,
       "url": "https://github.com/Zanark/CompilerOTG/issues/44",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhMze1o"
+    },
+    "cotg-46": {
+      "baseline": {
+        "title": "[cotg-46] Compact roadmap-aligned DSA workspace",
+        "managed": "62ade44ed6b6e0515bd3ed372ac5d5932afc3655e27442b6b108f851df67c60d",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "059f7e51"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjiiCvQ",
+      "number": 45,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/45",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM0uxE"
     }
   }
 }

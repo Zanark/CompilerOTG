@@ -29,7 +29,7 @@ export function wallpaperMarkup() {
       <p id="glass-hint" class="wallpaper-hint">Changes glass surfaces, not text. High transparency may reduce contrast. Reduced-transparency mode stays opaque; Reset restores theme defaults.</p>
       <div class="brightness-label"><label for="text-brightness">Text brightness</label><output id="text-brightness-level" for="text-brightness">+0%</output></div>
       <input id="text-brightness" type="range" min="0" max="200" step="1" value="0" aria-describedby="text-brightness-hint" />
-      <p id="text-brightness-hint" class="wallpaper-hint">Brightens text only. +0% keeps theme colors; +100% doubles and +200% triples their RGB brightness, capped at white. Brighter text may reduce contrast on light backgrounds.</p>
+      <p id="text-brightness-hint" class="wallpaper-hint">Brightens text only. +0% keeps theme colors; +100% doubles and +200% triples their RGB brightness, capped at white. Sakura keeps text outside the editor deep blue. Brighter text may reduce contrast on light backgrounds.</p>
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>

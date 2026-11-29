@@ -92,6 +92,12 @@ make its repository issues private.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.
+  The DSA/appearance release adopts `cotg-44` / issue43 and `cotg-45` /
+  issue44. Its later compact-roadmap refinement adds only `cotg-46` / issue45
+  and reopens original `cotg-45`, preserving existing mappings and backlinks.
+  Latest implementation is locally qualified on 4177; both 45/46 are In review
+  pending exact hosted/public release and artifact parity. Local technical
+  readiness is not publication or owner visual acceptance.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

@@ -42,7 +42,7 @@ test('all families coordinate the entire website, switch both variants and survi
     expect(await page.locator('#console').evaluate(element => {
       const css = getComputedStyle(element);
       return css.color === getComputedStyle(document.querySelector('.brand')!).color
-        && css.getPropertyValue('--heading').trim() === css.getPropertyValue('--code-heading').trim()
+        && css.getPropertyValue('--heading').trim() === (document.documentElement.dataset.palette === 'plum-light' ? '#153b69' : css.getPropertyValue('--code-heading').trim())
         && css.getPropertyValue('--surface').trim() === css.getPropertyValue('--code-surface').trim();
     })).toBe(true);
     await page.reload();
