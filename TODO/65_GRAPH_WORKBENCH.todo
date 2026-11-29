@@ -1,0 +1,20 @@
+Supplied-graph data and topology workbench
+Workstream-ID: cotg-65
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/64
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Convert and check a specific graph before using it in a solution.
+Tasks:
+  Validate up to 100 vertices and 200 directed/undirected weighted/unweighted edges.
+  Export adjacency JSON and size-prefixed zero-based edge-list input.
+  Analyze weak components, isolated vertices, degrees and cycles.
+Acceptance criteria:
+  Isolated vertices, self-loops and parallel edges are retained and interpreted explicitly.
+  Directed cycles/topological order differ correctly from undirected multigraph cycles.
+  Weighted adjacency retains signed safe-integer weights without claiming shortest paths.
+  Bad endpoints, edge shapes, limits and settings fail without partial results.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; supplied graph analysis, not random generation or BFS animation.

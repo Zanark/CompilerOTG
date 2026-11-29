@@ -1,0 +1,20 @@
+Unicode string and normalization inspector
+Workstream-ID: cotg-63
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/62
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Explain why displayed characters, code points, UTF-16 and UTF-8 lengths differ.
+Tasks:
+  Inspect grapheme clusters, code points, offsets and UTF-8 bytes.
+  Provide explicit NFC/NFD/NFKC/NFKD normalization output.
+  Report lone-surrogate replacement honestly instead of claiming byte preservation.
+Acceptance criteria:
+  Combining accents and emoji sequences have correct distinct length measures.
+  UTF-8 evidence and normalization preserve complete bounded input.
+  Unsupported segmentation and inputs above 2,048 UTF-16 units fail explicitly.
+  No automatic rewriting, execution, persistence or network service.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; distinct from regex matching and literal conversion.

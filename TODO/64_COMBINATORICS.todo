@@ -1,0 +1,20 @@
+Exact combinatorics calculator
+Workstream-ID: cotg-64
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/63
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Calculate large counting answers and optional remainders without floating-point rounding.
+Tasks:
+  Compute combinations, permutations, factorials and Catalan numbers exactly.
+  Bound n and validate k and optional positive modulus.
+  Return exact decimal answers and explicitly requested modular results.
+Acceptance criteria:
+  Boundary identities and large known answers retain every digit.
+  Composite moduli work without an unjustified prime-modulus inverse.
+  n above 2,000, Catalan n above 1,000 and invalid k/modulus fail visibly.
+  No inferred complexity, provider execution or source generation is claimed.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; counting calculator, not a trace or benchmark.

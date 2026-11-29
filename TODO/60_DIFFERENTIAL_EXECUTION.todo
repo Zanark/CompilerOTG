@@ -1,0 +1,21 @@
+Differential execution against a reference program
+Workstream-ID: cotg-60
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/59
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Find disagreements between two actual implementations without manually supplying expected output.
+Tasks:
+  Accept a pasted same-language reference and 1..4 named stdin cases.
+  Run candidate/reference sequentially through fresh existing browser providers.
+  Reuse exclusive execution ownership, explicit comparison and cancellation.
+Acceptance criteria:
+  All nine executable providers perform real candidate/reference execution.
+  Only successful zero-exit matching stdout counts as agreement.
+  Failures, mismatches and unexecuted references remain explicit.
+  Cancel/close/Stop restore controls without changing source or stdin.
+  Java stays editor-only; reference and input configuration fit existing tabs.
+Completion evidence:
+  Planned; implementation, runtime qualification and publication not yet done.
+Completion log:
+  2026-11-30 - Created before implementation; distinct from expected-output cases and benchmarks.

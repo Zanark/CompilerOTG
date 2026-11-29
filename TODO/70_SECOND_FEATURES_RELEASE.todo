@@ -1,0 +1,23 @@
+Second ten-feature qualification and delivery
+Workstream-ID: cotg-70
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/69
+Status: NOT_STARTED
+Milestone: Twenty distinct Practice tools locally and on GitHub Pages
+Dependencies: cotg-60, cotg-61, cotg-62, cotg-63, cotg-64, cotg-65, cotg-66, cotg-67, cotg-68, cotg-69
+Purpose: Deliver the additional ten actual features without regressing the existing IDE.
+Tasks:
+  Preserve existing minimalist square/glass UI and qualified stable-use lane.
+  Add focused unit/browser/runtime regressions and complete applicable existing gates.
+  Update usage/architecture/README and actual browser media truthfully.
+  Mirror reviewed public-safe TODOs to original issues/Project items with backlinks.
+  Commit coherent qualified milestones, verify exact Pages release and artifact parity.
+Acceptance criteria:
+  Ten additions are distinct from each other and all previously shipped features.
+  No new themes, languages, file workflows or owner-browser automation.
+  Every new panel and launcher page remains bounded on narrow/short screens.
+  Actual runtime/HTTPS/publication evidence is distinct from fixtures and human approval.
+  Local 4177 serves a verified current immutable build and final successful Pages artifact.
+Completion evidence:
+  Planning only; no second-wave source implementation or publication yet.
+Completion log:
+  2026-11-30 - Created all eleven bounded workstreams before implementation.

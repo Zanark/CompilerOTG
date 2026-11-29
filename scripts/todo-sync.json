@@ -29,6 +29,17 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-60": { "file": "60_DIFFERENTIAL_EXECUTION.todo", "public_safe": true },
+    "cotg-61": { "file": "61_OUTPUT_DIFF.todo", "public_safe": true },
+    "cotg-62": { "file": "62_INTEGER_BIT_LAB.todo", "public_safe": true },
+    "cotg-63": { "file": "63_UNICODE_INSPECTOR.todo", "public_safe": true },
+    "cotg-64": { "file": "64_COMBINATORICS.todo", "public_safe": true },
+    "cotg-65": { "file": "65_GRAPH_WORKBENCH.todo", "public_safe": true },
+    "cotg-66": { "file": "66_JSON_POINTER.todo", "public_safe": true },
+    "cotg-67": { "file": "67_TEXT_DIGEST.todo", "public_safe": true },
+    "cotg-68": { "file": "68_DELIMITED_TABLE.todo", "public_safe": true },
+    "cotg-69": { "file": "69_COMPLEXITY_BUDGET.todo", "public_safe": true },
+    "cotg-70": { "file": "70_SECOND_FEATURES_RELEASE.todo", "public_safe": true },
     "cotg-59": { "file": "59_CONSOLE_THEME_ALIGNMENT.todo", "public_safe": true },
     "cotg-47": { "file": "47_PRACTICE_TEST_CASES.todo", "public_safe": true },
     "cotg-48": { "file": "48_RUNTIME_BENCHMARK.todo", "public_safe": true },

@@ -1,0 +1,21 @@
+JSON Pointer query laboratory
+Workstream-ID: cotg-66
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/65
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Extract a precise value or discover child paths in pasted JSON without eval.
+Tasks:
+  Reuse bounded safe-number JSON validation.
+  Implement RFC 6901 string pointers, escaped keys and exact array indices.
+  Return complete selected JSON or bounded child-pointer discovery.
+Acceptance criteria:
+  Empty pointers, empty keys, slash/tilde escapes and own prototype-like keys work.
+  Invalid escapes, absent paths, leading-zero indices and inherited keys fail.
+  Bounds are explicit: existing 16,000-character/2,000-value/depth-12 JSON limits,
+  1,024-character pointers and at most 200 children for discovery.
+  No arbitrary query evaluation, network access or source mutation.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; JSON querying, not JSON-to-native code emission.

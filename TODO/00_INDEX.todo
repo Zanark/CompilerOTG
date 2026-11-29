@@ -65,6 +65,17 @@ Tasks:
   cotg-57 | DONE | 57_ACADEMIA_PHOTO_REFRESH.todo | Depends on cotg-46
   cotg-58 | DONE | 58_CODING_FEATURES_RELEASE.todo | Depends on cotg-47 through cotg-57, cotg-59
   cotg-59 | DONE | 59_CONSOLE_THEME_ALIGNMENT.todo | Depends on cotg-46
+  cotg-60 | NOT_STARTED | 60_DIFFERENTIAL_EXECUTION.todo | Depends on cotg-58
+  cotg-61 | NOT_STARTED | 61_OUTPUT_DIFF.todo | Depends on cotg-58
+  cotg-62 | NOT_STARTED | 62_INTEGER_BIT_LAB.todo | Depends on cotg-58
+  cotg-63 | NOT_STARTED | 63_UNICODE_INSPECTOR.todo | Depends on cotg-58
+  cotg-64 | NOT_STARTED | 64_COMBINATORICS.todo | Depends on cotg-58
+  cotg-65 | NOT_STARTED | 65_GRAPH_WORKBENCH.todo | Depends on cotg-58
+  cotg-66 | NOT_STARTED | 66_JSON_POINTER.todo | Depends on cotg-58
+  cotg-67 | NOT_STARTED | 67_TEXT_DIGEST.todo | Depends on cotg-58
+  cotg-68 | NOT_STARTED | 68_DELIMITED_TABLE.todo | Depends on cotg-58
+  cotg-69 | NOT_STARTED | 69_COMPLEXITY_BUDGET.todo | Depends on cotg-58
+  cotg-70 | NOT_STARTED | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
@@ -393,6 +404,9 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-30 - Owner requests ten further completely new features after the
+    verified first release. Created cotg-60 through cotg-69 plus release70
+    before implementation; preserve current UI and qualified local preview.
   2026-11-28 - Owner resumed verified publication: refresh README and every
   embedded GIF, then push/deploy/monitor. cotg34tracks this active release;
   earlier paused-delivery statements below remain historical.

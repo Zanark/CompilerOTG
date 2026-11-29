@@ -872,6 +872,171 @@
       "number": 58,
       "url": "https://github.com/Zanark/CompilerOTG/issues/58",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM3FmY"
+    },
+    "cotg-60": {
+      "baseline": {
+        "title": "[cotg-60] Differential execution against a reference program",
+        "managed": "3bbe8821dbcf1b78d612f93a08040ae460da46f22b80e814e4e620d7d4a0ff38",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmPzDg",
+      "number": 59,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/59",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4Wrg"
+    },
+    "cotg-61": {
+      "baseline": {
+        "title": "[cotg-61] Output difference inspector",
+        "managed": "e28a3e2ceda52c4493eb0f63da56b200f517d6ff180c54dd146e82e3ddb4d29b",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmP3JA",
+      "number": 60,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/60",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4Wvs"
+    },
+    "cotg-62": {
+      "baseline": {
+        "title": "[cotg-62] Exact fixed-width integer and bit laboratory",
+        "managed": "b7ccdb5f92cf82902abb12d27eb3b7f2e418b4ac559c0e25e8755de8358dd037",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmP7TQ",
+      "number": 61,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/61",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4WzA"
+    },
+    "cotg-63": {
+      "baseline": {
+        "title": "[cotg-63] Unicode string and normalization inspector",
+        "managed": "b5d609cf53cdcdf163f961671648c53c332322c1ee7146f1965a953c928d1122",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmP_Pg",
+      "number": 62,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/62",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4W3E"
+    },
+    "cotg-64": {
+      "baseline": {
+        "title": "[cotg-64] Exact combinatorics calculator",
+        "managed": "23709f40f9637a9e2dc65c560e1f041aa4fae29379c295decae0aa91ab455cae",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQC5A",
+      "number": 63,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/63",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4W7k"
+    },
+    "cotg-65": {
+      "baseline": {
+        "title": "[cotg-65] Supplied-graph data and topology workbench",
+        "managed": "899635cb33b5f4a9f2127464a9f203a7e29d88003953323730d6ed6cdece7c9b",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQHNw",
+      "number": 64,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/64",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4W_s"
+    },
+    "cotg-66": {
+      "baseline": {
+        "title": "[cotg-66] JSON Pointer query laboratory",
+        "managed": "855909d294c2fbd776afc2f425a313bdbb675fe854bc0ed372dbfb94dc5e7952",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQMPw",
+      "number": 65,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/65",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XDg"
+    },
+    "cotg-67": {
+      "baseline": {
+        "title": "[cotg-67] Browser-local text digest and verification",
+        "managed": "57a444d22608332833313df9f7542b3c194cf2d121fa8aa408fdab345c4c0aba",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQQYA",
+      "number": 66,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/66",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XH4"
+    },
+    "cotg-68": {
+      "baseline": {
+        "title": "[cotg-68] Pasted CSV and TSV table converter",
+        "managed": "1f83e686736ec5dbe270d99e3936dcd6b2673ffd75fd50b0f020db2b6242814f",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQUmg",
+      "number": 67,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/67",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XMw"
+    },
+    "cotg-69": {
+      "baseline": {
+        "title": "[cotg-69] Mathematical complexity-budget planner",
+        "managed": "2f1b9e0d99a21d1c5efe119a13f62c2347589efb75c6d7a31d9269be46079eef",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQZNw",
+      "number": 68,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/68",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XQ0"
+    },
+    "cotg-70": {
+      "baseline": {
+        "title": "[cotg-70] Second ten-feature qualification and delivery",
+        "managed": "4c49eb1a7fd2a024c3747c55b80bcc9160f96621bd85d248b31647a20d907953",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "3d11dc3e"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjmQdjQ",
+      "number": 69,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/69",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM4XUs"
     }
   }
 }

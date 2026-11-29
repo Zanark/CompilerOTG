@@ -1,0 +1,20 @@
+Output difference inspector
+Workstream-ID: cotg-61
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/60
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Diagnose exact pasted-output differences without executing either string.
+Tasks:
+  Provide bounded line alignment, insertions/deletions and first UTF-16 mismatch.
+  Make whitespace/code-unit evidence visible and normalization explicit.
+  Reuse paginated results and complete-result copy.
+Acceptance criteria:
+  Inserted/deleted/repeated lines align deterministically.
+  Empty output, final newlines, CRLF and leading spaces remain distinguishable.
+  Inputs exceeding 16,000 characters or 200 lines each fail explicitly.
+  Inputs/results never modify or run the editor program.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; compares text, not DSA contracts.

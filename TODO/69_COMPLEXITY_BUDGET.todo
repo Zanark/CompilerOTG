@@ -1,0 +1,20 @@
+Mathematical complexity-budget planner
+Workstream-ID: cotg-69
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/68
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Relate input constraints and an explicit operation budget to growth models.
+Tasks:
+  Compare linear, n-ceil-log, quadratic, cubic, exponential and factorial growth.
+  Use capped exact arithmetic and bounded search for largest fitting input.
+  Report separate array-payload memory from explicit element bytes.
+Acceptance criteria:
+  Huge n never constructs gigantic exponentials or blocks on factorial loops.
+  Above-budget costs are labelled bounds, never fabricated exact counts.
+  Growth assumptions and the n <= 1,000,000,000 search ceiling are explicit.
+  This does not infer a program's Big-O or promise runtime/peak-memory measurements.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; mathematical feasibility, not runtime benchmarking.

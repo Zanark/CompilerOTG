@@ -127,6 +127,13 @@ make its repository issues private.
   Closed/completed/Done and persistent local backlinks; immediate preview has
   thirteen no-op plans, zero creations/blockers. Older mappings are not freshly
   verified. Receipts: `.todo-sync/ten-tools-delivery-{preview,apply,noop}.json`.
+- The second autonomous expansion explicitly adopts `cotg-60` through
+  `cotg-69` plus release `cotg-70` before implementation. Reviewed public-safe
+  preview has zero blockers; apply creates and verifies eleven original
+  issue/Project pairs, Backlog/Open with persistent local backlinks. Immediate
+  preview has eleven no-op plans. This records planning, not feature completion;
+  other original mappings are not freshly qualified by this scoped operation.
+  Receipts: `.todo-sync/second-ten-plan-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

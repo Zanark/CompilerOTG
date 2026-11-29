@@ -1,0 +1,22 @@
+Pasted CSV and TSV table converter
+Workstream-ID: cotg-68
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/67
+Status: NOT_STARTED
+Milestone: Second ten-feature expansion
+Dependencies: cotg-58
+Purpose: Turn tabular sample data into JSON and back without manually repairing quotes.
+Tasks:
+  Parse comma/tab-delimited text with quoted fields, doubled quotes and embedded newlines.
+  Support string rows or validated unique header objects in both directions.
+  Preserve exact strings and bound records, columns, cells and text.
+Acceptance criteria:
+  Quoted delimiters/newlines, empty cells, CRLF and trailing record boundaries round-trip.
+  Malformed quotes, duplicate/empty headers and inconsistent row widths fail visibly.
+  Prototype-like header keys remain ordinary own data properties.
+  Limits: 32,000 input characters, 200 rows, 64 columns and 2,000 cells;
+  JSON uses existing stricter sample limits. No implicit numeric coercion.
+  No files, spreadsheet formula execution or silent formula neutralization.
+Completion evidence:
+  Planned; not yet implemented or qualified.
+Completion log:
+  2026-11-30 - Created before implementation; table transformation, not native-language literals.
