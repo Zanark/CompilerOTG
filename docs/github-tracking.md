@@ -155,6 +155,13 @@ make its repository issues private.
   still separate; older mappings are not freshly verified by this operation.
   Receipts: `.todo-sync/third-source-{preview,apply,noop}.json`.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
+- Thirty-tool delivery at `b3f566a` completes original releases70/81 after
+  successful exact211-case workflow46315938768/Pages8152392193 and47targeted
+  actual-HTTPS cases. Final scoped readback verifies **all22original60-81
+  issues Closed/completed, existing Project items Done and persistent local
+  backlinks**, with zero creations/blockers. Immediate preview has22no-op
+  plans; older mappings are not freshly verified. Receipts:
+  `.todo-sync/thirty-tools-delivery-{preview,apply,noop}.json`.
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).
 - Runtime: [scripts/todo_sync.py](../scripts/todo_sync.py).
 

@@ -1,7 +1,7 @@
 Second ten-feature qualification and delivery
 Workstream-ID: cotg-70
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/69
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Twenty distinct Practice tools locally and on GitHub Pages
 Dependencies: cotg-60, cotg-61, cotg-62, cotg-63, cotg-64, cotg-65, cotg-66, cotg-67, cotg-68, cotg-69
 Purpose: Deliver the additional ten actual features without regressing the existing IDE.
@@ -24,8 +24,17 @@ Completion evidence:
   Strict build/370runtime hashes,20actual captured configure/result states,
   ten-frame developer-tools.gif and reviewed contact sheet; guides updated.
   Owner4177 immutable75fb9585/rootaa85c3a9 verifiedHTTP200; retained old assets,
-  no reload/browser automation. Public release/HTTPS evidence remains pending.
+  no reload/browser automation. Subsequent thirty-tool delivery supersedes
+  that local-only checkpoint: sourceb3f566a, successful workflow46315938768,
+  Pages8152392193,211hosted browser cases/86unit/24foundation/370hashes.
+  All47targeted actual-HTTPS cases pass4.0minutes, including all9real runtime
+  providers. Owner4177 serves exact608-file Pages artifactdab916f7;
+  root72cbb3f5 and four public/local photographs independently match.
+  Old pinned assets retained/no owner reload. Not owner aesthetic acceptance.
 Completion log:
+  2026-11-30 - Both additional expansions delivered together atb3f566a.
+    Exact hosted211pass15.2minutes;47actual-HTTPS cases pass4.0minutes.
+    Exact successful artifact promoted4177 with verified public/local parity.
   2026-11-30 - Source67fdc07 pushed; exact CI46313131315 fails197/199, deploy
     skipped. Joined initial textarea slices raced ResizeObserver layout in the
     hosted browser. Shared reader now awaits fonts/rendered frames; local

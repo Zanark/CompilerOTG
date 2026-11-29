@@ -4,7 +4,29 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Thirty-tool local checkpoint; public delivery pending
+## Thirty-tool expansion delivered
+
+Source **`b3f566ada2de90ca33f930c2af8c53011c44838b`** passes exact
+[workflow 46315938768](https://github.com/Zanark/CompilerOTG/actions/runs/46315938768):
+all **211 hosted browser cases** pass in 15.2 minutes, alongside 86 unit /
+24 foundation checks, the strict build and 370 exact runtime hashes.
+Matching successful Pages deployment **8152392193** identifies that exact SHA.
+
+All **47 targeted actual-HTTPS cases pass in 4.0 minutes**, covering both
+additional tool batches and the original cases/benchmarks, all nine actual
+runtime providers, strict result comparisons, cancellation, ownership and
+recovery. This is not a full 211-case actual-HTTPS run or owner visual acceptance.
+
+The owner preview **http://127.0.0.1:4177/** serves the **exact successful
+Pages artifact**, immutable `dab916f7`, 608 files. Actual HTTP roots and
+Aurora/Glacier/both Academia photographs independently match the public site.
+Public entry SHA256:
+`7e282075749250b84c1d5aed53fe2728de0267ab5beb92de27c8ff55c21f5389`.
+Local wrapper root SHA256:
+`72cbb3f5cda7bf02f77bba80758a661b80a1a177a32d064386c10904bfe93371`.
+Older pinned assets remain; no owner browser reload or automation occurred.
+
+### Preceding local checkpoint and retained hosted failure
 
 The third ten non-DSA tools are locally complete alongside the earlier twenty.
 All **211 browser cases pass in 11.9 minutes**, with 86 unit / 24 foundation
@@ -26,7 +48,8 @@ Preceding second-feature source `67fdc07` was pushed, but exact workflow
 `46313131315` **failed 197/199**, with deploy skipped. Two browser tests joined
 initial textarea slices before ResizeObserver layout settled. The shared reader
 now waits for fonts/rendered frames, retaining exact output assertions.
-Final hosted/Pages/actual-HTTPS qualification remains pending at this checkpoint.
+Hosted/Pages/actual-HTTPS qualification was pending at that earlier checkpoint;
+the successful exact release above supersedes it.
 Implementation and local checks are not publication or owner acceptance.
 
 ## Preceding ten-tool expansion delivered

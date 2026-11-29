@@ -75,7 +75,7 @@ Tasks:
   cotg-67 | DONE | 67_TEXT_DIGEST.todo | Depends on cotg-58
   cotg-68 | DONE | 68_DELIMITED_TABLE.todo | Depends on cotg-58
   cotg-69 | DONE | 69_COMPLEXITY_BUDGET.todo | Depends on cotg-58
-  cotg-70 | IN_PROGRESS | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
+  cotg-70 | DONE | 70_SECOND_FEATURES_RELEASE.todo | Depends on cotg-60 through cotg-69
   cotg-71 | DONE | 71_MARKDOWN_CODE_COPY.todo | Depends on cotg-58
   cotg-72 | DONE | 72_HTTP_REQUEST_BUILDER.todo | Depends on cotg-58
   cotg-73 | DONE | 73_TEXT_CODEC.todo | Depends on cotg-67
@@ -86,13 +86,22 @@ Tasks:
   cotg-78 | DONE | 78_JSONL_LOG_EXPLORER.todo | Depends on cotg-58
   cotg-79 | DONE | 79_SEMVER_COMPATIBILITY.todo | Depends on cotg-58
   cotg-80 | DONE | 80_CIDR_WORKBENCH.todo | Depends on cotg-58
-  cotg-81 | IN_PROGRESS | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
+  cotg-81 | DONE | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  All thirty features delivered atb3f566a, successful workflow46315938768/
+  Pages8152392193:211hosted browser15.2minutes,86unit/24foundation/strict
+  build/370hashes. All47targeted actual-HTTPS cases pass4.0minutes.
+  Owner4177 exact608-file Pages artifactdab916f7/root72cbb3f5/four photos
+  independently verified; old assets retained/no reload.70/81nowDONE.
+  Final scoped sync verifies22original60-81issues Closed/completed, their
+  original Project items Done and persistent backlinks; immediate22no-op
+  preview, zero creates/blockers. Older mappings not freshly verified.
+  Earlier local-only and failed-release checkpoints below remain historical.
   Third-source sync verifies22original60-81pairs/backlinks, zero creates/
   blockers:20Closed/completed/Done,70/81Open/In progress. Immediate preview
   22no-op plans. Other mappings not freshly verified; public delivery separate.

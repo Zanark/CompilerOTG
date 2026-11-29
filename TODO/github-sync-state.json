@@ -1026,12 +1026,12 @@
     "cotg-70": {
       "baseline": {
         "title": "[cotg-70] Second ten-feature qualification and delivery",
-        "managed": "e2d7b4e7a32898649dd53fe348c29e53172dfa055460028c8a690697bc05b20d",
+        "managed": "c2b4c13ed24d68d22442a50b2124f8ce07b696e0d180bf50a6838f3a43c92dcf",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmQdjQ",
       "number": 69,
@@ -1191,12 +1191,12 @@
     "cotg-81": {
       "baseline": {
         "title": "[cotg-81] Ten non-DSA additions qualification and delivery",
-        "managed": "a87eed0b19460bf0221f25951ff8cb8d3782da7bc1dd7f3a431ef169985542ec",
+        "managed": "4ee1f41c9701015daae2790ddb3ce871c5529d7d132dbcb9a42d96e5482aef91",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjmffvg",
       "number": 80,
