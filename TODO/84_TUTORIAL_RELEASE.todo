@@ -1,7 +1,7 @@
 Guided tutorial deployment and monitoring
 Workstream-ID: cotg-84
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/83
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Qualified current local preview and monitored exact Pages release
 Dependencies: cotg-82, cotg-83
 Purpose: Deliver the requested tutorial and media locally and publicly.
@@ -16,15 +16,33 @@ Acceptance criteria:
   Actual tutorial HTTPS behavior and exact local/public artifact parity verified.
   Original issue/Project pairs retain backlinks and matching final states.
 Completion evidence:
+ Source4e2f56973244097fd626e7511680d702aa35a306 passes exact workflow
+ 46324101965:216hosted browser cases13.7minutes,86unit/24foundation/
+ strict build/370runtime hashes. Matching successful Pages8153430841.
+ All24targeted actual-HTTPS tutorial/workbench cases pass2.0minutes,
+ including full guided traversal, keyboard/state/run safety, commands and
+ all nine actual executable recipes; Java stays editor-only.
+ Independently verified10public entry/assets and25exact raw GitHub
+ documents/media/records, including both new GIFs and all theme switches.
+ Owner4177 now exact608-file successful Pages artifactde93f3db; actual
+ roots/four local-public photographs match. Public entry SHA256:
+ 95b1ed47a80f94cc306748fff139ed2e37d1b5e177cd3d96848f212cbcd7fe35.
+ Local wrapper SHA256:
+ a121f04599f850a9a20e61eb05597d5f28a752ea9524cfc2f182ea613950f4fa.
+ Old pinned assets retained; no owner browser restart/reload/automation.
+ This is not a full216-case actual-HTTPS run or owner visual acceptance.
+ Preceding local checkpoint:
  Complete216actual browser cases pass12.6minutes in the isolated4173lane;
  86unit/24foundation/strict build/370runtime hashes pass. Protected owner
  snapshots unchanged through verification/capture.
  Qualified608-file immutable3d85b480 promoted to4177 without reload/restart;
  actualHTTP200 verified, old pinned builds retained. Served wrapper SHA256:
  7bcf4039ba5c2871dcad9dab28b576aa63089d0c10be094b6df5b634c9ec1a8b.
- Current source/GIFs/docs are locally complete; exact hosted/Pages/HTTPS/
- successful-artifact promotion still pending. No new publication claimed.
+ Hosted/Pages/HTTPS delivery was pending at that earlier local checkpoint;
+ the independently qualified publication above supersedes it.
 Completion log:
+  2026-11-30 - Exact source CI/Pages/artifact/public assets and24actual-HTTPS
+    cases complete. Marked84DONE after publication, not from local checks.
   2026-11-30 - Qualified local tutorial and current README media ready;
     preserve previous successful public release until new exact delivery.
   2026-11-30 - Created before implementation/publication of this request.

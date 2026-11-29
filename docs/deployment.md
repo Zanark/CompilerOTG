@@ -4,7 +4,31 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Highlighted tutorial: qualified local checkpoint
+## Highlighted tutorial delivered
+
+Source **`4e2f56973244097fd626e7511680d702aa35a306`** passes exact
+[workflow 46324101965](https://github.com/Zanark/CompilerOTG/actions/runs/46324101965):
+all **216 hosted browser cases** pass in 13.7 minutes, with 86 unit /
+24 foundation checks, the strict build and 370 runtime hashes.
+Matching successful Pages deployment **8153430841** identifies that exact SHA.
+
+All **24 targeted actual-HTTPS tutorial/workbench cases pass in 2.0 minutes**:
+all guided steps and real launchers, complete text, keyboard/replay, preservation
+and run guards, existing workspace commands and nine actually executable recipes.
+Java remains editor-only. This is not a full 216-case actual-HTTPS run.
+Ten public entry/assets and 25 exact raw GitHub documents/media/records
+independently match, including both new tutorial GIFs and all theme switches.
+
+Owner preview **http://127.0.0.1:4177/** serves the **exact successful Pages
+artifact**, immutable `de93f3db`, 608 files. Actual roots and four local/public
+wallpapers match. Public entry SHA256:
+`95b1ed47a80f94cc306748fff139ed2e37d1b5e177cd3d96848f212cbcd7fe35`.
+Local wrapper SHA256:
+`a121f04599f850a9a20e61eb05597d5f28a752ea9524cfc2f182ea613950f4fa`.
+Older pinned assets remain; no owner browser restart, reload or automation.
+Technical/representative visual review does not imply owner acceptance.
+
+### Preceding qualified local checkpoint
 
 The opt-in [guided tutorial](tutorial.md) is locally complete: **49 steps,
 eight chapters and all thirty real tool launchers**. The complete **216-case
@@ -22,8 +46,8 @@ Owner preview **http://127.0.0.1:4177/** serves qualified immutable `3d85b480`,
 608 files, with actual HTTP200 verified. Wrapper root SHA256:
 `7bcf4039ba5c2871dcad9dab28b576aa63089d0c10be094b6df5b634c9ec1a8b`.
 Older pinned assets remain; no owner browser restart, reload or automation.
-This checkpoint is not yet a new Pages publication or owner visual acceptance.
-The preceding successful thirty-tool release below remains the public baseline.
+That earlier local checkpoint was not a Pages publication or owner visual
+acceptance. The independently qualified tutorial delivery above supersedes it.
 
 ## Thirty-tool expansion delivered
 

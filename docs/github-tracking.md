@@ -2,6 +2,13 @@
 
 ## Adopted contract
 
+Final tutorial delivery readback verifies all three original `cotg-82` /
+`cotg-83` / `cotg-84` issues Closed/completed, their existing Project items
+Done and persistent local backlinks. Immediate preview is three no-ops,
+zero creations/blockers. Receipts:
+`.todo-sync/tutorial-delivery-{preview,apply,noop}.json`. Older mappings
+were not freshly verified by this scoped operation.
+
 Tutorial source checkpoint: scoped readback verifies the original `cotg-82` /
 `cotg-83` issues Closed/completed and Project items Done; `cotg-84` remains
 Open/In progress until actual publication. All three local backlinks persist.

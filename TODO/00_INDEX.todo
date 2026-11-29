@@ -89,13 +89,21 @@ Tasks:
   cotg-81 | DONE | 81_NON_DSA_FEATURES_RELEASE.todo | Depends on cotg-70 through cotg-80
   cotg-82 | DONE | 82_GUIDED_TUTORIAL.todo | Depends on cotg-81
   cotg-83 | DONE | 83_TUTORIAL_README_MEDIA.todo | Depends on cotg-82
-  cotg-84 | IN_PROGRESS | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
+  cotg-84 | DONE | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Final tutorial sync verifies3original82-84issues Closed/completed,
+  original Project items Done and persistent backlinks; immediate3no-op
+  preview, zero creates/blockers. Older mappings not freshly verified.
+  Tutorial delivered at4e2f5697, exact workflow46324101965/Pages8153430841:
+  216hosted browser cases13.7minutes,86unit/24foundation/strict build/370hashes.
+  All24targeted actual-HTTPS cases pass2.0minutes;10public assets/25raw
+  docs-media-records verified. Owner4177 exact608-filede93f3db/roota121f045,
+  four local-public photos match, old assets retained/no reload.84DONE.
   Guided tutorial82/media83locally complete:49steps/eightchapters/all30tools;
   complete216browser cases12.6minutes,86unit/24foundation/strict build/370hashes.
   Actual52-state capture/contact and representative full screens reviewed;

@@ -1236,12 +1236,12 @@
     "cotg-84": {
       "baseline": {
         "title": "[cotg-84] Guided tutorial deployment and monitoring",
-        "managed": "9995ec1ed1d43ee9254a54e669aa20604eab2f4c660560bbdb91d49b8424d13e",
+        "managed": "b6a5cc122e5ea1a8317b851a626f7189dcb26506cf8560c02bdc053e65306c55",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjnpvrQ",
       "number": 83,
