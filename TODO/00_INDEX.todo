@@ -48,13 +48,22 @@ Tasks:
   cotg-40 | DONE | 40_TAB_NAMES_AND_DOWNLOADS.todo | Depends on cotg-38
   cotg-41 | DONE | 41_GLASS_TRANSPARENCY.todo | Depends on cotg-24, cotg-28
   cotg-42 | DONE | 42_TEXT_BRIGHTNESS.todo | Depends on cotg-41
-  cotg-43 | IN_PROGRESS | 43_LOCAL_WORKBENCH_PREVIEW.todo | Depends on cotg-38, cotg-40, cotg-42
+  cotg-43 | DONE | 43_LOCAL_WORKBENCH_PREVIEW.todo | Depends on cotg-38, cotg-40, cotg-42
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Photo-matched source e8e73aa passes exact 138-case hosted workflow
+  46211802754 and matching Pages deployment. All 40 targeted actual HTTPS
+  cases pass, including nine recipe runtimes and editor-only Java.
+  Eight public entry/assets verified; owner4177 remains unchanged.
+  Original workstream43 is complete again; aesthetic acceptance is separate.
+  Scoped delivery sync verifies original17/43 issues Closed/completed,
+  existing Project items Done and persistent backlinks; repeat is two
+  no-ops with no creation/blockers. Other40 mappings are not reverified here.
+  Earlier publication/reopening and local-only milestones follow:
   Owner-authorized source7979286passes exact136-casehosted workflow46210052489
   and matching Pages deployment. Workstream43is reopened for the subsequent
   selected-photo Aurora/Glacier refinement; preserve original issue42/card.

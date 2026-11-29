@@ -81,6 +81,14 @@ make its repository issues private.
   Their next selected-photo/color request reopens original `cotg-43` / issue42
   and its existing Project item to In progress, without creating replacements.
   Receipt: `.todo-sync/photo-themes-start-apply.json`.
+  Selected-photo source `e8e73aa` subsequently passes exact 138-case hosted
+  workflow `46211802754`, matching Pages deployment, all 40 targeted actual
+  HTTPS cases and eight public entry/asset checks. Original `cotg-43` is
+  complete again; its existing issue42/card and backlink are retained.
+  Scoped final readback verifies originals17/43 Closed/completed/Done with
+  persistent backlinks; immediate repeat is two no-ops, zero creations or
+  blockers. This does not claim a fresh full42-mapping verification.
+  Receipts: `.todo-sync/photo-themes-delivery-{preview,apply,noop}.json`.
   The draft-ownership correction reopened original `cotg-28` and `cotg-34`,
   without replacement issues/cards; both are complete after actual follow-up
   hosted/live delivery. Historical reopening evidence is retained.

@@ -2,8 +2,8 @@ Local workbench expansion
 Workstream-ID: cotg-43
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/42
 
-Status: IN_PROGRESS
-Milestone: Photo-matched Aurora/Glacier after the published workbench expansion
+Status: DONE
+Milestone: Published photo-matched Aurora/Glacier and workbench expansion
 Dependencies: cotg-38, cotg-40, cotg-42
 Purpose: Expand the static IDE with local qualification separated from owner-authorized publication.
 
@@ -38,13 +38,22 @@ Acceptance criteria:
     are verified separately from local checks and aesthetic acceptance.
 
 Completion evidence:
+  Owner-authorized source e8e73aa338e443ce44660b99421108276c208ab3
+    passes exact workflow 46211802754: all 138 hosted browser cases in
+    10.2 minutes, unit/foundation/strict-build gates and matching Pages
+    deployment. All 40 targeted actual HTTPS cases pass in 2.6 minutes,
+    including both exact photos/credits/reload/reading, five workbench
+    features, nine actual recipe runtimes and editor-only Java.
+    Eight public entry/assets verified: line-ending-normalized HTML,
+    exact compiled JS/CSS and canonical photo/credit/logo/favicon blobs.
+    Not a full 138-case actual-live run or owner aesthetic acceptance.
   Selected-photo refinement passes39unit/24foundation checks, strict build
     and370exact runtime hashes. All21affected actual browser cases pass,
     including exact photo bytes/credit/reload, default actual-photo reading
     contrast, ten-language opaque fallback and square responsive controls.
     Actual C++ execution and desktop/tools/mobile captures reviewed; six
     captioned WebP screenshots refreshed. Owner4177remains unchanged.
-    Hosted/public refinement qualification remains separate and pending.
+    These local results precede the separate hosted/live qualification above.
   Owner explicitly requests push. Source79792861fba9c1c50a4bdf6382e113ae22ac3de4
     reaches remote main and exact successful workflow46210052489:
     all136hosted browser cases pass after final button polish, and the
@@ -67,6 +76,13 @@ Completion evidence:
     deployment was claimed. Later publication does not imply aesthetic approval.
 
 Completion log:
+  2026-11-29 - Push verified source e8e73aa and monitor exact successful
+    workflow 46211802754 through matching Pages deployment. All 138 hosted
+    and 40 targeted actual HTTPS cases pass. Verify eight public assets
+    against the qualified compiled files and canonical Git blobs.
+    Initial HTML comparison rejects Windows carriage-return differences;
+    inspect the exact diff, normalize only carriage returns for HTML and
+    retain byte-exact JS/CSS/media checks. Protected owner4177 unchanged.
   2026-11-29 - Convert exact supplied photos to3840x2160WebP, retain original
     hashes/photographer links and superseded SVGs. Match both semantic palettes
     to emerald/teal and icy cyan/slate; retain the contrast-focused glass defaults.

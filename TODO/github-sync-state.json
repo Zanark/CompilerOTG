@@ -621,12 +621,12 @@
     "cotg-43": {
       "baseline": {
         "title": "[cotg-43] Local workbench expansion",
-        "managed": "a8d5d585b8c72023d002c75c693b8c394e9bf8dd29a1a9477a9f1b04ada914bd",
+        "managed": "c5a20888a5a75eb4639a0b539aed8e6dffa31a9bf0d02cbd08481f9dabe902ca",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABja1aZA",
       "number": 42,

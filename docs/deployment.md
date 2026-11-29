@@ -11,13 +11,31 @@ initial Aurora/Glacier vector backgrounds. Self-hosted 3840x2160 WebP crops
 retain source/encoded hashes and photographer links. Aurora now uses dark teal,
 emerald and mint/cyan; Glacier uses pale ice-cyan, slate and teal.
 
+Delivered source **`e8e73aa338e443ce44660b99421108276c208ab3`** passes exact
+[workflow 46211802754](https://github.com/Zanark/CompilerOTG/actions/runs/46211802754):
+all **138 hosted browser cases** pass in 10.2 minutes, alongside the unit,
+foundation and strict-build gates. The matching Pages deployment succeeds.
+All **40 targeted actual HTTPS cases** then pass in 2.6 minutes, including
+exact photograph identity/attribution, both photo themes' sampled reading
+contrast, the five workbench features, all nine actual recipe runtimes and
+editor-only Java. This is not a full 138-case actual-live run or owner
+aesthetic acceptance.
+
+Eight actual public entry/assets are independently verified: HTML matches the
+qualified Windows build after removing carriage returns, compiled JavaScript
+and CSS bytes match exactly, and both photographs, credits, transparent logo
+and favicon match canonical Git blobs. Public entry SHA256:
+`5d6e3f838e92e6786c3039f536696d3cdf4394c769769de8e92e104b715b539d`.
+The following local results preceded this separately verified publication.
+
 The isolated refinement passes all **21 affected browser cases**, including
 exact photograph bytes/attribution, theme pairing/reload, actual-photo sampled
 reading contrast, ten-language opaque fallbacks and square responsive controls.
 The 39 unit/24 foundation checks, strict build and 370 exact runtime hashes pass.
 Actual desktop/tools/mobile captures and C++ execution are reviewed; six
 captioned README/guide images are refreshed. The owner's immutable4177preview
-is unchanged. These are local results, not a claim about a later hosted run.
+is unchanged. These local results do not substitute for the hosted/live
+qualification above.
 
 ## Initial workbench publication
 

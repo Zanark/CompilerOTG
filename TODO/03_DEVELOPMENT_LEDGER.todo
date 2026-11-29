@@ -17,6 +17,22 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-29 - Publish selected-photo source e8e73aa338e443ce44660b99421108276c208ab3
+    through exact successful workflow 46211802754: all 138 hosted browser
+    cases pass in 10.2 minutes; unit/foundation/strict-build gates and
+    matching Pages deployment succeed. All 40 targeted actual HTTPS cases
+    pass in 2.6 minutes, including exact photos/credits/reload/reading,
+    all five workbench features, nine recipe runtimes and editor-only Java.
+    Verify eight public entry/assets: HTML differs only in Windows carriage
+    returns; compiled JS/CSS and canonical photo/credit/logo/favicon blobs
+    are byte-exact. Initial overly strict HTML comparison is diagnosed,
+    not mistaken for a stale deployment or used to relax binary checks.
+    Original43 completes; protected4177 unchanged. Not full138 actual-live
+    qualification or owner aesthetic acceptance.
+    Scoped delivery sync reads back original17/43 issues Closed/completed,
+    existing Project items Done and persistent backlinks; immediate repeat
+    verifies two no-ops, no creations/blockers. Receipts:
+    .todo-sync/photo-themes-delivery-{preview,apply,noop}.json.
   2026-11-29 - Explicit owner push publishes the completed workbench and
     transparent logo at79792861fba9c1c50a4bdf6382e113ae22ac3de4.
     Verify Zanark and command-scoped HTTPS credentials, exact remote main,
