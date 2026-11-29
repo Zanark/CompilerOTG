@@ -95,9 +95,14 @@ make its repository issues private.
   The DSA/appearance release adopts `cotg-44` / issue43 and `cotg-45` /
   issue44. Its later compact-roadmap refinement adds only `cotg-46` / issue45
   and reopens original `cotg-45`, preserving existing mappings and backlinks.
-  Latest implementation is locally qualified on 4177; both 45/46 are In review
-  pending exact hosted/public release and artifact parity. Local technical
-  readiness is not publication or owner visual acceptance.
+  Source `27881590` delivers 45/46 through exact 154-case workflow `46277464758`,
+  matching Pages `8147211042`, 50 targeted actual HTTPS cases and exact successful
+  artifact parity on 4177. Completion retains original issue44/45 identities;
+  technical/public delivery is not owner visual acceptance.
+  Scoped readback verifies both original issues Closed/completed, their existing
+  Project items Done and persistent backlinks. Immediate repeat is two no-ops,
+  no creations/blockers; other mappings are not freshly verified here. Receipts:
+  `.todo-sync/compact-dsa-delivery-{preview,apply,noop}.json`.
 - Excluded: index 00, perpetual ledger 03, private continuity and unreviewed files.
 - Config: [scripts/todo-sync.json](../scripts/todo-sync.json).
 - Durable mappings/baselines: [TODO/github-sync-state.json](../TODO/github-sync-state.json).

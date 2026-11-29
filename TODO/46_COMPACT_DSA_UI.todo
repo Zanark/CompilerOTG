@@ -1,7 +1,7 @@
 Compact roadmap-aligned DSA workspace
 Workstream-ID: cotg-46
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/45
-Status: IN_REVIEW
+Status: DONE
 Milestone: Minimal, dismissible, equal-height local review
 Dependencies: cotg-44, cotg-45
 Purpose: Make the plug-and-play library navigable without a long scrolling dock.
@@ -37,12 +37,22 @@ Completion evidence:
   All 122 executable variants passed in the broad run's nine runtime batches;
   Java remains editor-only. No complete 154-case local rerun is claimed.
   Actual final desktop/mobile captures and encoded guide images reviewed.
-  Owner preview 4177 serves qualified immutable 99085b5c, 604 files, verified
+  Owner preview 4177 first served qualified immutable 99085b5c, 604 files, verified
   by actual root SHA and referenced assets. Older snapshots remain available;
   no browser reload/automation or owner aesthetic acceptance is inferred.
-  Hosted release and exact public/local artifact parity remain pending.
+  Published source 27881590f78f0f16dae446d1ce2d45ff9cb003dd passes exact
+  workflow 46277464758: all 154 hosted browser cases, 48 unit / 24 foundation,
+  strict build and 370 hashes. Matching Pages 8147211042 succeeds at that SHA.
+  All 50 targeted actual HTTPS cases pass, including all 122 executable
+  variants in nine real runtimes, compact navigation and appearance regressions.
+  Eight public entry/assets and six exact GitHub docs/media independently match.
+  Local 4177 now serves this exact successful artifact, immutable b58d3666;
+  root and Aurora/Glacier/Sakura photos independently match public.
+  Older pinned assets retained; no owner browser reload or aesthetic approval.
 
 Completion log:
+  2026-11-29 - Publish source, qualify exact hosted/Pages and all 50 targeted
+    actual HTTPS cases, then verify exact public/local released-artifact parity.
   2026-11-29 - Qualify compact UI and promote the current local review build.
     Visual review catches workspace navigation behind the fixed wallpaper;
     establish positioned painting and a readable themed navigation surface.

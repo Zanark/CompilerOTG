@@ -4,9 +4,33 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
-## Compact roadmap workspace: current local review
+## Compact roadmap workspace release
 
-The owner's **http://127.0.0.1:4177/** preview now includes the compact
+Source **`27881590f78f0f16dae446d1ce2d45ff9cb003dd`** passes exact
+[workflow 46277464758](https://github.com/Zanark/CompilerOTG/actions/runs/46277464758):
+all **154 hosted browser cases** pass in 10.6 minutes, alongside 48 unit /
+24 foundation checks, the strict build and 370 exact runtime hashes.
+Matching successful Pages deployment **8147211042** identifies that exact SHA.
+
+All **50 targeted actual HTTPS cases** pass in 3.0 minutes. These include the
+compact workspace, source-preserving drafts, all 122 executable DSA variants
+through nine real runtimes, latest Sakura defaults/deep-blue glyphs, larger
+Consolas headings and saved overrides. Java remains editor-only.
+Eight public entry/assets and six exact raw GitHub documents/media independently
+match. HTML normalizes Windows carriage returns only; compiled/media bytes
+remain exact. Public entry SHA256:
+`74d28a293b18cd1055eacc3a30762f5ed5e24c8337333b5cb6cc5f146d871ae5`.
+
+The owner's **http://127.0.0.1:4177/** preview now serves that **exact successful
+Pages artifact**, immutable `b58d3666`, 604 files. Actual HTTP roots and
+Aurora/Glacier/Sakura photos independently match. Local served root SHA256:
+`2d1b73b63d28ed1388d2d75aa9b9332525a231b5939385b7117f20527fe11c33`.
+Old pinned assets remain available, with no owner browser reload/automation.
+This is not a full 154-case actual-HTTPS run or owner aesthetic acceptance.
+
+### Preceding qualified local review
+
+The owner's local preview was first updated with the compact
 roadmap-aligned DSA library, 24 plain-language explanations, dismissible
 notices, aligned panes and floating glass launcher. Console/Input headings
 are 18px Consolas; Sakura uses the latest 57% wallpaper / 77% glass / +200%
@@ -18,8 +42,8 @@ Actual HTTP root SHA256
 and three referenced entry assets are independently verified. Prior pinned
 assets remain available; promotion never reloads the owner's browser.
 This working-tree snapshot is deliberately not labelled as the prior commit.
-After release, localhost will be promoted from the exact successful Pages
-artifact to restore public/local commit parity.
+The subsequent successful-artifact promotion above restores public/local
+commit parity without withholding the qualified UI during hosted verification.
 
 Local checks: 48 unit / 24 foundation, strict build and 370 runtime hashes
 pass. The broad browser run passes 150/154; three obsolete layout/appearance
@@ -30,7 +54,8 @@ compact I/O navigation, shared bounds and an actual-pixel navigation test.
 All 122 executable variants pass in the broad run's nine runtime batches.
 Java remains editor-only. This is not a complete 154-case local rerun.
 Final actual desktop/mobile captures and four encoded guide images are
-reviewed; owner aesthetic acceptance and public delivery remain separate.
+reviewed; owner aesthetic acceptance remains separate. These checks preceded
+the independently verified publication above.
 
 ## Preceding DSA workbench and scoped appearance release
 

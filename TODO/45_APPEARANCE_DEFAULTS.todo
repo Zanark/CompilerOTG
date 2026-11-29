@@ -1,7 +1,7 @@
 Appearance defaults, extended text gain and synchronized local release
 Workstream-ID: cotg-45
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/44
-Status: IN_REVIEW
+Status: DONE
 Milestone: Preserve existing gain semantics and match the public preview
 Dependencies: cotg-42, cotg-43
 Purpose: Apply the owner's exact Default-theme appearance without changing named palettes.
@@ -30,8 +30,15 @@ Completion evidence:
   48 unit / 24 foundation / strict build / 370 runtime hashes pass.
   Latest 38 affected appearance/layout cases pass; final six compact DSA UI
   cases pass separately. Actual final Sakura/settings media reviewed.
-  Qualified local 4177 is updated to immutable 99085b5c without owner reload.
-  Hosted publication / exact released-artifact parity remain pending.
+  Qualified local 4177 was first updated to immutable 99085b5c without reload.
+  Published source 27881590 passes exact workflow 46277464758: all 154 hosted
+  browser cases, 48 unit / 24 foundation / strict build / 370 hashes.
+  Matching Pages 8147211042 succeeds at the exact source SHA. All 50 targeted
+  actual HTTPS cases pass, including latest defaults, deep-blue actual glyphs,
+  saved overrides and 18px Consolas headings. Eight public entry/assets and
+  six GitHub docs/media independently match. Local 4177 serves the exact
+  successful b58d3666 artifact; root/three photos match, old assets retained.
+  No owner browser reload or aesthetic acceptance is inferred.
   The following evidence describes the superseded preceding release:
   +200% retains original 0/100 gain; Default 80/98/+43 and Sakura 67/57/+79
   are scoped by selector identity and per-field provenance; explicit saves
@@ -50,6 +57,8 @@ Completion evidence:
   retained; no owner browser reload. Earlier 5a3382b parity remains history.
 
 Completion log:
+  2026-11-29 - Deliver the superseding Sakura defaults/readability through exact
+    hosted/public qualification and restore successful-artifact localhost parity.
   2026-11-29 - Qualify latest defaults/readability and update local review.
     Owner explicitly requests keeping localhost current after verified changes;
     exact public parity will be restored from the successful release artifact.
