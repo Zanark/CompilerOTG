@@ -2,6 +2,12 @@
 
 ## Adopted contract
 
+Language lessons: scoped readback verifies original `cotg-85` / issue84
+Closed/completed, its existing Project item Done and persistent local backlink.
+Immediate preview is one no-op plan with zero creations/blockers. Receipts:
+`.todo-sync/language-source-{preview,apply,noop}.json`. This verifies technical
+source completion, not a hosted/publication outcome or older mappings.
+
 Final tutorial delivery readback verifies all three original `cotg-82` /
 `cotg-83` / `cotg-84` issues Closed/completed, their existing Project items
 Done and persistent local backlinks. Immediate preview is three no-ops,

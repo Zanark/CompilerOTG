@@ -2,6 +2,7 @@ import { dsaCatalogue, dsaReadingMap } from './dsa-catalogue.ts';
 import { dsaVariant } from './dsa-variants.ts';
 import { dsaRoadmap, dsaSimple } from './dsa-roadmap.ts';
 import { codePages } from './dsa-code-pages.ts';
+import { languageConcept, languageConceptText } from './dsa-language-concepts.ts';
 import { languageFor, type LanguageId } from './languages.ts';
 import { errorText } from './protocol.ts';
 import { MAX_SOURCE } from './workspace.ts';
@@ -55,6 +56,7 @@ export function createDsaWorkbench(host: DsaHost) {
           <select id="dsa-lesson" aria-label="Block explanation">
             <option value="simple">Simply put</option><option value="contract">Input and output</option>
             <option value="complexity">Time and memory</option><option value="pitfalls">Watch out</option>
+            <option value="language">Language behavior</option>
             <option value="placement">Where to place it</option><option value="output">Example output</option>
             <option value="roadmap">Roadmap and references</option>
           </select>
@@ -189,6 +191,36 @@ export function createDsaWorkbench(host: DsaHost) {
     const item = entry();
     const text = element('dsa-lesson-text');
     text.replaceChildren();
+    text.classList.toggle('language-lesson', lesson.value === 'language' && !!item);
+    if (lesson.value === 'language' && item) {
+      const concept = languageConcept(selected, language);
+      const source = languageConceptText(selected, item.title, language, !!variant());
+      const field = document.createElement('textarea');
+      field.id = 'dsa-language-text'; field.readOnly = true; field.spellcheck = false;
+      field.setAttribute('aria-label', 'Language behavior explanation');
+      const actions = document.createElement('div'); actions.className = 'dsa-language-actions';
+      const reference = document.createElement('a');
+      reference.href = concept.reference; reference.target = '_blank'; reference.rel = 'noopener noreferrer';
+      reference.textContent = 'Language reference'; reference.title = concept.reference;
+      actions.append(reference);
+      actions.insertAdjacentHTML('beforeend', action('dsa-language-copy', 'Copy complete language example', 'copy'));
+      text.append(field, actions);
+      const style = getComputedStyle(field), canvas = document.createElement('canvas').getContext('2d')!;
+      canvas.font = style.font;
+      const columns = Math.max(4, Math.floor((field.clientWidth - 26) / canvas.measureText('M').width) - 1);
+      const rows = Math.max(1, Math.floor((field.clientHeight - 24) / parseFloat(style.lineHeight)) - 1);
+      const slices = codePages(source, columns, rows);
+      pages.lesson = Math.min(pages.lesson, slices.length - 1);
+      const [start, end] = slices[pages.lesson]; field.value = source.slice(start, end);
+      lessonPagination(slices.length);
+      element('dsa-language-copy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(concept.source);
+          report('Complete language example copied. Nothing ran or changed in your tabs.');
+        } catch (error) { report(`Copy failed: ${errorText(error)} Select the example text manually.`, true); }
+      };
+      return;
+    }
     let paragraphs: string[] = [];
     if (lesson.value === 'roadmap') {
       const matches = dsaRoadmap.flatMap(phase => phase.topics.filter(topic => topic.patterns.includes(selected)).map(topic => `${phase.title} / ${topic.title}`));
@@ -212,6 +244,9 @@ export function createDsaWorkbench(host: DsaHost) {
       map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = 'Wider reference map';
       text.append(map);
     }
+    lessonPagination(count);
+  }
+  function lessonPagination(count: number) {
     element('dsa-lesson-page').textContent = `${pages.lesson + 1} / ${count}`;
     element<HTMLButtonElement>('dsa-lesson-prev').disabled = pages.lesson === 0;
     element<HTMLButtonElement>('dsa-lesson-next').disabled = pages.lesson === count - 1;
@@ -330,6 +365,7 @@ export function createDsaWorkbench(host: DsaHost) {
       const next = Math.max(1, Math.floor((height + 6) / 42));
       if (next !== perPage) { perPage = next; render(); }
     } else if (view === 'helper' || view === 'example') renderCode(view);
+    else if (view === 'learn' && lesson.value === 'language') renderLesson();
   }
   new ResizeObserver(measure).observe(panel);
   function toggle(open: boolean, visit = true) {

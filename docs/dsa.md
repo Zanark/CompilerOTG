@@ -43,6 +43,17 @@ The selected-block header uses a centered **pin icon**, not a clipped text
 label. Its filled/accented state means pinned; hover/focus reveals Pin/Unpin,
 and assistive technology receives the current action and pressed state.
 
+### Language-specific behavior
+
+Choose **Learn / Language behavior** for additional native API concepts,
+standalone examples, expected observations, cautions and source references.
+For example, C# `HashSet.Add` returns false for a duplicate; JS `Set.add`
+returns the Set itself and Python `set.add` returns None. The notes follow
+the active language across all 24 blocks, including explicit no-helper and
+Java editor-only boundaries. Arrows reveal the complete text; the copy icon
+copies the complete standalone program without running or inserting it.
+[Detailed findings, coverage and primary references](dsa-language-concepts.md).
+
 The floating square-glass launcher aligns with the editor's right navbar edge.
 The dock uses **Browse / Helper / Example / Learn** tabs and matches the
 editor/output column height. Search stays visible in Browse; the dismissible

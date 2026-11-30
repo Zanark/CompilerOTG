@@ -90,13 +90,21 @@ Tasks:
   cotg-82 | DONE | 82_GUIDED_TUTORIAL.todo | Depends on cotg-81
   cotg-83 | DONE | 83_TUTORIAL_README_MEDIA.todo | Depends on cotg-82
   cotg-84 | DONE | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
-  cotg-85 | IN_PROGRESS | 85_LANGUAGE_DSA_CONCEPTS.todo | Depends on cotg-46, cotg-55
+  cotg-85 | DONE | 85_LANGUAGE_DSA_CONCEPTS.todo | Depends on cotg-46, cotg-55
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Scoped85completion readback verifies original issue84Closed/completed,
+  existing Project item Done and persistent backlink; immediate one no-op plan,
+  zero creations/blockers. Older mappings not freshly verified.
+  Language-aware Learn85is technically complete:90cards/240contexts,
+  81examples actually executed/nine providers,229local browser cases18.4m,
+  89unit/24foundation/strict build/370hashes. Actual19-state README GIF
+  and desktop/narrow renders reviewed; qualified local4177updated/no reload.
+  Local qualification and source completion do not themselves prove publication.
   Final tutorial sync verifies3original82-84issues Closed/completed,
   original Project items Done and persistent backlinks; immediate3no-op
   preview, zero creates/blockers. Older mappings not freshly verified.
@@ -451,6 +459,8 @@ Completion evidence:
   .todo-sync/coastal-kanban-final-noop.json.
 
 Completion log:
+  2026-11-30 - Completed researched language concepts in the existing Learn UI;
+  preserved native contracts, complete copy and editor-only Java boundaries.
   2026-11-30 - Additional explicit request adds ten entirely non-DSA developer
     capabilities on top of the current expansion. Created71-80 plus release81
     before implementation; original60-70 remain active and are not replaced.

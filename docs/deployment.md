@@ -4,6 +4,25 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Language-aware DSA qualification
+
+The [language lessons](dsa-language-concepts.md) and icon-only Pin pass the
+complete **229-case local browser gate in 18.4 minutes**, with 89 unit /
+24 foundation checks, the strict build and 370 runtime hashes.
+All **81 non-Java examples actually execute through nine browser providers**.
+Java remains editor-only. The README adds 19 actual lesson states; desktop
+and narrow Sakura renders were reviewed without inferring owner acceptance.
+
+Owner preview **http://127.0.0.1:4177/** serves qualified immutable
+`5dcc7a58`, 608 files, with independently verified HTTP200 and wrapper SHA256
+`53b68afb2198828057d39753ea70a62a5e69a09e173c999770d0c34b65d471ce`.
+Older pinned assets remain; no owner browser restart/reload/automation.
+This local checkpoint is not itself proof of publication. Exact source-SHA
+workflow, Pages artifact and actual HTTPS follow-up receipts belong to the
+[original workstream issue](https://github.com/Zanark/CompilerOTG/issues/84)
+and [Pages workflow](https://github.com/Zanark/CompilerOTG/actions/workflows/pages.yml).
+Earlier exact publication records below remain historical.
+
 ## Highlighted tutorial delivered
 
 Source **`4e2f56973244097fd626e7511680d702aa35a306`** passes exact

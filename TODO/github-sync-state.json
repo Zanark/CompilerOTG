@@ -1251,12 +1251,12 @@
     "cotg-85": {
       "baseline": {
         "title": "[cotg-85] Language-specific DSA behavior and API concepts",
-        "managed": "cb9bd37bd3b2b3dae00d3919199bcc43f5941b3a038940c0a96f39b28e78130c",
+        "managed": "9bf05fc24be745adda90e7d316b1eaa58f68ddb99ad0cd4ea158a36b6f8b8097",
         "lifecycle": [
-          "OPEN",
-          null
+          "CLOSED",
+          "COMPLETED"
         ],
-        "status": "07e35a7d"
+        "status": "a208305b"
       },
       "issue_id": "I_kwDOV-dgaM8AAAABjsfIyg",
       "number": 84,

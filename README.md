@@ -71,6 +71,19 @@ Every block has a simple everyday explanation under **?** or **Learn**.
 The language follows your selected file automatically.
 Examples open as new independent tabs; nothing runs or replaces your code.
 
+**Learn / Language behavior** explains native surprises with original examples,
+expected observations and reference links: C# duplicate insertion returns false,
+JS Set.add returns the Set, Python set.add returns None, plus lookup, stack,
+queue, heap, search, shared-storage, arithmetic and text-unit differences.
+All 24 blocks follow the selected language; Java stays editor-only and unavailable
+helpers stay explicit. [Language concepts and deep research](docs/dsa-language-concepts.md).
+
+![Language-specific DSA explanations in the real IDE](docs/assets/language-behavior.gif)
+
+*Nineteen actual reader states across eight languages: duplicate returns,
+priority direction, missing keys, empty sums and text units. Java is visibly
+editor-only. These are sampled UI captures, not a continuous screen recording.*
+
 **24 patterns / 130 native variants:** all patterns in C#, JS, TS and Python,
 with focused C/C++/PHP/Lua/SQLite coverage and editor-only Java. Frequency maps,
 sets, stacks, queues, heaps, binary search, ranges, DP, graphs, DSU, strings and

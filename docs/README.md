@@ -10,6 +10,7 @@
 | How do commands, files, checkpoints, recipes and editor settings work? | [Workspace tools](workbench.md) |
 | How do I compare real programs, inspect developer data and use the thirty Practice tools? | [Practice tools](practice.md) |
 | How do I choose and plug in a data structure or algorithm? | [DSA workbench and research](dsa.md) |
+| How do duplicate insertion, lookup, heaps and text units differ by language? | [Language-specific DSA concepts](dsa-language-concepts.md) |
 | Which compilers are actually used? | [Runtime assets and licenses](runtime-assets.md) |
 | What was published and checked? | [Deployment and verification](deployment.md) |
 | How do workstreams reach GitHub? | [Tracking adoption](github-tracking.md) |

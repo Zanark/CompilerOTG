@@ -1,7 +1,7 @@
 Language-specific DSA behavior and API concepts
 Workstream-ID: cotg-85
 GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/84
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Learn the native language contracts behind each building block
 Dependencies: cotg-46, cotg-55
 Purpose: Explain language-specific collection behavior instead of only generic DSA.
@@ -20,6 +20,32 @@ Acceptance criteria:
   Reading never runs or inserts code, changes user data or enables Java execution.
   Detailed content fits the existing compact tab/page UI without new navbar rows.
 Completion evidence:
-  Planning only; primary-source research, implementation and qualification pending.
+  Implemented90original language/family cards across ten editor languages,
+  contextually mapped to all24blocks; these are not240independent lessons.
+  Primary-source review covers native API contracts and actual helper limits.
+  docs/dsa-language-concepts.md records findings, references and evidence layers.
+  Learn / Language behavior follows the active language, with measured complete
+  pages, reference links and intentional full-program copy; no run/insert/tab.
+  Strict build/370runtime hashes,89unit and24foundation checks pass.
+  Both desktop Default and320px Sakura reader cases pass complete reassembly,
+  copy and source/input/tab preservation. All81non-Java examples execute through
+  nine actual browser providers:9cases pass31.4seconds. Java stays editor-only.
+  Complete229browser cases pass18.4minutes in the protected isolated lane,
+  including all new reader/provider cases, pin geometry and guided tutorial.
+  Actual19-state README GIF across eight languages, full contact sheet and
+  representative desktop/narrow Sakura renders reviewed; no owner approval
+  inferred. Owner4177serves qualified immutable5dcc7a58,608files:
+  actual HTTP200/root53b68afb2198828057d39753ea70a62a5e69a09e173c999770d0c34b65d471ce.
+  Older pinned assets retained; no owner reload, restart or browser automation.
+  Exact hosted/publication evidence is a separate release gate, not inferred
+  from local results; follow the source commit's Actions and issue84records.
 Completion log:
   2026-11-30 - Created before implementation after the language-specific request.
+  2026-11-30 - Original issue84/Project In progress/backlink verified; no-op.
+  2026-11-30 - Authored/researched language cards and contextual compact reader.
+  Initial runtime fixtures typed multiline text and produced invalid source,
+  despite valid generated programs. Existing byte-exact source import resolves
+  the probes; the exact editor mechanism was not independently diagnosed.
+  Actual nine-provider and focused reader gates now pass.
+  2026-11-30 - Complete229-case local gate and actual media review pass.
+  Qualified language build promoted to the owner's refresh-only local lane.

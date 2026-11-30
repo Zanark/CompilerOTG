@@ -70,6 +70,15 @@ narrow widths; the existing editor/output content scroll remains available.
 Global and library notices are explicitly dismissible. No runtime provider,
 dependency or project schema changes.
 
+`src/dsa-language-concepts.ts` supplies nine semantic families for all ten
+editor languages, mapped to all 24 blocks. Learn / Language behavior uses
+the same measured, contiguous text paging as code; the source link and
+explicit complete-program copy remain outside the page content. Reading
+never invokes a provider, inserts code or creates a tab. Java remains
+editor-only. Focused model checks cover all 240 selection contexts; separate
+browser cases cover reader preservation and actual execution of the 81
+non-Java examples. [Research, native contracts and limits](dsa-language-concepts.md).
+
 ### Local workbench
 
 The [workbench guide](workbench.md) documents the five workbench features.
