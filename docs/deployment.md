@@ -4,6 +4,23 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Latest per-theme appearance settings
+
+Light Academia alone defaults to **68% wallpaper / 100% glass / +200% text**.
+All eleven selector entries have independent slider profiles; Default's
+80/98/+43, Sakura's 57/77/+200 and the other native defaults are retained.
+Switch/reload/paired-toggle/reset, legacy migration and delayed-image cases
+are qualified locally; 92 unit / 24 foundation / strict build / 370 runtime
+hashes pass. The final wider affected run passes 37 cases plus a separately
+passing corrected glass-alpha fixture. Native contrast thresholds are unchanged.
+The owner's local review lane is updated without controlling their browser.
+
+The [original issue44 publication receipt](https://github.com/Zanark/CompilerOTG/issues/44)
+records the subsequent exact source, workflow, full hosted suite, successful
+Pages artifact and deployed-HTTPS follow-up. Local qualification is not itself
+a public delivery or owner aesthetic-acceptance claim. Earlier releases below
+remain historical.
+
 ## Latest Dark Academia photograph
 
 The owner's new open-book/flowers/coffee photograph replaces only Dark

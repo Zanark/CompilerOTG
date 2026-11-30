@@ -651,7 +651,7 @@
     "cotg-45": {
       "baseline": {
         "title": "[cotg-45] Appearance defaults, extended text gain and synchronized local release",
-        "managed": "434461cdc50011930b254ffebde99ef6bf284b8e2812c600a15d514bc72fc4d6",
+        "managed": "6be1ae6cdc71ce575e54d43e7e884d3944d1466c7c5dcb8bbb068894c59ae52b",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"

@@ -118,6 +118,18 @@ The CSS palette lives on the root so all panes and widgets inherit the same
 roles. `src/wallpaper-settings.ts` maps paired variants to their photographs;
 wallpaper-only controls never mutate workspace theme state.
 
+Appearance profiles use the actual editor-theme selector identity, not only
+the resolved palette: Default and DeepSeaFoam remain distinct, as do each
+pair's light/dark variants. `selectWallpaperTheme` snapshots the outgoing
+three-field appearance, restores the destination profile (or its own defaults)
+and applies per-field default provenance. Slider overrides detach only that
+field in that profile. `appearanceTheme` identifies the top-level active
+snapshot; validated optional `appearances` entries retain inactive snapshots
+inside the existing v1 wallpaper store. Legacy shared values are adopted by
+the active theme only. Async image completion preserves the current profile
+identity/map along with current slider values and provenance. Reset retains
+the other profiles while restoring the active theme's defaults.
+
 The theme dropdown, sun/moon control and wallpaper popover live in the
 workspace-width navbar. All five workspace header instances use shared
 6pxvertical/12pxhorizontal padding; most action groups use six-pixel spacing, with a larger

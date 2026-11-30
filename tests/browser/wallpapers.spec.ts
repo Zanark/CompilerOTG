@@ -19,6 +19,124 @@ async function setBrightness(page: Page, value: number) {
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }, value);
 }
+const appearanceLabels = ['Brightness', 'Glass transparency', 'Text brightness'] as const;
+async function checkAppearance(page: Page, values: readonly number[]) {
+  for (const [index, label] of appearanceLabels.entries()) {
+    await expect(page.getByLabel(label, { exact: true })).toHaveValue(String(values[index]));
+  }
+}
+async function setAppearance(page: Page, values: readonly number[]) {
+  for (const [index, label] of appearanceLabels.entries()) {
+    await page.getByLabel(label, { exact: true }).evaluate((input: HTMLInputElement, value) => {
+      input.value = String(value);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }, values[index]);
+  }
+}
+
+test('every theme owns its slider values across switching and reload; reset changes only the current profile', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  const themes = [
+    ['auto', [80, 98, 43]], ['deepseafoam', [45, 50, 0]], ['harbor-daylight', [45, 52, 0]],
+    ['midnight', [45, 50, 0]], ['campfire-light', [45, 52, 0]], ['plum', [45, 50, 0]],
+    ['plum-light', [57, 77, 200]], ['dark-academia', [45, 50, 0]],
+    ['light-academia', [68, 100, 200]], ['aurora', [45, 50, 0]], ['glacier', [45, 16, 0]],
+  ] as const;
+  for (const [index, [theme, defaults]] of themes.entries()) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+    await openSettings(page);
+    await checkAppearance(page, defaults);
+    await setAppearance(page, [10 + index, 30 + index, 70 + index]);
+    await page.keyboard.press('Escape');
+  }
+  await page.reload();
+  for (const [index, [theme]] of themes.entries()) {
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
+    await openSettings(page);
+    await checkAppearance(page, [10 + index, 30 + index, 70 + index]);
+    await page.keyboard.press('Escape');
+  }
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('light-academia');
+  await wallpaper(page, 'light-academia');
+  await openSettings(page);
+  await page.getByRole('button', { name: 'Reset wallpaper settings', exact: true }).click();
+  await wallpaper(page, 'light-academia');
+  await checkAppearance(page, [68, 100, 200]);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
+  await openSettings(page);
+  await checkAppearance(page, [17, 37, 77]);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await page.reload();
+  await wallpaper(page, 'light-academia');
+  await openSettings(page);
+  await checkAppearance(page, [68, 100, 200]);
+});
+
+test('legacy shared sliders migrate into the active theme only and invalid profiles remain protected', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('dark-academia');
+  await wallpaper(page, 'dark-academia');
+  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
+    version: 1, choice: 'website', brightness: 17, glassTransparency: 65, textBrightness: 100,
+  })), KEY);
+  await page.reload();
+  await wallpaper(page, 'dark-academia');
+  await openSettings(page);
+  await checkAppearance(page, [17, 65, 100]);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('light-academia');
+  await wallpaper(page, 'light-academia');
+  await openSettings(page);
+  await checkAppearance(page, [68, 100, 200]);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('dark-academia');
+  await openSettings(page);
+  await checkAppearance(page, [17, 65, 100]);
+  const invalid = JSON.stringify({ version: 1, choice: 'website', brightness: 17, appearances: { plum: { brightness: 999 } } });
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, invalid]);
+  await page.reload();
+  await wallpaper(page, 'dark-academia');
+  await expect(page.locator('#notice')).toContainText('have not been overwritten');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('light-academia');
+  await wallpaper(page, 'light-academia');
+  expect(await page.evaluate(key => localStorage.getItem(key), KEY)).toBe(invalid);
+});
+
+test('late image completion cannot replace a newly selected theme profile or its pending slider edits', async ({ page }) => {
+  await page.goto('./');
+  await wallpaper(page, 'deepseafoam');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('light-academia');
+  await wallpaper(page, 'light-academia');
+  await openSettings(page);
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const url = 'https://profiles.example/held.png';
+  await page.route(url, async route => { await gate; await route.fulfill({ contentType: 'image/png', body: pixel }); });
+  await page.getByLabel('HTTPS wallpaper image link', { exact: true }).fill(url);
+  const requested = page.waitForRequest(url);
+  await page.getByRole('button', { name: 'Apply wallpaper link', exact: true }).click();
+  await requested;
+  try {
+    await setAppearance(page, [69, 99, 199]);
+    await page.keyboard.press('Escape');
+    await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
+    await wallpaper(page, 'sakura');
+  } finally { release(); }
+  await page.waitForLoadState('networkidle');
+  await openSettings(page);
+  await checkAppearance(page, [57, 77, 200]);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Code editor theme', { exact: true }).selectOption('light-academia');
+  await wallpaper(page, 'light-academia');
+  await page.reload();
+  await wallpaper(page, 'light-academia');
+  await openSettings(page);
+  await checkAppearance(page, [69, 99, 199]);
+});
 
 test('Default alone adopts 80/98/+43, named palettes stay native and legacy Follow theme is migrated', async ({ page }) => {
   await page.goto('./');
@@ -137,7 +255,7 @@ test('custom raster file survives reload separately from code and reset removes 
   expect(await page.locator('#wallpaper img').getAttribute('src')).toMatch(/^blob:/);
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), KEY);
   expect(saved.custom).toEqual({ type: 'file' });
-  expect(JSON.stringify(saved).length).toBeLessThan(200);
+  expect(JSON.stringify(saved).length).toBeLessThan(512);
   expect(await page.evaluate(() => localStorage.getItem('cotg.workspace.v1'))).toBe(workspace);
   await page.reload();
   await wallpaper(page, 'custom');
@@ -159,7 +277,7 @@ test('custom raster file survives reload separately from code and reset removes 
   }))).toBe(true);
 });
 
-test('global glass slider controls surfaces without fading text and survives pending images, themes, reload and reset', async ({ page, context }) => {
+test('theme glass slider controls all surfaces without fading text and survives pending images, reload and reset', async ({ page, context }) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
@@ -199,7 +317,7 @@ test('global glass slider controls surfaces without fading text and survives pen
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
   await wallpaper(page, 'sakura');
   await openSettings(page);
-  await expect(glass).toHaveValue('64');
+  await expect(glass).toHaveValue('77');
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('https://glass.example/held.png', async route => {
@@ -300,7 +418,7 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
   await wallpaper(page, 'sakura');
   await openSettings(page);
-  await expect(slider).toHaveValue('50');
+  await expect(slider).toHaveValue('200');
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('https://text-brightness.example/held.png', async route => {

@@ -2,6 +2,12 @@
 
 ## Adopted contract
 
+Latest appearance profiles reuse original `cotg-45` / issue44, not another
+workstream. Reopening preview/apply/immediate no-op verified its existing
+Project item In progress and persistent backlink before implementation.
+Completion and exact-source publication are separate receipts in that issue.
+Local evidence: `.todo-sync/theme-profiles-{plan,source}-{preview,apply,noop}.json`.
+
 Dark-only wallpaper replacement reuses original `cotg-57` / issue56.
 Scoped completion readback verifies Closed/completed, the existing Project
 item Done and persistent local backlink; immediate preview has one no-op

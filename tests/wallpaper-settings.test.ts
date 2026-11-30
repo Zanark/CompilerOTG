@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyWallpaperDefaults, defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperUrl } from '../src/wallpaper-settings.ts';
+import { applyWallpaperDefaults, defaultWallpaper, parseWallpaper, resolveWallpaper, selectWallpaperTheme, wallpaperUrl } from '../src/wallpaper-settings.ts';
 
 test('default wallpapers follow the unified palette while explicit backgrounds stay independent', () => {
   const settings = defaultWallpaper();
@@ -58,7 +58,7 @@ test('text brightness keeps unchanged legacy defaults and validates its independ
     assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), textBrightness })), /text brightness/);
   }
 });
-test('only Default uses screenshot defaults, while individual overrides and legacy saves remain explicit', () => {
+test('supplied defaults stay scoped to Default, Sakura and Light Academia', () => {
   const defaults = defaultWallpaper();
   assert.equal(defaults.brightness, 80);
   assert.equal(defaults.glassTransparency, 98);
@@ -67,6 +67,10 @@ test('only Default uses screenshot defaults, while individual overrides and lega
   assert.equal(sakura.brightness, 57);
   assert.equal(sakura.glassTransparency, 77);
   assert.equal(sakura.textBrightness, 200);
+  const academia = defaultWallpaper('light-academia');
+  assert.equal(academia.brightness, 68);
+  assert.equal(academia.glassTransparency, 100);
+  assert.equal(academia.textBrightness, 200);
   for (const theme of ['deepseafoam', 'harbor-daylight', 'aurora', 'glacier'] as const) {
     const named = applyWallpaperDefaults(defaults, theme);
     assert.equal(named.brightness, 45);
@@ -85,6 +89,55 @@ test('only Default uses screenshot defaults, while individual overrides and lega
   for (const themeDefaults of [null, true, ['unknown'], ['brightness', 'brightness']]) {
     assert.throws(() => parseWallpaper(JSON.stringify({ ...legacy, themeDefaults })), /appearance defaults/);
   }
+});
+test('theme profiles retain separate overrides and default provenance across save and selection', () => {
+  const custom = {
+    ...defaultWallpaper(), brightness: 11, glassTransparency: 22, textBrightness: 33, themeDefaults: [],
+  };
+  const light = selectWallpaperTheme(custom, 'light-academia');
+  assert.equal(light.brightness, 68);
+  assert.equal(light.glassTransparency, 100);
+  assert.equal(light.textBrightness, 200);
+  const edited = { ...light, brightness: 69, themeDefaults: ['glassTransparency', 'textBrightness'] as const };
+  const sakura = selectWallpaperTheme({ ...edited, themeDefaults: [...edited.themeDefaults] }, 'plum-light');
+  assert.equal(sakura.brightness, 57);
+  assert.equal(sakura.glassTransparency, 77);
+  const restored = selectWallpaperTheme(parseWallpaper(JSON.stringify(sakura)), 'auto');
+  assert.equal(restored.brightness, 11);
+  assert.equal(restored.glassTransparency, 22);
+  assert.equal(restored.textBrightness, 33);
+  const returned = selectWallpaperTheme(restored, 'light-academia');
+  assert.equal(returned.brightness, 69);
+  assert.equal(returned.glassTransparency, 100);
+  assert.equal(returned.textBrightness, 200);
+  assert.deepEqual(returned.themeDefaults, ['glassTransparency', 'textBrightness']);
+  assert.equal(custom.appearanceTheme, 'auto');
+  assert.deepEqual(light.appearances?.auto?.themeDefaults, []);
+});
+test('legacy shared values migrate only to the active theme, not every later theme', () => {
+  const legacy = parseWallpaper(JSON.stringify({
+    version: 1, choice: 'website', brightness: 17, glassTransparency: 65, textBrightness: 100,
+  }));
+  const active = selectWallpaperTheme(legacy, 'dark-academia');
+  assert.equal(active.brightness, 17);
+  const light = selectWallpaperTheme(active, 'light-academia');
+  assert.equal(light.brightness, 68);
+  assert.equal(light.glassTransparency, 100);
+  assert.equal(light.textBrightness, 200);
+  const dark = selectWallpaperTheme(parseWallpaper(JSON.stringify(light)), 'dark-academia');
+  assert.equal(dark.brightness, 17);
+  assert.equal(dark.glassTransparency, 65);
+  assert.equal(dark.textBrightness, 100);
+});
+test('invalid theme profiles are rejected without accepting unknown theme keys or malformed values', () => {
+  for (const extra of [
+    { appearanceTheme: 'unknown' }, { appearances: null }, { appearances: [] },
+    { appearances: { unknown: { brightness: 45 } } }, { appearances: { plum: null } },
+    { appearances: { plum: { brightness: 101 } } },
+    { appearances: { plum: { brightness: 45, glassTransparency: -1 } } },
+    { appearances: { plum: { brightness: 45, textBrightness: 201 } } },
+    { appearances: { plum: { brightness: 45, themeDefaults: ['unknown'] } } },
+  ]) assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), ...extra })));
 });
 test('custom image links require HTTPS and reject credentials, executable schemes and oversized input', () => {
   assert.equal(wallpaperUrl('  https://example.com/my photo.webp  '), 'https://example.com/my%20photo.webp');

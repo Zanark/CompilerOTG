@@ -2,7 +2,7 @@ import type { EditorTheme } from './editor-themes.ts';
 import { action, icon } from './icons.ts';
 import { errorText } from './protocol.ts';
 import {
-  applyWallpaperDefaults, defaultWallpaper, parseWallpaper, resolveWallpaper, wallpaperPresets, wallpaperUrl, WALLPAPER_KEY,
+  defaultWallpaper, parseWallpaper, resolveWallpaper, selectWallpaperTheme, wallpaperPresets, wallpaperUrl, WALLPAPER_KEY,
   type AppearanceField, type WallpaperChoice, type WallpaperPreset, type WallpaperSettings,
 } from './wallpaper-settings.ts';
 
@@ -33,7 +33,7 @@ export function wallpaperMarkup() {
       <div class="wallpaper-file-row"><span id="wallpaper-file-name">Your own image</span>${action('upload-wallpaper', 'Upload wallpaper', 'import')}</div>
       <form id="wallpaper-link-form"><label class="sr-only" for="wallpaper-url">HTTPS wallpaper image link</label><input id="wallpaper-url" type="url" inputmode="url" placeholder="https://.../image.jpg" maxlength="4096" autocomplete="off" spellcheck="false" /><button class="icon-button" aria-label="Apply wallpaper link" title="Apply wallpaper link">${icon('link')}</button></form>
       <p class="wallpaper-hint">JPEG, PNG, WebP or AVIF, up to 20 MB. Files stay on this device; image links contact their host.</p>
-      <p class="wallpaper-hint">Background changes do not change your theme. Selecting a theme or its light/dark variant restores its matching wallpaper.</p>
+      <p class="wallpaper-hint">Each theme saves its own sliders. Theme changes restore them and the matching wallpaper. Reset restores this theme's defaults.</p>
       <div class="wallpaper-credit-row"><a id="wallpaper-credit" target="_blank" rel="noopener noreferrer"></a>${action('reset-wallpaper', 'Reset wallpaper settings', 'reset')}</div>
       </fieldset>
       <p id="wallpaper-status" role="status" aria-live="polite"></p>
@@ -240,6 +240,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       settings = {
         ...next, brightness: settings.brightness, glassTransparency: settings.glassTransparency,
         textBrightness: settings.textBrightness, themeDefaults: settings.themeDefaults,
+        appearanceTheme: settings.appearanceTheme, appearances: settings.appearances,
       };
       pending = undefined;
       if (selectedFile) cachedFile = selectedFile;
@@ -331,8 +332,8 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
   element('reset-wallpaper').onclick = async () => {
     const token = ++revision;
     link.value = syncedLink = '';
-    pending = defaultWallpaper(editorTheme);
-    settings = defaultWallpaper(editorTheme);
+    settings = { ...defaultWallpaper(editorTheme), appearances: settings.appearances };
+    pending = settings;
     syncGlass();
     syncTextBrightness();
     storageWritable = true;
@@ -343,7 +344,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
     cachedFile = undefined;
     if (token !== revision) return;
     fileWritable = true;
-    await display(defaultWallpaper(editorTheme), undefined, token);
+    await display(settings, undefined, token);
   };
   syncControls();
   return {
@@ -351,7 +352,7 @@ export function createWallpapers(warn: (message: string) => void, clearLoadWarni
       const changed = theme !== next || editorTheme !== editor;
       theme = next;
       editorTheme = editor;
-      settings = applyWallpaperDefaults(settings, editor);
+      settings = selectWallpaperTheme(settings, editor);
       syncControls();
       const desired = reset ? { ...settings, choice: 'website' as const } : pending ?? settings;
       if (reset || !initialized || (changed && (desired.choice === 'website' || desired.choice === 'editor'))) void display(desired);

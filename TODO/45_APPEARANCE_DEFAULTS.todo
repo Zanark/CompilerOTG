@@ -7,6 +7,14 @@ Dependencies: cotg-42, cotg-43
 Purpose: Apply the owner's exact Default-theme appearance without changing named palettes.
 
 Tasks:
+  Latest Light Academia defaults: wallpaper68%, glass100%, text+200%.
+  Scope all three sliders and explicit overrides to each selected theme.
+  Restore earlier supplied Default80/98/+43 and Sakura57/77/+200.
+  Retain other themes' native values; do not invent new requested settings.
+  Migrate former shared preferences only into the active theme; validate
+  per-theme records and retain corrupt-data protection.
+  Verify switching, light/dark pairs, reload, current-theme reset and delayed
+  image completion. Keep qualified local review current without owner reload.
   Extend text gain to +200%; keep +0% at 1x and +100% at 2x.
   Default theme only: wallpaper 80%, glass 98%, text +43%.
   Sakura latest revision: wallpaper 57%, glass 77%, text +200%.
@@ -24,6 +32,26 @@ Acceptance criteria:
   Local preview uses the same deployed artifact and retains pinned prior assets.
 
 Completion evidence:
+  Latest Light Academia-only defaults68/100/+200implemented. All eleven
+  selector identities own independent appearance triples/default provenance.
+  Default80/98/+43, Sakura57/77/+200and other native defaults retained.
+  Optional validated active-theme/inactive-profile records extend the existing
+  v1wallpaper store; legacy shared overrides migrate only to the active theme.
+  Switching/reload/paired toggles restore profiles, Reset retains other themes,
+  and late image completion preserves current profile identity/values/map.
+  92unit/24foundation/strict build/370runtime hashes pass. Final wider affected
+  run37casespass; one remaining glass-alpha fixture corrected for one-byte
+  canvas quantization and passes separately. Earlier25-case gate fully passes.
+  Two initial failures were obsolete shared-slider and tiny-metadata expectations.
+  Native unboosted contrast fixtures now seed explicit native profiles rather
+  than depend on global overrides leaking between themes; thresholds unchanged.
+  Actual Light desktop/narrow capture reviewed; README captioned screenshot
+  and settings/architecture guides updated. Final609-file148fe0ce promoted
+  local4177, servedrootbca4e74d391723b30a7d0ceb0de5d15316ac82fae7c798e2c7ff2230122bfe31.
+  Old immutable builds retained; no owner browser reload/restart/automation.
+  Exact public publication follows this source's workflow and original
+  issue44release receipt, separate from local qualification/human acceptance.
+  Earlier completed releases below remain historical.
   Latest revision: Sakura 57/77/+200 and deep-blue #153b69 outside-editor
   glyphs, while Monaco keeps its syntax palette/gain. Console/Input headings
   are 18px Consolas, exactly 50% larger. Explicit per-field overrides remain.
@@ -57,6 +85,10 @@ Completion evidence:
   retained; no owner browser reload. Earlier 5a3382b parity remains history.
 
 Completion log:
+  2026-11-30 - Scoped profiles, migration and latest Light defaults technically
+    complete; local review updated. Public exact-source release is a separate gate.
+  2026-11-30 - Owner supplies Light Academia68/100/+200and clarifies that
+    each theme must restore its own supplied/default/custom slider values.
   2026-11-29 - Deliver the superseding Sakura defaults/readability through exact
     hosted/public qualification and restore successful-artifact localhost parity.
   2026-11-29 - Qualify latest defaults/readability and update local review.

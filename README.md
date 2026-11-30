@@ -175,13 +175,21 @@ Text brightness reaches **+200%** (3x RGB, capped at white); +0% and +100%
 retain their original 1x/2x meanings. Default (theme), distinct from named
 DeepSeaFoam, starts at **80% wallpaper / 98% glass / +43% text**. Sakura starts
 at **57% / 77% / +200%**, with pastel accents and deep-blue text outside
-the editor. Sakura's chrome text stays blue rather than brightening to white;
-Monaco keeps its syntax colors and text gain. Explicit saved
-customizations are preserved; Reset restores the selected theme's defaults.
+the editor. **Light Academia alone starts at 68% / 100% / +200%.**
+Every theme retains its own three sliders, including custom values, across
+switching and reload. Sakura's chrome text stays blue rather than brightening
+to white; Monaco keeps its syntax colors and text gain. Reset restores only
+the selected theme's slider defaults, not other themes' saved values.
 The redundant Follow theme wallpaper option is removed, with old saves migrated.
 The day/night scene's water fills the switch's full width.
 High transparency/positive text gain can reduce contrast; these selected
 appearance values are not an arbitrary-wallpaper accessibility guarantee.
+
+![Light Academia with its dedicated appearance defaults](docs/assets/light-academia-settings.webp)
+
+*Actual Light Academia controls: 68% wallpaper brightness, 100% glass
+transparency and +200% text brightness. These values do not carry into
+Dark Academia, Sakura or another theme.*
 
 ![Sakura appearance controls and language-aware DSA dock](docs/assets/sakura-settings.webp)
 

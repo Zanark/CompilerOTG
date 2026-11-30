@@ -128,7 +128,11 @@ test('unboosted opaque light fallback preserves code and secondary UI contrast o
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   });
   await page.addInitScript(() => localStorage.setItem('cotg.wallpaper.v1',
-    JSON.stringify({ version: 1, choice: 'website', brightness: 45, textBrightness: 0 })));
+    JSON.stringify({
+      version: 1, choice: 'website', brightness: 45, textBrightness: 0, appearanceTheme: 'auto',
+      appearances: Object.fromEntries(['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light', 'glacier']
+        .map(theme => [theme, { brightness: 45, textBrightness: 0 }])),
+    })));
   await page.goto('./');
   for (const theme of ['harbor-daylight', 'plum-light', 'light-academia', 'campfire-light', 'glacier']) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
@@ -187,6 +191,9 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
     const material = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
       const editor = getComputedStyle(document.querySelector('#editor')!);
+      const context = document.createElement('canvas').getContext('2d')!;
+      context.fillStyle = editor.backgroundColor;
+      context.fillRect(0, 0, 1, 1);
       const ink = root.getPropertyValue('--code-ink').trim();
       const rgb = ink.slice(1).match(/../g)!.map(channel => parseInt(channel, 16));
       const lightness = rgb.map(value => {
@@ -196,7 +203,7 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
       return {
         lightness, chroma: Math.max(...rgb) - Math.min(...rgb),
         editorTint: parseFloat(root.getPropertyValue('--editor-tint')),
-        editorBackground: editor.backgroundColor,
+        editorAlpha: context.getImageData(0, 0, 1, 1).data[3],
         shadows: ['.topbar', '.io-column', '#editor .view-lines'].map(selector => getComputedStyle(document.querySelector(selector)!).textShadow),
         frame: getComputedStyle(document.querySelector('#editor-pane')!).borderTopColor,
       };
@@ -204,7 +211,7 @@ test('light glass uses softer colorful text and one subtle shadow, not an etched
     expect(material.lightness).toBeGreaterThan(theme === 'plum-light' ? .06 : .075);
     expect(material.chroma).toBeGreaterThan(theme === 'campfire-light' ? 10 : 15);
     expect(material.editorTint).toBeLessThan(theme === 'plum-light' ? 82 : 64);
-    expect(material.editorBackground).toContain(theme === 'plum-light' ? '0.23' : '0.52');
+    expect(material.editorAlpha / 255).toBeCloseTo(theme === 'light-academia' ? 0 : theme === 'plum-light' ? .23 : .52, 2);
     for (const shadow of material.shadows) {
       expect(shadow).toBe('rgba(23, 33, 43, 0.15) 0px 1px 2px');
     }
@@ -269,8 +276,11 @@ test('Campfire reading text and syntax remain readable on transparent glass over
 for (const [theme, wallpaper] of [['plum-light', 'sakura'], ['aurora', 'aurora'], ['glacier', 'glacier']]) {
 test(`${wallpaper} has readable unboosted native-tint panes on its actual wallpaper`, async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.addInitScript(() => localStorage.setItem('cotg.wallpaper.v1',
-    JSON.stringify({ version: 1, choice: 'website', brightness: 45, textBrightness: 0 })));
+  await page.addInitScript(theme => localStorage.setItem('cotg.wallpaper.v1',
+    JSON.stringify({
+      version: 1, choice: 'website', brightness: 45, textBrightness: 0, appearanceTheme: 'auto',
+      appearances: { [theme]: { brightness: 45, textBrightness: 0 } },
+    })), theme);
   await page.goto('./');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
   await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', wallpaper);

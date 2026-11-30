@@ -311,7 +311,7 @@ viewport at 320px; the navbar wraps without horizontal page overflow.
 
 **Default (theme)** follows the selected whole-site theme. The old stored
 `website` and `editor` choices both resolve to that theme's default photograph;
-the latter remains selectable as **Follow theme (legacy)** for compatibility.
+the latter is migrated to Default; no redundant Follow theme option is shown.
 Explicit built-in presets, custom images and No wallpaper are independent
 background overrides, not alternate palette selectors.
 
@@ -342,7 +342,15 @@ in [wallpaper credits](../public/wallpapers/credits.json).
 *The owner's exact selected lilac photo, cropped/downsampled for a 4K wallpaper.
 Its natural color is retained; brightness is independently adjustable in the IDE.*
 
-The brightness slider starts at **45%**, including in Harbor Daylight. Its filter
+Each theme owns its brightness, glass transparency and text brightness,
+including custom overrides, across selection changes and reload. Supplied
+defaults are **Default: 80/98/+43**, **Sakura: 57/77/+200**, and
+**Light Academia only: 68/100/+200**. Named DeepSeaFoam is not Default.
+Other themes retain their native defaults; separate profiles do not mean
+inventing different numeric values where none were requested.
+
+The other named themes' wallpaper brightness starts at **45%**, including
+Harbor Daylight and Dark Academia. Its filter
 belongs only to the fixed background image layer, never the editor, console,
 controls or text. Zero makes the image black; **No wallpaper** restores gradients.
 Forced-color mode hides photography and retains the interface.
@@ -362,7 +370,12 @@ IndexedDB. Failed writes show session-only warnings, not a false saved state.
 Malformed preferences remain untouched until an explicit reset. Failed loads
 retain the previous displayed image, and stale asynchronous results cannot replace
 a newer choice or undo a brightness change. **Reset wallpaper settings** restores
-the current theme's default/45% and removes the stored custom file; a blocked removal is reported.
+the current theme's three defaults and removes the stored custom file; other
+themes' slider customizations remain. A blocked removal is reported.
+Older shared-slider saves migrate into the currently selected theme only;
+they are not copied onto every theme. Invalid nested profiles are protected
+just like other malformed preferences. Default/supplied values continue to
+follow future theme-default changes until that specific slider is customized.
 These settings are browser/profile/site-local, not a cloud backup.
 
 Photo credits and [Pexels License](https://www.pexels.com/license/):

@@ -158,9 +158,13 @@ test('saved legacy editor-only selections become coherent without changing docum
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'light-academia');
   await selectedWallpaper(page, 'none');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.29)');
   await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
   await selectedWallpaper(page, 'dark-academia');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents)).toEqual(project.documents);
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await page.getByRole('button', { name: 'Switch to light theme', exact: true }).click();
+  await selectedWallpaper(page, 'light-academia');
   await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.29)');
 });
 
