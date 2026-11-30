@@ -17,6 +17,16 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-30 - Owner asks to remove README prose and use only3wordcaptions.
+  Reopened original88/issue87and its existing Project item, preserving identity.
+  Root README now retains branding/two links,26three-word image captions,
+  unchanged25featuredimages and two3wordgallery disclosures. All detailed
+  prose and original captions moved into docs/overview.md, with relative
+  links corrected and exact text-preservation comparison passing. Both root
+  README and docs index link the full guide;24foundationchecks pass.
+  Native media and application source unchanged; publication follows separately.
+  Original88issue/ProjectreadbackClosed-completed/Done/backlink; immediate
+  preview is a no-op, with no new issue or blocker.
   2026-11-30 - Final scoped27/45/86/87/88source apply reads back5originalissues
   Closed/completed, existing Project items Done and persistent local backlinks.
   Immediatepreview5no-opplans/zero creations/blockers; no older mapping claim.

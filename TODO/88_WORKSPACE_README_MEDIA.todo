@@ -6,6 +6,10 @@ Milestone: Show the real current IDE with DeepSeaFoam leading
 Dependencies: cotg-27, cotg-45, cotg-86, cotg-87
 Purpose: Make the README demonstrate visible coding controls and current themes.
 Tasks:
+  Follow-up: make README image-led with exactly three-word visible captions.
+  Move the complete detailed README into docs/overview.md; retain navigation,
+  safety/runtime limits, GIF downloads and all original media.
+  Link the detailed guide from the minimal README and documentation index.
   Follow-up: prioritize maximum animation quality, with no downscaled GIFs.
   Capture actual2xdevice-scale UI rather than enlarging previous screenshots.
   Keep native-resolution256-color-per-frame GIFs; use lossless true-color
@@ -19,11 +23,21 @@ Tasks:
   Review complete contact sheets and representative full desktop/narrow renders.
 Acceptance criteria:
   The first IDE screenshot is actual current DeepSeaFoam, not a mockup.
-  Captions distinguish sampled UI sequences from continuous recordings.
+  The detailed guide distinguishes sampled UI sequences from recordings.
+  README visible captions contain exactly three words; accessible image
+  descriptions remain descriptive and DeepSeaFoam stays the first IDE image.
   New GIFs show real controls and current themes; screenshots are legible.
   README navigation remains concise and all existing DSA coverage remains.
   Media review is not described as owner aesthetic acceptance.
 Completion evidence:
+  Minimal README follow-up:26visible image captions contain exactly3words;
+  all25featured images/animations and their order remain, DeepSeaFoam first.
+  Complete prior prose moved verbatim to docs/overview.md, except the guide
+  title and corrected relative links; exact comparison verifies preservation.
+  README now contains only branding, two navigation links, media/captions and
+  two compact gallery disclosures. Documentation index links the full guide.
+  All local Markdown/image links resolve;24foundationchecks pass.
+  Native media bytes/quality and application/runtime source are unchanged.
   Highest-quality follow-up complete:159actual states recaptured at2xDPI,
   desktop2880x1800/language2560x1600, never enlarged from older screenshots.
   14native-resolution GIFs retain local256-color palettes;14lossless full-color
@@ -48,6 +62,8 @@ Completion evidence:
   claimed. Qualified local610-file54bdf846build retained without owner reload.
   Exact source publication/HTTPS follow-up remains separately recorded.
 Completion log:
+  2026-11-30 - Reused original88for owner-requested visual README/3wordcaptions.
+  Complete explanatory prose/limits/GIF downloads retained in linked guide.
   2026-11-30 - Completed2xnativeGIFs/losslessplayback and exact-pixel verification.
   2026-11-30 - Completed current captures, featured media and visual review.
   2026-11-30 - Created before the requested README media refresh.

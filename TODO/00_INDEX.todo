@@ -100,6 +100,11 @@ Acceptance criteria:
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest88follow-up keeps README visual:26captions exactly3words each,
+  unchanged25featuredimages/order/quality and DeepSeaFoam first. Complete
+  prose moved to linked docs/overview.md; exact preservation/link checks and
+  24foundationchecks pass. No application/runtime changes.
+  Original88issue/ProjectClosed-completed/Done/backlink/immediate no-op verified.
   Final scoped27/45/86/87/88readback verifies5originalissues Closed/completed,
   original Project items Done and persistent backlinks; immediate5no-op
   preview/zero creations/blockers. Older mappings not freshly verified.

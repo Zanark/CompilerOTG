@@ -2,6 +2,12 @@
 
 ## Adopted contract
 
+The owner's later minimal-README follow-up reused `cotg-88` / issue87, not a
+replacement issue. Its original issue and Project item were reopened before
+the prose move, then read back Closed/completed / Done with the persistent
+backlink and an immediate no-op after local completion. Receipts:
+`.todo-sync/minimal-readme-{preview,active,complete-preview,complete,noop}.json`.
+
 Final scoped source-completion readback verifies all five existing
 `cotg-27` / `cotg-45` / `cotg-86` / `cotg-87` / `cotg-88` issues
 Closed/completed, their original Project items Done and persistent local

@@ -2,7 +2,8 @@
 
 | Reader question | Canonical source |
 |---|---|
-| What exists? | [Repository overview](../README.md) |
+| Can I see the IDE? | [Visual showcase](../README.md) |
+| What exists and how do I start? | [Complete overview](overview.md) |
 | What is intended and undecided? | [Product boundaries](product.md) |
 | How do I work here? | [Development workflow](development.md) |
 | Can the page guide me through the IDE and every tool? | [Highlighted tutorial](tutorial.md) |

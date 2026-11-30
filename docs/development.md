@@ -29,6 +29,15 @@ or sandbox permissions were added. A custom host requires a deliberate CSP updat
 development/preview assets with CORS for the opaque-origin runner. Production
 hosting must also return CORS headers on JS/WASM assets.
 
+## README presentation
+
+Keep the root README image-led, with exactly three words in each visible
+caption. Preserve descriptive image alt text and DeepSeaFoam as the first
+actual IDE screenshot. Keep the detailed overview, instructions, runtime and
+safety boundaries, capture explanations and native GIF downloads in
+[the complete guide](overview.md), linked from the README and documentation
+index. Moving prose must preserve its meaning and fix relative links.
+
 ## README animation quality
 
 Capture the actual browser at **2x device scale**, not by enlarging an older
