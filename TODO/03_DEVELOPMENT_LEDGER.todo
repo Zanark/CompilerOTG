@@ -17,6 +17,22 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-11-30 - Pin label replaced by the shared icon-only control,18px
+    centered in28px square with border-aware4pxpadding, filled/accented
+    pressed state and dynamic Pin/Unpin labels/tooltips. New two-state
+    dark/Sakura desktop/mobile geometry and original persistence checks pass;
+    all16affected browser cases1.3minutes,86unit/24foundation/strict build/
+    370hashes. Actual three header captures reviewed. Local4177 immutable
+    d54f7338/rootaebfd846 verified; old assets retained/no owner reload.
+    Original55local correction complete;85language concepts is still a plan.
+  2026-11-30 - Owner adds language-specific concepts for each DSA, citing
+    C# HashSet.Add returning false for duplicates. Created85 before research/
+    implementation; keep language APIs distinct, source-backed examples,
+    compact Learn pages and editor-only Java. Requested20-feature list will
+    name the first two earlier batches, not silently relabel all30as20.
+  2026-11-30 - Owner screenshot reports a misaligned Pin label. Reopened
+    original55 before correction; it shares a fixed28px question-mark style.
+    Preserve the glass UI and qualify both Pin/Pinned at narrow/desktop sizes.
   2026-11-30 - Final tutorial scoped sync verifies3original82-84issues
     Closed/completed, original Project items Done and local backlinks;
     immediate3no-op preview, zero creates/blockers. Older mappings not

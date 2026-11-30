@@ -90,6 +90,7 @@ Tasks:
   cotg-82 | DONE | 82_GUIDED_TUTORIAL.todo | Depends on cotg-81
   cotg-83 | DONE | 83_TUTORIAL_README_MEDIA.todo | Depends on cotg-82
   cotg-84 | DONE | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
+  cotg-85 | IN_PROGRESS | 85_LANGUAGE_DSA_CONCEPTS.todo | Depends on cotg-46, cotg-55
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.

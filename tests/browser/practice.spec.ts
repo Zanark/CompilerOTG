@@ -196,6 +196,44 @@ test('personal snippets save only on request, persist exact fragments, copy all 
   await expect.poll(savedSource).toBe(source);
 });
 
+for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 568 }]) {
+  test(`DSA pin icon stays centered and aligned in both states at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('./');
+    const originalTheme = await page.locator('#editor-theme').inputValue();
+    for (const theme of [originalTheme, 'plum-light']) {
+      await page.locator('#editor-theme').selectOption(theme);
+      if (await page.locator('#dsa-panel').isHidden()) await page.locator('#dsa').click();
+      await page.locator('#dsa-tab-helper').click();
+      for (const pinned of [false, true]) {
+        const pin = page.locator('#dsa-pin');
+        await expect(pin).toHaveAttribute('aria-pressed', String(pinned));
+        await expect(pin).toHaveAccessibleName(pinned ? 'Unpin building block' : 'Pin building block');
+        await expect(pin).toHaveText('');
+        await expect(pin.locator('svg')).toHaveCount(1);
+        const geometry = await pin.evaluate(button => {
+          const a = button.getBoundingClientRect(), b = button.querySelector('svg')!.getBoundingClientRect();
+          const help = document.getElementById('dsa-simple')!.getBoundingClientRect();
+          const row = button.parentElement!.getBoundingClientRect();
+          return {
+            size: [a.width, a.height],
+            center: [Math.abs((a.left + a.right - b.left - b.right) / 2), Math.abs((a.top + a.bottom - b.top - b.bottom) / 2)],
+            aligned: Math.abs((a.top + a.bottom - help.top - help.bottom) / 2),
+            inside: a.left >= row.left && a.right <= row.right && b.left >= a.left && b.right <= a.right && b.top >= a.top && b.bottom <= a.bottom,
+            fill: getComputedStyle(button.querySelector('svg')!).fill,
+          };
+        });
+        expect(geometry.size).toEqual([28, 28]);
+        expect(geometry.center.every(offset => offset <= 1)).toBe(true);
+        expect(geometry.aligned).toBeLessThanOrEqual(1);
+        expect(geometry.inside).toBe(true);
+        expect(geometry.fill === 'none').toBe(!pinned);
+        await pin.click();
+      }
+    }
+  });
+}
+
 test('DSA pins and recents persist, navigate to the correct block and never enable Java execution', async ({ page }) => {
   await page.goto('./');
   await page.locator('#dsa').click(); await page.locator('#dsa-tab-helper').click(); await page.locator('#dsa-pin').click();

@@ -197,6 +197,9 @@ main.dsa-open > #notice { grid-column: 1 / -1; grid-row: 1; }
 .dsa-selection { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; flex: none; }
 #dsa-title { font-size: 14px; color: var(--heading); margin: 0; line-height: 1.4; }
 .dsa-help { flex: none; width: 28px; height: 28px; background: var(--hover); color: var(--heading); border: 1px solid var(--line); }
+#dsa-panel #dsa-pin { padding: 4px; }
+#dsa-pin[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--selection); }
+#dsa-pin[aria-pressed="true"] .ui-icon { fill: currentColor; }
 #dsa-explanation { position: fixed; inset: auto; margin: 0; width: min(288px, calc(100vw - 24px)); padding: 14px; font-size: 12px; line-height: 1.65; color: var(--heading); background: var(--surface); border: 1px solid var(--accent); box-shadow: var(--window-shadow); }
 #dsa-panel textarea { display: block; min-height: 0; height: 0; flex: 1; resize: none; overflow: hidden; padding: 12px; font: 12px/20px Consolas, "Cascadia Code", monospace; tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; }
 .dsa-pagination { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 8px; min-height: 32px; color: var(--muted); font-size: 11px; }

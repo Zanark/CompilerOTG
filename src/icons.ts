@@ -18,6 +18,7 @@ const paths = {
   continue: '<path d="M5 4v16m5-16 11 8-11 8Z"/>',
   step: '<path d="M4 6h9a5 5 0 0 1 5 5v8m-4-4 4 4 4-4M4 21h6"/>',
   pause: '<path d="M7 4v16M17 4v16"/>',
+  pin: '<path d="M8 3h8v7l3 4v2H5v-2l3-4ZM12 16v5"/>',
   format: '<path d="M4 5h16M8 10h12M8 15h9M4 20h16m-17-9 3 3-3 3"/>',
   copy: '<rect x="8" y="8" width="12" height="13"/><path d="M16 8V3H3v14h5"/>',
   expand: '<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',

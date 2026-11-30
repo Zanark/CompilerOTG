@@ -1,0 +1,25 @@
+Language-specific DSA behavior and API concepts
+Workstream-ID: cotg-85
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/84
+Status: IN_PROGRESS
+Milestone: Learn the native language contracts behind each building block
+Dependencies: cotg-46, cotg-55
+Purpose: Explain language-specific collection behavior instead of only generic DSA.
+Tasks:
+  Research official language/API references and trace the shipped native helpers.
+  Add contextual language behavior to Learn for every shipped DSA block.
+  Include original examples, exact expected observations, cautions and sources.
+  Follow the active language, with explicit editor-only/unavailable boundaries.
+  Preserve compact pagination, source/input/drafts and intentional copy/run.
+  Verify examples through all nine executable providers; Java stays editor-only.
+Acceptance criteria:
+  C# HashSet.Add explains true for a new value and false for a duplicate.
+  Other languages use their actual contracts, not translated C# assumptions.
+  All24blocks and ten editor languages have explicit relevant concept coverage.
+  Sources identify researched API semantics, not unverified runtime qualification.
+  Reading never runs or inserts code, changes user data or enables Java execution.
+  Detailed content fits the existing compact tab/page UI without new navbar rows.
+Completion evidence:
+  Planning only; primary-source research, implementation and qualification pending.
+Completion log:
+  2026-11-30 - Created before implementation after the language-specific request.

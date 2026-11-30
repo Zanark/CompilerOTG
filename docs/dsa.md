@@ -39,6 +39,10 @@ removal and key/value iteration. Fully qualified type names let the helper
 class live outside `Main` without inventing or rewriting `using` directives.
 The map is not sorted; use another structure when order is the requirement.
 
+The selected-block header uses a centered **pin icon**, not a clipped text
+label. Its filled/accented state means pinned; hover/focus reveals Pin/Unpin,
+and assistive technology receives the current action and pressed state.
+
 The floating square-glass launcher aligns with the editor's right navbar edge.
 The dock uses **Browse / Helper / Example / Learn** tabs and matches the
 editor/output column height. Search stays visible in Browse; the dismissible

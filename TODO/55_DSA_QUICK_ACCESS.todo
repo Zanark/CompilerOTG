@@ -6,18 +6,39 @@ Milestone: Feature 9 of 10 - return to frequently used blocks
 Dependencies: cotg-46
 Purpose: Pin favorite library blocks and revisit recently selected helpers.
 Tasks:
+  Replace the owner-reported misaligned Pin text with a centered pin icon.
+  Retain tooltip/accessibility labels and an obvious pinned/unpinned state.
+  Preserve square glass, adjacent help alignment and existing pin behavior.
+  Regress both states at desktop/mobile sizes and in dark/Sakura themes.
   Add explicit pin/unpin and favorites/recent views using stable pattern IDs.
   Preserve current search, roadmap filters and per-language availability.
   Bound storage and expose failure/reset behavior.
 Acceptance criteria:
+  The icon fits completely and remains centered inside the square button.
+  Pin and help controls stay aligned and inside the selected-block header.
   Selection does not collect source code; unreadable preferences are preserved.
   Favorite state survives reload and cannot enable an unavailable native helper.
 Completion evidence:
+  Corrected the reported alignment with a centered18px pin icon inside
+  the existing28px square control. Reused the shared icon-button renderer,
+  with4pxpadding accounting for its border. No clipped Pin/Pinned text.
+  Filled/accented pressed state, dynamic Pin/Unpin accessible labels and
+  tooltips preserve discoverability and existing storage behavior.
+  Two new geometry cases cover both states, desktop/mobile and dark/Sakura.
+  All16affected Practice/tutorial browser cases pass1.3minutes;86unit/
+  24foundation/strict build/370runtime hashes pass. Actual unpinned/pinned/
+  narrow Sakura header captures reviewed. Local4177 immutabled54f7338,
+  actualrootaebfd846 verified, old pinned builds retained/no owner reload.
+  This local correction is qualified; exact hosted publication is separate.
+  Earlier functional completion evidence:
   Stable-ID pins and bounded recents implemented with guarded storage/reset.
   Final nine-case Practice browser suite verifies navigation/reload, pinning,
   recency, reset and unavailable Java behavior. Selection retention is
   intentional; an invalid option-value assertion was corrected.
   Qualified f918a496 is on4177; public release belongs to cotg-58.
 Completion log:
+  2026-11-30 - Owner additionally requests an icon instead of text. Icon-only
+    correction locally complete with functional/accessibility/geometry checks.
+  2026-11-30 - Reopened the original workstream for reported Pin alignment.
   2026-11-30 - Local feature complete; favorites/recents count as one feature.
   2026-11-29 - Pins and recents count together as one quick-access feature.

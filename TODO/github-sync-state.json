@@ -801,7 +801,7 @@
     "cotg-55": {
       "baseline": {
         "title": "[cotg-55] Persistent DSA quick-access collection",
-        "managed": "c4d5d22ac786eb734516b5ec6a5a6336d27f247abb8fedc4cb4b3417e2f88e9a",
+        "managed": "ead3256074e6bf4e9e77e9add985e961ccec508ea8b83e08b011ce6ee757d0e8",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -1247,6 +1247,21 @@
       "number": 83,
       "url": "https://github.com/Zanark/CompilerOTG/issues/83",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM5uls"
+    },
+    "cotg-85": {
+      "baseline": {
+        "title": "[cotg-85] Language-specific DSA behavior and API concepts",
+        "managed": "cb9bd37bd3b2b3dae00d3919199bcc43f5941b3a038940c0a96f39b28e78130c",
+        "lifecycle": [
+          "OPEN",
+          null
+        ],
+        "status": "07e35a7d"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjsfIyg",
+      "number": 84,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/84",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM-d7o"
     }
   }
 }
