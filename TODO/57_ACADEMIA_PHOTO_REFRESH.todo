@@ -6,6 +6,10 @@ Milestone: Existing-theme refinement, not one of the ten new features
 Dependencies: cotg-46
 Purpose: Replace the two existing Academia wallpapers with the supplied photos.
 Tasks:
+  Latest owner selection supersedes dark only: Pexels sheep account1846422.
+  Keep Light Academia, palette roles and theme IDs unchanged.
+  Use a new immutable asset URL; preserve both older dark photographs.
+  Refresh README Academia media, qualify local preview, push/deploy/monitor.
   Dark: Pexels Juri Schick 16811482; light: ioanamtc account 4346325.
   Encode self-hosted crops with source/encoded hashes and verified attribution.
   Coordinate existing dark/light semantic colors and review real-photo readability.
@@ -13,6 +17,24 @@ Acceptance criteria:
   No new theme IDs; prior themes/defaults and pinned old assets remain intact.
   Existing family pairing, saved overrides and readable fallback tests pass.
 Completion evidence:
+  Latest dark-only selection implemented as dark-academia-reading.webp,
+  3840x2160/292856bytes. Supplied4256x2832source SHA256
+  e464e08c252daff8ee61724ebdc9e97d7228b7e712d3b478f88b28b664402d8f;
+  encoded62a5b82acdb0273a2ba1ba7d378f15721d6dc42a2d6174184abd1fded8f3c0e5.
+  New immutable URL prevents old-cache reuse; previous dark assets retained.
+  Existing Light Academia file/hash, both palettes and theme IDs unchanged.
+  Actual22wallpaper/theme browser cases pass1.1m, including new photo identity,
+  dimensions, credit, reload and pairing.89unit/24foundation/strict build/
+  370runtime hashes pass. README Academia3-frame GIF,10-frame appearance GIF,
+  ten-theme gallery and new full screenshot captured from the actual browser.
+  Contact sheet/full desktop/narrow renders reviewed, not owner approval.
+  Qualified609-filec779bfd0promoted4177, actualHTTP200/root
+  d92b520c38cfa57d0e12196fb9160878dcc5a0429cefe92b015580035f0a8bde.
+  Review server was not running at baseline; restored the approved loopback
+  server and verified its actual root. No active owner browser was driven.
+  Exact publication follows this source's Pages workflow and original issue56
+  release receipt; local checks are not a hosted/public success claim.
+  Earlier completed library/coffee refinement below is historical.
   Selected sources encoded as new immutable 3840x2160 WebPs, source/encoded
   hashes recorded. Filename-based attribution is explicit, not a claimed live
   photographer-page verification. Old photos retained. Contact sheet inspected;
@@ -25,6 +47,9 @@ Completion evidence:
   Qualified607-file f918a496 is HTTP-verified on4177, old assets retained;
   no owner reload or arbitrary-wallpaper contrast guarantee. Release is cotg-58.
 Completion log:
+  2026-11-30 - New dark-only photo and README media technically qualified;
+  Light Academia and existing UI preserved. Push/deploy/monitor authorized.
+  2026-11-30 - Reopened original57/issue56for the owner's new dark-only photo.
   2026-11-30 - Local refinement complete; publication and aesthetic acceptance
     remain distinct from browser qualification.
   2026-11-29 - Owner supplies both photos and repeats the dark-library selection.

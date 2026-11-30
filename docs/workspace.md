@@ -374,13 +374,16 @@ Photo credits and [Pexels License](https://www.pexels.com/license/):
 | Midnight | Masi | [Supplied starry sky](https://www.pexels.com/photo/27195711/) |
 | Plum | Julia Filirovska | [Blooming lilac sprigs and flowers](https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/) |
 | Sakura | Tina Tinka | [Supplied blossoms and blue sky](https://www.pexels.com/photo/9207849/) |
-| Dark Academia | Pixabay | [Spiral staircase between bookshelves](https://www.pexels.com/photo/spiral-staircase-in-between-bookshelves-256477/) |
-| Light Academia | Katia Miasoed | [Piles of books](https://www.pexels.com/photo/piles-of-books-19027156/) |
+| Dark Academia | sheep (Pexels account) | [Owner-selected open book, dried flowers and coffee](https://www.pexels.com/photo/1846422/) |
+| Light Academia | ioanamtc (Pexels account) | [Owner-selected coffee photograph](https://www.pexels.com/photo/4346325/) |
 | Campfire | Mikhail Nilov | [Supplied campfire in snow](https://www.pexels.com/photo/6623922/) |
 
-The Dark Academia photograph links to Pexels' [Creative Commons license
-notice](https://www.pexels.com/creative-commons-images/); its exact notice URL
-is retained separately in its receipt.
+Dark Academia uses a new immutable `dark-academia-reading.webp` asset so saved
+theme selections load the replacement without reusing the old image URL.
+Light Academia's image and both palettes are unchanged. Earlier Dark Academia
+photographs and their original license receipts remain available for older
+builds. The supplied filenames establish account labels and photo IDs;
+this is not a claim of independent live photographer-page verification.
 
 These are application backgrounds, not brand marks or a stock-photo distribution
 service. [Exact image receipts](../public/wallpapers/credits.json) retain source

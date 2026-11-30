@@ -2,6 +2,13 @@
 
 ## Adopted contract
 
+Dark-only wallpaper replacement reuses original `cotg-57` / issue56.
+Scoped completion readback verifies Closed/completed, the existing Project
+item Done and persistent local backlink; immediate preview has one no-op
+plan and zero creations/blockers. Receipts:
+`.todo-sync/academia-reading-source-{preview,apply,noop}.json`.
+Publication is recorded separately in the original issue; no replacement issue.
+
 Language lessons: scoped readback verifies original `cotg-85` / issue84
 Closed/completed, its existing Project item Done and persistent local backlink.
 Immediate preview is one no-op plan with zero creations/blockers. Receipts:

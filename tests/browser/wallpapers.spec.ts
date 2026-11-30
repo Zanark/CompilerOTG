@@ -342,7 +342,7 @@ test('Academia palettes have matching native 4K wallpapers and coordinated websi
   await page.keyboard.press('Escape');
   const consoleColor = await page.locator('#console').evaluate(element => getComputedStyle(element).color);
   for (const [id, scheme, file, hash, photo] of [
-    ['dark-academia', 'dark', 'dark-academia-library.webp', 'e78d8a211989b4b3a7f3512da2d3458938748efe94c62d57c9390a70744b4f78', '16811482'],
+    ['dark-academia', 'dark', 'dark-academia-reading.webp', '62a5b82acdb0273a2ba1ba7d378f15721d6dc42a2d6174184abd1fded8f3c0e5', '1846422'],
     ['light-academia', 'light', 'light-academia-coffee.webp', 'a8e3d627a7581115bea035089760c128856dabd59036bcda0282a8653174524c', '4346325'],
   ]) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(id);

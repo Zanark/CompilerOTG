@@ -190,10 +190,17 @@ full-width water in the sun/moon scene. Console and Standard input headings
 use 18px Consolas, 50% larger than before. The theme selector now follows
 the Console frame's left edge when panes resize.*
 
-The existing **Academia** pair uses the selected library and coffee photographs:
+The existing **Academia** pair uses your selected open-book, dried-flower and
+coffee photograph at night ([Pexels sheep, 1846422](https://www.pexels.com/photo/1846422/)).
+Light Academia keeps its previous coffee photograph:
 charcoal/iron-green, brass and parchment at night; cream, latte and espresso by
 day. Source/encoded hashes and filename-based Pexels attribution are retained in
 the [credits manifest](public/wallpapers/credits.json), alongside preserved older assets.
+
+![Dark Academia with the owner-selected open-book and coffee photograph](docs/assets/dark-academia-reading.webp)
+
+*Actual updated workspace: your supplied photograph behind the unchanged Dark
+Academia palette, square glass, DSA dock, editor and console.*
 
 <details>
 <summary>Switch every existing dark/light theme pair</summary>
@@ -204,7 +211,8 @@ the [credits manifest](public/wallpapers/credits.json), alongside preserved olde
 
 ![Dark and Light Academia switching with the selected photographs](docs/assets/theme-switch-academia.gif)
 
-*Academia: the selected library and coffee photographs, with coordinated reading colors.*
+*Academia: the new dark reading-and-coffee photograph and unchanged light coffee
+photograph. Actual dark/light/dark captures; existing colors and square glass retained.*
 
 ![Midnight and Campfire switching](docs/assets/theme-switch-midnight-campfire.gif)
 

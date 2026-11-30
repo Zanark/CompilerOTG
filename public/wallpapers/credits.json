@@ -9,7 +9,22 @@
   "photos": [
     {
       "theme": "dark-academia",
+      "file": "dark-academia-reading.webp",
+      "photographer": "sheep (Pexels account)",
+      "photo": "https://www.pexels.com/photo/1846422/",
+      "source": "Owner-supplied Pexels download: pexels-sheep-556180-1846422.jpg",
+      "attributionBasis": "Account label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [4256, 2832],
+      "dimensions": [3840, 2160],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample, WebP quality 84",
+      "originalSha256": "e464e08c252daff8ee61724ebdc9e97d7228b7e712d3b478f88b28b664402d8f",
+      "sha256": "62a5b82acdb0273a2ba1ba7d378f15721d6dc42a2d6174184abd1fded8f3c0e5"
+    },
+    {
+      "theme": "dark-academia",
       "file": "dark-academia-library.webp",
+      "status": "Superseded by the owner's selected reading-and-coffee photograph; retained for earlier builds.",
       "photographer": "Juri Schick",
       "photo": "https://www.pexels.com/photo/16811482/",
       "source": "Owner-supplied Pexels download: pexels-juri-schick-563552370-16811482.jpg",

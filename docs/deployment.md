@@ -4,6 +4,21 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Latest Dark Academia photograph
+
+The owner's new open-book/flowers/coffee photograph replaces only Dark
+Academia's wallpaper, using a distinct immutable URL. Light Academia,
+palette roles and square-glass layout are unchanged. The actual 22 affected
+wallpaper/theme cases pass, alongside 89 unit / 24 foundation checks,
+strict build and 370 runtime hashes. README appearance/Academia animations,
+gallery and full screenshot use new actual browser captures.
+
+The qualified local build is available at **http://127.0.0.1:4177/** without
+automating or reloading the owner's browser. Local qualification does not
+itself prove public delivery. The [original issue56 release receipt](https://github.com/Zanark/CompilerOTG/issues/56)
+records the exact subsequent source SHA, workflow, Pages artifact and public
+photo verification; earlier release records below remain historical.
+
 ## Language-aware DSA qualification
 
 The [language lessons](dsa-language-concepts.md) and icon-only Pin pass the
