@@ -2,6 +2,23 @@
 
 ## Adopted contract
 
+Final scoped source-completion readback verifies all five existing
+`cotg-27` / `cotg-45` / `cotg-86` / `cotg-87` / `cotg-88` issues
+Closed/completed, their original Project items Done and persistent local
+backlinks. Immediate preview contains five no-op plans with zero creations
+or blockers. Receipts:
+`.todo-sync/visible-features-source-{preview,apply,noop}.json`.
+Exact-source publication remains a separate receipt; older mappings were
+not freshly verified by this operation.
+
+Visible wrap controls use `cotg-86` / issue85, the navbar link uses
+`cotg-87` / issue86 and current README media uses `cotg-88` / issue87.
+The new Midnight and supplied-default requests reuse original `cotg-27` /
+issue26 and `cotg-45` / issue44, not replacement workstreams. Reopening/
+creation readback verified all five In progress with persistent backlinks
+and immediate scoped no-op previews. Source completion is synchronized
+separately from exact-source Pages/HTTPS publication receipts.
+
 Latest appearance profiles reuse original `cotg-45` / issue44, not another
 workstream. Reopening preview/apply/immediate no-op verified its existing
 Project item In progress and persistent backlink before implementation.

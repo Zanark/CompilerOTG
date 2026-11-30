@@ -58,7 +58,7 @@ test('text brightness keeps unchanged legacy defaults and validates its independ
     assert.throws(() => parseWallpaper(JSON.stringify({ ...defaultWallpaper(), textBrightness })), /text brightness/);
   }
 });
-test('supplied defaults stay scoped to Default, Sakura and Light Academia', () => {
+test('supplied defaults stay scoped to their exact named selector and preserve overrides', () => {
   const defaults = defaultWallpaper();
   assert.equal(defaults.brightness, 80);
   assert.equal(defaults.glassTransparency, 98);
@@ -71,7 +71,16 @@ test('supplied defaults stay scoped to Default, Sakura and Light Academia', () =
   assert.equal(academia.brightness, 68);
   assert.equal(academia.glassTransparency, 100);
   assert.equal(academia.textBrightness, 200);
-  for (const theme of ['deepseafoam', 'harbor-daylight', 'aurora', 'glacier'] as const) {
+  for (const [theme, triple] of [
+    ['deepseafoam', [100, 75, 44]], ['plum', [100, 100, 8]], ['glacier', [88, 100, 59]],
+  ] as const) {
+    const named = defaultWallpaper(theme);
+    assert.deepEqual([named.brightness, named.glassTransparency, named.textBrightness], triple);
+    assert.deepEqual(applyWallpaperDefaults(parseWallpaper(JSON.stringify(named)), 'auto'), {
+      ...defaults, appearanceTheme: theme,
+    });
+  }
+  for (const theme of ['harbor-daylight', 'aurora', 'midnight', 'dark-academia'] as const) {
     const named = applyWallpaperDefaults(defaults, theme);
     assert.equal(named.brightness, 45);
     assert.equal(named.glassTransparency, undefined);
@@ -81,8 +90,8 @@ test('supplied defaults stay scoped to Default, Sakura and Light Academia', () =
   const overridden = { ...defaults, textBrightness: 200, themeDefaults: ['brightness', 'glassTransparency'] as const };
   const named = applyWallpaperDefaults({ ...overridden, themeDefaults: [...overridden.themeDefaults] }, 'deepseafoam');
   assert.equal(named.textBrightness, 200);
-  assert.equal(named.brightness, 45);
-  assert.equal(named.glassTransparency, undefined);
+  assert.equal(named.brightness, 100);
+  assert.equal(named.glassTransparency, 75);
   const legacy = { version: 1 as const, choice: 'website' as const, brightness: 17, textBrightness: 100 };
   assert.deepEqual(applyWallpaperDefaults(parseWallpaper(JSON.stringify(legacy)), 'auto'), legacy);
   assert.equal(parseWallpaper(JSON.stringify({ ...legacy, choice: 'editor' })).choice, 'website');

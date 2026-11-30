@@ -91,12 +91,29 @@ Tasks:
   cotg-83 | DONE | 83_TUTORIAL_README_MEDIA.todo | Depends on cotg-82
   cotg-84 | DONE | 84_TUTORIAL_RELEASE.todo | Depends on cotg-82, cotg-83
   cotg-85 | DONE | 85_LANGUAGE_DSA_CONCEPTS.todo | Depends on cotg-46, cotg-55
+  cotg-86 | DONE | 86_VISIBLE_WORD_WRAP.todo | Depends on cotg-11, cotg-43
+  cotg-87 | DONE | 87_NAVBAR_GITHUB_LINK.todo | Depends on cotg-33
+  cotg-88 | DONE | 88_WORKSPACE_README_MEDIA.todo | Depends on cotg-27, cotg-45, cotg-86, cotg-87
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Final scoped27/45/86/87/88readback verifies5originalissues Closed/completed,
+  original Project items Done and persistent backlinks; immediate5no-op
+  preview/zero creations/blockers. Older mappings not freshly verified.
+  Latest27/45/86/87/88source complete: independent visible wrapping/GitHub
+  icon, exact immutable blood moon/navy-coral Midnight and supplied named
+  DeepSeaFoam100/75/+44, Plum100/100/+8, Glacier88/100/+59defaults.
+  93unit/24foundation/strict build/370hashes; all61affected cases covered
+  by59pass plus2corrected new fixtures passing separately.159actual states
+  refresh25primary/39totalREADME assets:14lossless2xanimations/nativeGIFs.
+  All135losslessframes pixel-exact/native dimensions/durations verified.
+  DeepSeaFoam leads/favorites
+  gallery added, contacts/representative desktop/narrow reviewed.
+  Qualified610-file54bdf846local4177updated without owner reload.
+  Exact publication follows separately in the original linked issues.
   Latest45Light Academia68/100/+200only; independent profiles for all eleven
   selector entries restore supplied/custom values across switches/reload/reset.
   92unit/24foundation/build/370hashes pass; final affected37+corrected1cases

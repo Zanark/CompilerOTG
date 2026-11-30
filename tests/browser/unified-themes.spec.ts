@@ -3,7 +3,7 @@ import { newWorkspace } from '../../src/workspace.ts';
 
 async function selectedWallpaper(page: Page, id: string) {
   await expect(page.locator('#wallpaper')).toHaveAttribute('data-wallpaper', id);
-  if (id !== 'none') await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(3840);
+  if (id !== 'none') await expect.poll(() => page.locator('#wallpaper img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(id === 'midnight' ? 3200 : 3840);
 }
 
 test('all families coordinate the entire website, switch both variants and survive reload', async ({ page }, info) => {
@@ -56,15 +56,17 @@ test('all families coordinate the entire website, switch both variants and survi
     await expect(selector).toHaveValue(dark);
     await selectedWallpaper(page, darkPhoto);
     if (dark === 'midnight') {
-      await expect(page.locator('#wallpaper-credit')).toHaveText('Shantum Singh / Pexels');
-      await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /33825151/);
-      await expect(page.locator('#wallpaper img')).toHaveAttribute('src', /midnight\.webp\?photo=33825151$/);
+      await expect(page.locator('#wallpaper-credit')).toHaveText('jaqor / Pexels');
+      await expect(page.locator('#wallpaper-credit')).toHaveAttribute('href', /33820641/);
+      await expect(page.locator('#wallpaper img')).toHaveAttribute('src', /midnight-blood-moon\.webp\?photo=33820641$/);
+      await expect(page.locator('html')).toHaveCSS('--code-background', '#080d20');
+      await expect(page.locator('html')).toHaveCSS('--code-accent', '#f39380');
       expect(await page.locator('#wallpaper img').evaluate(async (image: HTMLImageElement) => {
         const response = await fetch(image.src);
         if (!response.ok) throw new Error('Selected Midnight image is unavailable.');
         return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()))]
           .map(byte => byte.toString(16).padStart(2, '0')).join('');
-      })).toBe('3f1bf7423d7363d5c817fe54add237f1db2ad6aa531162b22ff0ab65da25c725');
+      })).toBe('64635d7cb34d05bf6921e6237c455dc25c4216971d17fbe20435c7353f0f33c0');
     }
     if (['campfire', 'midnight'].includes(dark)) {
       await page.screenshot({ path: info.outputPath(`${dark}.png`), fullPage: true });

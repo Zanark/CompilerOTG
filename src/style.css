@@ -145,7 +145,8 @@ a { color: inherit; }
 .brand { display: flex; align-items: center; gap: 6px; min-height: 32px; text-decoration: none; font-size: 14px; font-weight: 650; color: var(--heading); }
 .brand-icon { display: block; width: 32px; height: 32px; flex: none; }
 .brand-accent { color: var(--accent); }
-.nav-editor { display: flex; flex: 1; min-width: 190px; align-items: center; justify-content: space-between; gap: 12px; }
+.nav-editor { display: flex; flex: 1; min-width: 190px; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.brand-links { display: flex; align-items: center; gap: 6px; }
 nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; width: var(--nav-width, 454px); max-width: 100%; min-width: min(100%, 240px); gap: 6px 12px; }
 .quiet, .text-button, .stop-button, .debug-button { background: transparent; }
 .quiet { padding: 10px 8px; font-size: 11px; min-height: 40px; }
@@ -294,6 +295,7 @@ main.dsa-open > #notice { grid-column: 1 / -1; grid-row: 1; }
   color: var(--ink);
 }
 .icon-button:hover:not(:disabled) { background: var(--hover); color: var(--heading); }
+.wrap-toggle[aria-pressed="true"] { background: var(--selection); color: var(--heading); box-shadow: inset 0 -2px var(--accent); }
 .ui-icon { display: block; width: 18px; height: 18px; pointer-events: none; }
 .run-actions .run-button { background: var(--accent); color: var(--button-ink); padding: 10px; }
 .panel-actions { display: flex; gap: 6px; }
@@ -389,9 +391,9 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
 }
 :root[data-palette="midnight"] {
   color-scheme: dark;
-  --code-background: #101725; --code-surface: #1b2538; --code-ink: #d3ddeb;
-  --code-muted: #90a2ba; --code-heading: #f0f5ff; --code-accent: #82b8ff;
-  --code-string: #a7d6a0; --code-number: #ecc48d; --code-error: #ff8194;
+  --code-background: #080d20; --code-surface: #151a30; --code-ink: #dcddeb;
+  --code-muted: #a6abc4; --code-heading: #fff0e8; --code-accent: #f39380;
+  --code-string: #d8bece; --code-number: #edc58e; --code-error: #ff8194;
 }
 :root[data-palette="plum"] {
   color-scheme: dark;
@@ -501,6 +503,7 @@ option { background: var(--surface); color: var(--heading); padding: 12px 16px; 
 .panel-heading { min-height: 45.6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: var(--bar-padding); border-bottom: 1px solid var(--line); }
 .panel-heading h2 { min-height: 32px; display: flex; align-items: center; font: 600 18px/1.3 Consolas, "Cascadia Code", monospace; margin: 0; color: var(--heading); }
 #console { flex: 1; min-height: 0; height: 190px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; font: 12px/1.8 "Cascadia Code", Consolas, monospace; color: var(--heading); }
+#console.no-wrap { white-space: pre; overflow-wrap: normal; }
 .console-empty { color: var(--muted); font: 12px "Segoe UI", sans-serif; }
 .stderr, .failed { color: var(--heading); text-decoration-color: var(--error); }
 .stderr { border-left: 2px solid var(--error); padding-left: 6px; }
@@ -633,11 +636,13 @@ body.resizing-columns, body.resizing-columns * { cursor: col-resize !important; 
 body.resizing-rows, body.resizing-rows * { cursor: row-resize !important; user-select: none !important; }
 .debugger-panel summary { cursor: pointer; color: var(--heading); }
 .debug-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#toggle-debugger-wrap { margin-left: auto; }
 #debug-location { color: var(--heading); margin: 10px 0; }
 #variables { margin: 0; font: 11px/1.7 Consolas, monospace; }
 .variable { display: grid; grid-template-columns: minmax(60px, 1fr) minmax(0, 2fr); gap: 10px; border-top: 1px solid var(--hover); padding: 4px 0; }
 .variable dt { color: var(--heading); }
-.variable dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.variable :is(dt, dd) { min-width: 0; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.debugger-panel.no-wrap :is(.variable dt, .variable dd, #debug-location) { white-space: pre; overflow-wrap: normal; overflow: auto; }
 #breakpoint-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
 .breakpoint-chip { display: inline-flex; align-items: center; padding-left: 8px; border: 1px solid var(--line); }
 .breakpoint-chip .icon-button { min-width: 28px; width: 28px; height: 28px; padding: 5px; }

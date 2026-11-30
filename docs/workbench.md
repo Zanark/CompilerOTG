@@ -97,13 +97,19 @@ range; prefix sums trade linear preprocessing/storage for constant-time range
 queries. These are learning examples, not claims that the IDE itself uses those
 algorithms. Their exact source is in `src/recipes.ts`.
 
-## 5. Persistent editor-view settings
+## 5. Persistent view settings
 
 **Editor settings** offers **11-24px font size**, wrapping, minimap visibility,
 selection-only/all whitespace and absolute/relative/hidden line numbers.
-Changes affect the actual editor immediately and persist across tabs and reloads.
-Reset returns to 14px, no wrapping/minimap, selection-only whitespace and absolute
-line numbers.
+It also includes independent **Console wrapping** and **Debugger wrapping**.
+The same bent-arrow toggle is directly available in each pane's toolbar;
+highlighted means on. Changes apply immediately and persist across tabs and reloads.
+**Reset view settings** returns to 14px, editor wrapping/minimap off,
+console/debugger wrapping on, selection-only whitespace and absolute line numbers.
+
+Unwrapped console lines scroll horizontally. Unwrapped debugger names/values
+remain reachable in their columns; wrapping does not resume or step execution.
+Neither mode truncates or changes the underlying source, output or variable text.
 
 These are reading preferences, not source transformations or formatter settings.
 They remain usable during paused debugging. They are separate from project JSON;
@@ -126,11 +132,11 @@ tools are searchable in the command palette. [Usage and limits](practice.md).
 
 ## Existing theme photographs
 
-The existing **Academia** pair now uses the owner's selected library/coffee
-photographs: Juri Schick **16811482** and the Pexels account **ioanamtc / 4346325**.
+The existing **Academia** pair now uses the owner's selected open-book/coffee
+photographs: Pexels accounts **sheep / 1846422** and **ioanamtc / 4346325**.
 Dark uses charcoal/iron-green surfaces with warm brass and parchment;
 light uses latte/cream surfaces, espresso text and muted blossom accents.
-New immutable `dark-academia-library.webp` / `light-academia-coffee.webp` URLs
+Immutable `dark-academia-reading.webp` / `light-academia-coffee.webp` URLs
 preserve the old photo assets for pinned builds. The manifest records both
 selected-source hashes and truthful filename-based attribution.
 

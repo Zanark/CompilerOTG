@@ -4,7 +4,7 @@ export const WALLPAPER_KEY = 'cotg.wallpaper.v1';
 export const wallpaperPresets = [
   { id: 'deepseafoam', name: 'DeepSeaFoam', author: 'Shreyaan Vashishtha', photo: 'water-foam-on-coast-17512580' },
   { id: 'harbor-daylight', name: 'Harbor Daylight', author: 'aboodi vesakaran', photo: 'close-up-of-a-rope-19664323' },
-  { id: 'midnight', name: 'Midnight', author: 'Shantum Singh', photo: '33825151' },
+  { id: 'midnight', name: 'Midnight', author: 'jaqor', photo: '33820641', file: 'midnight-blood-moon.webp' },
   { id: 'plum', name: 'Plum', author: 'Julia Filirovska', photo: 'blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374' },
   { id: 'sakura', name: 'Sakura', author: 'Tina Tinka', photo: '9207849' },
   { id: 'dark-academia', name: 'Dark Academia', author: 'sheep', photo: '1846422', file: 'dark-academia-reading.webp' },
@@ -42,6 +42,9 @@ export function applyWallpaperDefaults(settings: WallpaperSettings, editor: Edit
     if (editor === 'auto') next[field] = field === 'brightness' ? 80 : field === 'glassTransparency' ? 98 : 43;
     else if (editor === 'plum-light') next[field] = field === 'brightness' ? 57 : field === 'glassTransparency' ? 77 : 200;
     else if (editor === 'light-academia') next[field] = field === 'brightness' ? 68 : field === 'glassTransparency' ? 100 : 200;
+    else if (editor === 'deepseafoam') next[field] = field === 'brightness' ? 100 : field === 'glassTransparency' ? 75 : 44;
+    else if (editor === 'plum') next[field] = field === 'textBrightness' ? 8 : 100;
+    else if (editor === 'glacier') next[field] = field === 'brightness' ? 88 : field === 'glassTransparency' ? 100 : 59;
     else if (field === 'brightness') next.brightness = 45;
     else delete next[field];
   }

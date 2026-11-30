@@ -4,9 +4,13 @@ GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/44
 Status: DONE
 Milestone: Preserve existing gain semantics and match the public preview
 Dependencies: cotg-42, cotg-43
-Purpose: Apply the owner's exact Default-theme appearance without changing named palettes.
+Purpose: Apply the owner's exact appearance to each independently owned theme.
 
 Tasks:
+  Latest supplied Plum100/100/+8, named DeepSeaFoam100/75/+44 and
+  Glacier88/100/+59. Scope Glacier values to its named theme despite the
+  supplied screenshot using a DeepSeaFoam palette with a Glacier override.
+  Preserve Default80/98/+43, Sakura57/77/+200 and Light Academia68/100/+200.
   Latest Light Academia defaults: wallpaper68%, glass100%, text+200%.
   Scope all three sliders and explicit overrides to each selected theme.
   Restore earlier supplied Default80/98/+43 and Sakura57/77/+200.
@@ -27,11 +31,22 @@ Tasks:
 
 Acceptance criteria:
   +200% uses 3x RGB, capped at white; no rescaling of old values.
-  Named DeepSeaFoam retains its native defaults, distinct from Default.
+  Named DeepSeaFoam uses100/75/+44, distinct from Default80/98/+43.
   Theme defaults and explicit customizations survive reload without leaking defaults.
-  Local preview uses the same deployed artifact and retains pinned prior assets.
+  Qualified local review retains pinned assets; exact deployed-artifact parity
+  is verified separately in the subsequent publication receipt.
 
 Completion evidence:
+  Latest named defaults implemented and actually qualified:
+  DeepSeaFoam100/75/+44, Plum100/100/+8, Glacier88/100/+59.
+  Default80/98/+43, Sakura57/77/+200 and Light Academia68/100/+200remain.
+  Explicit per-field customizations retain their separate profile ownership.
+  Actual eleven-selector switching/reload/Reset/migration/race browser cases
+  pass in the affected61case gate; actual screenshots independently assert
+  all five supplied named triples.93unit/24foundation/build/370hashes pass.
+  README favorites/settings/current animations reviewed;610-file54bdf846
+  qualified local4177updated. Publication has a separate exact-source receipt.
+  Earlier delivered profile/default evidence is historical below.
   Latest Light Academia-only defaults68/100/+200implemented. All eleven
   selector identities own independent appearance triples/default provenance.
   Default80/98/+43, Sakura57/77/+200and other native defaults retained.
@@ -85,6 +100,8 @@ Completion evidence:
   retained; no owner browser reload. Earlier 5a3382b parity remains history.
 
 Completion log:
+  2026-11-30 - Completed three new supplied defaults without resetting others.
+  2026-11-30 - Reopened original45for the supplied Plum/DeepSeaFoam/Glacier settings.
   2026-11-30 - Scoped profiles, migration and latest Light defaults technically
     complete; local review updated. Public exact-source release is a separate gate.
   2026-11-30 - Owner supplies Light Academia68/100/+200and clarifies that

@@ -1,0 +1,38 @@
+Visible independent word-wrap controls
+Workstream-ID: cotg-86
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/85
+Status: DONE
+Milestone: Everyday reading controls directly in the workspace
+Dependencies: cotg-11, cotg-43
+Purpose: Make editor, console and debugger wrapping discoverable without a dialog.
+Tasks:
+  Add an icon toggle to each existing pane's action row, with accessible state.
+  Reuse editor settings; independently persist console and debugger wrapping.
+  Keep the existing editor settings selector synchronized with its toolbar toggle.
+  Preserve source/output/variables, debugging state and the square glass layout.
+  Retain legacy defaults and explicitly protect malformed or blocked storage.
+  Update guides, verify actual desktop/narrow behavior and refresh local review.
+Acceptance criteria:
+  Each visible toggle changes only its own pane; wrapped and unwrapped work.
+  Long unbroken strings fit when wrapped and remain reachable when unwrapped.
+  Preferences survive reload without changing program text, input or breakpoints.
+  Keyboard and pressed-state feedback work; paused-debug controls stay usable.
+  Prior editor settings load unchanged; bad stored data is never overwritten.
+  Existing themes/layout remain and the owner browser is never automated.
+Completion evidence:
+  Three pressed-state toolbar icons independently control actual Monaco,
+  Console and debugger presentation; synchronized settings reuse the guarded
+  v1view store. Legacy editor-off/console-debugger-on defaults are retained.
+  Exact downloads, input/breakpoints, long output and paused variables,
+  reload/Reset, blocked/corrupt saves, keyboard and narrow geometry pass
+  actual isolated browser coverage. Combined affected gate59pass plus
+  two corrected new fixtures2pass10.1s; all61covered against one candidate.
+  Fixture corrections accepted project-import dialogs, used accessible
+  combobox names and matched the actual Exited with code0 terminal status.
+  93unit/24foundation/strict build/370runtime hashes pass.
+  Actual wrap GIF/desktop/narrow captures reviewed; qualified610-file
+  local4177build54bdf846updated without owner reload. No owner acceptance
+  or exact Pages publication inferred; publication has its own receipt.
+Completion log:
+  2026-11-30 - Completed visible controls, actual qualification and local review.
+  2026-11-30 - Created before implementation after the owner's direct request.

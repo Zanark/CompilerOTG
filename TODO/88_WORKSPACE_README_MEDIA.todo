@@ -1,0 +1,53 @@
+Current workspace screenshots and theme animations
+Workstream-ID: cotg-88
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/87
+Status: DONE
+Milestone: Show the real current IDE with DeepSeaFoam leading
+Dependencies: cotg-27, cotg-45, cotg-86, cotg-87
+Purpose: Make the README demonstrate visible coding controls and current themes.
+Tasks:
+  Follow-up: prioritize maximum animation quality, with no downscaled GIFs.
+  Capture actual2xdevice-scale UI rather than enlarging previous screenshots.
+  Keep native-resolution256-color-per-frame GIFs; use lossless true-color
+  animated WebP for README playback and retain linked GIF alternatives.
+  Verify decoded lossless animation pixels against original screenshot frames.
+  Make DeepSeaFoam the first workspace screenshot, before execution animations.
+  Capture the new word-wrap controls and GitHub navbar link in the real IDE.
+  Refresh theme screenshots and switching GIFs, including blood-moon Midnight.
+  Feature DeepSeaFoam, Plum, Sakura and Glacier without adding themes.
+  Use the owner's supplied per-theme appearance values in actual captures.
+  Review complete contact sheets and representative full desktop/narrow renders.
+Acceptance criteria:
+  The first IDE screenshot is actual current DeepSeaFoam, not a mockup.
+  Captions distinguish sampled UI sequences from continuous recordings.
+  New GIFs show real controls and current themes; screenshots are legible.
+  README navigation remains concise and all existing DSA coverage remains.
+  Media review is not described as owner aesthetic acceptance.
+Completion evidence:
+  Highest-quality follow-up complete:159actual states recaptured at2xDPI,
+  desktop2880x1800/language2560x1600, never enlarged from older screenshots.
+  14native-resolution GIFs retain local256-color palettes;14lossless full-color
+  animated WebP versions drive README playback with linked GIF alternatives.
+  All135decoded lossless frames exactly match source RGB pixels; frame counts,
+  native dimensions and matching GIF/WebP durations verified.39mediaassets,
+  25primaryREADMEimages; no GIF exceeds20.5MB. Native-pixel original/WebP/GIF
+  comparison and updated first-frame contacts reviewed. GIF palette limits
+  are explicit, not disguised as perfect photographic color.
+  Previous1xmedia checkpoint below is superseded, not final quality evidence.
+  All25featured README assets refreshed from159actual PNG captures:
+  14GIFs include new word wrapping, current execution/tutorial/30tool/
+  language sequences, all five family switches and current appearance.
+  DeepSeaFoam is the first actual IDE screenshot, before execution GIF;
+  a new favorite-four gallery uses independently asserted supplied defaults.
+  Includes blood-moon Midnight, navbar GitHub icon and current wrap controls.
+  First-frame contacts for all25featured assets plus representative full
+  DeepSeaFoam, actual paused wrapping, narrow and Midnight renders reviewed.
+  GIF metadata/frame counts checked; every featured asset differs from the
+  prior source. Captions explicitly describe sampled states, not video.
+  Existing DSA catalogue and all30tools remain; no owner aesthetic acceptance
+  claimed. Qualified local610-file54bdf846build retained without owner reload.
+  Exact source publication/HTTPS follow-up remains separately recorded.
+Completion log:
+  2026-11-30 - Completed2xnativeGIFs/losslessplayback and exact-pixel verification.
+  2026-11-30 - Completed current captures, featured media and visual review.
+  2026-11-30 - Created before the requested README media refresh.

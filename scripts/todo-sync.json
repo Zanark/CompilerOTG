@@ -29,6 +29,9 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-88": { "file": "88_WORKSPACE_README_MEDIA.todo", "public_safe": true },
+    "cotg-86": { "file": "86_VISIBLE_WORD_WRAP.todo", "public_safe": true },
+    "cotg-87": { "file": "87_NAVBAR_GITHUB_LINK.todo", "public_safe": true },
     "cotg-85": { "file": "85_LANGUAGE_DSA_CONCEPTS.todo", "public_safe": true },
     "cotg-82": { "file": "82_GUIDED_TUTORIAL.todo", "public_safe": true },
     "cotg-83": { "file": "83_TUTORIAL_README_MEDIA.todo", "public_safe": true },

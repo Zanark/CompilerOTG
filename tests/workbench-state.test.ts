@@ -12,9 +12,20 @@ test('editor view settings validate bounds and reject malformed stored options',
     assert.deepEqual(parseEditorPreferences(JSON.stringify(preferences)), preferences);
   }
   for (const change of [{ fontSize: 10 }, { fontSize: 25 }, { fontSize: 14.5 }, { fontSize: '18' },
-    { wordWrap: 'on' }, { minimap: null }, { whitespace: 1 }, { lineNumbers: 'other' }, { version: 2 }]) {
+    { wordWrap: 'on' }, { consoleWordWrap: 'off' }, { debuggerWordWrap: null },
+    { minimap: null }, { whitespace: 1 }, { lineNumbers: 'other' }, { version: 2 }]) {
     assert.throws(() => parseEditorPreferences(JSON.stringify({ ...defaultEditorPreferences, ...change })), /Invalid editor settings/);
   }
+});
+
+test('legacy editor settings retain their values and existing console/debugger wrapping', () => {
+  const { consoleWordWrap, debuggerWordWrap, ...legacy } = defaultEditorPreferences;
+  assert.deepEqual(parseEditorPreferences(JSON.stringify({ ...legacy, wordWrap: true })), {
+    ...defaultEditorPreferences, wordWrap: true,
+  });
+  assert.deepEqual(parseEditorPreferences(JSON.stringify({
+    ...legacy, consoleWordWrap: false, debuggerWordWrap: false,
+  })), { ...defaultEditorPreferences, consoleWordWrap: false, debuggerWordWrap: false });
 });
 
 test('source imports map all supported extensions and preserve names and exact text', () => {

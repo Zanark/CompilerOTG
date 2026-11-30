@@ -39,7 +39,7 @@ export function applyEditorTheme(host: HTMLElement, selection: ThemeVariant) {
       'editorWarning.foreground': color('number'), 'focusBorder': color('accent'),
       'scrollbarSlider.background': `${color('muted')}44`,
       ...(light ? { 'editorBracketHighlight.unexpectedBracket.foreground': color('error') } : {}),
-      ...(academia || light ? {
+      ...(academia || light || selection === 'midnight' ? {
         'editorBracketHighlight.foreground1': color('accent'),
         'editorBracketHighlight.foreground2': color('number'),
         'editorBracketHighlight.foreground3': color('string'),

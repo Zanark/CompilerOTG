@@ -5,10 +5,15 @@ GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/26
 Status: DONE
 Milestone: Exact latest supplied moon photograph for Midnight
 Dependencies: cotg-18
-Purpose: Replace the previous agent-selected Midnight photograph.
+Purpose: Use the owner's latest Midnight photograph and coordinate its palette.
 
 Tasks:
-  Latest selection: supplied pexels-shantumsingh-33825151.jpg moon photograph.
+  Latest selection: supplied pexels-jaqor-33820641.jpg blood-moon photograph.
+  Use deep night-sky surfaces and readable lunar coral/copper accents.
+  Keep Campfire, every other theme and per-theme slider preferences unchanged.
+  Use a new immutable filename; retain previous Midnight images and receipts.
+  Update actual README media, attribution and protected local review.
+  Previous selection: supplied pexels-shantumsingh-33825151.jpg moon photograph.
   Keep the intervening Joshua image as midnight-joshua.webp with its receipt.
   Intermediate owner selection:
   Follow-up: replace Midnight with supplied pexels-joshuaworoniecki-20006676.jpg.
@@ -25,6 +30,20 @@ Acceptance criteria:
   No unrelated theme, code, runtime or protected preview is changed.
 
 Completion evidence:
+  Latest blood moon implemented and actually qualified: immutable
+  midnight-blood-moon.webp3200x1800/303880bytes, SHA256
+  64635d7cb34d05bf6921e6237c455dc25c4216971d17fbe20435c7353f0f33c0.
+  Center16:9/Lanczos/WebP84 crop from3641x2913, no upscaling.
+  Midnight-only navy/coral/copper roles and explicit Monaco brackets;
+  original45/50/+0slider defaults, Campfire and all old assets preserved.
+  Actual selected URL/bytes/account/photo identity, theme switching and
+  existing native opaque-contrast checks pass in the affected61case gate.
+  README family/appearance GIFs and gallery use current actual captures;
+  representative full render reviewed. Qualified610-file54bdf846local
+  review updated; exact publication and owner acceptance remain separate.
+  Supplied3641x2913source SHA256
+  f29c9f8b4472dc4ca58c4be72f0e7900c2acd683cc47e890269e2f49f44a24dc.
+  Earlier completed selections and their qualification remain historical below.
   Follow-up: supplied Shantum Singh33825151moon is a native3840x2160WebP,
   SHA2563f1bf7423d7363d5c817fe54add237f1db2ad6aa531162b22ff0ab65da25c725.
   Browser verifies selected URL/photo identity, exact bytes and attribution.
@@ -49,6 +68,8 @@ Completion evidence:
   Local only; push/deploy/live-site tests remain paused.
 
 Completion log:
+  2026-11-30 - Completed latest moon/palette, actual media and isolated checks.
+  2026-11-30 - Reopened original27before the new blood-moon/palette change.
   2026-11-29 - Completed latest moon selection, cache identity and isolated review.
   2026-11-29 - Owner superseded Joshua20006676with Shantum Singh33825151.
   2026-11-29 - Owner selected Joshua Woroniecki20006676violet stars and pines.

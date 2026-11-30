@@ -29,6 +29,23 @@ or sandbox permissions were added. A custom host requires a deliberate CSP updat
 development/preview assets with CORS for the opaque-origin runner. Production
 hosting must also return CORS headers on JS/WASM assets.
 
+## README animation quality
+
+Capture the actual browser at **2x device scale**, not by enlarging an older
+PNG or GIF. Desktop1440x900 produces2880x1800 source pixels; the1280x800
+language-reader lane produces2560x1600. Retain the source dimensions through
+animation encoding. The owner's quality request rules out small, downscaled
+GIFs as the primary documentation experience.
+
+Use lossless full-color animated WebP for README playback and retain linked
+native-resolution GIF alternatives, with a maximum256-color local palette
+per frame. GIF cannot preserve arbitrary full-color photographs. Verify each
+decoded lossless frame against its original capture, and check dimensions,
+frame order/count and duration. Review representative actual renders at useful
+scale; a dimension or hash alone does not establish sharpness. Samples are
+actual UI states, not continuous recordings. Use the isolated browser lane,
+never the owner's active profile or tab.
+
 ## Architecture
 
 ### Highlighted tutorial
@@ -95,6 +112,12 @@ Checkpoint restore parses a fresh copy, preventing live edits from mutating
 saved history. Existing unreadable optional stores are write-protected until
 explicit reset/clear. Failed persistence is visible and does not manufacture a
 saved checkpoint. Preferences update Monaco without rewriting documents.
+The three visible wrap toggles and settings selects share the same preference
+update path. Editor wrapping defaults off; legacy console/debugger settings
+default on. The existing v1 parser accepts missing new fields but rejects
+explicit non-booleans. Pressed state, Monaco and pane CSS stay synchronized.
+The GitHub navbar link is grouped beside the brand, outside the measured
+console-aligned theme controls, and uses `noopener noreferrer`.
 Commands reuse existing action/disabled-state logic; F1 editor commands remain.
 The initial qualification was local-only; the owner subsequently authorized
 publication on 2026-11-29. Future changes still require their own applicable
@@ -104,8 +127,11 @@ Aurora/Glacier extend the existing theme pair/allowlists and finite wallpaper
 cache. The owner-selected Pexels photographs use the same self-hosted WebP path
 and photographer links as other photo presets. Changing from SVG to WebP gives
 existing browsers a distinct asset URL; superseded SVGs remain available for
-earlier builds. Midnight's explicit cache identity remains unchanged.
-Glacier has an intentional native 84/82 reading-tint exception. New theme IDs
+earlier builds. Midnight now uses immutable `midnight-blood-moon.webp` with photo
+identity33820641, replacing its earlier moon without overwriting pinned assets.
+Its navy/coral roles also drive explicit Monaco bracket colors.
+Glacier has a native 84/82 reading-tint baseline; its supplied default is now
+88% wallpaper / 100% glass / +59% text. New theme IDs
 are not understood by pre-expansion parsers: use Default when transferring
 an export to one of those older builds.
 

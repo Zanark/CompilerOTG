@@ -1,0 +1,28 @@
+Visible GitHub repository link
+Workstream-ID: cotg-87
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/86
+Status: DONE
+Milestone: Reach the website source directly from the navbar
+Dependencies: cotg-33
+Purpose: Add a recognizable GitHub icon linking to the actual website repository.
+Tasks:
+  Add an accessible GitHub icon link beside the existing navbar actions.
+  Open the exact public repository safely without replacing the active editor.
+  Preserve compact alignment and verify desktop/narrow layout and navigation.
+Acceptance criteria:
+  The icon links to https://github.com/Zanark/CompilerOTG.
+  It is keyboard-accessible and has an explicit accessible name and tooltip.
+  Opening it preserves the active program; no new theme or menu is introduced.
+Completion evidence:
+  Recognizable GitHub mark beside the brand links to the exact public repo,
+  with accessible name, tooltip, target_blank and noopener/noreferrer.
+  Actual desktop1440x900, narrow320x568 and short900x420 geometry,
+  square surface, keyboard activation, new-tab opener isolation and original
+  editor preservation pass. The navigation fixture verifies exact destination
+  and browser mechanics, not the contents of GitHub's external web page.
+  The link remains outside the console-aligned theme action group.
+  Actual refreshed README captures include the icon. Qualified610-file
+  local4177build54bdf846updated; separate exact-source publication follows.
+Completion log:
+  2026-11-30 - Completed icon, protected layout and browser navigation checks.
+  2026-11-30 - Created before implementation for the additional navbar request.

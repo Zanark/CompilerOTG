@@ -70,15 +70,17 @@ export function createWorkbench(host: WorkbenchHost) {
       </section>
       <section id="workbench-settings" hidden>
         <h3>Make room for your way of reading.</h3>
-        <p>View settings apply to every tab and persist separately from project exports. They do not rewrite source or change formatter rules.</p>
+        <p>Editor settings apply to every tab. Each pane has its own wrapping choice, also available directly in its toolbar. These reading preferences persist separately from project exports; they never rewrite code or output.</p>
         <div class="editor-settings-grid">
           <label for="editor-font-size">Font size <output id="editor-font-size-value"></output><input id="editor-font-size" type="range" min="11" max="24" step="1" /></label>
           <label for="editor-line-numbers">Line numbers<select id="editor-line-numbers"><option value="on">Absolute</option><option value="relative">Relative</option><option value="off">Hidden</option></select></label>
           <label for="editor-word-wrap">Word wrapping<select id="editor-word-wrap"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label for="console-word-wrap">Console wrapping<select id="console-word-wrap"><option value="off">Off</option><option value="on">On</option></select></label>
+          <label for="debugger-word-wrap">Debugger wrapping<select id="debugger-word-wrap"><option value="off">Off</option><option value="on">On</option></select></label>
           <label for="editor-minimap">Minimap<select id="editor-minimap"><option value="off">Hidden</option><option value="on">Visible</option></select></label>
           <label for="editor-whitespace">Whitespace<select id="editor-whitespace"><option value="off">Selection only</option><option value="on">Show all</option></select></label>
         </div>
-        <button id="reset-editor-settings" class="secondary">Reset editor settings</button>
+        <button id="reset-editor-settings" class="secondary">Reset view settings</button>
       </section>
     </dialog>
     <dialog id="command-dialog" class="command-dialog" aria-label="Workspace command palette">
@@ -118,6 +120,15 @@ export function createWorkbench(host: WorkbenchHost) {
     element('editor-font-size-value').textContent = `${next.fontSize}px`;
     element<HTMLSelectElement>('editor-line-numbers').value = next.lineNumbers;
     element<HTMLSelectElement>('editor-word-wrap').value = next.wordWrap ? 'on' : 'off';
+    element<HTMLSelectElement>('console-word-wrap').value = next.consoleWordWrap ? 'on' : 'off';
+    element<HTMLSelectElement>('debugger-word-wrap').value = next.debuggerWordWrap ? 'on' : 'off';
+    element('console').classList.toggle('no-wrap', !next.consoleWordWrap);
+    element('debugger-panel').classList.toggle('no-wrap', !next.debuggerWordWrap);
+    for (const [pane, enabled] of [['editor', next.wordWrap], ['console', next.consoleWordWrap], ['debugger', next.debuggerWordWrap]] as const) {
+      const button = element(`toggle-${pane}-wrap`);
+      button.setAttribute('aria-pressed', String(enabled));
+      button.title = `Word wrap: ${enabled ? 'on' : 'off'} (${pane})`;
+    }
     element<HTMLSelectElement>('editor-minimap').value = next.minimap ? 'on' : 'off';
     element<HTMLSelectElement>('editor-whitespace').value = next.whitespace ? 'on' : 'off';
   }
@@ -127,6 +138,8 @@ export function createWorkbench(host: WorkbenchHost) {
       ...preferences, fontSize: Number(element<HTMLInputElement>('editor-font-size').value),
       lineNumbers: element<HTMLSelectElement>('editor-line-numbers').value,
       wordWrap: element<HTMLSelectElement>('editor-word-wrap').value === 'on',
+      consoleWordWrap: element<HTMLSelectElement>('console-word-wrap').value === 'on',
+      debuggerWordWrap: element<HTMLSelectElement>('debugger-word-wrap').value === 'on',
       minimap: element<HTMLSelectElement>('editor-minimap').value === 'on',
       whitespace: element<HTMLSelectElement>('editor-whitespace').value === 'on',
     }));
@@ -134,7 +147,14 @@ export function createWorkbench(host: WorkbenchHost) {
     if (settings.set(next)) report('Editor settings saved on this device.');
   }
   element('editor-font-size').oninput = changePreferences;
-  for (const id of ['editor-line-numbers', 'editor-word-wrap', 'editor-minimap', 'editor-whitespace']) element(id).onchange = changePreferences;
+  for (const id of ['editor-line-numbers', 'editor-word-wrap', 'console-word-wrap', 'debugger-word-wrap', 'editor-minimap', 'editor-whitespace']) element(id).onchange = changePreferences;
+  for (const pane of ['editor', 'console', 'debugger']) {
+    element(`toggle-${pane}-wrap`).onclick = () => {
+      const select = element<HTMLSelectElement>(`${pane}-word-wrap`);
+      select.value = select.value === 'on' ? 'off' : 'on';
+      changePreferences();
+    };
+  }
   element('reset-editor-settings').onclick = () => {
     if (settings.reset()) { applyPreferences({ ...defaultEditorPreferences }); report('Default editor settings restored.'); }
   };

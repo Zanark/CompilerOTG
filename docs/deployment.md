@@ -4,6 +4,38 @@ Canonical Pages address after the owner-requested repository rename:
 <https://zanark.github.io/CompilerOTG/>.
 Hosting uses GitHub Actions, enforced HTTPS and no hosted PAT.
 
+## Visible controls, supplied defaults and current README media
+
+Independent editor, Console and debugger wrap buttons, the navbar GitHub mark,
+the supplied blood-moon Midnight and three newly supplied named defaults are
+locally qualified. **93 unit / 24 foundation / strict build / 370 runtime hashes**
+pass. The affected browser gate covers **61 cases**: 59 pass together and two
+corrected new fixtures pass separately against the identical candidate.
+The fixes accepted project-import confirmation, used accessible combobox names
+and expected the actual terminal status; no product assertion was weakened.
+
+All **25 primary README images / 39 media assets** are refreshed from
+**159 actual 2x-DPI PNG captures**, with DeepSeaFoam first, the four-favorite
+gallery and visible wrapping. **14 lossless animated WebP versions** preserve
+all **135 source frames pixel-for-pixel**; linked GIF alternatives retain
+native2880x1800/2560x1600 dimensions and maximum per-frame palettes.
+Frame counts and durations agree. Native-pixel comparison, first-frame contacts
+and representative desktop/narrow/Midnight renders were reviewed;
+sampled states are not continuous video. GIF's color limitation remains explicit.
+Qualified 610-file immutable build `54bdf846` is at **http://127.0.0.1:4177/**.
+Old builds remain and the owner's browser was not driven or reloaded.
+
+The [Pages workflow](https://github.com/Zanark/CompilerOTG/actions/workflows/pages.yml)
+must qualify the exact source's **236-case hosted suite** before publication.
+Subsequent exact-source workflow, Pages/artifact parity and deployed-HTTPS
+results are recorded in original issues [#26](https://github.com/Zanark/CompilerOTG/issues/26),
+[#44](https://github.com/Zanark/CompilerOTG/issues/44),
+[#85](https://github.com/Zanark/CompilerOTG/issues/85),
+[#86](https://github.com/Zanark/CompilerOTG/issues/86) and
+[#87](https://github.com/Zanark/CompilerOTG/issues/87).
+Local checks are not themselves a deployment or owner aesthetic acceptance.
+Earlier release records below remain historical.
+
 ## Latest per-theme appearance settings
 
 Light Academia alone defaults to **68% wallpaper / 100% glass / +200% text**.

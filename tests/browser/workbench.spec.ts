@@ -15,6 +15,148 @@ async function tools(page: Page, section: string) {
 }
 const file = (name: string, text: string) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(text) });
 
+test('visible wrap toggles are independent, mirror settings, preserve exact code and survive reload', async ({ page }) => {
+  await page.goto('./');
+  const project = newWorkspace();
+  const program = `var message = "${'long code '.repeat(60)}";\nconsole.log(message);`;
+  project.documents.javascript = { source: program, stdin: 'keep input\n', breakpoints: [2] };
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('#project-file').setInputFiles(file('wrap.json', JSON.stringify(project)));
+  const editorWrap = page.getByRole('button', { name: 'Wrap editor lines', exact: true });
+  const consoleWrap = page.getByRole('button', { name: 'Wrap console lines', exact: true });
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(consoleWrap).toHaveAttribute('aria-pressed', 'true');
+  await editorWrap.focus();
+  await page.keyboard.press('Space');
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.locator('.view-line').count()).toBeGreaterThan(2);
+  await consoleWrap.click();
+  await page.locator('#debugger-panel summary').click();
+  const debuggerWrap = page.getByRole('button', { name: 'Wrap debugger lines', exact: true });
+  await debuggerWrap.click();
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'true');
+  await expect(consoleWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(debuggerWrap).toHaveAttribute('aria-pressed', 'false');
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download current tab', exact: true }).click();
+  expect(await readFile((await (await downloaded).path())!, 'utf8')).toBe(program);
+  await tools(page, 'Editor settings');
+  await expect(page.getByRole('combobox', { name: 'Word wrapping', exact: true })).toHaveValue('on');
+  await expect(page.getByRole('combobox', { name: 'Console wrapping', exact: true })).toHaveValue('off');
+  await expect(page.getByRole('combobox', { name: 'Debugger wrapping', exact: true })).toHaveValue('off');
+  await page.getByRole('combobox', { name: 'Word wrapping', exact: true }).selectOption('off');
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: 'Close workspace tools', exact: true }).click();
+  await page.reload();
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(consoleWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#console')).toHaveCSS('white-space', 'pre');
+  await page.locator('#debugger-panel summary').click();
+  await expect(debuggerWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#stdin')).toHaveValue('keep input\n');
+  await expect(page.locator('#breakpoint-list button')).toHaveAttribute('aria-label', 'Remove breakpoint at line 2');
+  await tools(page, 'Editor settings');
+  await page.getByRole('button', { name: 'Reset view settings', exact: true }).click();
+  await expect(editorWrap).toHaveAttribute('aria-pressed', 'false');
+  await expect(consoleWrap).toHaveAttribute('aria-pressed', 'true');
+  await expect(debuggerWrap).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('cotg.editor.v1'))).toBeNull();
+});
+
+test('console and paused debugger wrap real long output and variables without changing content or execution', async ({ page }) => {
+  await page.goto('./');
+  const message = 'x'.repeat(160);
+  const project = newWorkspace();
+  const program = `var message = "${message}";\nconsole.log(message);\nvar marker = 1;\nconsole.log(marker);`;
+  project.documents.javascript = { source: program, stdin: '', breakpoints: [3] };
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('#project-file').setInputFiles(file('debug-wrap.json', JSON.stringify(project)));
+  await page.getByRole('button', { name: 'Debug', exact: true }).click();
+  await expect(page.locator('#run-state')).toHaveText('Paused at line 3');
+  const output = page.locator('#console');
+  const value = page.locator('.variable').filter({ has: page.locator('dt', { hasText: /^message$/ }) }).locator('dd');
+  await expect(output).toContainText(message);
+  await expect(value).toContainText(message);
+  const original = { output: await output.textContent(), value: await value.textContent() };
+  const overflows = (locator: typeof output) => locator.evaluate(element => element.scrollWidth > element.clientWidth + 1);
+  expect(await overflows(output)).toBe(false);
+  expect(await overflows(value)).toBe(false);
+  await page.getByRole('button', { name: 'Wrap console lines', exact: true }).click();
+  expect(await overflows(output)).toBe(true);
+  expect(await overflows(value)).toBe(false);
+  const debugWrap = page.getByRole('button', { name: 'Wrap debugger lines', exact: true });
+  await debugWrap.focus();
+  await page.keyboard.press('Enter');
+  expect(await overflows(value)).toBe(true);
+  await value.evaluate(element => { element.scrollLeft = element.scrollWidth; });
+  expect(await value.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Wrap editor lines', exact: true }).click();
+  await expect(page.locator('#run-state')).toHaveText('Paused at line 3');
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeEnabled();
+  expect(await output.textContent()).toBe(original.output);
+  expect(await value.textContent()).toBe(original.value);
+  await debugWrap.click();
+  expect(await overflows(value)).toBe(false);
+  await page.getByRole('button', { name: 'Wrap console lines', exact: true }).click();
+  expect(await overflows(output)).toBe(false);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.locator('#run-state')).toHaveText('Exited with code 0');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents.javascript.source)).toBe(program);
+});
+
+test('toolbar wrapping protects corrupt saves and reports blocked persistence while keeping the view usable', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('cotg.editor.v1')) localStorage.setItem('cotg.editor.v1', '{broken');
+  });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Wrap console lines', exact: true }).click();
+  await expect(page.locator('#console')).toHaveCSS('white-space', 'pre');
+  await expect(page.locator('#notice')).toContainText('unreadable data is protected');
+  expect(await page.evaluate(() => localStorage.getItem('cotg.editor.v1'))).toBe('{broken');
+  await tools(page, 'Editor settings');
+  await page.getByRole('button', { name: 'Reset view settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Close workspace tools', exact: true }).click();
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'cotg.editor.v1') throw new DOMException('Test preferences quota', 'QuotaExceededError');
+      original.call(this, key, value);
+    };
+  });
+  await page.getByRole('button', { name: 'Wrap console lines', exact: true }).click();
+  await expect(page.locator('#console')).toHaveCSS('white-space', 'pre');
+  await expect(page.locator('#notice')).toContainText('Test preferences quota');
+  expect(await page.evaluate(() => localStorage.getItem('cotg.editor.v1'))).toBeNull();
+});
+
+test('GitHub navbar link and pane wrap controls stay visible, square and usable on desktop and narrow views', async ({ page, context }) => {
+  await page.goto('./');
+  const github = page.getByRole('link', { name: 'CompilerOTG on GitHub (opens in a new tab)', exact: true });
+  await expect(github).toHaveAttribute('href', 'https://github.com/Zanark/CompilerOTG');
+  await expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+  for (const [width, height] of [[1440, 900], [320, 568], [900, 420]]) {
+    await page.setViewportSize({ width, height });
+    await expect(github).toBeVisible();
+    await expect(github).toHaveCSS('border-radius', '0px');
+    await page.getByRole('button', { name: 'Wrap editor lines', exact: true }).click();
+    await page.getByRole('button', { name: 'Wrap console lines', exact: true }).click();
+    const details = page.locator('#debugger-panel');
+    if (!(await details.evaluate(element => (element as HTMLDetailsElement).open))) await details.locator('summary').click();
+    await page.getByRole('button', { name: 'Wrap debugger lines', exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await github.focus();
+  await expect(github).toBeFocused();
+  await context.route('https://github.com/Zanark/CompilerOTG', route => route.fulfill({ contentType: 'text/html', body: '<title>Repository navigation fixture</title>' }));
+  const opened = page.waitForEvent('popup');
+  await page.keyboard.press('Enter');
+  const popup = await opened;
+  await popup.waitForURL('https://github.com/Zanark/CompilerOTG');
+  expect(await popup.evaluate(() => window.opener)).toBeNull();
+  await popup.close();
+  await expect(page.locator('#editor')).toBeVisible();
+});
+
 test('workspace command palette searches actions, tabs and themes with keyboard and restores focus', async ({ page }) => {
   await page.goto('./');
   await source(page, 'console.log("kept");');
@@ -230,7 +372,7 @@ test('editor view settings change actual rendering, persist, reset and never rew
   await expect(page.getByRole('combobox', { name: 'Minimap', exact: true })).toHaveValue('on');
   await expect(page.getByRole('combobox', { name: 'Whitespace', exact: true })).toHaveValue('on');
   await expect(page.getByRole('combobox', { name: 'Line numbers', exact: true })).toHaveValue('relative');
-  await page.getByRole('button', { name: 'Reset editor settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset view settings', exact: true }).click();
   await page.getByRole('button', { name: 'Close workspace tools', exact: true }).click();
   await expect(page.locator('.view-lines')).toHaveCSS('font-size', '14px');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.workspace.v1')!).documents.javascript.source)).toBe(program);
@@ -262,7 +404,7 @@ test('corrupt local stores stay protected until explicit reset; quota failures a
   await expect(page.locator('#workbench-status')).toContainText('Test quota exhausted');
   await expect(page.getByRole('button', { name: 'Restore project', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Editor settings', exact: true }).click();
-  await page.getByRole('button', { name: 'Reset editor settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset view settings', exact: true }).click();
   await page.getByRole('combobox', { name: 'Word wrapping', exact: true }).selectOption('on');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cotg.editor.v1')!).wordWrap)).toBe(true);
 });

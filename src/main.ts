@@ -27,7 +27,8 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
   ${wallpaperMarkup()}
   <header class="topbar">
-    <div class="nav-editor"><a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
+    <div class="nav-editor"><div class="brand-links"><a class="brand" href="./" aria-label="CompilerOTG home"><img class="brand-icon" src="./favicon.svg" width="34" height="34" alt="" /><span>Compiler<span class="brand-accent">OTG</span></span></a>
+      <a id="github" class="icon-button" href="https://github.com/Zanark/CompilerOTG" target="_blank" rel="noopener noreferrer" aria-label="CompilerOTG on GitHub (opens in a new tab)" title="View source on GitHub">${icon('github')}</a></div>
     <button id="dsa" class="dsa-launch" title="Language-aware data structures and algorithms">${icon('workbench')}<span>DSA library</span></button></div>
     <nav aria-label="Workspace actions">
       <select id="editor-theme" aria-label="Code editor theme" title="Theme · editor, windows and wallpaper">${editorThemes.map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}</select>
@@ -56,6 +57,7 @@ app.innerHTML = `
           ${action('rename-tab', 'Rename current tab', 'rename')}
           ${action('download-tab', 'Download current tab', 'download')}
           ${action('toggle-breakpoint', 'Toggle breakpoint at cursor', 'breakpoint')}
+          ${action('toggle-editor-wrap', 'Wrap editor lines', 'wrap', 'wrap-toggle')}
           ${action('format', 'Format code', 'format')}
           ${action('copy', 'Copy formatted code', 'copy')}
           ${action('reset', 'Reset example', 'reset')}
@@ -71,10 +73,10 @@ app.innerHTML = `
           <button role="tab" id="io-input" aria-selected="false" tabindex="-1">Input</button>
           <button role="tab" id="io-debugger" aria-selected="false" tabindex="-1">Debugger</button>
         </div>
-        <section id="console-pane" class="output-panel"><div class="panel-heading"><h2>Console</h2><div class="panel-actions">${action('clear', 'Clear console', 'clear')}${action('console-fullscreen', 'Enter console fullscreen', 'expand')}</div></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><span class="console-empty">Output</span></div><div class="output-footer"><span id="run-state" role="status">Ready</span><span id="elapsed"></span></div></section>
+        <section id="console-pane" class="output-panel"><div class="panel-heading"><h2>Console</h2><div class="panel-actions">${action('toggle-console-wrap', 'Wrap console lines', 'wrap', 'wrap-toggle')}${action('clear', 'Clear console', 'clear')}${action('console-fullscreen', 'Enter console fullscreen', 'expand')}</div></div><div id="console" role="log" aria-label="Program output" aria-live="polite"><span class="console-empty">Output</span></div><div class="output-footer"><span id="run-state" role="status">Ready</span><span id="elapsed"></span></div></section>
         <div id="debug-resizer" class="pane-resizer row-resizer" role="separator" aria-label="Resize console and debugger" aria-orientation="horizontal" aria-controls="console-pane debugger-panel" tabindex="0" hidden></div>
         <details id="debugger-panel" class="debugger-panel"><summary>Debugger</summary>
-          <div class="debug-controls">${action('continue', 'Continue', 'continue', '', true)}${action('step', 'Step into', 'step', '', true)}${action('pause', 'Pause', 'pause', '', true)}</div>
+          <div class="debug-controls">${action('continue', 'Continue', 'continue', '', true)}${action('step', 'Step into', 'step', '', true)}${action('pause', 'Pause', 'pause', '', true)}${action('toggle-debugger-wrap', 'Wrap debugger lines', 'wrap', 'wrap-toggle')}</div>
           <p id="debug-location" role="status">JS/TS · synchronous ES5-compatible debugging</p>
           <button id="debug-example" hidden>Load C++ debug example</button>
           <div id="breakpoint-list" aria-label="Breakpoints"></div>
@@ -99,6 +101,7 @@ app.innerHTML = `
     <p>Format (Shift + Alt + F) uses Prettier for JS/TS/PHP, Ruff for Python, StyLua for Lua, SQL Formatter for SQLite and ClangFormat for C/C++/C#/Java, entirely in a worker on your device. Copy formats the entire document without editing it. Formatting is not compilation or a correctness check. Theme selection updates the editor, all windows and the matching wallpaper. Default (theme) uses DeepSeaFoam / Harbor Daylight. The sun/moon button switches the selected family's dark and light variants.</p>
     <p>PHP 8.2 is a console-style CGI build, not a web server or CLI; read the input panel as a request body with fopen("php://input", "r") and fgets(), not STDIN or php://stdin. Lua 5.4 supports native io.read/write. SQL uses SQLite with a fresh in-memory database per Run and no standard input. SQL shell errors without an exact source line remain in the console.</p>
     <p>Each pane has its own fullscreen control; Escape returns to the workspace. Reported run errors highlight their source lines. Unlocated runtime or infrastructure failures remain in the console; source edits clear stale highlights.</p>
+    <p>The bent-arrow wrap icons in the editor toolbar, Console header and open Debugger controls independently toggle visual word wrapping. Highlighted means on. They preserve exact code/output and paused state, persist on this browser, and remain usable while debugging. Editor settings offers the same choices and Reset view settings. The navbar GitHub icon opens this website's source repository in a new tab.</p>
     <p>The navbar hamburger opens wallpaper settings. Brightness affects only the image. Built-in photos are self-hosted; custom files stay on this device, while HTTPS image links contact their host. Wallpaper-only changes never change the theme. Selecting a theme or switching its mode restores its matching background; your custom image remains available in settings. Wallpaper settings/files are separate from project exports.</p>
     <p>Console programs only; no DOM, Node.js, package installation or execution server. Input is supplied before execution, followed by EOF. Runtimes download on demand. Startup: 4 minutes; cumulative active execution: 15 seconds; output: 64,000 characters. Paused inspection does not consume execution time.</p>
     <p>Do not run untrusted code or enter secrets. Browser memory is not a hard per-program quota. Saves belong to this browser/profile, not a cloud backup. Export important work.</p>

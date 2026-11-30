@@ -21,6 +21,11 @@ action width follows the measured frame and navbar padding, rather than a
 second hard-coded inset. The DSA launcher still ends at the editor's right
 edge; both anchors follow pane resizing and opening/closing the library.
 Narrow layouts retain wrapping controls rather than overflowing the page.
+The GitHub mark beside the brand opens the exact source repository in a new
+tab. Bent-arrow buttons directly in the editor, Console and debugger independently
+toggle visual word wrapping, with a highlighted on state. Defaults are editor
+off, console/debugger on; choices persist across reloads. Source and output are
+never rewritten. [View preferences, reset and storage limits](workbench.md#5-persistent-view-settings).
 
 The editor and output windows blur independently, with 60% editor tint and
 50% chrome tint in dark variants. Light variants use 52% editor/48% chrome tint,
@@ -72,10 +77,10 @@ and **+100%** retains its original 2x gain; neither is rescaled.
 It brightens editor syntax, line numbers and interface glyphs (except Sakura's
 deliberately deep-blue chrome text) without changing
 wallpaper brightness, glass colors, text opacity or layout. Semantic color roles
-remain independent. Explicit slider overrides persist across themes/reloads;
-Reset restores the selected theme's defaults. Default (theme), not named
-DeepSeaFoam, starts at 80% wallpaper / 98% glass / +43% text; Sakura uses
-57% / 77% / +200%. Other named palettes retain their native glass and +0% text.
+remain independent. Explicit slider overrides persist within their own theme
+profiles across selection changes/reloads; Reset restores the selected theme's
+defaults. Default (theme), not named DeepSeaFoam, starts at
+80% wallpaper / 98% glass / +43% text. The supplied named defaults appear below.
 Brighter text may reduce contrast on light backgrounds. Browsers without
 relative text-color support show an explicit unavailable message and disable it.
 
@@ -124,7 +129,8 @@ the file toolbar, not another navbar row or bottom footer. Its
 explicit local checkpoints, code recipes and persistent editor-view settings.
 Aurora/Glacier add a fifth paired family. Their owner-selected northern-lights
 and glacier photos coordinate with emerald/teal and icy cyan/slate palettes;
-Glacier deliberately uses 84% chrome/82% editor tint for reading contrast.
+Glacier's native 84% chrome/82% editor tint remains its separately checked
+unboosted reading baseline, not its newly supplied 100% glass default.
 [Deployment records](deployment.md) separate local checks from public delivery.
 
 The editor is the main view. The header contains project import/export, Help,
@@ -185,14 +191,16 @@ the stored `auto` value. Dark/light switching stays within the selected family:
 | Dark | Light | Default photographs |
 |---|---|---|
 | DeepSeaFoam | Harbor Daylight | Owner-selected ocean / dock |
-| Midnight | Campfire | Owner-selected starry sky / campfire in snow |
+| Midnight | Campfire | Owner-selected blood moon / campfire in snow |
 | Plum | Sakura | Owner-selected lilacs / sakura petals against blue sky |
-| Dark Academia | Light Academia | Library / books |
+| Dark Academia | Light Academia | Open book and coffee / coffee |
+| Aurora | Glacier | Northern lights / glacier |
 
-Midnight uses the owner's latest Shantum Singh moon photograph (`33825151`).
-The earlier Joshua Woroniecki starfield and Masi photograph remain bundled as
-`midnight-joshua.webp` and `midnight-masi.webp`, with original receipts, but are
-not theme choices. These are self-hosted assets, not Pexels runtime requests.
+Midnight uses the supplied jaqor blood-moon photograph (`33820641`) with deep-navy
+surfaces and coral/copper accents, including matching Monaco brackets.
+Earlier Shantum Singh, Joshua Woroniecki and Masi images remain bundled with
+their original receipts, but are not theme choices.
+These are self-hosted assets, not Pexels runtime requests.
 Midnight's URL includes its photo ID so an already-cached older image cannot
 remain current after a replacement.
 
@@ -315,8 +323,9 @@ the latter is migrated to Default; no redundant Follow theme option is shown.
 Explicit built-in presets, custom images and No wallpaper are independent
 background overrides, not alternate palette selectors.
 
-All eight selectable images are true **3840x2160** WebP, cropped/downsampled from a larger
-original, never upscaled. Plum uses the owner's selected Julia Filirovska lilac
+Built-in images are cropped/downsampled WebP, never upscaled: the new Midnight
+is **3200x1800** from its 3641x2913 original; the others are **3840x2160**.
+Plum uses the owner's selected Julia Filirovska lilac
 photograph, retaining its natural color and soft focus without extra recoloring
 or synthetic blur. This supersedes both the initial mountain scene and the
 intermediate muted-sky proposal. Built-ins are self-hosted:
@@ -331,9 +340,9 @@ from Pexels while switching themes. A page-local decoded-image cache reuses
 ready and in-flight built-in backgrounds during quick dark/light reversals.
 The first load still requires the local host or deployed site to be reachable;
 genuine missing/corrupt assets report errors rather than silently substitute.
-Midnight now uses the supplied `pexels-masi-461420600-27195711.jpg` (5472x3648),
-superseding the earlier agent-selected star field. Their account labels come
-from the supplied Pexels filenames; live photo-page access returned HTTP 403.
+Midnight now uses the supplied `pexels-jaqor-33820641.jpg`, superseding the
+earlier supplied moon and star fields. Its account label comes from the
+supplied Pexels filename; live photographer-page verification is not claimed.
 Exact original/derivative dimensions, transforms and SHA-256 digests are retained
 in [wallpaper credits](../public/wallpapers/credits.json).
 
@@ -344,7 +353,9 @@ Its natural color is retained; brightness is independently adjustable in the IDE
 
 Each theme owns its brightness, glass transparency and text brightness,
 including custom overrides, across selection changes and reload. Supplied
-defaults are **Default: 80/98/+43**, **Sakura: 57/77/+200**, and
+defaults (wallpaper/glass/text) are **Default: 80/98/+43**,
+**DeepSeaFoam: 100/75/+44**, **Plum: 100/100/+8**,
+**Sakura: 57/77/+200**, **Glacier: 88/100/+59**, and
 **Light Academia only: 68/100/+200**. Named DeepSeaFoam is not Default.
 Other themes retain their native defaults; separate profiles do not mean
 inventing different numeric values where none were requested.
@@ -384,7 +395,7 @@ Photo credits and [Pexels License](https://www.pexels.com/license/):
 |---|---|---|
 | DeepSeaFoam/default | Shreyaan Vashishtha | [Water foam on coast](https://www.pexels.com/photo/water-foam-on-coast-17512580/) |
 | Harbor Daylight | aboodi vesakaran | [Close-up of a rope](https://www.pexels.com/photo/close-up-of-a-rope-19664323/) |
-| Midnight | Masi | [Supplied starry sky](https://www.pexels.com/photo/27195711/) |
+| Midnight | jaqor (Pexels account) | [Supplied blood moon](https://www.pexels.com/photo/33820641/) |
 | Plum | Julia Filirovska | [Blooming lilac sprigs and flowers](https://www.pexels.com/photo/blooming-lilac-sprigs-and-flowers-on-wooden-table-7138374/) |
 | Sakura | Tina Tinka | [Supplied blossoms and blue sky](https://www.pexels.com/photo/9207849/) |
 | Dark Academia | sheep (Pexels account) | [Owner-selected open book, dried flowers and coffee](https://www.pexels.com/photo/1846422/) |

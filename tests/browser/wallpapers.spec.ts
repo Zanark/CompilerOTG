@@ -38,10 +38,10 @@ test('every theme owns its slider values across switching and reload; reset chan
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   const themes = [
-    ['auto', [80, 98, 43]], ['deepseafoam', [45, 50, 0]], ['harbor-daylight', [45, 52, 0]],
-    ['midnight', [45, 50, 0]], ['campfire-light', [45, 52, 0]], ['plum', [45, 50, 0]],
+    ['auto', [80, 98, 43]], ['deepseafoam', [100, 75, 44]], ['harbor-daylight', [45, 52, 0]],
+    ['midnight', [45, 50, 0]], ['campfire-light', [45, 52, 0]], ['plum', [100, 100, 8]],
     ['plum-light', [57, 77, 200]], ['dark-academia', [45, 50, 0]],
-    ['light-academia', [68, 100, 200]], ['aurora', [45, 50, 0]], ['glacier', [45, 16, 0]],
+    ['light-academia', [68, 100, 200]], ['aurora', [45, 50, 0]], ['glacier', [88, 100, 59]],
   ] as const;
   for (const [index, [theme, defaults]] of themes.entries()) {
     await page.getByLabel('Code editor theme', { exact: true }).selectOption(theme);
@@ -138,7 +138,7 @@ test('late image completion cannot replace a newly selected theme profile or its
   await checkAppearance(page, [69, 99, 199]);
 });
 
-test('Default alone adopts 80/98/+43, named palettes stay native and legacy Follow theme is migrated', async ({ page }) => {
+test('Default stays distinct from named DeepSeaFoam and supplied Sakura; legacy Follow theme is migrated', async ({ page }) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   await openSettings(page);
@@ -159,12 +159,12 @@ test('Default alone adopts 80/98/+43, named palettes stay native and legacy Foll
   await page.keyboard.press('Escape');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
   await openSettings(page);
-  await check('45', '50', '0');
+  await check('100', '75', '44');
   await page.keyboard.press('Escape');
   await page.reload();
   await wallpaper(page, 'deepseafoam');
   await openSettings(page);
-  await check('45', '50', '0');
+  await check('100', '75', '44');
   await page.keyboard.press('Escape');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('auto');
   await openSettings(page);
@@ -312,7 +312,7 @@ test('theme glass slider controls all surfaces without fading text and survives 
   await expect(glass).toHaveValue('64');
   expect(await page.locator('#editor').evaluate(element => getComputedStyle(element).color)).toBe(ink);
   await expect(page.locator('#editor')).toHaveCSS('opacity', '1');
-  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(0.45)');
+  await expect(page.locator('#wallpaper')).toHaveCSS('filter', 'brightness(1)');
   await page.keyboard.press('Escape');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('plum-light');
   await wallpaper(page, 'sakura');
@@ -349,7 +349,7 @@ test('theme glass slider controls all surfaces without fading text and survives 
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--glass-tint-override'))).toBe('23%');
 });
 
-test('text brightness defaults unchanged, brightens glyphs only and preserves live gain through images and reload', async ({ page }) => {
+test('text brightness starts at its supplied default, brightens glyphs only and preserves live gain', async ({ page }) => {
   await page.goto('./');
   await wallpaper(page, 'deepseafoam');
   await page.getByLabel('Code editor theme', { exact: true }).selectOption('deepseafoam');
@@ -360,9 +360,13 @@ test('text brightness defaults unchanged, brightens glyphs only and preserves li
   await openSettings(page);
   const slider = page.getByLabel('Text brightness', { exact: true });
   await expect(slider).toBeEnabled();
-  await expect(slider).toHaveValue('0');
-  await expect(page.locator('#text-brightness-level')).toHaveText('+0%');
+  await expect(slider).toHaveValue('44');
+  await expect(page.locator('#text-brightness-level')).toHaveText('+44%');
   expect((await slider.boundingBox())!.y).toBeGreaterThan((await page.getByLabel('Glass transparency', { exact: true }).boundingBox())!.y);
+  await slider.evaluate((input: HTMLInputElement) => {
+    input.value = '0';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   expect(await page.locator('html').getAttribute('data-text-brightness')).toBeNull();
   const colors = () => page.evaluate(() => {
     const canvas = document.createElement('canvas');

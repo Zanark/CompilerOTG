@@ -10,12 +10,15 @@ export interface EditorPreferences {
   version: 1;
   fontSize: number;
   wordWrap: boolean;
+  consoleWordWrap: boolean;
+  debuggerWordWrap: boolean;
   minimap: boolean;
   whitespace: boolean;
   lineNumbers: 'on' | 'relative' | 'off';
 }
 export const defaultEditorPreferences: EditorPreferences = {
-  version: 1, fontSize: 14, wordWrap: false, minimap: false, whitespace: false, lineNumbers: 'on',
+  version: 1, fontSize: 14, wordWrap: false, consoleWordWrap: true, debuggerWordWrap: true,
+  minimap: false, whitespace: false, lineNumbers: 'on',
 };
 export function parseEditorPreferences(text: string): EditorPreferences {
   const value: unknown = JSON.parse(text);
@@ -24,12 +27,15 @@ export function parseEditorPreferences(text: string): EditorPreferences {
   if (entry.version !== 1 || typeof entry.fontSize !== 'number'
     || !Number.isInteger(entry.fontSize) || entry.fontSize < 11 || entry.fontSize > 24
     || typeof entry.wordWrap !== 'boolean' || typeof entry.minimap !== 'boolean'
+    || (entry.consoleWordWrap !== undefined && typeof entry.consoleWordWrap !== 'boolean')
+    || (entry.debuggerWordWrap !== undefined && typeof entry.debuggerWordWrap !== 'boolean')
     || typeof entry.whitespace !== 'boolean'
     || !['on', 'relative', 'off'].some(mode => mode === entry.lineNumbers)) {
     throw new Error('Invalid editor settings.');
   }
   return {
     version: 1, fontSize: entry.fontSize, wordWrap: entry.wordWrap,
+    consoleWordWrap: entry.consoleWordWrap ?? true, debuggerWordWrap: entry.debuggerWordWrap ?? true,
     minimap: entry.minimap, whitespace: entry.whitespace, lineNumbers: entry.lineNumbers!,
   };
 }

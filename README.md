@@ -12,18 +12,20 @@
 
 Nine languages. Browser-local execution. No execution server.
 
-![Real JavaScript and TypeScript execution and C# breakpoint inspection](docs/assets/run-code.gif)
+![DeepSeaFoam frosted-glass coding workspace](docs/assets/deepseafoam-workspace.webp)
+
+*DeepSeaFoam leads the workspace: square glass over the supplied ocean photograph,
+with its selected 100% wallpaper / 75% glass / +44% text defaults.*
+
+![Real JavaScript and TypeScript execution and C# breakpoint inspection](docs/assets/run-code-animated.webp)
 
 *Real JS/TS output and C# breakpoints: step from `count = 6` to `42`, then continue.*
 
-![DeepSeaFoam frosted-glass coding workspace](docs/assets/deepseafoam-workspace.webp)
-
-*DeepSeaFoam: square, translucent windows over the supplied ocean photograph.*
-
-![Captured dark and light whole-site themes](docs/assets/appearance.gif)
+![Captured dark and light whole-site themes](docs/assets/appearance-animated.webp)
 
 *Five existing theme pairs, adjustable frosted glass, pastel accents and independent panes.
-GIFs sequence actual captured UI states, rather than continuous screen recordings.*
+Animations sequence actual captured UI states, rather than continuous screen recordings.
+Lossless 2x-resolution playback; [native GIF alternatives](#animation-quality).*
 
 ![All five current dark/light theme pairs](docs/assets/theme-gallery.webp)
 
@@ -34,7 +36,17 @@ Plum/Sakura and Aurora/Glacier.*
 **Edit only:** Java. **Debug:** JS/TS · C# · educational C/C++ ([limits](docs/workspace.md)).
 Paused locals/parameters are supported; custom watches and expression evaluation are not.
 
-Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
+Named, closable code tabs · Per-tab language and source download · IntelliSense · Format/Copy · Breakpoints · Independent editor/console/debugger wrapping · Resizable panes · Fullscreen · Project import/export · Custom wallpapers.
+
+The bent-arrow icons in the editor, Console and debugger toggle wrapping
+independently. Their highlighted state means wrapping is on; each choice survives
+reload without changing the program or output. The GitHub mark beside the brand
+opens this repository in a new tab.
+
+![Independent wrapping in the real editor, console and paused debugger](docs/assets/word-wrap-animated.webp)
+
+*Actual wrapped and unwrapped states preserve the same long source, output and
+paused variable. These controls are directly in the panes, not hidden in a dialog.*
 
 ## Guided tutorial
 
@@ -50,12 +62,12 @@ runs or inserts code, sends requests, or changes your program, input, breakpoint
 or preferences; it restores the prior panels when closed. Active runs are left
 alone. [Full tutorial guide and boundaries](docs/tutorial.md).
 
-![Actual highlighted workspace tutorial](docs/assets/guided-tutorial.gif)
+![Actual highlighted workspace tutorial](docs/assets/guided-tutorial-animated.webp)
 
 *Nineteen actual workspace tutorial states: editor, input/output, debugging,
 DSA and appearance. Sampled captures, not a continuous screen recording.*
 
-![Every Practice tool highlighted by the guided tutorial](docs/assets/guided-tools.gif)
+![Every Practice tool highlighted by the guided tutorial](docs/assets/guided-tools-animated.webp)
 
 *All thirty real tool launchers, one highlighted explanation at a time.
 The tutorial previews their controls without executing a program or opening
@@ -78,7 +90,7 @@ queue, heap, search, shared-storage, arithmetic and text-unit differences.
 All 24 blocks follow the selected language; Java stays editor-only and unavailable
 helpers stay explicit. [Language concepts and deep research](docs/dsa-language-concepts.md).
 
-![Language-specific DSA explanations in the real IDE](docs/assets/language-behavior.gif)
+![Language-specific DSA explanations in the real IDE](docs/assets/language-behavior-animated.webp)
 
 *Nineteen actual reader states across eight languages: duplicate returns,
 priority direction, missing keys, empty sums and text units. Java is visibly
@@ -152,18 +164,18 @@ execution compares two fresh actual programs on up to four inputs; agreement
 is not proof of correctness. Inspection tools never run or rewrite the editor.
 [Usage, privacy and precise bounds](docs/practice.md).
 
-![The original ten compact Practice tools](docs/assets/practice-tools.gif)
+![The original ten compact Practice tools](docs/assets/practice-tools-animated.webp)
 
 *Actual results and controls for all ten additions, including real verification
 and benchmark runs; no new themes, languages or file manager counted as features.*
 
-![Ten additional tools, including real differential execution](docs/assets/developer-tools.gif)
+![Ten additional tools, including real differential execution](docs/assets/developer-tools-animated.webp)
 
 *Actual results for the second ten: real candidate/reference execution, exact
 arithmetic, encoding/data inspection and explicit mathematical budgets.
 All twenty share the existing paginated square-glass dialog and complete copy.*
 
-![Ten non-DSA developer tools](docs/assets/non-dsa-tools.gif)
+![Ten non-DSA developer tools](docs/assets/non-dsa-tools-animated.webp)
 
 *Actual results for the third ten: copy-ready code and requests, strict codecs,
 time/schedule inspection, untrusted claims, colors, logs, versions and networks.
@@ -176,6 +188,8 @@ retain their original 1x/2x meanings. Default (theme), distinct from named
 DeepSeaFoam, starts at **80% wallpaper / 98% glass / +43% text**. Sakura starts
 at **57% / 77% / +200%**, with pastel accents and deep-blue text outside
 the editor. **Light Academia alone starts at 68% / 100% / +200%.**
+The other supplied named defaults are **DeepSeaFoam 100% / 75% / +44%**,
+**Plum 100% / 100% / +8%**, and **Glacier 88% / 100% / +59%**.
 Every theme retains its own three sliders, including custom values, across
 switching and reload. Sakura's chrome text stays blue rather than brightening
 to white; Monaco keeps its syntax colors and text gain. Reset restores only
@@ -185,13 +199,18 @@ The day/night scene's water fills the switch's full width.
 High transparency/positive text gain can reduce contrast; these selected
 appearance values are not an arbitrary-wallpaper accessibility guarantee.
 
+![DeepSeaFoam, Plum, Sakura and Glacier in the current IDE](docs/assets/favorite-themes.webp)
+
+*The owner's four favorites, each using its own selected appearance values.
+Named DeepSeaFoam and Default (theme) deliberately remain separate profiles.*
+
 ![Light Academia with its dedicated appearance defaults](docs/assets/light-academia-settings.webp)
 
 *Actual Light Academia controls: 68% wallpaper brightness, 100% glass
 transparency and +200% text brightness. These values do not carry into
 Dark Academia, Sakura or another theme.*
 
-![Sakura appearance controls and language-aware DSA dock](docs/assets/sakura-settings.webp)
+![Sakura appearance controls with its selected defaults](docs/assets/sakura-settings.webp)
 
 *Sakura's requested 57% / 77% / +200% settings, deep-blue reading text and
 full-width water in the sun/moon scene. Console and Standard input headings
@@ -213,26 +232,56 @@ Academia palette, square glass, DSA dock, editor and console.*
 <details>
 <summary>Switch every existing dark/light theme pair</summary>
 
-![DeepSeaFoam and Harbor Daylight switching](docs/assets/theme-switch-coastal.gif)
+![DeepSeaFoam and Harbor Daylight switching](docs/assets/theme-switch-coastal-animated.webp)
 
 *Coastal: dark DeepSeaFoam and light Harbor Daylight.*
 
-![Dark and Light Academia switching with the selected photographs](docs/assets/theme-switch-academia.gif)
+![Dark and Light Academia switching with the selected photographs](docs/assets/theme-switch-academia-animated.webp)
 
 *Academia: the new dark reading-and-coffee photograph and unchanged light coffee
 photograph. Actual dark/light/dark captures; existing colors and square glass retained.*
 
-![Midnight and Campfire switching](docs/assets/theme-switch-midnight-campfire.gif)
+![Midnight and Campfire switching](docs/assets/theme-switch-midnight-campfire-animated.webp)
 
-*Midnight and Campfire: moonlit blues and warm ember-red glass.*
+*Midnight's supplied blood moon with deep-navy glass and coral/copper accents;
+Campfire keeps its warm ember-red palette.*
 
-![Plum and Sakura switching](docs/assets/theme-switch-plum-sakura.gif)
+![Plum and Sakura switching](docs/assets/theme-switch-plum-sakura-animated.webp)
 
 *Plum and Sakura: dark plum and pastel blossoms, preserving Sakura's selected defaults.*
 
-![Aurora and Glacier switching](docs/assets/theme-switch-aurora-glacier.gif)
+![Aurora and Glacier switching](docs/assets/theme-switch-aurora-glacier-animated.webp)
 
 *Aurora and Glacier: emerald northern lights and pale icy cyan.*
+
+</details>
+
+## Animation quality
+
+Animations are captured from real **2x-DPI browser rendering**, not enlarged
+from smaller screenshots: **2880x1800**, or **2560x1600** for language lessons.
+The README plays **lossless, full-color animated WebP**, preserving the captured
+pixels without palette reduction. GIF alternatives keep those same native
+dimensions and use a separate maximum 256-color palette per frame. GIF cannot
+retain full photographic color; lossless WebP avoids that format limitation.
+
+<details>
+<summary>Download native-resolution GIF versions</summary>
+
+[Code execution](docs/assets/run-code.gif) ·
+[Appearance](docs/assets/appearance.gif) ·
+[Word wrapping](docs/assets/word-wrap.gif) ·
+[Workspace tutorial](docs/assets/guided-tutorial.gif) ·
+[Tool tutorial](docs/assets/guided-tools.gif) ·
+[Language behavior](docs/assets/language-behavior.gif) ·
+[Practice tools](docs/assets/practice-tools.gif) ·
+[Developer tools](docs/assets/developer-tools.gif) ·
+[Non-DSA tools](docs/assets/non-dsa-tools.gif) ·
+[Coastal](docs/assets/theme-switch-coastal.gif) ·
+[Academia](docs/assets/theme-switch-academia.gif) ·
+[Midnight/Campfire](docs/assets/theme-switch-midnight-campfire.gif) ·
+[Plum/Sakura](docs/assets/theme-switch-plum-sakura.gif) ·
+[Aurora/Glacier](docs/assets/theme-switch-aurora-glacier.gif)
 
 </details>
 

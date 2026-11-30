@@ -381,7 +381,7 @@
     "cotg-27": {
       "baseline": {
         "title": "[cotg-27] Owner-selected Midnight wallpaper",
-        "managed": "83285645fed689fd4f1ba91acecddafbbfe111a0674116196e365005a21c621c",
+        "managed": "17fa737ea18240fe380606b290f2b0654bd45b56efe21264e0065c2b1cabbf26",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -651,7 +651,7 @@
     "cotg-45": {
       "baseline": {
         "title": "[cotg-45] Appearance defaults, extended text gain and synchronized local release",
-        "managed": "6be1ae6cdc71ce575e54d43e7e884d3944d1466c7c5dcb8bbb068894c59ae52b",
+        "managed": "c91c6b93cbedea0999b80919822a37aadb55f6e24a7d56559978daad37d55b73",
         "lifecycle": [
           "CLOSED",
           "COMPLETED"
@@ -1262,6 +1262,51 @@
       "number": 84,
       "url": "https://github.com/Zanark/CompilerOTG/issues/84",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhM-d7o"
+    },
+    "cotg-86": {
+      "baseline": {
+        "title": "[cotg-86] Visible independent word-wrap controls",
+        "managed": "3e7793dd62d090000a62d515c9943de9cfa41000a79a51d1f096ecac4eb758ca",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjzS_Sg",
+      "number": 85,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/85",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhNFNTE"
+    },
+    "cotg-87": {
+      "baseline": {
+        "title": "[cotg-87] Visible GitHub repository link",
+        "managed": "7fe1ff16bfcd401fb363c65012cb2c060e1ec587117e6cf40e427443e28a3f86",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjzTHZQ",
+      "number": 86,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/86",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhNFNZg"
+    },
+    "cotg-88": {
+      "baseline": {
+        "title": "[cotg-88] Current workspace screenshots and theme animations",
+        "managed": "722ccefda2e6541dcd6708f29f5794591f5b1c34f1b9502951b08fd7bbfbc020",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABjzb44Q",
+      "number": 87,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/87",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhNFVgc"
     }
   }
 }

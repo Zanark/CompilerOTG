@@ -8,6 +8,20 @@
   ],
   "photos": [
     {
+      "theme": "midnight",
+      "file": "midnight-blood-moon.webp",
+      "photographer": "jaqor (Pexels account)",
+      "photo": "https://www.pexels.com/photo/33820641/",
+      "source": "Owner-supplied Pexels download: pexels-jaqor-33820641.jpg",
+      "attributionBasis": "Account label and photo ID in the supplied download filename; no live-page verification claimed.",
+      "license": "https://www.pexels.com/license/",
+      "originalDimensions": [3641, 2913],
+      "dimensions": [3200, 1800],
+      "transform": "EXIF orientation, centered 16:9 crop, Lanczos downsample to 3200x1800 without upscaling, WebP quality 84",
+      "originalSha256": "f29c9f8b4472dc4ca58c4be72f0e7900c2acd683cc47e890269e2f49f44a24dc",
+      "sha256": "64635d7cb34d05bf6921e6237c455dc25c4216971d17fbe20435c7353f0f33c0"
+    },
+    {
       "theme": "dark-academia",
       "file": "dark-academia-reading.webp",
       "photographer": "sheep (Pexels account)",
@@ -119,6 +133,7 @@
     {
       "theme": "midnight",
       "file": "midnight.webp",
+      "status": "Superseded by the owner's blood-moon selection; retained for earlier builds.",
       "photographer": "Shantum Singh",
       "photo": "https://www.pexels.com/photo/33825151/",
       "source": "Owner-supplied Pexels download: pexels-shantumsingh-33825151.jpg",
