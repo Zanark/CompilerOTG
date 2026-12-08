@@ -1307,6 +1307,21 @@
       "number": 87,
       "url": "https://github.com/Zanark/CompilerOTG/issues/87",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhNFVgc"
+    },
+    "cotg-89": {
+      "baseline": {
+        "title": "[cotg-89] Public repository audit and manual cleanup handoff",
+        "managed": "8ac6b71ee14cc22be57d7d72e97b7f753e9dad12b03ea955fc7f88c9ac79d292",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABmTHZsg",
+      "number": 88,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/88",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhPa6hU"
     }
   }
 }

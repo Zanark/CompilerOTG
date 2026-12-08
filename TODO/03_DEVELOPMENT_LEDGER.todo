@@ -17,6 +17,21 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-12-08 - Fresh authenticated remote audit finds existing application
+  source already on main, no local-only commits/stashes/tags, and eleven
+  unreachable blobs outside remote branch recovery. Inventoried all files
+  without following reparse points; historical isolated builds dominate space.
+  Owner then narrows scope: stop backup work, delete nothing, push reviewed
+  public-safe changes and hand back a manual deletion list. Running backup
+  and reconstruction commands stopped; existing partial external artifacts
+  are not claimed as a verified backup. No local files deleted.
+  Added root-anchored private-context exclusion, focused real-Git regression
+  and linked cleanup/recovery guide without expanding the visual README.
+  Private context, raw captures/logs and browser projects are not published.
+  All25foundation/tracking checks pass. Initial new Git stdin fixture used
+  Windows-translated CRLF; binary NUL-delimited input/output fixes the fixture
+  without weakening ignore assertions. No app/runtime/media source changed.
+  Exact authorized commit/push verification remains a separate issue receipt.
   2026-11-30 - Owner asks to remove README prose and use only3wordcaptions.
   Reopened original88/issue87and its existing Project item, preserving identity.
   Root README now retains branding/two links,26three-word image captions,

@@ -6,6 +6,7 @@
 | What exists and how do I start? | [Complete overview](overview.md) |
 | What is intended and undecided? | [Product boundaries](product.md) |
 | How do I work here? | [Development workflow](development.md) |
+| What can I delete locally, and what does a clone restore? | [Local cleanup and recovery](local-cleanup.md) |
 | Can the page guide me through the IDE and every tool? | [Highlighted tutorial](tutorial.md) |
 | How do themes, resizable panes and real breakpoints work? | [Workspace and debugging](workspace.md) |
 | How do commands, files, checkpoints, recipes and editor settings work? | [Workspace tools](workbench.md) |

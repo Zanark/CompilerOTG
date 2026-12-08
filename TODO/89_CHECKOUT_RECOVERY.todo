@@ -1,0 +1,42 @@
+Public repository audit and manual cleanup handoff
+Workstream-ID: cotg-89
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/88
+Status: DONE
+Milestone: Publish safe work and identify optional local cleanup
+Dependencies: cotg-88
+Purpose: Keep public source current without exposing private local material.
+Tasks:
+  Compare fresh remote refs with local commits, stashes and unreachable objects.
+  Inventory tracked, untracked and ignored files without following reparse points.
+  Keep private context, raw logs and real user programs outside public Git.
+  Document optional manual cleanup and what a clone does not recover.
+  Follow the owner's revised scope: no further backup work or agent deletion.
+  Publish reviewed changes and synchronize this issue, Project and backlink.
+Acceptance criteria:
+  Remote main contains every intended public source change.
+  Committed runtime binaries, licenses, media and source remain in the checkout.
+  No credentials, private context, raw logs or real user programs are published.
+  Browser-local project data is distinguished from checkout and Git recovery.
+  Cleanup guidance distinguishes reproducible outputs from private local history.
+  No local file or repository root is deleted by the agent.
+Completion evidence:
+  Fresh authenticated fetch confirms main at 4fbbf6f with no local-only commits,
+  stashes or tags. Inventory finds 79,132 files / 30,029,528,558 logical bytes,
+  no reparse points and eleven unreachable Git blobs.
+  Initial independent remote clone contains all 370 verified runtime assets;
+  its first build correctly reports missing local TypeScript dependencies.
+  Owner subsequently canceled backup and deletion work. Both running commands
+  were stopped; no files were deleted. An independent remote clone and partial
+  recovery artifacts had already been created and are not a completed backup.
+  No private local content is selected for publication.
+  Reviewed public source includes root-anchored context exclusion, a real-Git
+  exclusion regression and linked cleanup/recovery instructions; all 25
+  foundation/tracking checks and Git whitespace checks pass.
+  No application/runtime/media bytes changed. Exact commit/push readback
+  follows separately in this original issue; source readiness is not deployment.
+Completion log:
+  2026-12-08 - Created bounded workstream before preservation and cleanup.
+  2026-12-08 - Owner narrowed scope to public-safe push and manual deletion advice.
+  2026-12-08 - Public source and manual handoff qualified; no deletion performed.
+  Restored root-anchored private-context exclusion without discarding the
+  original ignore-file edit; its exact patch remains in the initial audit artifacts.

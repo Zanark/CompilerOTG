@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
+import tempfile
 import unittest
 from urllib.parse import unquote
 
@@ -13,6 +15,18 @@ SPEC.loader.exec_module(sync)
 
 
 class FoundationTests(unittest.TestCase):
+    def test_private_context_is_ignored_without_hiding_vendored_dist(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = Path(directory)
+            (fixture / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
+            subprocess.run(["git", "init", "--quiet", directory], check=True)
+            result = subprocess.run(
+                ["git", "-C", directory, "check-ignore", "--stdin", "-z"],
+                input=b".agent-context/STATE.md\0public/runtimes/roslyn/dist/roslyn.js\0",
+                capture_output=True, check=True,
+            )
+            self.assertEqual(result.stdout.split(b"\0"), [b".agent-context/STATE.md", b""])
+
     def test_documentation_file_links_resolve_inside_repository(self):
         documents = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").rglob("*.md"))]
         for document in documents:

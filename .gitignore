@@ -1,4 +1,3 @@
-.agent-context/
 .local/
 .todo-sync/
 .todo-sync.lock
@@ -11,3 +10,4 @@ node_modules/
 /dist/
 playwright-report/
 test-results/
+/.agent-context/

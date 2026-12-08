@@ -21,6 +21,10 @@ contexts and test programs. Do not run a second preview on port 4173 while
 using that test command. No tests run submitted programs on the host.
 There is no separate linter configured; strict TypeScript is part of the build.
 
+For optional disk cleanup and the limits of Git recovery, see
+[local cleanup and recovery](local-cleanup.md). Never treat ignored private
+continuity, capture originals or browser-local code as part of a remote clone.
+
 The runner's CSP explicitly permits the deployed Pages origin and loopback
 ports 5173/4173/4175/4177. The owner selected4177for a refresh-only latest-build
 review lane; development/browser qualification uses4173with disposable profiles.
