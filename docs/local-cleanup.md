@@ -26,6 +26,12 @@ provenance and historical receipts that a clone does not restore.
 
 ## Before deleting the whole checkout
 
+The owner-requested [public redacted agent context](agent-context/README.md)
+preserves reviewed project state, decisions, lessons and resume instructions
+in Git. A new clone can use that four-file edition without the original
+machine. It is not an exact backup of private session history; the original
+`.agent-context` stays ignored and is not published.
+
 Verify that the intended commits reached the remote. A clone does **not**
 restore uncommitted edits, unreachable Git objects, private `.agent-context`
 continuity, ignored raw captures or local-only verification receipts. Keep

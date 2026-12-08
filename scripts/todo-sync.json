@@ -29,6 +29,7 @@
     "03_DEVELOPMENT_LEDGER.todo": "Perpetual history, not a delivery workstream"
   },
   "workstreams": {
+    "cotg-90": { "file": "90_REDACTED_AGENT_CONTEXT.todo", "public_safe": true },
     "cotg-89": { "file": "89_CHECKOUT_RECOVERY.todo", "public_safe": true },
     "cotg-88": { "file": "88_WORKSPACE_README_MEDIA.todo", "public_safe": true },
     "cotg-86": { "file": "86_VISIBLE_WORD_WRAP.todo", "public_safe": true },

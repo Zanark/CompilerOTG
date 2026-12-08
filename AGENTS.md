@@ -2,8 +2,12 @@
 
 ## Scope and evidence
 
-Read README.md, docs/README.md and TODO/00_INDEX.todo before changes. This
-repository contains a development foundation and a browser IDE implementation.
+Read README.md, docs/README.md and TODO/00_INDEX.todo before changes. The
+repository also retains reviewed public continuity in docs/agent-context:
+read its STATE.md, MEMORY.md and JOURNAL.md when resuming from a clone without
+the private store. This is a redacted project edition, not private transcripts
+or permission to recreate an old session identity.
+This repository contains a development foundation and a browser IDE implementation.
 Do not infer runtime qualification from implementation alone. The owner selected
 a static GitHub Pages IDE with browser-local
 JavaScript, TypeScript, Python, C#, C, C++ and Java execution, and authorized

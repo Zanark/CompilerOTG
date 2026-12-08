@@ -95,12 +95,17 @@ Tasks:
   cotg-87 | DONE | 87_NAVBAR_GITHUB_LINK.todo | Depends on cotg-33
   cotg-88 | DONE | 88_WORKSPACE_README_MEDIA.todo | Depends on cotg-27, cotg-45, cotg-86, cotg-87
   cotg-89 | DONE | 89_CHECKOUT_RECOVERY.todo | Depends on cotg-88
+  cotg-90 | DONE | 90_REDACTED_AGENT_CONTEXT.todo | Depends on cotg-89
 
 Acceptance criteria:
   Every delivery workstream has a stable ID and all eight required fields.
   Index and ledger are navigation/history, excluded from GitHub issue creation.
 
 Completion evidence:
+  Latest90adds reviewed public redacted agent context in four linked files,
+  preserving project state/decisions/lessons without publishing the private
+  original. All25foundation checks, local links and privacy review pass;
+  exact publication receipt belongs to its original linked issue.
   Latest89audits remote/source and records optional local cleanup without
   agent deletion, under the owner's revised scope. Anchored private-context
   exclusion, real-Git regression and linked recovery guide pass25foundation

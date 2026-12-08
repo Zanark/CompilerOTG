@@ -1322,6 +1322,21 @@
       "number": 88,
       "url": "https://github.com/Zanark/CompilerOTG/issues/88",
       "item_id": "PVTI_lAHOAe2wCs4BtgsGzhPa6hU"
+    },
+    "cotg-90": {
+      "baseline": {
+        "title": "[cotg-90] Public redacted agent continuity",
+        "managed": "1ca4249d9f9243932279485e6a1a65010148574d1e0785223535f2c9f2a1fa14",
+        "lifecycle": [
+          "CLOSED",
+          "COMPLETED"
+        ],
+        "status": "a208305b"
+      },
+      "issue_id": "I_kwDOV-dgaM8AAAABmURz3w",
+      "number": 89,
+      "url": "https://github.com/Zanark/CompilerOTG/issues/89",
+      "item_id": "PVTI_lAHOAe2wCs4BtgsGzhPb_jc"
     }
   }
 }

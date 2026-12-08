@@ -1,0 +1,37 @@
+Public redacted agent continuity
+Workstream-ID: cotg-90
+GitHub-Issue: https://github.com/Zanark/CompilerOTG/issues/89
+Status: DONE
+Milestone: Preserve public project continuity before checkout retirement
+Dependencies: cotg-89
+Purpose: Fulfill the owner's redacted-context publication request safely.
+Tasks:
+  Retain reviewed project state, decisions, lessons and milestone history.
+  Exclude private conversation, social metadata, machine/session identifiers,
+  credentials, raw logs, user programs and unrelated project information.
+  Keep the original private store ignored; never force-add it.
+  Link the four-file public edition from contributor and recovery guidance.
+  Synchronize the original issue, Project item and persistent local backlink.
+  Commit and push reviewed files; independently read back remote contents.
+Acceptance criteria:
+  A clone includes public-safe STATE, MEMORY, JOURNAL and README files.
+  Public context preserves runtime limits, owner choices and evidence boundaries.
+  Resume guidance works without the ignored private store or original machine.
+  Privacy omissions and the non-exact-backup limitation are explicit.
+  No application/runtime/media behavior or private context is published.
+  Exact authorized remote commit and public context contents are verified.
+Completion evidence:
+  Reviewed public edition under docs/agent-context retains state, project
+  decisions, engineering lessons and dated milestones in four linked files.
+  All public-context local links resolve. ASCII and targeted sensitive-identifier
+  checks pass; semantic review excludes private/cross-project conversation,
+  social records, host/session identifiers, raw logs, secrets and user programs.
+  All 25 foundation/tracking checks and Git whitespace checks pass.
+  Original issue/Project creation and persistent backlink readback verified.
+  Exact authorized commit/push and public-file comparison are recorded in
+  the linked original issue, separate from source checks and old deployment.
+  Previous private-ignore-only handoff did not fulfill this scope.
+Completion log:
+  2026-12-08 - Owner corrects missing redacted agent-context publication.
+  2026-12-08 - Public edition and clone navigation reviewed and qualified;
+  original tracking identity retained for final publication receipt.

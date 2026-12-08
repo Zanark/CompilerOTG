@@ -2,6 +2,13 @@
 
 ## Adopted contract
 
+The owner-requested public redacted continuity edition uses `cotg-90`, with
+its original issue and Project identity retained in the numbered workstream
+and sync state. The private context remains excluded; only the reviewed
+project-only edition under `docs/agent-context` is public. Scoped receipts
+use `.todo-sync/redacted-context-*`; exact publication is a separate issue
+comment, not a claim that the private store was uploaded.
+
 The owner's later minimal-README follow-up reused `cotg-88` / issue87, not a
 replacement issue. Its original issue and Project item were reopened before
 the prose move, then read back Closed/completed / Done with the persistent

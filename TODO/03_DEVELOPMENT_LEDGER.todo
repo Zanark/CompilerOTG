@@ -17,6 +17,15 @@ Completion evidence:
   This is an ongoing ledger, not a finite completed feature.
 
 Completion log:
+  2026-12-08 - Owner corrects the missing redacted agent-context publication.
+  Private exclusion alone did not satisfy the requested public continuity.
+  Added reviewed project-only four-file edition under docs/agent-context,
+  linked clone resume/recovery guidance and bounded cotg-90. Original private
+  context stays ignored; no transcript/social/credential/raw-log export.
+  All25foundation/tracking checks, Git whitespace and public-context local-link/
+  sensitive-identifier checks pass. Semantic review excludes private content;
+  a regex alone is not publication clearance. Exact push/content verification
+  is recorded in the original cotg-90 issue, not inferred from source checks.
   2026-12-08 - Fresh authenticated remote audit finds existing application
   source already on main, no local-only commits/stashes/tags, and eleven
   unreachable blobs outside remote branch recovery. Inventoried all files
